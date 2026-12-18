@@ -64,7 +64,13 @@ export default function MockRunPage() {
       if (!active) return
       setMock(m)
       setUserId(user?.id ?? null)
-      if (m && !startedTracked.current) { startedTracked.current = true; track('mock_test_started') }
+      // Once per mock, not once per page load: resumes and refreshes used to
+      // re-fire this and inflate "started" against "completed".
+      if (m && !m.startTracked && !startedTracked.current) {
+        startedTracked.current = true
+        track('mock_test_started', { skills: stepsOf(m) })
+        saveCurrentMock({ ...(loadCurrentMock() ?? m), startTracked: true })
+      }
       setLoaded(true)
     })
     return () => { active = false }
@@ -98,9 +104,10 @@ export default function MockRunPage() {
     setBands(prev => {
       const next = { ...prev, [skill]: band }
       // Persist into the mock record so a refresh resumes with the right bands.
-      if (mock) saveCurrentMock({ ...mock, progress: next })
+      if (mock) saveCurrentMock({ ...mock, startTracked: true, progress: next })
       return next
     })
+    track('mock_section_completed', { skill, band, step: stepIdx + 1, of: steps.length })
     setStepIdx(i => i + 1)
   }
 

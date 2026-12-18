@@ -415,7 +415,8 @@
     "close": "Close",
     "learnMore": "Learn more",
     "days": "days",
-    "toggleTheme": "Toggle theme"
+    "toggleTheme": "Toggle theme",
+    "submitBlankConfirm": "{{n}} blank — submit anyway?"
   },
   "listening": {
     "title": "Listening Tests",
@@ -1220,6 +1221,9 @@
     "navLock": "Available on a plan",
     "planFree": "Free plan",
     "planPro": "Pro plan",
-    "upgrade": "Upgrade to Pro"
+    "upgrade": "Upgrade to Pro",
+    "resumeTitle": "Your free mock is waiting",
+    "resumeBody": "You started your free mock but didn't finish it. Pick up where you left off — your finished sections are saved.",
+    "resumeCta": "Continue mock"
   }
 }

@@ -5,6 +5,7 @@ export const FUNNEL_EVENTS = [
   'signup_completed',
   'mock_test_started',
   'mock_test_completed',
+  'mock_section_completed',
   'paywall_viewed',
   'checkout_started',
   'purchase_completed',

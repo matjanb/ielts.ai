@@ -24,6 +24,8 @@ export interface CurrentMock {
    * pick up a standalone drill done mid-mock.
    */
   progress?: Partial<Record<MockSkill, number>>
+  /** mock_test_started already sent for this mock (a resume must not re-count it). */
+  startTracked?: boolean
 }
 
 export type MockSkill = 'listening' | 'reading' | 'writing' | 'speaking'
