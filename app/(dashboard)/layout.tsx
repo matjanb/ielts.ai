@@ -15,6 +15,7 @@ import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { signOut, getUser } from '@/lib/services/auth'
 import { getNotifications, type NotifItem } from '@/lib/services/notifications'
 import { getEntitlement, type Entitlement } from '@/lib/services/entitlement'
+import { loadCurrentMock } from '@/lib/services/mock'
 import type { ReactNode } from 'react'
 
 const RAIL_W = 56
@@ -131,6 +132,9 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   const [ent, setEnt] = useState<Entitlement | null>(null)
   const subscribed = ent?.subscribed ?? true
   const lockedSet = new Set(ent?.locked ?? [])
+  // A mock in progress on this device (localStorage). For a free user whose
+  // one mock is claimed, "Mock tests" must lead back into it, not to the paywall.
+  const [hasActiveMock, setHasActiveMock] = useState(false)
 
   // Notifications
   const [notifications, setNotifications] = useState<NotifItem[]>([])
@@ -150,7 +154,10 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
         setNotifications(await getNotifications(user.id))
       } catch { /* notifications are best-effort */ }
     })
-    getEntitlement().then(setEnt)
+    getEntitlement().then(e => {
+      setHasActiveMock(loadCurrentMock() != null)
+      setEnt(e)
+    })
   }, [])
 
   const unreadCount = notifications.filter(n =>
@@ -227,6 +234,11 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   // readable, so /…/results is always exempt.
   function areaOf(path: string): string | null {
     if (path.includes('/results')) return null
+    // The free mock itself (and its resume after a refresh) runs here. The
+    // server middleware already lets it through; without this exemption a
+    // reload mid-mock re-fetched entitlement (free_mock_used = true by then)
+    // and bounced the user to /subscription in the middle of their test.
+    if (path.startsWith('/mock-tests/run')) return null
     if (path.includes('/practice')) return 'practice'
     if (path.startsWith('/listening')) return 'listening'
     if (path.startsWith('/reading')) return 'reading'
@@ -331,10 +343,15 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
         <nav style={{ flex: 1, padding: '12px 8px', display: 'flex', flexDirection: 'column', gap: 2, overflowY: 'auto', overflowX: 'hidden' }}>
           {NAV_ITEMS.map(({ href, icon, key }) => {
             const active = href === '/dashboard' ? pathname === '/dashboard' : pathname.startsWith(href)
-            const locked = lockedSet.has(key)
+            const resumeMock = key === 'mockTests' && lockedSet.has(key) && hasActiveMock
+            const locked = lockedSet.has(key) && !resumeMock
             return (
-              <Link key={href} href={locked ? '/subscription' : href}
-                onClick={() => { if (isMobile) setMobileNavOpen(false) }}
+              <Link key={href} href={locked ? '/subscription' : resumeMock ? '/mock-tests/run' : href}
+                onClick={e => {
+                  if (isMobile) setMobileNavOpen(false)
+                  // The mock may have been finished (and cleared) since load.
+                  if (resumeMock && !loadCurrentMock()) { e.preventDefault(); setHasActiveMock(false); router.push('/subscription') }
+                }}
                 title={locked ? t('freeTier.navLock') : undefined}
                 style={{
                 display: 'flex', alignItems: 'center', gap: 12,

@@ -370,7 +370,8 @@
     "close": "Yopish",
     "learnMore": "Ko'proq bilish",
     "days": "kun",
-    "toggleTheme": "Mavzuni almashtirish"
+    "toggleTheme": "Mavzuni almashtirish",
+    "submitBlankConfirm": "Bo‘sh: {{n}} — baribir topshirasizmi?"
   },
   "listening": {
     "title": "Tinglash Testlari",
@@ -1204,6 +1205,9 @@
     "navLock": "Obuna orqali mavjud",
     "planFree": "Bepul reja",
     "planPro": "Pro reja",
-    "upgrade": "Pro-ga o'tish"
+    "upgrade": "Pro-ga o'tish",
+    "resumeTitle": "Bepul mokingiz kutmoqda",
+    "resumeBody": "Bepul mokni boshladingiz, lekin tugatmadingiz. To‘xtagan joyingizdan davom eting — tugatilgan bo‘limlar saqlangan.",
+    "resumeCta": "Mokni davom ettirish"
   }
 }

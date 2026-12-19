@@ -4,21 +4,32 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getEntitlement, type Entitlement } from '@/lib/services/entitlement'
+import { loadCurrentMock } from '@/lib/services/mock'
 
 // Shown at the top of the dashboard for non-subscribers. Before they've spent
 // their free AI mock it invites them to take it; afterwards it nudges to a plan.
+// A free user who claimed the mock but left mid-way is sent back into it.
 // Subscribers (and while loading) see nothing.
 export function FreeTierBanner() {
   const { t } = useLanguage()
   const [ent, setEnt] = useState<Entitlement | null>(null)
 
-  useEffect(() => { getEntitlement().then(setEnt) }, [])
+  const [inProgress, setInProgress] = useState(false)
+
+  useEffect(() => {
+    getEntitlement().then(e => {
+      setInProgress(loadCurrentMock() != null)
+      setEnt(e)
+    })
+  }, [])
 
   if (!ent || ent.subscribed) return null
 
-  const used = ent.freeMockUsed
-  const href = used ? '/subscription' : '/mock-tests'
+  const resume = ent.freeMockUsed && inProgress
+  const used = ent.freeMockUsed && !resume
+  const href = resume ? '/mock-tests/run' : used ? '/subscription' : '/mock-tests'
   const accent = used ? 'var(--warn)' : 'var(--accent)'
+  const key = resume ? 'resume' : used ? 'used' : 'banner'
 
   return (
     <Link href={href} style={{ textDecoration: 'none', display: 'block', marginBottom: 20 }}>
@@ -43,10 +54,10 @@ export function FreeTierBanner() {
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)', marginBottom: 2 }}>
-            {t(used ? 'freeTier.usedTitle' : 'freeTier.bannerTitle')}
+            {t(`freeTier.${key}Title`)}
           </div>
           <div style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.5 }}>
-            {t(used ? 'freeTier.usedBody' : 'freeTier.bannerBody')}
+            {t(`freeTier.${key}Body`)}
           </div>
         </div>
         <span style={{
@@ -54,7 +65,7 @@ export function FreeTierBanner() {
           background: accent, color: used ? 'white' : 'var(--accent-fg)',
           display: 'inline-flex', alignItems: 'center', gap: 6,
         }}>
-          {t(used ? 'freeTier.usedCta' : 'freeTier.bannerCta')}
+          {t(`freeTier.${key}Cta`)}
           <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12h14M13 5l7 7-7 7"/>
           </svg>

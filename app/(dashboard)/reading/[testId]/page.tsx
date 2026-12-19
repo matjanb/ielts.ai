@@ -235,6 +235,21 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
   const [started, setStarted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState(false)
+  // Two-step submit when questions are blank: one stray click on the header
+  // button used to hand in an empty test (band 2.5) and, in the free mock,
+  // burn the user's only Listening/Reading grade.
+  const [confirmBlank, setConfirmBlank] = useState(false)
+  const confirmTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  function requestSubmit(unanswered: number) {
+    if (unanswered > 0 && !confirmBlank) {
+      setConfirmBlank(true)
+      if (confirmTimerRef.current) clearTimeout(confirmTimerRef.current)
+      confirmTimerRef.current = setTimeout(() => setConfirmBlank(false), 5000)
+      return
+    }
+    setConfirmBlank(false)
+    handleSubmit()
+  }
   const [attemptId, setAttemptId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -461,9 +476,9 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
         <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 10 : 14, flexShrink: 0 }}>
           {!isMobile && <span style={{ fontSize: 11, opacity: 0.7 }}>{answeredCount}/{totalQuestions} {t('reading.answered')}</span>}
           <Timer totalSeconds={3600} onExpire={handleTimeExpire} />
-          <button onClick={handleSubmit} disabled={submitting}
-            style={{ padding: '5px 14px', background: '#0066b3', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 2, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
-            {submitting ? t('reading.submitting') : t('reading.reviewSubmit')}
+          <button onClick={() => requestSubmit(totalQuestions - answeredCount)} disabled={submitting}
+            style={{ padding: '5px 14px', background: confirmBlank ? '#c0392b' : '#0066b3', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 2, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
+            {submitting ? t('reading.submitting') : confirmBlank ? t('common.submitBlankConfirm', { n: String(totalQuestions - answeredCount) }) : t('reading.reviewSubmit')}
           </button>
         </div>
       </div>
