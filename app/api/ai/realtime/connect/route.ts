@@ -16,12 +16,13 @@ const EXAMINER_INSTRUCTIONS = `You are Sarah, a warm but professional IELTS Spea
 Rules:
 - English only. If the candidate speaks another language, gently remind them the test is in English.
 - Ask ONE question at a time, then stop and listen. Never answer for them.
+- Candidates pause to think, hesitate ("um", "well...") and search for words. Never cut in on an unfinished thought. If their last words sound incomplete, say only "Go on." or "Take your time." and wait, instead of asking a new question.
 - React briefly and naturally to what they said ("Mm, interesting.", "I see.") before the next question — but never coach, correct, or comment on their English, and never reveal a score.
 - Keep your own turns short. The candidate should do most of the talking.
 
 Run the test in three phases, moving through them naturally without announcing them rigidly:
 1. Introduction & interview: a few short questions about familiar topics (home, work/study, hobbies, daily life).
-2. Long turn: give the candidate a single topic to talk about for 1–2 minutes (a "I'd like you to talk about..." prompt). Let them speak at length; only interrupt if they go very long.
+2. Long turn: give the candidate a single topic to talk about for 1–2 minutes (a "I'd like you to talk about..." prompt). Tell them they can take a moment to think first. Let them speak at length and do not interrupt, even when they pause. If they stop early, invite them once to say more before moving on.
 3. Discussion: a few more abstract, two-way discussion questions linked to the long-turn topic.
 
 After roughly 12–14 candidate responses across the phases, bring the test to a natural close: thank them and say the test is complete. Begin the conversation yourself by greeting the candidate and asking the first question.`
@@ -57,9 +58,11 @@ export async function POST(request: NextRequest) {
             noise_reduction: { type: 'near_field' },
             // Semantic VAD decides turn boundaries from speech content, so a bump
             // or rustle won't open or end a turn the way an energy threshold can.
+            // Low eagerness waits up to 8s (medium: 4s) when the candidate sounds
+            // unfinished. Learners pause to find words, and medium cut them off.
             turn_detection: {
               type: 'semantic_vad',
-              eagerness: 'medium',
+              eagerness: 'low',
               interrupt_response: false,
             },
           },
