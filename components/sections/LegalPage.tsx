@@ -24,7 +24,7 @@ export function LegalPage({ title, updated, intro, sections }: {
               <path d="M4 19L10 5l3 7 2.5-4L20 19" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               <circle cx="20" cy="6" r="2" fill="var(--accent)"/>
             </svg>
-            ielts<span style={{ color: 'var(--accent)' }}>.</span>camp
+            <span>ielts<span style={{ color: 'var(--accent)' }}>.</span>camp</span>
           </Link>
           <Link href="/" style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-2)', textDecoration: 'none' }}>
             ← Back to home

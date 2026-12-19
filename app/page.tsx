@@ -1,5 +1,4 @@
 import { FloatingNav } from '@/components/layout/FloatingNav'
-import { LiveActivityToaster } from '@/components/layout/LiveActivityToaster'
 import { Hero } from '@/components/sections/Hero'
 import { UniversitiesMarquee } from '@/components/sections/UniversitiesMarquee'
 import { DashboardShowcase } from '@/components/sections/DashboardShowcase'
@@ -27,7 +26,6 @@ export default function LandingPage() {
       <ForSchools />
       <FinalCTA />
       <Footer />
-      <LiveActivityToaster />
     </main>
   )
 }

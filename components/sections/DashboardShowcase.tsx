@@ -54,12 +54,12 @@ function PreviewOverview() {
         <div className="card" style={{ padding: 14 }}>
           <div style={{ fontSize: 10, color: 'var(--text-3)', letterSpacing: '0.08em' }}>PREDICTED BAND</div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginTop: 4 }}>
-            <span className="font-serif" style={{ fontSize: 44, lineHeight: 0.9, color: 'var(--accent)', fontWeight: 500 }}>7.0</span>
+            <span className="font-serif" style={{ fontSize: 44, lineHeight: 0.9, color: 'var(--accent)', fontWeight: 500 }}>6.5</span>
             <span className="chip chip-accent" style={{ fontSize: 9 }}>+0.5</span>
           </div>
-          <svg viewBox="0 0 200 60" style={{ width: '100%', marginTop: 10 }}>
-            <path d="M10,55 A85,85 0 0 1 190,55" stroke="var(--border)" strokeWidth="6" fill="none" strokeLinecap="round"/>
-            <path d="M10,55 A85,85 0 0 1 150,15" stroke="var(--accent)" strokeWidth="6" fill="none" strokeLinecap="round"/>
+          <svg viewBox="0 0 200 102" style={{ display: 'block', width: '100%', maxWidth: 200, margin: '10px auto 0' }}>
+            <path d="M15,95 A85,85 0 0 1 185,95" stroke="var(--border)" strokeWidth="6" fill="none" strokeLinecap="round"/>
+            <path d="M15,95 A85,85 0 0 1 100,10" stroke="var(--accent)" strokeWidth="6" fill="none" strokeLinecap="round"/>
           </svg>
         </div>
       </div>
@@ -327,7 +327,7 @@ export function DashboardShowcase() {
         </div>
 
         {/* App body */}
-        <div style={{ display: 'grid', gridTemplateColumns: '60px 1fr', minHeight: 460, background: 'var(--bg)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '60px 1fr', minHeight: 396, background: 'var(--bg)' }}>
           {/* Sidebar rail */}
           <div style={{ borderRight: '1px solid var(--border)', padding: '14px 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
             <svg width={20} height={20} viewBox="0 0 24 24" fill="none">

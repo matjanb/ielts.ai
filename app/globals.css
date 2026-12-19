@@ -283,11 +283,22 @@ html, body { max-width: 100%; overflow-x: hidden; }
 /* Tighten section side padding on phones. */
 @media (max-width: 640px) {
   .section-pad { padding-left: 18px !important; padding-right: 18px !important; }
+  .phone-hidden { display: none !important; }
+  /* Room for the fixed pill nav, which otherwise covers the footer links. */
+  .site-footer { padding-bottom: 104px !important; }
+  .bento-split { flex-direction: column; }
+  /* Longer labels (KZ/UZ/KG) swipe sideways inside the pill instead of being cut. */
+  .floating-nav { max-width: calc(100vw - 16px); overflow-x: auto; scrollbar-width: none; }
+  .floating-nav::-webkit-scrollbar { display: none; }
+  .floating-nav button { flex-shrink: 0; padding: 11px 11px !important; font-size: 12.5px !important; }
 }
+.phone-only { display: none; }
+@media (max-width: 640px) { .phone-only { display: inline-flex; } }
+@media (max-width: 380px) { .narrow-hidden { display: none; } }
 
 /* Bento feature grid → single column on phones (cells use fixed column spans). */
 @media (max-width: 720px) {
-  .bento-grid { grid-template-columns: 1fr !important; grid-auto-rows: auto !important; }
+  .bento-grid { grid-template-columns: minmax(0, 1fr) !important; grid-auto-rows: auto !important; }
   .bento-cell { grid-column: auto !important; }
 }
 

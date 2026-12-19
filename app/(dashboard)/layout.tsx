@@ -322,7 +322,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
             </svg>
             {expanded && (
               <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', color: 'var(--text)' }}>
-                ielts<span style={{ color: 'var(--accent)' }}>.</span>camp
+                <span>ielts<span style={{ color: 'var(--accent)' }}>.</span>camp</span>
               </span>
             )}
           </Link>

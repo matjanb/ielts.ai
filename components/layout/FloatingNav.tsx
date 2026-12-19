@@ -66,7 +66,7 @@ export function FloatingNav() {
               <path d="M4 19L10 5l3 7 2.5-4L20 19" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               <circle cx="20" cy="6" r="2" fill="var(--accent)"/>
             </svg>
-            ielts<span style={{ color: 'var(--accent)' }}>.</span>camp
+            <span>ielts<span style={{ color: 'var(--accent)' }}>.</span>camp</span>
           </Link>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -82,9 +82,9 @@ export function FloatingNav() {
             >
               ✓ {t('nav.essayChecker')}
             </Link>
-            <ThemeToggle />
+            <span className="narrow-hidden"><ThemeToggle /></span>
             <LanguageSwitcher />
-            <Link href="/login" style={{
+            <Link href="/login" className="phone-hidden" style={{
               display: 'inline-flex', alignItems: 'center',
               padding: '7px 14px', borderRadius: 'var(--radius)',
               fontSize: 13, fontWeight: 600,
@@ -101,7 +101,7 @@ export function FloatingNav() {
               display: 'inline-flex', alignItems: 'center',
               padding: '7px 14px', borderRadius: 'var(--radius)',
               fontSize: 13, fontWeight: 600,
-              background: 'var(--accent)', color: 'var(--accent-fg)',
+              background: 'var(--accent)', color: 'var(--accent-fg)', whiteSpace: 'nowrap',
               border: '1px solid transparent',
               transition: 'background 0.15s, transform 0.15s',
             }}
@@ -125,7 +125,7 @@ export function FloatingNav() {
         zIndex: 50,
         transition: 'transform 0.35s cubic-bezier(0.2,0.7,0.2,1), opacity 0.25s ease',
       }}>
-        <nav style={{
+        <nav className="floating-nav" style={{
           display: 'flex', alignItems: 'center', gap: 2, padding: 6,
           background: 'color-mix(in srgb, var(--bg-elev) 85%, transparent)',
           backdropFilter: 'blur(20px) saturate(1.4)',

@@ -75,8 +75,9 @@ function BandPredictor({ current = 0, target = 7.5 }: { current: number; target:
   }
   const arc = (f0: number, f1: number) => {
     const p0 = polar(f0), p1 = polar(f1)
-    const large = f1 - f0 > 0.5 ? 1 : 0
-    return `M${p0.x.toFixed(1)},${p0.y.toFixed(1)} A${R},${R} 0 ${large} 1 ${p1.x.toFixed(1)},${p1.y.toFixed(1)}`
+    // The whole gauge is a half circle, so no segment ever exceeds 180°: the SVG
+    // large-arc flag must stay 0 (1 threw the arc off the scale above band 6.5).
+    return `M${p0.x.toFixed(1)},${p0.y.toFixed(1)} A${R},${R} 0 0 1 ${p1.x.toFixed(1)},${p1.y.toFixed(1)}`
   }
   const tgt = polar(tgtF)
   const reached = current >= target && current > 0

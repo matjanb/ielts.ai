@@ -71,7 +71,7 @@ export function Features() {
 
         {/* Big AI coach — 4 cols */}
         <BentoCell span={4} accent>
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 16, height: '100%' }}>
+          <div className="bento-split" style={{ display: 'flex', alignItems: 'flex-start', gap: 16, height: '100%' }}>
             <div style={{ flex: 1 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
                 <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

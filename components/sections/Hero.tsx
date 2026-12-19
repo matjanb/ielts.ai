@@ -206,6 +206,13 @@ export function Hero() {
                 <path d="M5 12h14M13 5l7 7-7 7"/>
               </svg>
             </Link>
+            {/* The header has no room for this link on phones */}
+            <Link href="/login" className="phone-only" style={{
+              alignItems: 'center', padding: '14px 16px', borderRadius: 'var(--radius-lg)',
+              fontWeight: 600, fontSize: 15, color: 'var(--text)', border: '1px solid var(--border-strong)',
+            }}>
+              {t('nav.login')}
+            </Link>
           </div>
         </div>
 
