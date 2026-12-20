@@ -1,28 +1,33 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createHash } from 'crypto'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { err, getApiUser, recordUsage } from '@/lib/api/helpers'
+import { err, getApiUser } from '@/lib/api/helpers'
 import { gradeWriting } from '@/lib/ielts/writingGrader.server'
 import { sendUpsell } from '@/lib/agent/upsell.server'
+import { claimCheck, type Claim } from '@/lib/services/checkerQuota.server'
+import { reportError } from '@/lib/monitoring/report.server'
 
 export const runtime = 'nodejs'
+export const maxDuration = 150
 
 // Anonymous essay checks allowed per IP per day before we push them to sign up.
 const DAILY_LIMIT = 2
 // Signed-in users (onboarding aha flow) get a small lifetime pool of lean checks
-// instead — cheap model, and it must never die on shared mobile-carrier IPs.
+// instead — short feedback, and it must never die on shared mobile-carrier IPs.
 const USER_LIFETIME_LIMIT = 5
 // Extra checks granted while the Telegram bot is linked (onboarding bonus).
 const TELEGRAM_BONUS_CHECKS = 2
+// The counter table is keyed by day; a fixed day makes a lifetime counter.
+const LIFETIME_DAY = '1970-01-01'
 const MAX_WORDS = 500
 const MAX_CHARS = 6000
 const MIN_WORDS_ESSAY = 50
 // Mini diagnostic (a few sentences typed on a phone) — the whole point is a low bar.
 const MIN_WORDS_MINI = 30
 
-function hashIp(ip: string): string {
+function hashKey(value: string): string {
   const salt = process.env.ANON_HASH_SALT ?? 'ielts-checker'
-  return createHash('sha256').update(ip + salt).digest('hex')
+  return createHash('sha256').update(value + salt).digest('hex')
 }
 
 // Turnstile check: skipped entirely when no secret is configured (dev), and
@@ -39,6 +44,7 @@ async function verifyCaptcha(token: string | undefined, ip: string): Promise<boo
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ secret, response: token, remoteip: ip }),
+      signal: AbortSignal.timeout(10_000),
     })
     const data = (await res.json()) as { success?: boolean }
     return data.success === true
@@ -71,27 +77,20 @@ export async function POST(request: NextRequest) {
   const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown'
   const admin = createAdminClient()
   const user = await getApiUser()
+  let claim: Claim
 
   if (user) {
     // Signed-in (onboarding aha / repeat checks): no captcha, no IP limit —
     // mobile carrier NAT shares IPs across whole cohorts. Small lifetime pool;
     // linking the Telegram bot earns +2 (the onboarding connect bonus).
-    const [{ count, error: countError }, { data: tgLink }] = await Promise.all([
-      admin
-        .from('ai_usage')
-        .select('id', { count: 'exact', head: true })
-        .eq('user_id', user.id)
-        .eq('feature', 'checker'),
-      admin
-        .from('telegram_links')
-        .select('telegram_chat_id')
-        .eq('user_id', user.id)
-        .maybeSingle(),
-    ])
+    const { data: tgLink } = await admin
+      .from('telegram_links')
+      .select('telegram_chat_id')
+      .eq('user_id', user.id)
+      .maybeSingle()
     const limit = USER_LIFETIME_LIMIT + (tgLink?.telegram_chat_id ? TELEGRAM_BONUS_CHECKS : 0)
-    // Fail-closed like the other AI limits: a count error must not mean free unlimited.
-    const used = countError ? Number.MAX_SAFE_INTEGER : (count ?? 0)
-    if (used >= limit) {
+    claim = await claimCheck(admin, hashKey(`user:${user.id}`), LIFETIME_DAY, limit)
+    if (claim.status === 'limit') {
       // Highest-intent refusal there is: they wanted one more check.
       try {
         await sendUpsell(admin, { userId: user.id, kind: 'checker_limit' })
@@ -108,27 +107,15 @@ export async function POST(request: NextRequest) {
       return err('Captcha verification failed. Please try again.', 403)
     }
 
-    // Per-IP daily rate limit (select-then-upsert; tiny race is acceptable here).
-    const ipHash = hashIp(ip)
-    const day = new Date().toISOString().slice(0, 10)
-    const { data: usage } = await admin
-      .from('anon_checker_usage')
-      .select('count')
-      .eq('ip_hash', ipHash)
-      .eq('day', day)
-      .maybeSingle()
-    const used = usage?.count ?? 0
-    if (used >= DAILY_LIMIT) {
+    claim = await claimCheck(admin, hashKey(ip), new Date().toISOString().slice(0, 10), DAILY_LIMIT)
+    if (claim.status === 'limit') {
       return NextResponse.json(
         { error: 'limit', message: "You've used your free checks for today. Sign up free to keep checking." },
         { status: 429 },
       )
     }
-    await admin.from('anon_checker_usage').upsert(
-      { ip_hash: ipHash, day, count: used + 1, updated_at: new Date().toISOString() },
-      { onConflict: 'ip_hash,day' },
-    )
   }
+  if (claim.status === 'unavailable') return err('The checker is busy. Please try again in a moment.', 503)
 
   const taskPrompt = (body.prompt ?? '').trim().slice(0, 500) ||
     `(Task ${taskType} question not provided — assess the response on its own merits.)`
@@ -139,15 +126,14 @@ export async function POST(request: NextRequest) {
       content,
       taskType,
       prompt: taskPrompt,
-      // Teaser tier: cheap model + trimmed output (~15–20× cheaper than gpt-4o).
-      model: 'gpt-4o-mini',
+      // Teaser tier: trimmed output.
       lean: true,
       diagnostic: mode === 'mini',
     })
 
     if (user) {
       // Seed the user's history so the aha check shows up in Writing later.
-      await admin.from('writing_submissions').insert({
+      const { error: saveErr } = await admin.from('writing_submissions').insert({
         user_id:              user.id,
         task_type:            taskType,
         prompt:               taskPrompt,
@@ -160,7 +146,7 @@ export async function POST(request: NextRequest) {
         grammatical_accuracy: scored.grammatical_accuracy,
         ai_feedback:          JSON.stringify(feedback),
       })
-      await recordUsage(user.id, 'checker')
+      if (saveErr) await reportError('checker: essay not saved', saveErr)
     }
 
     // Anonymous teaser: overall + criteria bands + a couple of issues WITHOUT the
@@ -181,7 +167,8 @@ export async function POST(request: NextRequest) {
       wordCount,
     })
   } catch (e) {
-    console.error('[checker/grade]', e)
+    await claim.release()
+    await reportError('checker: grading failed', e)
     return err('Could not analyse the essay. Please try again.', 500)
   }
 }

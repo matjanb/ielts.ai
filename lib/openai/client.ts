@@ -15,7 +15,9 @@ const openai = new Proxy({} as OpenAI, {
     if (!client) {
       const apiKey = process.env.OPENAI_API_KEY
       if (!apiKey) throw new Error('OPENAI_API_KEY environment variable is not set')
-      client = new OpenAI({ apiKey })
+      // The SDK default is 10 minutes: a stuck request would keep the user on a
+      // spinner until the server function is killed. Fail early, retry once.
+      client = new OpenAI({ apiKey, timeout: 60_000, maxRetries: 1 })
     }
     return Reflect.get(client, prop, client)
   },

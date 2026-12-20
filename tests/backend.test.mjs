@@ -1,0 +1,217 @@
+// Runs the real backend code against a fake database, Paddle and OpenAI.
+import test, { beforeEach } from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
+import { registerHooks } from 'node:module'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
+const stub = src => `data:text/javascript,${encodeURIComponent(src)}`
+const STUBS = {
+  'server-only': '',
+  '@/lib/supabase/server': 'export const createClient = async () => ({ auth: { getUser: async () => ({ data: { user: globalThis.fake.user }, error: null }) } })',
+  '@/lib/supabase/admin': 'export const createAdminClient = () => globalThis.fake.db',
+  '@/lib/openai/client': 'export default { chat: { completions: { create: async p => globalThis.fake.ai(p) } } }',
+  '@/lib/monitoring/report.server': 'export const reportError = async where => { globalThis.fake.alerts.push(where) }',
+}
+registerHooks({
+  resolve(spec, ctx, next) {
+    if (spec in STUBS) return { url: stub(STUBS[spec]), shortCircuit: true }
+    if (spec === 'next/server') return next('next/server.js', ctx)
+    if (spec.startsWith('@/')) return { url: pathToFileURL([root + spec.slice(2) + '.ts', root + spec.slice(2) + '/route.ts'].find(existsSync)).href, shortCircuit: true }
+    return next(spec, ctx)
+  },
+})
+
+const { isAnswerCorrect } = await import('../lib/utils/answerChecking.ts')
+const { measureSpeech } = await import('../lib/audio/wavSpeech.ts')
+const { fluencyFromRecording } = await import('../lib/ielts/fluency.ts')
+const { describeError } = await import('../lib/monitoring/describe.ts')
+const { reserveAiUsage } = await import('../lib/api/helpers.ts')
+const { claimCheck } = await import('../lib/services/checkerQuota.server.ts')
+const { ownRecordingPath } = await import('../lib/services/speakingAudio.server.ts')
+const { POST: deleteAccount } = await import('../app/api/account/delete/route.ts')
+const { POST: gradeSpeaking } = await import('../app/api/ai/speaking/route.ts')
+const { POST: gradeWriting } = await import('../app/api/ai/writing/route.ts')
+
+// A tiny in-memory stand-in for the Supabase query builder.
+function fakeDb(tables, files) {
+  let nextId = 1
+  const from = name => {
+    const rows = (tables[name] ??= [])
+    const filters = []
+    let action = () => rows.filter(match), head = false, one = null
+    const match = r => filters.every(f => f(r))
+    const q = {
+      select: (_, o) => { head = !!o?.head; return q },
+      eq: (k, v) => { filters.push(r => r[k] === v); return q },
+      gte: (k, v) => { filters.push(r => r[k] >= v); return q },
+      single: () => { one = 'single'; return q },
+      maybeSingle: () => { one = 'maybe'; return q },
+      insert: row => { action = () => {
+        if (name === 'anon_checker_usage' && rows.some(r => r.ip_hash === row.ip_hash && r.day === row.day)) return { code: '23505' }
+        const added = { id: `row${nextId++}`, created_at: new Date().toISOString(), ...row }; rows.push(added); return [added] }; return q },
+      update: patch => { action = () => rows.filter(match).map(r => Object.assign(r, patch)); return q },
+      delete: () => { action = () => { const gone = rows.filter(match); tables[name] = null; rows.splice(0, rows.length, ...rows.filter(r => !gone.includes(r))); tables[name] = rows; return gone }; return q },
+      then: (ok, bad) => new Promise(r => setImmediate(r)).then(() => {
+        if (globalThis.fake.dbDown === name) return { data: null, count: null, error: { message: 'down' } }
+        const res = action()
+        if (!Array.isArray(res)) return { data: null, count: null, error: res }
+        return { data: head ? null : one ? (res[0] ?? null) : res, count: res.length, error: null }
+      }).then(ok, bad),
+    }
+    return q
+  }
+  const bucket = {
+    list: async folder => {
+      const names = new Map()
+      for (const f of files) if (f.startsWith(folder + '/')) { const [n, ...more] = f.slice(folder.length + 1).split('/'); names.set(n, more.length ? null : f) }
+      return { data: [...names].map(([name, id]) => ({ name, id })), error: null }
+    },
+    remove: async paths => { const gone = paths.filter(p => files.includes(p)); for (const p of gone) files.splice(files.indexOf(p), 1); return { data: gone, error: null } },
+    download: async path => { fake.downloads.push(path); return { data: null, error: { message: 'none' } } },
+  }
+  return { from, storage: { from: () => bucket }, auth: { admin: { deleteUser: async id => { fake.deleted.push(id); return { error: null } } } } }
+}
+
+let fake
+beforeEach(() => {
+  const tables = { profiles: [{ id: 'u1', subscription_status: 'free', subscription_expires_at: null, lifetime_access: false, stripe_customer_id: null }], ai_usage: [], anon_checker_usage: [] }
+  const files = ['u1/s1/full.wav', 'u1/s2/full.wav', 'u2/s1/full.wav']
+  fake = globalThis.fake = { user: { id: 'u1' }, tables, files, deleted: [], alerts: [], downloads: [], posts: [], subs: [], paddleDown: false, dbDown: null, ai: async () => { throw new Error('no AI') } }
+  fake.db = fakeDb(tables, files)
+  process.env.PADDLE_API_KEY = 'test'
+  process.env.NEXT_PUBLIC_PADDLE_ENV = 'sandbox'
+})
+globalThis.fetch = async (url, init = {}) => {
+  const u = new URL(url)
+  assert.equal(u.origin, 'https://sandbox-api.paddle.com')
+  if (fake.paddleDown) return Response.json({ error: { code: 'internal_error' } }, { status: 500 })
+  if (init.method === 'POST') { fake.posts.push([u.pathname, JSON.parse(init.body)]); return Response.json({ data: {} }) }
+  return Response.json({ data: fake.subs })
+}
+const subscribe = () => Object.assign(fake.tables.profiles[0], { subscription_status: 'pro', subscription_expires_at: '2099-01-01T00:00:00Z', stripe_customer_id: 'ctm_1' })
+const json = body => ({ json: async () => body })
+
+// ── Answer keys ──
+test('accepts every answer the key allows', () => {
+  for (const [key, ...answers] of [
+    ['11/eleven (am)', '11', 'eleven', '11 am', 'Eleven AM'],
+    ['harbour / harbor', 'harbour', 'Harbor'],
+    ['waist(s)', 'waist', 'waists'],
+    ['(historic) ships', 'ships', 'historic ships'],
+    ['third/3rd', 'third', '3rd'],
+    ['24(th) April', '24 April', '24th april'],
+    ['High-Tech', 'high tech', 'high-tech', 'hightech'],
+    ['lots of/plenty of water', 'lots of water', 'plenty of water'],
+    ['short/casual rides', 'short rides', 'casual rides'],
+    ['walk (straight/right) past/ignore/pass', 'walk past', 'walk straight past', 'ignore'],
+    ['road // street', 'the road', 'street'],
+    ['TRUE', 'yes'], ['NOT GIVEN', 'not given'],
+  ]) for (const a of answers) assert.ok(isAnswerCorrect(a, key), `"${a}" for key "${key}"`)
+})
+test('still rejects wrong and partial answers', () => {
+  for (const [key, ...answers] of [
+    ['11/eleven (am)', '12', 'am', '1'], ['road', 'the road was closed', ''], ['waist(s)', 'waste', 's'],
+    ['(historic) ships', 'historic'], ['FALSE', 'true', 'not given'], ['B', 'A'], ['uphill/on hillsides', 'hillsides'],
+  ]) for (const a of answers) assert.ok(!isAnswerCorrect(a, key), `"${a}" for key "${key}"`)
+})
+
+// ── Limits ──
+test('parallel requests cannot exceed the free allowance', async () => {
+  const gates = await Promise.all(Array.from({ length: 8 }, () => reserveAiUsage('u1', 'writing')))
+  assert.ok(gates.filter(g => !g.error).length <= 2)
+  assert.ok(fake.tables.ai_usage.length <= 2)
+})
+test('a failed request gives the free try back, a paid-only feature stays closed', async () => {
+  const first = await reserveAiUsage('u1', 'speaking')
+  assert.equal(first.error, null)
+  assert.equal((await reserveAiUsage('u1', 'speaking')).error.status, 403)
+  await first.release()
+  assert.equal((await reserveAiUsage('u1', 'speaking')).error, null)
+  assert.equal((await reserveAiUsage('u1', 'study_plan')).error.status, 403)
+})
+test('limits close when the database is down', async () => {
+  subscribe(); fake.dbDown = 'ai_usage'
+  assert.equal((await reserveAiUsage('u1', 'writing')).error.status, 503)
+  fake.dbDown = 'anon_checker_usage'
+  assert.equal((await claimCheck(fake.db, 'ip', 'd', 2)).status, 'unavailable')
+})
+test('the essay checker quota holds under parallel requests and refunds failures', async () => {
+  const claims = await Promise.all(Array.from({ length: 6 }, () => claimCheck(fake.db, 'ip', 'd', 2)))
+  const ok = claims.filter(c => c.status === 'ok')
+  assert.equal(ok.length, 2)
+  await ok[0].release()
+  assert.equal((await claimCheck(fake.db, 'ip', 'd', 2)).status, 'ok')
+  assert.equal((await claimCheck(fake.db, 'ip', 'd', 2)).status, 'limit')
+})
+
+// ── Account deletion ──
+test('deletion cancels only this user\'s subscription, removes their recordings, then the account', async () => {
+  subscribe()
+  fake.subs = [{ id: 'sub_1', custom_data: { user_id: 'u1' } }, { id: 'sub_2', custom_data: { user_id: 'u2' } }]
+  assert.equal((await deleteAccount()).status, 200)
+  assert.deepEqual(fake.posts, [['/subscriptions/sub_1/cancel', { effective_from: 'immediately' }]])
+  assert.deepEqual(fake.files, ['u2/s1/full.wav'])
+  assert.deepEqual(fake.deleted, ['u1'])
+})
+test('the account stays when the charges cannot be stopped', async () => {
+  subscribe(); fake.paddleDown = true
+  assert.equal((await deleteAccount()).status, 502)
+  fake.paddleDown = false; delete process.env.PADDLE_API_KEY
+  assert.equal((await deleteAccount()).status, 502)
+  assert.deepEqual([fake.deleted, fake.files.length, fake.alerts.length], [[], 3, 2])
+})
+test('a user who never paid can delete the account without Paddle', async () => {
+  delete process.env.PADDLE_API_KEY
+  assert.equal((await deleteAccount()).status, 200)
+  assert.deepEqual(fake.deleted, ['u1'])
+})
+
+// ── Speaking ──
+test('only the user\'s own recording path is accepted', () => {
+  assert.equal(ownRecordingPath('u1/s1/full.wav', 'u1'), 'u1/s1/full.wav')
+  for (const bad of ['u2/s1/full.wav', 'u1/../u2/full.wav', 'u1/s1/../../u2/s1/full.wav', 'u1/full.wav', '', null, 7]) assert.equal(ownRecordingPath(bad, 'u1'), undefined)
+})
+const turn = { part: 2, question: 'Describe a place.', answer: 'I would like to talk about a small town near the mountains where I grew up with my family and friends.' }
+test('someone else\'s recording is never opened, and a missing band is not invented', async () => {
+  fake.ai = async () => ({ choices: [{ message: { content: '{"criteria":{"fluency":{"band":6}}}' } }] })
+  const res = await gradeSpeaking(json({ turns: [{ ...turn, audioPath: 'u2/s1/full.wav' }], audioPath: 'u2/s1/full.wav' }))
+  assert.equal(res.status, 500)
+  assert.deepEqual(fake.downloads, [])
+  assert.equal(fake.tables.ai_usage.length, 0) // the free try is given back
+})
+
+// ── Writing ──
+test('an essay is graded, saved and guarded against instructions inside it', async () => {
+  let sent
+  const c = band => ({ band, evidence: 'x' })
+  fake.ai = async p => { sent = p; return { choices: [{ message: { content: JSON.stringify({ criteria: { task: c(6), coherence: c(6), lexical: c(7), grammar: c(6) }, corrections: [] }) } }] } }
+  const res = await gradeWriting(json({ content: 'word '.repeat(60), task_type: '2', prompt: 'Discuss.' }))
+  const body = await res.json()
+  assert.deepEqual([res.status, body.band_score, body.saved], [200, 6.5, true])
+  assert.match(sent.messages[0].content, /untrusted data/)
+  assert.equal(fake.tables.writing_submissions[0].band_score, 6.5)
+})
+
+// ── Recording analysis ──
+function wav(parts, rate = 16000) {
+  const pcm = Buffer.concat(parts.map(([s, amp]) => { const b = Buffer.alloc(Math.round(s * rate) * 2); for (let i = 0; i < b.length / 2; i++) b.writeInt16LE(Math.round(Math.sin(i / 8) * amp), i * 2); return b }))
+  const h = Buffer.alloc(44); h.write('RIFF'); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40)
+  return Buffer.concat([h, pcm])
+}
+test('pauses are measured from the sound', () => {
+  const t = measureSpeech(wav([[0.5, 5], [2, 8000], [1, 5], [2, 8000], [0.3, 5], [1, 8000], [0.5, 5]]))
+  assert.equal(t.pause_count, 1)
+  assert.ok(Math.abs(t.pause_total_ms - 1000) <= 60 && Math.abs(t.span_ms - 6300) <= 60)
+  const m = fluencyFromRecording(t, 12)
+  assert.ok(Math.abs(m.speech_rate_wpm - 136) < 4)
+})
+test('silence is not speech, and other formats are unknown rather than wrong', () => {
+  assert.equal(measureSpeech(wav([[2, 3]])).span_ms, 0)
+  assert.equal(measureSpeech(Buffer.from('not a wav')), null)
+  assert.equal(fluencyFromRecording(null, 10).speech_rate_wpm, null)
+})
+test('alerts carry no email addresses', () => {
+  assert.equal(describeError(Object.assign(new Error('bad a@b.com'), { status: 500 })), 'Error · 500 · bad [email]')
+})

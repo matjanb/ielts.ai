@@ -1,34 +1,60 @@
+// Answer keys use the notation of printed IELTS keys:
+//   "A // B"           either answer
+//   "harbour/harbor"   either spelling; "short/casual rides" either word
+//   "waist(s)", "(a) dome"   the part in brackets is optional
+
+const ARTICLE = /^(a|an|the) /
+const clean = (s: string) => s
+  .toLowerCase()
+  .replace(/[.,/#!$%^&*;:{}=_`~()]/g, '')
+  .replace(/\s+/g, ' ')
+  .trim()
+
+/** The spellings an answer is compared by: "high-tech", "high tech" and "hightech" are one answer. */
+function forms(s: string): string[] {
+  return [s.replace(/-/g, ' '), s.replace(/-/g, '')].map(v => clean(v).replace(ARTICLE, '')).filter(Boolean)
+}
+
+/** "waist(s)" gives "waist" and "waists". */
+function expandBrackets(s: string): string[] {
+  const m = s.match(/^(.*?)\(([^()]*)\)(.*)$/)
+  if (!m) return [s]
+  return [m[1] + m[3], m[1] + m[2] + m[3]].flatMap(expandBrackets)
+}
+
+/** "short/casual rides" gives "short rides", "casual rides", and each side on its own. */
+function expandSlashes(s: string): string[] {
+  const sides = s.split('/').map(p => p.trim()).filter(Boolean)
+  if (sides.length < 2) return [s]
+  const out = [...sides]
+  // Swap single words around a slash, keeping the rest of the phrase.
+  const words = s.replace(/\s*\/\s*/g, '/').split(/\s+/)
+  out.push(...words.reduce<string[]>(
+    (acc, w) => acc.flatMap(head => w.split('/').filter(Boolean).map(v => `${head} ${v}`)), ['']))
+  // "lots of/plenty of water": the sides share "of", so "lots of water" is meant too.
+  const last = sides[sides.length - 1].split(/\s+/)
+  for (const side of sides.slice(0, -1)) {
+    const at = last.indexOf(side.split(/\s+/).pop()!)
+    if (at !== -1 && at < last.length - 1) out.push([side, ...last.slice(at + 1)].join(' '))
+  }
+  return out
+}
+
+// Yes/No/Not-Given and True/False/Not-Given are the same IELTS question type. The
+// reading UI shows YES/NO while keys are often stored as True/False.
+const asBool = (s: string): boolean | null =>
+  s === 'true' || s === 'yes' ? true : s === 'false' || s === 'no' ? false : null
+
 export function isAnswerCorrect(userAnswer: string, correctAnswer: string): boolean {
-  const normalize = (str: string) => str
-    .toLowerCase()
-    .trim()
-    .replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, '')
-    .replace(/\s+/g, ' ')
-    .replace(/^(a|an|the) /, '') // ignore a single leading article
+  const user = forms(userAnswer)
+  if (!user.length) return false
+  const userBool = asBool(user[0])
 
-  // Yes/No/Not-Given and True/False/Not-Given are the same IELTS question type,
-  // so Yes ≡ True and No ≡ False. The reading UI shows YES/NO while answers are
-  // often stored as True/False — canonicalise both sides so they match. Only
-  // boolean answers are touched; content-word answers fall through unchanged.
-  const asBool = (s: string): string | null =>
-    s === 'true' || s === 'yes' ? 'true'
-      : s === 'false' || s === 'no' ? 'false'
-        : null
-
-  const user = normalize(userAnswer)
-  if (!user) return false
-  const userBool = asBool(user)
-
-  // Each alternative (separated by //) is a complete acceptable answer. We match
-  // the whole normalized answer — not a substring/word-subset, which previously
-  // accepted things like "the road was closed" for the answer "road".
+  // The whole answer must match, not a part of it: "the road was closed" is not
+  // a correct answer for "road".
   return correctAnswer
     .split('//')
-    .map(normalize)
-    .some(alt => {
-      if (alt.length === 0) return false
-      if (user === alt) return true
-      const altBool = asBool(alt)
-      return userBool !== null && userBool === altBool
-    })
+    .flatMap(alt => [alt, ...expandBrackets(alt).flatMap(expandSlashes)])
+    .flatMap(forms)
+    .some(key => user.includes(key) || (userBool !== null && userBool === asBool(key)))
 }

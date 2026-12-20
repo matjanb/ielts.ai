@@ -161,68 +161,75 @@ function burstLimit(key: string, limit: number, windowMs: number): boolean {
   return true
 }
 
-/**
- * How many times this user has used `feature` since 00:00 UTC today.
- * Returns null when the count query fails — callers must treat that as
- * "cannot verify" and deny (fail-closed), not as zero usage.
- */
-async function dailyUsageCount(userId: string, feature: string): Promise<number | null> {
-  const admin = createAdminClient()
-  const since = new Date()
-  since.setUTCHours(0, 0, 0, 0)
-  const { count, error } = await admin
+export type AiGate =
+  | { error: NextResponse; release?: undefined }
+  | { error: null; release: () => Promise<void> }
+
+async function countUsage(userId: string, feature: string, since?: string): Promise<number | null> {
+  let query = createAdminClient()
     .from('ai_usage')
     .select('id', { count: 'exact', head: true })
     .eq('user_id', userId)
     .eq('feature', feature)
-    .gte('created_at', since.toISOString())
-  if (error) {
-    console.error('[dailyUsageCount]', feature, error.message)
+  if (since) query = query.gte('created_at', since)
+  const { count, error } = await query
+  if (error || count === null) {
+    console.error('[countUsage]', feature, error?.message)
     return null
   }
-  return count ?? 0
+  return count
 }
 
 /**
- * Gate an AI endpoint: a short-window burst cap plus a per-feature daily quota.
- * Returns a 429 response to return directly, or null when the request is allowed.
+ * Take one use of `feature` BEFORE spending tokens: subscription or free
+ * allowance, burst cap, daily cap.
+ *
+ * The use is written first and counted second. Checking first and recording
+ * after the AI answered let parallel requests all see "0 used" and slip past the
+ * limit. Call `release()` when the request fails, so the user keeps the try.
+ * Any DB error denies the request (fail-closed).
  */
-export async function enforceAiLimits(userId: string, feature: string): Promise<NextResponse | null> {
+export async function reserveAiUsage(userId: string, feature: string): Promise<AiGate> {
   if (!burstLimit(`ai:${userId}`, 15, 60_000)) {
-    return err('Too many requests. Please slow down and try again in a moment.', 429)
+    return { error: err('Too many requests. Please slow down and try again in a moment.', 429) }
   }
+  const subscribed = await hasActiveSubscription(userId)
+  const free = FREE_LIFETIME_ALLOWANCE[feature] ?? 0
+  if (!subscribed && free <= 0) return { error: err('Subscription required.', 403) }
+
+  const admin = createAdminClient()
+  const { data: row, error } = await admin
+    .from('ai_usage').insert({ user_id: userId, feature }).select('id').single()
+  const unavailable = () => err('Usage limits are temporarily unavailable. Please try again in a moment.', 503)
+  if (error || !row) {
+    console.error('[reserveAiUsage]', feature, error?.message)
+    return { error: unavailable() }
+  }
+  const release = async () => {
+    const { error: releaseErr } = await admin.from('ai_usage').delete().eq('id', row.id)
+    if (releaseErr) console.error('[reserveAiUsage] release', feature, releaseErr.message)
+  }
+
+  const today = new Date()
+  today.setUTCHours(0, 0, 0, 0)
+  // Both counts include the row written above, hence `>` rather than `>=`.
+  const [daily, lifetime] = await Promise.all([
+    countUsage(userId, feature, today.toISOString()),
+    subscribed ? Promise.resolve(0) : countUsage(userId, feature),
+  ])
   const limit = AI_DAILY_LIMITS[feature] ?? 60
-  const used = await dailyUsageCount(userId, feature)
-  if (used === null) {
-    return err('Usage limits are temporarily unavailable. Please try again in a moment.', 503)
+  const denied =
+    daily === null || lifetime === null ? unavailable()
+    : !subscribed && lifetime > free ? err('Subscription required.', 403)
+    : daily > limit ? err(`You've reached today's limit of ${limit} for this feature. It resets at midnight UTC.`, 429)
+    : null
+  if (denied) {
+    await release()
+    return { error: denied }
   }
-  if (used >= limit) {
-    return err(`You've reached today's limit of ${limit} for this feature. It resets at midnight UTC.`, 429)
-  }
-  return null
+  return { error: null, release }
 }
 
 export function err(message: string, status: number) {
   return NextResponse.json({ error: message }, { status })
-}
-
-/**
- * One gate for the AI endpoints: authenticate, then check subscription and the
- * rate limit IN PARALLEL (they each hit the DB, so running them concurrently
- * saves a round trip on the per-turn hot path — examiner/tts/transcribe). On
- * success returns the user; otherwise returns the response to send back.
- */
-export async function gateAiRequest(feature: string): Promise<
-  | { user: NonNullable<Awaited<ReturnType<typeof getApiUser>>>; error: null }
-  | { user: null; error: NextResponse }
-> {
-  const user = await getApiUser()
-  if (!user) return { user: null, error: err('Unauthorized', 401) }
-  const [allowed, limited] = await Promise.all([
-    canUseAiFeature(user.id, feature),
-    enforceAiLimits(user.id, feature),
-  ])
-  if (!allowed) return { user: null, error: err('Subscription required.', 403) }
-  if (limited) return { user: null, error: limited }
-  return { user, error: null }
 }

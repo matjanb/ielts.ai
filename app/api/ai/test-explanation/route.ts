@@ -1,16 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
-import { getApiUser, canUseAiFeature, recordUsage, enforceAiLimits, err } from '@/lib/api/helpers'
+import { fastText } from '@/lib/openai/models'
+import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
+import { reportError } from '@/lib/monitoring/report.server'
 
 export async function POST(request: NextRequest) {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
-
-  const allowed = await canUseAiFeature(user.id, 'test_explanation')
-  if (!allowed) return err('Subscription required.', 403)
-
-  const limited = await enforceAiLimits(user.id, 'test_explanation')
-  if (limited) return limited
 
   let body: {
     question_text: string
@@ -38,9 +34,12 @@ export async function POST(request: NextRequest) {
     return err('Input is too long.', 413)
   }
 
+  const gate = await reserveAiUsage(user.id, 'test_explanation')
+  if (gate.error) return gate.error
+
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
+      ...fastText(400, 0.3),
       response_format: { type: 'json_object' },
       messages: [
         {
@@ -62,18 +61,15 @@ Return JSON:
 }`,
         },
       ],
-      max_tokens: 300,
-      temperature: 0.3,
     })
 
     const raw = completion.choices[0]?.message?.content ?? '{}'
     const result = JSON.parse(raw) as { explanation: string; tip: string }
 
-    await recordUsage(user.id, 'test_explanation')
-
     return NextResponse.json(result)
   } catch (e) {
-    console.error('[AI test-explanation]', e)
+    await gate.release()
+    await reportError('answer explanation failed', e)
     return err('Failed to generate explanation. Please try again.', 500)
   }
 }

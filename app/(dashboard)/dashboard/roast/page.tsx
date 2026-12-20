@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
-import type { RoastMode } from '@/app/api/ai/roast/route'
+import type { RoastMode } from '@/lib/ai/roastMode'
 import { createClient } from '@/lib/supabase/client'
 import { getUser } from '@/lib/services/auth'
 import { getDashboardData } from '@/lib/services/progress'

@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { verifyPaddleSignature } from '@/lib/paddle/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { logEventForUser } from '@/lib/analytics/track.server'
+import { reportError } from '@/lib/monitoring/report.server'
 import type { Database } from '@/lib/types/database'
 
 export const runtime = 'nodejs'
@@ -96,6 +97,12 @@ export async function POST(request: NextRequest) {
     const { data: updated, error } = await admin
       .from('profiles').update(patch).eq('id', userId).select('id')
     if (error) throw new Error(`profiles update failed: ${error.message}`)
+    if (!updated?.length && status !== 'pro') {
+      // The account was deleted, and deletion cancels the subscription: there is
+      // no access left to close. A payment without an account still throws.
+      console.warn(`[paddle/webhook] ${status} for a deleted account`)
+      return
+    }
     if (!updated?.length) throw new Error(`profiles update matched no row for user ${userId}`)
   }
 
@@ -178,7 +185,7 @@ export async function POST(request: NextRequest) {
       }
     }
   } catch (e) {
-    console.error('[paddle/webhook] handler error', e)
+    await reportError(`paddle webhook: ${event?.event_type ?? 'unknown event'}`, e)
     // Release the dedup claim (otherwise Paddle's retry would be swallowed as a
     // duplicate) and return 5xx so Paddle actually retries the event.
     if (eventId) {

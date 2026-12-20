@@ -2,7 +2,9 @@
 import { NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { getApiUser, canUseAiFeature, recordUsage, enforceAiLimits, err } from '@/lib/api/helpers'
+import { fastText } from '@/lib/openai/models'
+import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
+import { reportError } from '@/lib/monitoring/report.server'
 
 export const runtime = 'nodejs'
 
@@ -20,9 +22,8 @@ const SCHEMA = {
 export async function POST() {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
-  if (!(await canUseAiFeature(user.id, 'writing_coach'))) return err('Subscription required.', 403)
-  const limited = await enforceAiLimits(user.id, 'writing_coach')
-  if (limited) return limited
+  const gate = await reserveAiUsage(user.id, 'writing_coach')
+  if (gate.error) return gate.error
 
   const admin = createAdminClient()
   const { data: subs } = await admin
@@ -32,7 +33,10 @@ export async function POST() {
     .order('created_at', { ascending: false })
     .limit(10)
   const rows = (subs ?? []) as any[]
-  if (rows.length === 0) return NextResponse.json({ empty: true })
+  if (rows.length === 0) {
+    await gate.release()
+    return NextResponse.json({ empty: true })
+  }
 
   const avg = (k: string): number | null => {
     const v = rows.map(r => r[k]).filter((x: any) => typeof x === 'number') as number[]
@@ -65,9 +69,7 @@ ${improvements.map(s => '- ' + s).join('\n') || '- none'}`
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
-      temperature: 0.3,
-      max_tokens: 700,
+      ...fastText(900, 0.3),
       response_format: { type: 'json_schema', json_schema: { name: 'writing_coach', strict: true, schema: SCHEMA } },
       messages: [
         {
@@ -78,10 +80,10 @@ ${improvements.map(s => '- ' + s).join('\n') || '- none'}`
       ],
     })
     const result = JSON.parse(completion.choices[0]?.message?.content ?? '{}')
-    await recordUsage(user.id, 'writing_coach')
     return NextResponse.json(result)
   } catch (e) {
-    console.error('[AI writing-coach]', e)
+    await gate.release()
+    await reportError('writing coach failed', e)
     return err('Failed to generate advice. Please try again.', 500)
   }
 }
