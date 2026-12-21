@@ -18,7 +18,8 @@ export default function RefundPolicyPage() {
               tools, and premium learning features.
               <br />
               <br />
-              <strong>7-day refund on your first payment.</strong> If IELTS Camp
+              <strong>7-day refund on your first payment.</strong>{' '}
+              If IELTS Camp
               isn&apos;t right for you, you can request a full refund of your
               first paid subscription within seven (7) days of the purchase
               date, for any reason.
