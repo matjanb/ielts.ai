@@ -11,6 +11,8 @@ import { getProfile, updateProfile } from '@/lib/services/user'
 import { getUser, updatePassword, signOut } from '@/lib/services/auth'
 import { TelegramConnect } from '@/components/agent/TelegramConnect'
 
+const SUPPORT_EMAIL = 'support@ielts.camp'
+
 const BANDS = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9]
 
 const primaryBtn = {
@@ -52,6 +54,9 @@ export default function SettingsPage() {
   const [pwSaved, setPwSaved]   = useState(false)
   const [pwError, setPwError]   = useState('')
 
+  // Billing portal (Paddle)
+  const [portalLoading, setPortalLoading] = useState(false)
+
   // Delete account
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [deleting, setDeleting]       = useState(false)
@@ -72,6 +77,23 @@ export default function SettingsPage() {
     }
     load()
   }, [])
+
+  // Open Paddle's customer portal. If it isn't available (no API key, no Paddle
+  // customer on file, Paddle down) fall back to emailing support so the user is
+  // never left without a way to cancel.
+  async function openBillingPortal() {
+    setPortalLoading(true)
+    try {
+      const res = await fetch('/api/paddle/portal', { method: 'POST' })
+      const json = await res.json().catch(() => null)
+      if (res.ok && typeof json?.url === 'string') {
+        window.location.href = json.url
+        return
+      }
+    } catch { /* fall through to support email */ }
+    setPortalLoading(false)
+    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Cancel subscription')}&body=${encodeURIComponent(`Account email: ${email}\n`)}`
+  }
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault()
@@ -224,15 +246,37 @@ export default function SettingsPage() {
                 {subscription}
               </span>
             </div>
-            <Link href="/subscription" style={{
-              display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 10,
-              fontSize: 14, fontWeight: 600, textDecoration: 'none',
-              border: '1px solid var(--border-strong)', color: 'var(--text)',
-            }}>
-              {subscription === 'free' ? t('settings.upgrade') : t('settings.manage')}
-              <ExternalLink size={13} />
-            </Link>
+            {subscription === 'free' ? (
+              <Link href="/subscription" style={{
+                display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 10,
+                fontSize: 14, fontWeight: 600, textDecoration: 'none',
+                border: '1px solid var(--border-strong)', color: 'var(--text)',
+              }}>
+                {t('settings.upgrade')}
+                <ExternalLink size={13} />
+              </Link>
+            ) : (
+              // Paid users go to Paddle's customer portal (cancel, card, invoices),
+              // not back to the pricing page.
+              <button type="button" onClick={openBillingPortal} disabled={portalLoading} style={{
+                display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 10,
+                fontSize: 14, fontWeight: 600, background: 'none', cursor: portalLoading ? 'wait' : 'pointer',
+                border: '1px solid var(--border-strong)', color: 'var(--text)',
+              }}>
+                {portalLoading ? <Loader2 size={13} className="animate-spin" /> : null}
+                {t('settings.manage')}
+                <ExternalLink size={13} />
+              </button>
+            )}
           </div>
+          {subscription !== 'free' && (
+            <div style={{ marginTop: 12, fontSize: 13 }}>
+              <Link href="/refund" style={{ color: 'var(--text-2)' }}>{t('footer.navRefund')}</Link>
+              {' · '}
+              <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Refund request')}&body=${encodeURIComponent(`Account email: ${email}\n`)}`}
+                style={{ color: 'var(--text-2)' }}>{SUPPORT_EMAIL}</a>
+            </div>
+          )}
         </section>
 
         {/* Telegram coach */}

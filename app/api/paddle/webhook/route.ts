@@ -99,6 +99,59 @@ export async function POST(request: NextRequest) {
     if (!updated?.length) throw new Error(`profiles update matched no row for user ${userId}`)
   }
 
+  // Revoke paid access after a full refund or a chargeback.
+  //
+  //  • refund     — only once Paddle reports status 'approved' (refunds start as
+  //                 'pending_approval' and can be rejected), and only a FULL
+  //                 refund; a partial refund keeps access.
+  //  • chargeback — Paddle creates these already approved; always revoke.
+  //
+  // lifetime_access is never touched (admin-only grant). has_paid stays true: it
+  // records that a payment happened, for referral reporting.
+  //
+  // IMPORTANT for whoever issues the refund: a refund alone does NOT cancel the
+  // Paddle subscription. Cancel it as well (effective immediately), otherwise a
+  // later subscription.updated / renewal will grant access again and charge again.
+  async function handleAdjustment(data: any) {
+    const action = data?.action
+    const status = data?.status
+    const items: any[] = Array.isArray(data?.items) ? data.items : []
+    const isFull = data?.type === 'full' || (items.length > 0 && items.every(it => it?.type === 'full'))
+
+    const revoke =
+      (action === 'refund' && status === 'approved' && isFull) ||
+      (action === 'chargeback' && status === 'approved')
+
+    if (!revoke) {
+      if (action === 'refund' || action === 'chargeback') {
+        console.info(`[paddle/webhook] adjustment ${data?.id} ${action}/${status} type=${data?.type ?? 'unknown'} — access unchanged`)
+      }
+      return
+    }
+
+    const customerId = typeof data?.customer_id === 'string' ? data.customer_id : undefined
+    if (!customerId) {
+      // Nothing to match on; retrying won't help. Log loudly for manual follow-up.
+      console.error(`[paddle/webhook] ${action} adjustment ${data?.id} has no customer_id — revoke access manually`)
+      return
+    }
+
+    const nowIso = new Date().toISOString()
+    // Live column is still `stripe_customer_id` (see setStatus note above).
+    const { data: updated, error } = await admin
+      .from('profiles')
+      .update({ subscription_status: 'free', subscription_expires_at: nowIso, updated_at: nowIso })
+      .eq('stripe_customer_id', customerId)
+      .select('id')
+    if (error) throw new Error(`refund revoke failed: ${error.message}`)
+    if (!updated?.length) {
+      // e.g. the account was deleted. Ack instead of retrying forever.
+      console.warn(`[paddle/webhook] ${action} adjustment ${data?.id}: no profile for customer ${customerId}`)
+      return
+    }
+    console.info(`[paddle/webhook] ${action} adjustment ${data?.id}: access revoked for ${updated.length} profile(s)`)
+  }
+
   try {
     const data = event?.data ?? {}
     // user_id is attached as custom data at checkout time.
@@ -140,6 +193,14 @@ export async function POST(request: NextRequest) {
         console.warn(`[paddle/webhook] no period end from Paddle; bounding access to ${days}d (plan=${plan ?? 'unknown'})`)
       }
       return new Date(Date.now() + days * DAY_MS).toISOString()
+    }
+
+    // Refunds and chargebacks arrive as Paddle "adjustments". An adjustment carries
+    // NO custom_data, so we can't use userId here — we find the account by the
+    // Paddle customer id that transaction/subscription events stored earlier.
+    // Without this branch a refunded buyer kept Pro until the period ran out.
+    if (event.event_type === 'adjustment.created' || event.event_type === 'adjustment.updated') {
+      await handleAdjustment(data)
     }
 
     if (userId) {
