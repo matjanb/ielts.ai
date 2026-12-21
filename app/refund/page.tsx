@@ -6,7 +6,7 @@ export default function RefundPolicyPage() {
   return (
     <LegalPage
       title="Refund Policy"
-      updated="5 June 2026"
+      updated="21 December 2026"
       intro="This Refund Policy explains when refunds may be available for subscriptions purchased through IELTS Camp. By purchasing a subscription, you agree to this policy."
       sections={[
         {
@@ -15,10 +15,18 @@ export default function RefundPolicyPage() {
             <>
               IELTS Camp provides immediate access to digital educational
               services, including AI-powered feedback, practice tests, study
-              tools, and premium learning features. Because access is provided
-              immediately upon purchase, subscription fees are generally
-              non-refundable except where required by applicable law or as
-              expressly stated in this policy.
+              tools, and premium learning features.
+              <br />
+              <br />
+              <strong>7-day refund on your first payment.</strong> If IELTS Camp
+              isn&apos;t right for you, you can request a full refund of your
+              first paid subscription within seven (7) days of the purchase
+              date, for any reason.
+              <br />
+              <br />
+              Renewal payments are non-refundable, except where required by
+              applicable law or as expressly stated in this policy. Please cancel
+              before your renewal date if you don&apos;t wish to continue.
             </>
           ),
         },
@@ -70,8 +78,12 @@ export default function RefundPolicyPage() {
           heading: 'Refund Eligibility',
           body: (
             <>
-              Refund requests may be considered in circumstances including:
+              You are eligible for a refund in the following cases:
               <ul className="list-disc pl-6 mt-3 space-y-2">
+                <li>
+                  Your first paid subscription, if requested within 7 days of
+                  the purchase date (no reason required).
+                </li>
                 <li>Duplicate or accidental charges.</li>
                 <li>
                   Billing errors caused by technical issues within our systems.
@@ -92,7 +104,8 @@ export default function RefundPolicyPage() {
           heading: 'Non-Refundable Situations',
           body: (
             <>
-              Refunds will generally not be issued for:
+              Outside the 7-day first-payment window, refunds will generally not
+              be issued for:
               <ul className="list-disc pl-6 mt-3 space-y-2">
                 <li>Failure to use the subscription after purchase.</li>
                 <li>
@@ -132,9 +145,8 @@ export default function RefundPolicyPage() {
             <>
               Where a free trial is offered, users are encouraged to evaluate
               the platform during the trial period before purchasing a
-              subscription. No refunds will be provided solely because a user
-              decides the service is not suitable after substantial use of paid
-              features.
+              subscription. This does not affect the 7-day refund on your first
+              payment.
             </>
           ),
         },
@@ -142,9 +154,10 @@ export default function RefundPolicyPage() {
           heading: 'How to Request a Refund',
           body: (
             <>
-              Refund requests should be submitted within fourteen (14) days of
-              the charge date unless a longer period is required by applicable
-              law.
+              To use the 7-day first-payment refund, email us within seven (7)
+              days of the purchase date. For duplicate, erroneous or
+              unauthorized charges, contact us as soon as you notice them. Where
+              applicable law gives you a longer period, that period applies.
               <br />
               <br />
               When submitting a request, please include:
