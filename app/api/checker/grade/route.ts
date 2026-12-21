@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createHash } from 'crypto'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { err, getApiUser } from '@/lib/api/helpers'
 import { gradeWriting } from '@/lib/ielts/writingGrader.server'
 import { sendUpsell } from '@/lib/agent/upsell.server'
-import { claimCheck, type Claim } from '@/lib/services/checkerQuota.server'
+import { claimCheck, clientIp, hashKey, type Claim } from '@/lib/services/checkerQuota.server'
 import { reportError } from '@/lib/monitoring/report.server'
 
 export const runtime = 'nodejs'
@@ -25,10 +24,6 @@ const MIN_WORDS_ESSAY = 50
 // Mini diagnostic (a few sentences typed on a phone) — the whole point is a low bar.
 const MIN_WORDS_MINI = 30
 
-function hashKey(value: string): string {
-  const salt = process.env.ANON_HASH_SALT ?? 'ielts-checker'
-  return createHash('sha256').update(value + salt).digest('hex')
-}
 
 // Turnstile check: skipped entirely when no secret is configured (dev), and
 // REQUIRED once it is — a missing token used to be allowed "in case the widget
@@ -74,7 +69,7 @@ export async function POST(request: NextRequest) {
   if (wordCount > MAX_WORDS) content = content.split(/\s+/).slice(0, MAX_WORDS).join(' ')
   if (content.length > MAX_CHARS) content = content.slice(0, MAX_CHARS)
 
-  const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown'
+  const ip = clientIp(request.headers)
   const admin = createAdminClient()
   const user = await getApiUser()
   let claim: Claim

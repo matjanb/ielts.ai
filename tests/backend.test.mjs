@@ -12,6 +12,7 @@ const STUBS = {
   '@/lib/supabase/server': 'export const createClient = async () => ({ auth: { getUser: async () => ({ data: { user: globalThis.fake.user }, error: null }) } })',
   '@/lib/supabase/admin': 'export const createAdminClient = () => globalThis.fake.db',
   '@/lib/openai/client': 'export default { chat: { completions: { create: async p => globalThis.fake.ai(p) } } }',
+  '@/lib/analytics/track.server': 'export const logEvent = async (e, o) => { globalThis.fake.events.push([e, o]) }; export const logEventForUser = async () => {}; export const attributeUtm = async () => {}',
   '@/lib/monitoring/report.server': 'export const reportError = async where => { globalThis.fake.alerts.push(where) }',
 }
 registerHooks({
@@ -19,6 +20,11 @@ registerHooks({
     if (spec in STUBS) return { url: stub(STUBS[spec]), shortCircuit: true }
     if (spec === 'next/server') return next('next/server.js', ctx)
     if (spec.startsWith('@/')) return { url: pathToFileURL([root + spec.slice(2) + '.ts', root + spec.slice(2) + '/route.ts'].find(existsSync)).href, shortCircuit: true }
+    if (spec.startsWith('.') && ctx.parentURL?.endsWith('.ts')) {
+      const file = fileURLToPath(new URL(spec, ctx.parentURL))
+      const found = [file, file + '.ts', file + '/index.ts'].find(p => existsSync(p) && !p.endsWith('/'))
+      if (found && found !== file) return { url: pathToFileURL(found).href, shortCircuit: true }
+    }
     return next(spec, ctx)
   },
 })
@@ -33,6 +39,10 @@ const { ownRecordingPath } = await import('../lib/services/speakingAudio.server.
 const { POST: deleteAccount } = await import('../app/api/account/delete/route.ts')
 const { POST: gradeSpeaking } = await import('../app/api/ai/speaking/route.ts')
 const { POST: gradeWriting } = await import('../app/api/ai/writing/route.ts')
+const { POST: track } = await import('../app/api/track/route.ts')
+const { POST: validatePromo } = await import('../app/api/promo/validate/route.ts')
+const { POST: telegramWebhook } = await import('../app/api/telegram/webhook/route.ts')
+const { PLANS } = await import('../lib/pricing.ts')
 
 // A tiny in-memory stand-in for the Supabase query builder.
 function fakeDb(tables, files) {
@@ -78,7 +88,7 @@ let fake
 beforeEach(() => {
   const tables = { profiles: [{ id: 'u1', subscription_status: 'free', subscription_expires_at: null, lifetime_access: false, stripe_customer_id: null }], ai_usage: [], anon_checker_usage: [] }
   const files = ['u1/s1/full.wav', 'u1/s2/full.wav', 'u2/s1/full.wav']
-  fake = globalThis.fake = { user: { id: 'u1' }, tables, files, deleted: [], alerts: [], downloads: [], posts: [], subs: [], paddleDown: false, dbDown: null, ai: async () => { throw new Error('no AI') } }
+  fake = globalThis.fake = { user: { id: 'u1' }, tables, files, deleted: [], alerts: [], events: [], downloads: [], posts: [], subs: [], paddleDown: false, dbDown: null, ai: async () => { throw new Error('no AI') } }
   fake.db = fakeDb(tables, files)
   process.env.PADDLE_API_KEY = 'test'
   process.env.NEXT_PUBLIC_PADDLE_ENV = 'sandbox'
@@ -214,4 +224,51 @@ test('silence is not speech, and other formats are unknown rather than wrong', (
 })
 test('alerts carry no email addresses', () => {
   assert.equal(describeError(Object.assign(new Error('bad a@b.com'), { status: 500 })), 'Error · 500 · bad [email]')
+})
+
+// ── Prices ──
+test('prices and discounts are measured against the monthly plan', () => {
+  assert.deepEqual(PLANS.map(p => [p.id, p.price, p.fullPrice, p.discountPct]), [
+    ['1mo', 29.99, 29.99, 0], ['3mo', 79.99, 89.97, 11], ['12mo', 229.99, 359.88, 36],
+  ])
+})
+
+// ── Analytics, promo codes, Telegram codes ──
+const post = (body, ip = '1.1.1.1') => ({ json: async () => body, headers: new Headers({ 'x-forwarded-for': ip }) })
+
+test('the browser cannot fake sign-ups or payments, or send huge metadata', async () => {
+  assert.equal((await track(post({ event: 'signup_completed' }))).status, 400)
+  assert.equal((await track(post({ event: 'purchase_completed' }))).status, 400)
+  assert.equal((await track(post({ event: 'paywall_viewed', metadata: { x: 'y'.repeat(5000) } }))).status, 200)
+  assert.equal((await track(post({ event: 'paywall_viewed', metadata: { plan: '3mo' } }))).status, 200)
+  assert.deepEqual(fake.events.map(([e, o]) => [e, o.metadata]), [['paywall_viewed', undefined], ['paywall_viewed', { plan: '3mo' }]])
+})
+
+test('analytics stop a script but never block the page when the counter is down', async () => {
+  fake.tables.anon_checker_usage.push({ ip_hash: 'x', day: new Date().toISOString().slice(0, 10), count: 0 })
+  const { hashKey } = await import('../lib/services/checkerQuota.server.ts')
+  fake.tables.anon_checker_usage[0].ip_hash = hashKey('track:6.6.6.6')
+  fake.tables.anon_checker_usage[0].count = 2000
+  assert.equal((await track(post({ event: 'paywall_viewed' }, '6.6.6.6'))).status, 429)
+  fake.dbDown = 'anon_checker_usage'
+  assert.equal((await track(post({ event: 'paywall_viewed' }, '7.7.7.7'))).status, 200)
+})
+
+test('promo codes cannot be guessed', async () => {
+  fake.tables.promo_codes = [{ code: 'REAL', paddle_discount_id: 'dsc_1', is_active: true, redemption_count: 0 }]
+  const statuses = []
+  for (let i = 0; i < 22; i++) statuses.push((await validatePromo(post({ code: `GUESS${i}` }))).status)
+  assert.deepEqual([statuses[0], statuses[19], statuses[20]], [404, 404, 429])
+  assert.equal((await validatePromo(post({ code: 'REAL' }))).status, 429)
+})
+
+test('a Telegram chat gets ten tries at a link code a day', async () => {
+  process.env.TELEGRAM_WEBHOOK_SECRET = 's'
+  fake.tables.telegram_links = [{ user_id: 'u1', link_code: 'ABCDEFGH', link_code_expires_at: '2099-01-01T00:00:00Z', telegram_chat_id: null }]
+  const send = text => telegramWebhook({ headers: new Headers({ 'x-telegram-bot-api-secret-token': 's' }), json: async () => ({ message: { chat: { id: 42 }, text } }) })
+  for (let i = 0; i < 10; i++) await send(`/start WRONG${String(i).padStart(3, '2')}`.replace(/[01]/g, '2'))
+  await send('/start ABCDEFGH')
+  assert.equal(fake.tables.telegram_links[0].telegram_chat_id, null)
+  const fresh = await send('/start ABCDEFGH')
+  assert.equal(fresh.status, 200)
 })

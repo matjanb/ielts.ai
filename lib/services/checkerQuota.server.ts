@@ -1,4 +1,5 @@
 import 'server-only'
+import { createHash } from 'node:crypto'
 import type { createAdminClient } from '@/lib/supabase/admin'
 
 // Free essay-checker quota, one counter row per (key, day).
@@ -67,4 +68,33 @@ export async function claimCheck(
     console.error('[claimCheck]', e)
   }
   return { status: 'unavailable', release: noop }
+}
+
+/** Salted hash, so counter rows never hold a raw IP, user id or chat id. */
+export function hashKey(value: string): string {
+  const salt = process.env.ANON_HASH_SALT ?? 'ielts-checker'
+  return createHash('sha256').update(value + salt).digest('hex')
+}
+
+/** The caller's IP as Vercel reports it. */
+export function clientIp(headers: Headers): string {
+  return (headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown'
+}
+
+/**
+ * A daily limit for anything that can be guessed or spammed (promo codes,
+ * Telegram link codes, analytics). Reuses the checker's counter table with a
+ * scoped key. `failOpen` lets the request through when the counter itself is
+ * down, for things where a missed limit costs nothing.
+ */
+export async function withinDailyLimit(
+  db: ReturnType<typeof createAdminClient>,
+  scope: string,
+  id: string,
+  limit: number,
+  { failOpen = false } = {},
+): Promise<boolean> {
+  const claim = await claimCheck(db, hashKey(`${scope}:${id}`), new Date().toISOString().slice(0, 10), limit)
+  if (claim.status === 'unavailable') return failOpen
+  return claim.status === 'ok'
 }
