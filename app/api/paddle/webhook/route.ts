@@ -150,6 +150,39 @@ export async function POST(request: NextRequest) {
       return
     }
     console.info(`[paddle/webhook] ${action} adjustment ${data?.id}: access revoked for ${updated.length} profile(s)`)
+
+    await cancelRefundedSubscription(data?.subscription_id, String(data?.id))
+  }
+
+  // A refund doesn't stop the subscription in Paddle: without this the customer
+  // would be charged again at renewal (and the renewal would re-grant access).
+  // Best-effort: needs PADDLE_API_KEY; on failure we log loudly and still ack,
+  // because access is already revoked and a retry wouldn't fix a missing key.
+  async function cancelRefundedSubscription(subscriptionId: unknown, adjustmentId: string) {
+    if (typeof subscriptionId !== 'string' || !subscriptionId.startsWith('sub_')) return
+    const apiKey = process.env.PADDLE_API_KEY
+    if (!apiKey) {
+      console.error(`[paddle/webhook] PADDLE_API_KEY not set — cancel subscription ${subscriptionId} manually in Paddle (refund ${adjustmentId})`)
+      return
+    }
+    const base = process.env.NEXT_PUBLIC_PADDLE_ENV === 'sandbox' ? 'https://sandbox-api.paddle.com' : 'https://api.paddle.com'
+    try {
+      const res = await fetch(`${base}/subscriptions/${encodeURIComponent(subscriptionId)}/cancel`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ effective_from: 'immediately' }),
+        cache: 'no-store',
+      })
+      if (res.ok) {
+        console.info(`[paddle/webhook] subscription ${subscriptionId} cancelled after refund ${adjustmentId}`)
+        return
+      }
+      const json = await res.json().catch(() => null)
+      // May also mean it was already cancelled by hand — check in Paddle.
+      console.error(`[paddle/webhook] cancel ${subscriptionId} failed (${res.status} ${json?.error?.code ?? ''}) — cancel manually in Paddle`)
+    } catch (e) {
+      console.error(`[paddle/webhook] cancel ${subscriptionId} request error — cancel manually in Paddle`, e)
+    }
   }
 
   try {
