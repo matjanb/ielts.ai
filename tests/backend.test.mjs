@@ -43,6 +43,7 @@ const { POST: track } = await import('../app/api/track/route.ts')
 const { POST: validatePromo } = await import('../app/api/promo/validate/route.ts')
 const { POST: telegramWebhook } = await import('../app/api/telegram/webhook/route.ts')
 const { PLANS } = await import('../lib/pricing.ts')
+const { testAudioPath, signTestAudio } = await import('../lib/services/testAudio.ts')
 
 // A tiny in-memory stand-in for the Supabase query builder.
 function fakeDb(tables, files) {
@@ -271,4 +272,14 @@ test('a Telegram chat gets ten tries at a link code a day', async () => {
   assert.equal(fake.tables.telegram_links[0].telegram_chat_id, null)
   const fresh = await send('/start ABCDEFGH')
   assert.equal(fresh.status, 200)
+})
+
+// ── Listening audio ──
+test('audio links are swapped for signed ones, and unsigned ones are dropped', async () => {
+  const pub = 'https://x.supabase.co/storage/v1/object/public/test-audio/test-5-section1.mp3'
+  assert.equal(testAudioPath(pub), 'test-5-section1.mp3')
+  assert.equal(testAudioPath('https://elsewhere/a.mp3'), null)
+  const db = { storage: { from: b => ({ createSignedUrls: async paths => ({ data: paths.filter(p => p.startsWith('test-5')).map(p => ({ path: p, signedUrl: `signed:${b}/${p}` })) }) }) } }
+  const out = await signTestAudio(db, [{ audio_url: pub }, { audio_url: pub.replace('test-5', 'test-9') }, { audio_url: null }])
+  assert.deepEqual(out.map(r => r.audio_url), ['signed:test-audio/test-5-section1.mp3', null, null])
 })

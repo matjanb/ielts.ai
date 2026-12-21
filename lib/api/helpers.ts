@@ -92,10 +92,12 @@ export interface Entitlement {
   onboardingCompleted: boolean
 }
 
-// Areas a free user can never open — their whole free allowance is the one mock,
-// taken inside /mock-tests/run. Standalone skills, practice drills, vocabulary,
+// Areas a free user can never open, apart from the one free mock taken inside
+// /mock-tests/run. Standalone skills, practice drills, vocabulary,
 // the study plan and the AI coach are paid from the start.
-const FREE_ALWAYS_LOCKED = ['reading', 'listening', 'writing', 'speaking', 'vocabulary', 'studyPlan', 'roast', 'practice']
+// Reading and Listening are open: their first three tests are free (tests.is_free),
+// and the database serves the rest only to subscribers.
+const FREE_ALWAYS_LOCKED = ['writing', 'speaking', 'vocabulary', 'studyPlan', 'roast', 'practice']
 
 /**
  * Billing + onboarding state the client needs to tailor the UI. The free tier is

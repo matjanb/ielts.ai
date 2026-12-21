@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getListeningTests } from '@/lib/services/tests'
+import { getEntitlement } from '@/lib/services/entitlement'
 import { SkillHubHeader, TestCard, HubSpinner } from '@/components/dashboard/SkillHub'
 import { FocusPractice } from '@/components/practice/FocusPractice'
 import type { IeltsTest } from '@/lib/types/database'
@@ -11,10 +12,14 @@ export default function ListeningIndexPage() {
   const { t } = useLanguage()
   const [tests, setTests] = useState<IeltsTest[]>([])
   const [loading, setLoading] = useState(true)
+  // null until known: no badges flash for subscribers.
+  const [subscribed, setSubscribed] = useState<boolean | null>(null)
 
   useEffect(() => {
     async function load() {
-      setTests(await getListeningTests())
+      const [list, ent] = await Promise.all([getListeningTests(), getEntitlement()])
+      setTests(list)
+      setSubscribed(ent.subscribed)
       setLoading(false)
     }
     load()
@@ -70,6 +75,7 @@ export default function ListeningIndexPage() {
                 icon="headphones"
                 questionsLabel={t('hub.questions40')}
                 timeLabel={`30 ${t('listening.minutes')}`}
+                access={subscribed === false ? (test.is_free ? 'free' : 'locked') : undefined}
               />
             ))}
           </div>

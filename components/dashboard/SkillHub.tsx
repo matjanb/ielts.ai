@@ -13,6 +13,7 @@ const ICON_PATHS: Record<string, React.ReactNode> = {
   mic:        <><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></>,
   clipboard:  <><rect x="6" y="4" width="12" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/></>,
   arrowRight: <path d="M5 12h14M13 5l7 7-7 7"/>,
+  lock:       <><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></>,
   play:       <path d="M6 4l14 8-14 8z"/>,
   clock:      <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
   help:       <><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></>,
@@ -117,12 +118,15 @@ interface TestCardProps {
   icon: string
   questionsLabel?: string
   timeLabel?: string
+  /** For a free account: 'free' marks a free test, 'locked' sends to the plans. */
+  access?: 'free' | 'locked'
 }
 
-export function TestCard({ test, href, icon, questionsLabel = '40 questions', timeLabel }: TestCardProps) {
+export function TestCard({ test, href, icon, questionsLabel = '40 questions', timeLabel, access }: TestCardProps) {
   const { t } = useLanguage()
+  const locked = access === 'locked'
   return (
-    <Link href={href} style={{ textDecoration: 'none', display: 'block' }}>
+    <Link href={locked ? '/subscription' : href} title={locked ? t('freeTier.navLock') : undefined} style={{ textDecoration: 'none', display: 'block' }}>
       <div style={{
         display: 'flex', alignItems: 'center', gap: 16,
         padding: '16px 18px', borderRadius: 12,
@@ -158,7 +162,17 @@ export function TestCard({ test, href, icon, questionsLabel = '40 questions', ti
             )}
           </div>
         </div>
-        <NavIcon name="arrowRight" size={14} color="var(--text-3)" />
+        {access && (
+          <span style={{
+            fontSize: 10, fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase',
+            padding: '3px 8px', borderRadius: 999, flexShrink: 0,
+            background: locked ? 'var(--bg-elev)' : 'var(--accent)',
+            color: locked ? 'var(--text-3)' : 'var(--accent-fg)',
+          }}>
+            {locked ? 'Pro' : t('freeTier.freeBadge')}
+          </span>
+        )}
+        <NavIcon name={locked ? 'lock' : 'arrowRight'} size={14} color="var(--text-3)" />
       </div>
     </Link>
   )

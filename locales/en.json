@@ -1212,6 +1212,7 @@
     "sub": "Free diagnostic. No card required."
   },
   "freeTier": {
+    "freeBadge": "Free",
     "bannerTitle": "Your free mock test is ready",
     "bannerBody": "Take one full mock test — all four skills with real AI grading on Writing & Speaking. Free, no card. One time.",
     "bannerCta": "Start free mock",

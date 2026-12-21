@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createClient } from '@/lib/supabase/client'
 import type { IeltsTest, TestSection, Question } from '@/lib/types/database'
+import { signTestAudio } from '@/lib/services/testAudio'
 
 function db() {
   return createClient()
@@ -21,7 +22,7 @@ export async function getSectionsByTestId(testId: string): Promise<TestSection[]
     .select('*')
     .eq('test_id', testId)
     .order('section_number')
-  return data ?? []
+  return signTestAudio(db(), data ?? [])
 }
 
 export async function getQuestionsBySectionIds(sectionIds: string[]): Promise<Question[]> {
@@ -57,7 +58,7 @@ export async function getTestQuestions(sectionIds: string[]): Promise<Question[]
 export async function getListeningTests(): Promise<IeltsTest[]> {
   const { data } = await db()
     .from('tests')
-    .select('id, title, book_number, test_number, difficulty, type, created_at')
+    .select('id, title, book_number, test_number, difficulty, type, created_at, is_free')
     .eq('type', 'listening')
     .order('created_at', { ascending: true })
   return data ?? []
@@ -66,7 +67,7 @@ export async function getListeningTests(): Promise<IeltsTest[]> {
 export async function getReadingTests(): Promise<IeltsTest[]> {
   const { data } = await db()
     .from('tests')
-    .select('id, title, book_number, test_number, difficulty, type, created_at')
+    .select('id, title, book_number, test_number, difficulty, type, created_at, is_free')
     .eq('type', 'reading')
     .order('created_at', { ascending: true })
   return data ?? []
@@ -75,7 +76,7 @@ export async function getReadingTests(): Promise<IeltsTest[]> {
 export async function getWritingTests(): Promise<IeltsTest[]> {
   const { data } = await db()
     .from('tests')
-    .select('id, title, book_number, test_number, difficulty, type, created_at')
+    .select('id, title, book_number, test_number, difficulty, type, created_at, is_free')
     .eq('type', 'writing')
     .order('created_at', { ascending: true })
   return data ?? []

@@ -1,6 +1,7 @@
 import 'server-only'
 import { createAdminClient } from '@/lib/supabase/admin'
 import type { Question } from '@/lib/types/database'
+import { signTestAudio } from '@/lib/services/testAudio'
 import type { Difficulty, PracticeGroup } from '@/lib/services/tests'
 
 /**
@@ -66,16 +67,24 @@ export async function getPracticeSetServer(opts: {
     }
   }
 
+  // Only the sections that will be served get a signed audio link.
   const usable = sectionList.filter(s => bySection.has(s.id))
   for (let i = usable.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[usable[i], usable[j]] = [usable[j], usable[i]]
   }
 
-  const groups: PracticeGroup[] = []
+  const picked: typeof usable = []
   let count = 0
   for (const s of usable) {
     if (count >= opts.limit) break
+    picked.push(s)
+    count += bySection.get(s.id)!.length
+  }
+  const served = opts.skill === 'listening' ? await signTestAudio(admin, picked) : picked
+
+  const groups: PracticeGroup[] = []
+  for (const s of served) {
     const qs = bySection.get(s.id)!
     groups.push({
       sectionId: s.id,
@@ -85,7 +94,6 @@ export async function getPracticeSetServer(opts: {
       difficulty: (s.difficulty ?? null) as Difficulty | null,
       questions: qs,
     })
-    count += qs.length
   }
   return groups
 }

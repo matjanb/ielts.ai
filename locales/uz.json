@@ -1196,6 +1196,7 @@
     "sub": "Bepul diagnostika. Kartasiz."
   },
   "freeTier": {
+    "freeBadge": "Bepul",
     "bannerTitle": "Bepul sinov testingiz tayyor",
     "bannerBody": "Bitta to'liq sinov mock topshiring — 4 bo'lim, Writing va Speaking haqiqiy AI-baholash bilan. Bepul, kartasiz. Bir marta.",
     "bannerCta": "Bepul mock boshlash",
