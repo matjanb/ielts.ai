@@ -1,31 +1,14 @@
-import { FloatingNav } from '@/components/layout/FloatingNav'
-import { Hero } from '@/components/sections/Hero'
-import { UniversitiesMarquee } from '@/components/sections/UniversitiesMarquee'
-import { DashboardShowcase } from '@/components/sections/DashboardShowcase'
-import { Features } from '@/components/sections/Features'
-import { HowItWorks } from '@/components/sections/HowItWorks'
-import { Pricing } from '@/components/sections/Pricing'
-import { ForSchools } from '@/components/sections/ForSchools'
-import { Testimonials } from '@/components/sections/Testimonials'
-import { FinalCTA } from '@/components/sections/FinalCTA'
-import { Footer } from '@/components/sections/Footer'
+import { Onest } from 'next/font/google'
+import { LiveLanding } from '@/components/landing/LiveLanding'
 import { TrackView } from '@/components/analytics/TrackView'
+
+const onest = Onest({ subsets: ['latin', 'cyrillic'], weight: ['500', '600', '700', '800'], display: 'swap' })
 
 export default function LandingPage() {
   return (
-    <main>
+    <main className={onest.className}>
       <TrackView event="landing_viewed" />
-      <FloatingNav />
-      <Hero />
-      <UniversitiesMarquee />
-      <DashboardShowcase />
-      <Features />
-      <HowItWorks />
-      <Pricing />
-      <Testimonials />
-      <ForSchools />
-      <FinalCTA />
-      <Footer />
+      <LiveLanding fontFamily={onest.style.fontFamily} />
     </main>
   )
 }

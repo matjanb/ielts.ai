@@ -1225,5 +1225,128 @@
     "resumeTitle": "Your free mock is waiting",
     "resumeBody": "You started your free mock but didn't finish it. Pick up where you left off — your finished sections are saved.",
     "resumeCta": "Continue mock"
+  },
+  "land": {
+    "cta": "Find out your band",
+    "nav": {
+      "label": "Sections",
+      "tasks": "Practice"
+    },
+    "hero": {
+      "title": "Your IELTS band now and after",
+      "sub": "AI marks your Writing and Speaking against the exam criteria, finds your weak part and gives you a plan for every day.",
+      "try": "Try the tasks",
+      "boardLabel": "Band board: start 5.5, 6.5 after four weeks, goal 7.5",
+      "step1": "Start 5.5",
+      "step2": "4 weeks 6.5",
+      "step3": "Goal 7.5",
+      "cap1": "Scroll down and the band grows. Move your mouse over the board.",
+      "cap2": "After 4 weeks Writing went up from 5.0 to 6.0.",
+      "cap3": "Goal reached: 7.5, time to apply.",
+      "cap1a": "Scroll down and the band grows.",
+      "cap1b": "Move your mouse over the board."
+    },
+    "essay": {
+      "title": "This paragraph has four mistakes. Click them.",
+      "introTitle": "This is what an essay review looks like",
+      "intro": "Each underline marks a place where you lose marks. Click it to see the fix and the rule.",
+      "fixLabel": "show the fix",
+      "e1t": "People is already plural",
+      "e1": "One person, many people. It takes no -s.",
+      "e2t": "Agree is a verb",
+      "e2": "It never takes am: I agree, I disagree.",
+      "e3t": "Education is \"it\"",
+      "e3": "In the Present Simple, after he, she and it the verb takes -s: education gives.",
+      "e4t": "Depend takes on",
+      "e4": "It is always depend on, never depend of.",
+      "all": "All four found.",
+      "cta": "Check your essay"
+    },
+    "exam": {
+      "title": "Try each part of the exam",
+      "play": "Play the recording",
+      "listeningLen": "30 minutes, 40 questions.",
+      "listeningDesc": "Four recordings, each played once.",
+      "listeningYes": "Correct. The speaker says quarter past nine, which is 9:15.",
+      "listeningNo": "Not quite. Quarter past nine is 9:15; quarter to ten would be 9:45.",
+      "readingLen": "60 minutes, 40 questions.",
+      "readingDesc": "Three long texts and every task type.",
+      "readingYes": "Correct. The text does not compare today’s prices, so it is Not Given.",
+      "readingNo": "Not quite. The text mentions cheap flights in the past but does not compare prices now. The answer is Not Given.",
+      "writingLen": "60 minutes, two tasks.",
+      "writingDesc": "A report or a letter, and an essay of 250+ words.",
+      "writingQ": "Which opening answers the question?",
+      "writingYes": "Correct. Your position and your reason are clear at once, and that is what the examiner looks for.",
+      "writingNo": "This has no position. You need to agree or disagree and give a reason.",
+      "speakingLen": "11–14 minutes, three parts.",
+      "speakingDesc": "A talk with an examiner; here, with the AI.",
+      "speakingQ": "You have one minute to prepare. What do you write down?",
+      "speakingO1": "The whole answer",
+      "speakingO2": "A few key words",
+      "speakingO3": "Nothing, better to think",
+      "speakingYes": "Correct. Key words keep you on track and your speech stays natural.",
+      "speakingNo": "A minute is only enough for key words, and they make your answer sound more natural."
+    },
+    "plan": {
+      "title": "Three tasks a day instead of “I should study”",
+      "sub": "The plan is built from your goal, your exam date and your weak part. Finish a task and fill in a bubble.",
+      "p1": "Essay, Task 2",
+      "p1m": "40 minutes",
+      "p2": "Listening, part 3",
+      "p2m": "20 minutes",
+      "p3": "Review words",
+      "p3m": "10 minutes",
+      "cta": "Get your plan",
+      "label": "Sample three-week plan: filled bubbles are finished tasks"
+    },
+    "rev": {
+      "title": "Students from 92 countries prepare with us",
+      "band": "Band",
+      "r1": "Band 8.5 in 11 weeks. The AI examiner is uncannily close to the real thing.",
+      "r1n": "Aiganym M., Almaty, moved to Toronto",
+      "r2": "Reading went from 6.0 to 7.5. The skim and scan drills are the secret.",
+      "r2n": "Rohit S., Bengaluru, moved to London",
+      "r3": "Writing feedback is brutal but exactly what I needed.",
+      "r3n": "Madina T., Tashkent, moved to Berlin",
+      "unisLabel": "Universities that accept IELTS",
+      "unis": "IELTS is accepted by 11,000+ organisations worldwide."
+    },
+    "price": {
+      "title": "Start free, pay for unlimited",
+      "monthly": "Billed every month",
+      "save": "Instead of {{full}}, {{pct}}% off. That is {{pm}} a month.",
+      "choose": "Choose {{name}}",
+      "freeT": "Free, no card",
+      "f1": "One full four-part mock test",
+      "f2": "AI marking of Writing and Speaking in that test",
+      "f3": "Band forecast",
+      "subT": "In every plan",
+      "s1": "Unlimited mock tests and practice",
+      "s2": "Marking of every essay and spoken answer",
+      "s3": "Personal plan and progress analytics"
+    },
+    "school": {
+      "title": "The whole class on one screen",
+      "sub": "The teacher creates a class and students join with a code. Each student’s weak part is marked in yellow.",
+      "cta": "Write to us about classes",
+      "example": "Sample class"
+    },
+    "faq": {
+      "title": "Questions",
+      "q1": "How accurate is the AI score?",
+      "a1": "The AI marks against the public IELTS criteria. It is an estimate: only the exam itself gives an official band.",
+      "q2": "What can I do for free?",
+      "a2": "Take one full mock test with Writing and Speaking marking. No card needed.",
+      "q3": "Can I study on my phone?",
+      "a3": "Yes, the site works on phones, tablets and computers.",
+      "q4": "How do I cancel?",
+      "a4": "In settings, at any time. You keep access until the end of the paid period."
+    },
+    "end": {
+      "title": "Your first full test is free",
+      "cta": "Start the test",
+      "logo": "ielts.camp logo: a nine made of answer-sheet bubbles"
+    },
+    "foot": "ielts.camp is an independent preparation service. It is not affiliated with the owners of the IELTS exam."
   }
 }

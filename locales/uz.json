@@ -1209,5 +1209,128 @@
     "resumeTitle": "Bepul mokingiz kutmoqda",
     "resumeBody": "Bepul mokni boshladingiz, lekin tugatmadingiz. To‘xtagan joyingizdan davom eting — tugatilgan bo‘limlar saqlangan.",
     "resumeCta": "Mokni davom ettirish"
+  },
+  "land": {
+    "cta": "Ballimni bilish",
+    "nav": {
+      "label": "Boʻlimlar",
+      "tasks": "Mashqlar"
+    },
+    "hero": {
+      "title": "IELTS ballingiz hozir va keyin",
+      "sub": "Sunʼiy intellekt Writing va Speakingni imtihon mezonlari boʻyicha tekshiradi, zaif qismingizni topadi va har kunlik reja beradi.",
+      "try": "Topshiriqlarni sinash",
+      "boardLabel": "Ball tablosi: boshlanish 5.5, toʻrt haftadan keyin 6.5, maqsad 7.5",
+      "step1": "Boshlanish 5.5",
+      "step2": "4 hafta 6.5",
+      "step3": "Maqsad 7.5",
+      "cap1": "Pastga aylantiring, ball oʻsadi. Sichqonchani tablo ustiga olib boring.",
+      "cap2": "4 haftadan keyin Writing 5.0 dan 6.0 ga koʻtarildi.",
+      "cap3": "Maqsadga erishildi: 7.5, hujjat topshirsa boʻladi.",
+      "cap1a": "Pastga aylantiring, ball oʻsadi.",
+      "cap1b": "Sichqonchani tablo ustiga olib boring."
+    },
+    "essay": {
+      "title": "Bu xatboshida toʻrtta xato bor. Ularni bosing.",
+      "introTitle": "Insho tahlili shunday koʻrinadi",
+      "intro": "Tagiga chizilgan joyda ball yoʻqoladi. Bosing, tuzatish va qoidani koʻrasiz.",
+      "fixLabel": "tuzatishni koʻrsatish",
+      "e1t": "People allaqachon koʻplik",
+      "e1": "Bitta odam — person, koʻp odam — people. -s qoʻshimchasi kerak emas.",
+      "e2t": "Agree — feʼl",
+      "e2": "Uning oldidan am qoʻyilmaydi: I agree, I disagree.",
+      "e3t": "Education — «u»",
+      "e3": "Present Simple da he, she, it dan keyin feʼlga -s qoʻshiladi: education gives.",
+      "e4t": "Depend dan keyin on keladi",
+      "e4": "Har doim depend on, hech qachon depend of emas.",
+      "all": "Toʻrttasi ham topildi.",
+      "cta": "Inshoimni tekshirish"
+    },
+    "exam": {
+      "title": "Imtihonning har bir qismini sinab koʻring",
+      "play": "Yozuvni tinglash",
+      "listeningLen": "30 daqiqa, 40 savol.",
+      "listeningDesc": "Toʻrtta yozuv, har biri bir marta eshittiriladi.",
+      "listeningYes": "Toʻgʻri. Yozuvda quarter past nine deyiladi, bu 9:15.",
+      "listeningNo": "Yoʻq. Quarter past nine — 9:15, quarter to ten esa 9:45 boʻlardi.",
+      "readingLen": "60 daqiqa, 40 savol.",
+      "readingDesc": "Uchta uzun matn va barcha turdagi topshiriqlar.",
+      "readingYes": "Toʻgʻri. Matn hozirgi narxlarni solishtirmaydi, shuning uchun Not Given.",
+      "readingNo": "Yoʻq. Matnda oʻtmishdagi arzon reyslar haqida aytiladi, lekin hozirgi narxlar solishtirilmaydi. Javob Not Given.",
+      "writingLen": "60 daqiqa, ikkita topshiriq.",
+      "writingDesc": "Hisobot yoki xat va 250 soʻzdan iborat insho.",
+      "writingQ": "Qaysi boshlanish savolga javob beradi?",
+      "writingYes": "Toʻgʻri. Fikringiz va sababi darhol koʻrinadi, imtihon oluvchi aynan shuni qidiradi.",
+      "writingNo": "Bu yerda sizning fikringiz yoʻq. Rozi yoki rozi emasligingiz va sababi kerak.",
+      "speakingLen": "11–14 daqiqa, uch qism.",
+      "speakingDesc": "Imtihon oluvchi bilan suhbat, bizda sunʼiy intellekt bilan.",
+      "speakingQ": "Tayyorlanish uchun bir daqiqa bor. Nimani yozasiz?",
+      "speakingO1": "Butun javobni",
+      "speakingO2": "Qisqa tayanch soʻzlarni",
+      "speakingO3": "Hech narsa, oʻylagan maʼqul",
+      "speakingYes": "Toʻgʻri. Tayanch soʻzlar rejani ushlab turadi, nutq esa jonli qoladi.",
+      "speakingNo": "Bir daqiqa faqat tayanch soʻzlarga yetadi. Ular bilan javob tabiiyroq eshitiladi."
+    },
+    "plan": {
+      "title": "«Shugʻullanish kerak edi» oʻrniga kuniga uchta topshiriq",
+      "sub": "Reja maqsadingiz, imtihon sanasi va zaif qismingizdan kelib chiqib tuziladi. Topshiriqni bajardingiz — doirachani boʻyang.",
+      "p1": "Insho, Task 2",
+      "p1m": "40 daqiqa",
+      "p2": "Listening, 3-qism",
+      "p2m": "20 daqiqa",
+      "p3": "Soʻzlarni takrorlash",
+      "p3m": "10 daqiqa",
+      "cta": "Rejamni olish",
+      "label": "Uch haftalik reja namunasi: boʻyalgan doirachalar — bajarilgan topshiriqlar"
+    },
+    "rev": {
+      "title": "Biz bilan 92 mamlakatdan tayyorlanishadi",
+      "band": "Ball",
+      "r1": "11 hafta va 8.5. Sunʼiy intellekt imtihon oluvchisi haqiqiysiga hayratlanarli darajada oʻxshaydi.",
+      "r1n": "Aygʻanim M., Olmaota, Torontoga koʻchdi",
+      "r2": "Reading 6.0 dan 7.5 ga oʻsdi. Sir matndan tez qidirish mashqlarida.",
+      "r2n": "Rohit S., Bangalor, Londonga koʻchdi",
+      "r3": "Insho tahlili qattiq, lekin menga aynan shu kerak edi.",
+      "r3n": "Madina T., Toshkent, Berlinga koʻchdi",
+      "unisLabel": "IELTSni qabul qiladigan universitetlar",
+      "unis": "IELTS butun dunyoda 11 000+ tashkilotda qabul qilinadi."
+    },
+    "price": {
+      "title": "Bepul boshlang, cheksiz foydalanish uchun toʻlang",
+      "monthly": "Har oy toʻlov",
+      "save": "{{full}} oʻrniga, {{pct}}% chegirma. Bu oyiga {{pm}}.",
+      "choose": "Tanlash: {{name}}",
+      "freeT": "Bepul, kartasiz",
+      "f1": "Toʻrt qismdan iborat bitta toʻliq sinov testi",
+      "f2": "Shu testda Writing va Speakingni sunʼiy intellekt tekshiradi",
+      "f3": "Ball bashorati",
+      "subT": "Har qanday obunada",
+      "s1": "Cheksiz sinov testlari va mashqlar",
+      "s2": "Har bir insho va ogʻzaki javobni tekshirish",
+      "s3": "Shaxsiy reja va natijalar tahlili"
+    },
+    "school": {
+      "title": "Butun sinf bitta ekranda",
+      "sub": "Oʻqituvchi sinf ochadi, oʻquvchilar kod orqali kiradi. Har birining zaif qismi sariq bilan belgilangan.",
+      "cta": "Sinflar haqida yozish",
+      "example": "Sinf namunasi"
+    },
+    "faq": {
+      "title": "Savollar",
+      "q1": "Sunʼiy intellekt bahosi qanchalik aniq?",
+      "a1": "Sunʼiy intellekt ochiq IELTS mezonlari boʻyicha baholaydi. Bu taxminiy baho: rasmiy ballni faqat imtihonning oʻzi beradi.",
+      "q2": "Bepul nima qilsa boʻladi?",
+      "a2": "Writing va Speaking tekshiriladigan bitta toʻliq sinov testini topshirish. Karta kerak emas.",
+      "q3": "Telefondan shugʻullansa boʻladimi?",
+      "a3": "Ha, sayt telefon, planshet va kompyuterda ishlaydi.",
+      "q4": "Obunani qanday bekor qilaman?",
+      "a4": "Sozlamalarda, istalgan vaqtda. Foydalanish toʻlangan muddat oxirigacha saqlanadi."
+    },
+    "end": {
+      "title": "Birinchi toʻliq test bepul",
+      "cta": "Testni boshlash",
+      "logo": "ielts.camp logotipi: javob varaqasi doirachalaridan iborat toʻqqiz"
+    },
+    "foot": "ielts.camp — mustaqil tayyorgarlik xizmati. U IELTS imtihoni egalari bilan bogʻliq emas."
   }
 }
