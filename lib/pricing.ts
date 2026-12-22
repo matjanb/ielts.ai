@@ -1,12 +1,12 @@
 // The one place prices live. Each plan's Paddle price must charge exactly this
 // amount (NEXT_PUBLIC_PADDLE_PRICE_* in Vercel), or the site shows one sum and
 // Paddle charges another.
-export const MONTHLY_PRICE = 29.99
+export const MONTHLY_PRICE = 24.99
 
 const BASE = [
-  { id: '1mo',  nameKey: 'dur1',  price: 29.99,  months: 1,  popular: false, best: false },
-  { id: '3mo',  nameKey: 'dur3',  price: 79.99,  months: 3,  popular: true,  best: false },
-  { id: '12mo', nameKey: 'dur12', price: 229.99, months: 12, popular: false, best: true },
+  { id: '1mo',  nameKey: 'dur1',  price: 24.99,  months: 1,  popular: false, best: false },
+  { id: '3mo',  nameKey: 'dur3',  price: 54.99,  months: 3,  popular: true,  best: false },
+  { id: '12mo', nameKey: 'dur12', price: 129.99, months: 12, popular: false, best: true },
 ] as const
 
 // Discounts are measured against paying monthly, so the crossed-out price is

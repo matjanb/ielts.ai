@@ -230,7 +230,7 @@ test('alerts carry no email addresses', () => {
 // ── Prices ──
 test('prices and discounts are measured against the monthly plan', () => {
   assert.deepEqual(PLANS.map(p => [p.id, p.price, p.fullPrice, p.discountPct]), [
-    ['1mo', 29.99, 29.99, 0], ['3mo', 79.99, 89.97, 11], ['12mo', 229.99, 359.88, 36],
+    ['1mo', 24.99, 24.99, 0], ['3mo', 54.99, 74.97, 27], ['12mo', 129.99, 299.88, 57],
   ])
 })
 
