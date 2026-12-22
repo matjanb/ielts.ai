@@ -21,6 +21,12 @@ function priceIdToPlan(priceId?: string): string | undefined {
   if (priceId === process.env.NEXT_PUBLIC_PADDLE_PRICE_1MO) return '1mo'
   if (priceId === process.env.NEXT_PUBLIC_PADDLE_PRICE_3MO) return '3mo'
   if (priceId === process.env.NEXT_PUBLIC_PADDLE_PRICE_12MO) return '12mo'
+  // Subscribers who bought before a price change renew on the old price id.
+  // PADDLE_LEGACY_PRICE_IDS lists them as "1mo:pri_a,3mo:pri_b,12mo:pri_c".
+  for (const pair of (process.env.PADDLE_LEGACY_PRICE_IDS ?? '').split(',')) {
+    const [plan, id] = pair.trim().split(':')
+    if (id && id === priceId && plan in PLAN_DAYS) return plan
+  }
   return undefined
 }
 

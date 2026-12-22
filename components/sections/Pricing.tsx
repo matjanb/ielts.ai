@@ -3,14 +3,10 @@
 import { Check } from 'lucide-react'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { PLANS } from '@/lib/pricing'
 
 const FEATURE_KEYS = ['proF1', 'proF2', 'proF3', 'proF4', 'proF5', 'proF6']
 
-const PLANS = [
-  { id: '1mo',  nameKey: 'dur1',  price: 19.99,  discountPct: 0,  months: 1,  popular: false, best: false },
-  { id: '3mo',  nameKey: 'dur3',  price: 45.99,  discountPct: 30, months: 3,  popular: true,  best: false },
-  { id: '12mo', nameKey: 'dur12', price: 119.99, discountPct: 50, months: 12, popular: false, best: true },
-]
 
 export function Pricing() {
   const { t } = useLanguage()
@@ -33,9 +29,9 @@ export function Pricing() {
 
         {/* Tiers */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16, maxWidth: 980, margin: '0 auto' }}>
-          {PLANS.map(({ id, nameKey, price, discountPct, months, popular, best }) => {
+          {PLANS.map(({ id, nameKey, price, fullPrice, discountPct, months, popular, best }) => {
             const perMonth = (price / months).toFixed(2)
-            const original = (price / (1 - discountPct / 100)).toFixed(2)
+            const original = fullPrice.toFixed(2)
             return (
               <div key={id} style={{
                 position: 'relative', display: 'flex', flexDirection: 'column',

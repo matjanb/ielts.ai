@@ -11,6 +11,7 @@ import { getUser, signOut } from '@/lib/services/auth'
 import { getProfile } from '@/lib/services/user'
 import { isSubscriptionActive } from '@/lib/subscription'
 import { track } from '@/lib/analytics/track'
+import { PLANS } from '@/lib/pricing'
 
 // Open the Paddle overlay checkout for the chosen plan, applying a promo
 // discount when one has been validated.
@@ -40,11 +41,6 @@ const FEATURES = [
   'Full progress analytics',
 ]
 
-const PLANS = [
-  { id: '1mo',  nameKey: 'dur1',  price: 19.99,  discountPct: 0,  months: 1,  popular: false, best: false },
-  { id: '3mo',  nameKey: 'dur3',  price: 45.99,  discountPct: 30, months: 3,  popular: true,  best: false },
-  { id: '12mo', nameKey: 'dur12', price: 119.99, discountPct: 50, months: 12, popular: false, best: true },
-]
 
 function CheckIcon() {
   return (
@@ -228,7 +224,7 @@ function SubscriptionContent() {
           {PLANS.map(plan => {
             const isSelected = selected === plan.id
             const perMonth = (plan.price / plan.months).toFixed(2)
-            const original = (plan.price / (1 - plan.discountPct / 100)).toFixed(2)
+            const original = plan.fullPrice.toFixed(2)
             return (
               <div
                 key={plan.id}
