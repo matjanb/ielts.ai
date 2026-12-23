@@ -22,6 +22,9 @@ function isPaywalledPath(p: string): boolean {
 function blockFreeUser(p: string, freeMockUsed: boolean): boolean {
   if (p.startsWith('/mock-tests/run')) return false // the one free mock (and resume)
   if (p.startsWith('/mock-tests')) return freeMockUsed // composer: closed once used
+  // Reading and Listening lists and tests open; the database serves only the
+  // free tests' content to a free account. Their practice drills stay paid.
+  if ((p.startsWith('/reading') || p.startsWith('/listening')) && !p.includes('/practice')) return false
   return true // standalone skills, practice, vocabulary, study plan, AI coach
 }
 
@@ -58,8 +61,10 @@ export async function updateSession(request: NextRequest) {
   // on the dashboard.
   const AUTH_ONLY_ROUTES = [
     '/dashboard', '/mock-tests', '/listening', '/reading', '/writing', '/vocabulary',
-    '/onboarding', '/subscription', '/admin',
+    '/onboarding', '/subscription',
   ]
+  // /admin is not listed: app/admin/page.tsx answers 404 to everyone who is
+  // not an admin (signed in or not), so the panel's address gives nothing away.
 
   const matches = (routes: string[]) =>
     routes.some(r => pathname === r || pathname.startsWith(r + '/'))

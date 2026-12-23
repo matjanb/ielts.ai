@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAdminUser } from '@/lib/api/admin'
+import { getAdminUser, logAdminAction } from '@/lib/api/admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { err } from '@/lib/api/helpers'
 import type { Database } from '@/lib/types/database'
@@ -58,5 +58,6 @@ export async function POST(request: NextRequest) {
     console.error('[admin/subscription]', error)
     return err('Update failed', 500)
   }
+  await logAdminAction(admin.id, 'subscription.set', userId, { period })
   return NextResponse.json({ ok: true, expires_at: patch.subscription_expires_at ?? null })
 }

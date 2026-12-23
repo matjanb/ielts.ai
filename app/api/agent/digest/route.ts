@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { secretMatches } from '@/lib/security'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { runDailyDigest } from '@/lib/agent/digest.server'
 
@@ -10,7 +11,7 @@ export const maxDuration = 300
 // Almaty). Auth: cron requests carry `Authorization: Bearer ${CRON_SECRET}`.
 export async function GET(req: NextRequest) {
   const secret = process.env.CRON_SECRET
-  if (!secret || req.headers.get('authorization') !== `Bearer ${secret}`) {
+  if (!secret || !secretMatches(req.headers.get('authorization'), `Bearer ${secret}`)) {
     return NextResponse.json({ ok: false }, { status: 401 })
   }
   try {

@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr'
 import { type EmailOtpType } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 import { NextResponse, type NextRequest } from 'next/server'
+import { safeNextPath } from '@/lib/security'
 import { attributeUtm } from '@/lib/analytics/track.server'
 import { attributeReferral } from '@/lib/services/referral.server'
 
@@ -14,12 +15,6 @@ function getOrigin(request: NextRequest): string {
   return new URL(request.url).origin
 }
 
-// Only allow same-origin absolute paths. Rejects absolute URLs and
-// protocol-relative paths (`//evil.com`) so `?next=` can't be an open redirect.
-function safeNext(raw: string | null): string {
-  if (!raw || !raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/\\')) return '/dashboard'
-  return raw
-}
 
 // Email confirmation via token_hash + verifyOtp (no PKCE verifier needed, so it
 // works even when the link is opened on a different device than sign-up).
@@ -28,7 +23,7 @@ export async function GET(request: NextRequest) {
   const origin = getOrigin(request)
   const tokenHash = searchParams.get('token_hash')
   const type = searchParams.get('type') as EmailOtpType | null
-  const next = safeNext(searchParams.get('next'))
+  const next = safeNextPath(searchParams.get('next'))
 
   if (!tokenHash || !type) {
     return NextResponse.redirect(`${origin}/login?error=invalid_confirmation_link`)

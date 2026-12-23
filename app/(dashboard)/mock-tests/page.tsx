@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { getListeningTests, getReadingTests, getWritingTests } from '@/lib/services/tests'
+import { getEntitlement } from '@/lib/services/entitlement'
 import { getDashboardData } from '@/lib/services/progress'
 import { getUser } from '@/lib/services/auth'
 import { saveCurrentMock, loadCurrentMock, type CurrentMock } from '@/lib/services/mock'
@@ -36,7 +37,10 @@ export default function MockTestsPage() {
   useEffect(() => {
     async function loadTests() {
       setResumable(loadCurrentMock())
-      const [l, r, w] = await Promise.all([getListeningTests(), getReadingTests(), getWritingTests()])
+      const [allL, allR, w, ent] = await Promise.all([getListeningTests(), getReadingTests(), getWritingTests(), getEntitlement()])
+      // A free account's mock can only use the free Reading and Listening tests.
+      const open = (list: IeltsTest[]) => ent.subscribed ? list : list.filter(x => x.is_free)
+      const l = open(allL), r = open(allR)
       setListening(l); setReading(r); setWriting(w)
       setLid(l[0]?.id ?? ''); setRid(r[0]?.id ?? ''); setWid(w[0]?.id ?? '')
     }

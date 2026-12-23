@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { NextResponse, type NextRequest } from 'next/server'
+import { safeNextPath } from '@/lib/security'
 import { attributeReferral } from '@/lib/services/referral.server'
 import { attributeUtm } from '@/lib/analytics/track.server'
 
@@ -15,12 +16,6 @@ function getOrigin(request: NextRequest): string {
   return new URL(request.url).origin
 }
 
-// Only allow same-origin absolute paths after login. Rejects absolute URLs and
-// protocol-relative paths (`//evil.com`) so `?next=` can't be an open redirect.
-function safeNext(raw: string | null): string {
-  if (!raw || !raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/\\')) return '/dashboard'
-  return raw
-}
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
@@ -37,7 +32,7 @@ export async function GET(request: NextRequest) {
   }
 
   const code = searchParams.get('code')
-  const next = safeNext(searchParams.get('next'))
+  const next = safeNextPath(searchParams.get('next'))
 
   if (!code) {
     console.error('[auth/callback] No code in callback — redirecting to login')

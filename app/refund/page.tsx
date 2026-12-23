@@ -66,12 +66,12 @@ export default function RefundPolicyPage() {
           heading: 'Account Deletion',
           body: (
             <>
-              Deleting your account does not automatically cancel your subscription
-              and does not constitute a refund request.
+              Deleting your account immediately cancels your subscription, so you will not
+              be charged again. Any remaining paid time ends with the account.
               <br />
               <br />
-              To prevent future charges, you must cancel your subscription through your
-              account settings or the payment provider&apos;s subscription management page.
+              Deleting your account is not a refund request. If you are within the refund
+              window below, request your refund before you delete the account.
             </>
           ),
         },

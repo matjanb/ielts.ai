@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
-import { gateAiRequest, recordUsage, err } from '@/lib/api/helpers'
-import type { RoastMode } from '../route'
-
-const MODEL = 'gpt-realtime-mini'
+import { MODELS } from '@/lib/openai/models'
+import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
+import { reportError } from '@/lib/monitoring/report.server'
+import type { RoastMode } from '@/lib/ai/roastMode'
 
 type Lang = 'en' | 'ru' | 'kz' | 'ky' | 'uz'
 const LANG_NAME: Record<Lang, string> = { en: 'English', ru: 'Russian', kz: 'Kazakh', ky: 'Kyrgyz', uz: 'Uzbek' }
@@ -73,8 +73,8 @@ Short, punchy, relentless. Never soften over the conversation.`,
 }
 
 export async function POST(request: NextRequest) {
-  const { user, error: gate } = await gateAiRequest('roast')
-  if (gate) return gate
+  const user = await getApiUser()
+  if (!user) return err('Unauthorized', 401)
 
   const mode = (request.nextUrl.searchParams.get('mode') ?? 'roast') as RoastMode
 
@@ -93,6 +93,9 @@ export async function POST(request: NextRequest) {
   }
   if (!offerSdp?.includes('v=')) return err('Missing SDP offer', 400)
 
+  const gate = await reserveAiUsage(user.id, 'roast')
+  if (gate.error) return gate.error
+
   const contextBlock = buildContextBlock(strategyContext, lang)
   const instructions = (INSTRUCTIONS[mode] ?? INSTRUCTIONS.roast) + contextBlock
 
@@ -101,13 +104,14 @@ export async function POST(request: NextRequest) {
       expires_after: { anchor: 'created_at', seconds: 600 },
       session: {
         type: 'realtime',
-        model: MODEL,
+        model: MODELS.realtime,
+        reasoning: { effort: 'low' },
         instructions,
         output_modalities: ['audio'],
         audio: {
           input: {
-            // No language pin — Whisper auto-detects RU/KZ/KY/UZ/EN
-            transcription: { model: 'whisper-1' },
+            // No language pin: the student may speak RU/KZ/KY/UZ/EN.
+            transcription: { model: MODELS.liveTranscribe },
             noise_reduction: { type: 'near_field' },
             turn_detection: {
               type: 'server_vad',
@@ -125,23 +129,24 @@ export async function POST(request: NextRequest) {
       },
     })
 
-    const sdpRes = await fetch(`https://api.openai.com/v1/realtime/calls?model=${encodeURIComponent(MODEL)}`, {
+    const sdpRes = await fetch(`https://api.openai.com/v1/realtime/calls?model=${encodeURIComponent(MODELS.realtime)}`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${secret.value}`, 'Content-Type': 'application/sdp' },
       body: offerSdp,
     })
     if (!sdpRes.ok) {
-      console.error('[strategy realtime]', sdpRes.status, await sdpRes.text())
+      await gate.release()
+      await reportError('coach: live voice refused the call', { status: sdpRes.status, message: await sdpRes.text() })
       return err('Could not connect. Please try again.', 502)
     }
 
-    await recordUsage(user.id, 'roast')
     return new NextResponse(await sdpRes.text(), {
       status: 200,
       headers: { 'Content-Type': 'application/sdp', 'Cache-Control': 'no-store' },
     })
   } catch (e) {
-    console.error('[strategy realtime]', e)
+    await gate.release()
+    await reportError('coach: live voice did not start', e)
     return err('Could not start conversation. Please try again.', 500)
   }
 }

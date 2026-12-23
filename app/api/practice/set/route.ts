@@ -24,12 +24,17 @@ export async function POST(request: NextRequest) {
   if ((skill !== 'reading' && skill !== 'listening') || !questionType) {
     return err('skill (reading|listening) and questionType are required', 400)
   }
+  // questionType goes into a PostgREST filter string: allow only plain names,
+  // so it cannot smuggle extra filter clauses (commas, dots, brackets).
+  if (typeof questionType !== 'string' || !/^[a-z0-9_-]{1,40}$/i.test(questionType)) {
+    return err('Invalid questionType', 400)
+  }
 
   const difficulty: Difficulty | 'any' =
     body.difficulty === 'easy' || body.difficulty === 'medium' || body.difficulty === 'hard'
       ? body.difficulty
       : 'any'
-  const limit = typeof body.limit === 'number' && body.limit > 0 ? Math.min(body.limit, 9999) : 10
+  const limit = typeof body.limit === 'number' && body.limit > 0 ? Math.min(Math.floor(body.limit), 200) : 10
 
   try {
     const groups = await getPracticeSetServer({ skill, questionType, difficulty, limit })
