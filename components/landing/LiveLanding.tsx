@@ -19,9 +19,9 @@ function Logo({ h = 34 }: { h?: number }) {
   return (
     <svg className="ll-logo" viewBox="0 0 230 60" height={h} width={Math.round((230 * h) / 60)} aria-hidden="true">
       {M9.flatMap((l, y) => [...l].map((d, x) => d === '1'
-        ? <circle key={`${x}${y}`} cx={x * 12 + 6} cy={y * 12 + 6} r={5.2} fill="#ffd400" />
-        : <circle key={`${x}${y}`} cx={x * 12 + 6} cy={y * 12 + 6} r={4.1} fill="none" stroke="#7a7a7a" strokeWidth={1.6} />))}
-      <text x="46" y="44" fill="#fff" fontWeight="800" fontSize="40" letterSpacing="-1.6" style={{ fontFamily: 'inherit' }}>ielts.camp</text>
+        ? <circle key={`${x}${y}`} className="on" style={{ '--d': x + y } as React.CSSProperties} cx={x * 12 + 6} cy={y * 12 + 6} r={5.2} fill="#ffd400" />
+        : <circle key={`${x}${y}`} className="off" style={{ '--d': x + y } as React.CSSProperties} cx={x * 12 + 6} cy={y * 12 + 6} r={4.1} fill="none" stroke="#7a7a7a" strokeWidth={1.6} />))}
+      <text className="wd" x="46" y="44" fill="#fff" fontWeight="800" fontSize="40" letterSpacing="-1.6" style={{ fontFamily: 'inherit' }}>ielts.camp</text>
     </svg>
   )
 }
@@ -56,8 +56,20 @@ const ESSAY: (string | number)[] = ['Nowadays many ', 0, ' think that university
 
 type Task = { part: 'listening' | 'reading' | 'writing' | 'speaking'; src?: string; q: string; qEn: boolean; o: string[]; oEn: boolean; r: number }
 
+const SECTIONS = [['ll-hz', 'land.nav.tasks'], ['ll-prices', 'nav.pricing'], ['ll-schools', 'footer.navSchools']] as const
+
+// Text split into animated lines (SplitText) belongs to the language it was
+// split in, so a language switch remounts the page and rebuilds the scenes.
 export function LiveLanding({ fontFamily }: { fontFamily: string }) {
+  const { language } = useLanguage()
+  return <Landing key={language} fontFamily={fontFamily} />
+}
+
+function Landing({ fontFamily }: { fontFamily: string }) {
   const { t } = useLanguage()
+  const [part, setPart] = useState(0)
+  const [active, setActive] = useState('')
+  const [floatNav, setFloatNav] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const [fixed, setFixed] = useState([false, false, false, false])
   const [lastFix, setLastFix] = useState(-1)
@@ -220,7 +232,7 @@ export function LiveLanding({ fontFamily }: { fontFamily: string }) {
         if (H) { H.st.intro = 0; gsap.to(H.st, { intro: 1, duration: 2.2, ease: 'expo.out', delay: 0.15 }) }
         gsap.from('.ll-hh p, .ll-hh .ll-btn, .ll-cap', { y: 24, opacity: 0, duration: 0.8, stagger: 0.06, ease: 'power3.out', delay: 0.1 })
 
-        const ht = gsap.timeline({ scrollTrigger: { trigger: '#ll-hero', start: 'top top', end: '+=220%', pin: true, scrub: 1, onUpdate: s => setStep(s.progress < 0.3 ? 0 : s.progress < 0.72 ? 1 : 2) } })
+        const ht = gsap.timeline({ scrollTrigger: { trigger: '#ll-hero', start: 'top top', end: '+=110%', pin: true, scrub: 0.6, onUpdate: s => setStep(s.progress < 0.3 ? 0 : s.progress < 0.72 ? 1 : 2) } })
         if (H) {
           ht.to(H.st, { morph: 1, duration: 1, ease: 'power2.inOut' }).to(H.group.rotation, { x: -0.62, y: 0.38, duration: 1, ease: 'power2.inOut' }, 0).to(H.st, { lift: 3.2, duration: 1 }, 0)
             .to(H.st, { morph: 2, duration: 1, ease: 'power2.inOut' }).to(H.group.rotation, { x: 0, y: 0, duration: 1, ease: 'power2.inOut' }, 1).to(H.st, { lift: 1.2, duration: 1 }, 1)
@@ -236,19 +248,13 @@ export function LiveLanding({ fontFamily }: { fontFamily: string }) {
 
         gsap.fromTo('#ll-tx .w, #ll-tx button', { opacity: 0.18 }, { opacity: 1, stagger: 0.04, ease: 'none', scrollTrigger: { trigger: '#ll-tx', start: 'top 80%', end: 'bottom 60%', scrub: true } })
 
-        const mm = gsap.matchMedia()
-        mm.add('(min-width:1001px)', () => {
-          const tr = $('#ll-track')!, dist = () => tr.scrollWidth - innerWidth
-          const tw = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#ll-hz', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: s => { const i = Math.round(s.progress * 3); $$('#ll-hd i').forEach((d, j) => d.classList.toggle('on', j <= i)) } } })
-          $$('.ll-pn').forEach((p, i) => {
-            if (!i) return
-            gsap.from(p.querySelector('h3'), { xPercent: 25, opacity: 0.1, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 95%', end: 'left 35%', scrub: true } })
-            gsap.from(p.querySelector('.ll-task'), { rotationY: -30, rotationX: 6, z: -260, transformPerspective: 1400, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 100%', end: 'left 25%', scrub: true } })
-          })
-        })
-        mm.add('(max-width:1000px)', () => { $$('.ll-task').forEach(tk => gsap.from(tk, { rotationX: 24, y: 60, transformPerspective: 1000, transformOrigin: '50% 100%', duration: 1, ease: 'expo.out', scrollTrigger: { trigger: tk, start: 'top 88%' } })) })
+        gsap.from('.ll-tabs button', { y: 30, opacity: 0, stagger: 0.06, duration: 0.7, ease: 'expo.out', scrollTrigger: { trigger: '.ll-tabs', start: 'top 88%' } })
 
-        if (FINE) $$('.ll-task, .ll-pl').forEach(c => {
+        // floating menu and the section it is on
+        ScrollTrigger.create({ trigger: '#ll-hero', start: 'bottom 40%', end: 99999, onToggle: s => setFloatNav(s.isActive) })
+        SECTIONS.forEach(([id]) => ScrollTrigger.create({ trigger: '#' + id, start: 'top 45%', end: 'bottom 45%', onToggle: s => { if (s.isActive) setActive(id); else setActive(a => (a === id ? '' : a)) } }))
+
+        if (FINE) $$('.ll-pl').forEach(c => {
           const rx = gsap.quickTo(c, 'rotationX', { duration: 0.6, ease: 'power3' }), ry = gsap.quickTo(c, 'rotationY', { duration: 0.6, ease: 'power3' })
           const mv = (e: PointerEvent) => { const b = c.getBoundingClientRect(); gsap.set(c, { transformPerspective: 1100 }); ry(((e.clientX - b.left) / b.width - 0.5) * 9); rx(-((e.clientY - b.top) / b.height - 0.5) * 9) }
           const lv = () => { rx(0); ry(0) }
@@ -291,7 +297,6 @@ export function LiveLanding({ fontFamily }: { fontFamily: string }) {
     return () => { dead = true; cleanups.reverse().forEach(f => { try { f() } catch { /* already gone */ } }) }
   }, [fontFamily])
 
-  const steps = [t('land.hero.step1'), t('land.hero.step2'), t('land.hero.step3')]
   const caps = [t('land.hero.cap1'), t('land.hero.cap2'), t('land.hero.cap3')]
   const reviews = [['8.5', 'r1'], ['7.5', 'r2'], ['7.0', 'r3']] as const
   const durName = (k: string) => t(`pricing.${k}`)
@@ -304,11 +309,9 @@ export function LiveLanding({ fontFamily }: { fontFamily: string }) {
       <section id="ll-hero" className="ll-blk">
         <div className="ll-in ll-top">
           <a href="#ll-hero" aria-label="ielts.camp"><Logo /></a>
-          <nav aria-label={t('land.nav.label')}>
+          <nav className="ll-cap-nav" aria-label={t('land.nav.label')}>
             <Link href="/essay-checker">{t('nav.essayChecker')}</Link>
-            <a href="#ll-hz">{t('land.nav.tasks')}</a>
-            <a href="#ll-prices">{t('nav.pricing')}</a>
-            <a href="#ll-schools">{t('footer.navSchools')}</a>
+            {SECTIONS.map(([id, k]) => <a key={id} href={'#' + id}>{t(k)}</a>)}
           </nav>
           <div className="ll-lang"><LanguageSwitcher /></div>
           <Link className="ll-tl" href="/login">{t('nav.login')}</Link>
@@ -323,7 +326,6 @@ export function LiveLanding({ fontFamily }: { fontFamily: string }) {
         </div>
         <div className="ll-in" id="ll-board" role="img" aria-label={t('land.hero.boardLabel')} />
         <div className="ll-in ll-cap">
-          <ol>{steps.map((s, i) => <li key={i} className={i === step ? 'on' : undefined}>{s}</li>)}</ol>
           <span aria-live="polite">{step === 0 ? <><span className="ll-cap-a">{t('land.hero.cap1a')}</span> <span className="ll-cap-b">{t('land.hero.cap1b')}</span></> : caps[step]}</span>
         </div>
       </section>
@@ -344,25 +346,31 @@ export function LiveLanding({ fontFamily }: { fontFamily: string }) {
         </div>
       </div></section>
 
-      <section id="ll-hz" className="ll-wht">
-        <div className="ll-in ll-hzh"><h2>{t('land.exam.title')}</h2><div className="ll-hzd" id="ll-hd" aria-hidden="true"><i className="on" /><i /><i /><i /></div></div>
-        <div className="ll-track" id="ll-track">{tasks.map((tk, i) => {
-          const sel = picked[i]
+      <section id="ll-hz" className="ll-wht"><div className="ll-in">
+        <h2 className="ll-sp">{t('land.exam.title')}</h2>
+        <div className="ll-tabs" role="tablist" aria-label={t('land.exam.title')}>{tasks.map((tk, i) => (
+          <button key={tk.part} type="button" role="tab" id={`ll-tab-${i}`} aria-selected={part === i} aria-controls="ll-stage" className={part === i ? 'on' : undefined} onClick={() => setPart(i)} lang="en">
+            <i>{i + 1}</i>{tk.part[0].toUpperCase() + tk.part.slice(1)}
+          </button>
+        ))}</div>
+        {(() => {
+          const tk = tasks[part], sel = picked[part]
           return (
-            <div className="ll-pn" key={tk.part}><div className="ll-in">
-              <div><h3 lang="en">{tk.part[0].toUpperCase() + tk.part.slice(1)}</h3><p className="ll-meta"><b>{t(`land.exam.${tk.part}Len`)}</b> {t(`land.exam.${tk.part}Desc`)}</p></div>
+            <div className="ll-stage" id="ll-stage" role="tabpanel" aria-labelledby={`ll-tab-${part}`} key={part}>
+              <div className="ll-about"><h3 lang="en">{tk.part[0].toUpperCase() + tk.part.slice(1)}</h3><p className="ll-meta"><b>{t(`land.exam.${tk.part}Len`)}</b> {t(`land.exam.${tk.part}Desc`)}</p></div>
               <div className="ll-task">
                 <div className="ll-src" lang={tk.src ? 'en' : undefined}>{tk.src ?? <button type="button" className="ll-btn" onClick={play}>{t('land.exam.play')}</button>}</div>
                 <p className="ll-q" lang={tk.qEn ? 'en' : undefined}>{tk.q}</p>
                 <div className="ll-op">{tk.o.map((o, j) => (
-                  <button type="button" key={j} lang={tk.oEn ? 'en' : undefined} aria-pressed={sel === j} className={sel === null ? undefined : j === tk.r ? 'r' : j === sel ? 'x' : undefined} onClick={() => setPicked(p => p.map((v, m) => (m === i ? j : v)))}><i />{o}</button>
+                  <button type="button" key={j} lang={tk.oEn ? 'en' : undefined} aria-pressed={sel === j} className={sel === null ? undefined : j === tk.r ? 'r' : j === sel ? 'x' : undefined} onClick={() => setPicked(p => p.map((v, m) => (m === part ? j : v)))}><i />{o}</button>
                 ))}</div>
                 <p className="ll-res" aria-live="polite" key={sel ?? 'n'}>{sel === null ? '' : t(`land.exam.${tk.part}${sel === tk.r ? 'Yes' : 'No'}`)}</p>
+                {part < 3 && <button type="button" className="ll-next" onClick={() => setPart(part + 1)}>{tasks[part + 1].part[0].toUpperCase() + tasks[part + 1].part.slice(1)} →</button>}
               </div>
-            </div></div>
+            </div>
           )
-        })}</div>
-      </section>
+        })()}
+      </div></section>
 
       <section className="ll-blk"><div className="ll-in ll-day">
         <div>
@@ -426,6 +434,11 @@ export function LiveLanding({ fontFamily }: { fontFamily: string }) {
         <Link href="/refund">{t('footer.navRefund')}</Link>
         <p>{t('land.foot')}</p>
       </div></footer>
+      <nav className={'ll-cap-nav ll-fnav' + (floatNav ? ' show' : '')} aria-label={t('land.nav.label')} aria-hidden={!floatNav} inert={!floatNav}>
+        <a href="#ll-hero" className="ll-fnav-logo" aria-label="ielts.camp"><Logo h={22} /></a>
+        {SECTIONS.map(([id, k]) => <a key={id} href={'#' + id} className={active === id ? 'on' : undefined}>{t(k)}</a>)}
+        <Link href="/login">{t('nav.login')}</Link>
+      </nav>
       <Link className="ll-btn ll-fab" href="/signup">{t('land.cta')}</Link>
     </div>
   )
