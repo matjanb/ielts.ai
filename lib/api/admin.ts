@@ -19,3 +19,25 @@ export async function getAdminUser(): Promise<User | null> {
     .single()
   return data?.is_admin ? user : null
 }
+
+/**
+ * Record an admin action in admin_audit_log (migration 046). Never blocks the
+ * action itself: if the log write fails, it is reported to the server log.
+ */
+export async function logAdminAction(
+  adminId: string,
+  action: string,
+  targetId: string | null,
+  details: Record<string, unknown> = {},
+): Promise<void> {
+  try {
+    // admin_audit_log is newer than the generated types, hence the loose call.
+    const db = createAdminClient() as unknown as {
+      from: (t: string) => { insert: (row: object) => Promise<{ error: { message: string } | null }> }
+    }
+    const { error } = await db.from('admin_audit_log').insert({ admin_id: adminId, action, target_id: targetId, details })
+    if (error) console.error('[admin-audit]', action, error.message)
+  } catch (e) {
+    console.error('[admin-audit]', action, e)
+  }
+}

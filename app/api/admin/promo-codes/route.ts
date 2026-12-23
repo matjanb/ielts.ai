@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAdminUser } from '@/lib/api/admin'
+import { getAdminUser, logAdminAction } from '@/lib/api/admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { err } from '@/lib/api/helpers'
 
@@ -69,6 +69,7 @@ export async function POST(request: NextRequest) {
     console.error('[admin/promo-codes] insert', error)
     return err('Failed to create promo code', 500)
   }
+  await logAdminAction(admin.id, 'promo.create', code)
   return NextResponse.json({ ok: true, code })
 }
 
@@ -100,6 +101,7 @@ export async function PATCH(request: NextRequest) {
     return err('Failed to update promo code', 500)
   }
   if (!data || data.length === 0) return err('Promo code not found', 404)
+  await logAdminAction(admin.id, 'promo.toggle', code, { isActive: body.isActive })
   return NextResponse.json({ ok: true })
 }
 
@@ -125,5 +127,6 @@ export async function DELETE(request: NextRequest) {
     return err('Failed to delete promo code', 500)
   }
   if (!data || data.length === 0) return err('Promo code not found', 404)
+  await logAdminAction(admin.id, 'promo.delete', code)
   return NextResponse.json({ ok: true })
 }

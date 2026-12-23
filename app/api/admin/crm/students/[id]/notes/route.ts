@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAdminUser } from '@/lib/api/admin'
+import { getAdminUser, logAdminAction } from '@/lib/api/admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { err } from '@/lib/api/helpers'
 
@@ -28,6 +28,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     console.error('[admin/crm/notes]', error)
     return err('Failed to save note', 500)
   }
+  await logAdminAction(admin.id, 'crm.note_add', id, { note_id: data.id })
   return NextResponse.json({ note: data })
 }
 
@@ -46,5 +47,6 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
     console.error('[admin/crm/notes] delete', error)
     return err('Failed to delete note', 500)
   }
+  await logAdminAction(admin.id, 'crm.note_delete', id, { note_id: noteId })
   return NextResponse.json({ ok: true })
 }

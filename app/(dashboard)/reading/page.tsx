@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { getReadingTests } from '@/lib/services/tests'
+import { getEntitlement } from '@/lib/services/entitlement'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { SkillHubHeader, TestCard, HubSpinner } from '@/components/dashboard/SkillHub'
 import { FocusPractice } from '@/components/practice/FocusPractice'
@@ -11,10 +12,14 @@ export default function ReadingIndexPage() {
   const { t } = useLanguage()
   const [tests, setTests] = useState<IeltsTest[]>([])
   const [loading, setLoading] = useState(true)
+  // null until known: no badges flash for subscribers.
+  const [subscribed, setSubscribed] = useState<boolean | null>(null)
 
   useEffect(() => {
     async function load() {
-      setTests(await getReadingTests())
+      const [list, ent] = await Promise.all([getReadingTests(), getEntitlement()])
+      setTests(list)
+      setSubscribed(ent.subscribed)
       setLoading(false)
     }
     load()
@@ -70,6 +75,7 @@ export default function ReadingIndexPage() {
                 icon="book"
                 questionsLabel={t('hub.questions40')}
                 timeLabel={`60 ${t('hub.min')}`}
+                access={subscribed === false ? (test.is_free ? 'free' : 'locked') : undefined}
               />
             ))}
           </div>

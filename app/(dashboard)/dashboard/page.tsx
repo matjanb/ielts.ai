@@ -12,6 +12,8 @@ import { getUser } from '@/lib/services/auth'
 import type { Profile } from '@/lib/types/database'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { FreeTierBanner } from '@/components/billing/FreeTierBanner'
+import { ScoreHero, Board } from '@/components/dashboard/ScoreHero'
+import { getEntitlement } from '@/lib/services/entitlement'
 
 // ── Sparkline (mini SVG line chart) ───────────────────────────────────────────
 function Sparkline({ data, width = 120, height = 28 }: { data: number[]; width?: number; height?: number }) {
@@ -140,35 +142,50 @@ const SKILL_HREFS: Record<string, string> = {
   overall:   '/dashboard/progress',
 }
 
-function SkillTile({ skill, score, delta, spark }: { skill: string; score: number; delta: number; spark: number[] }) {
+const SKILL_META: Record<string, string> = { listening: '40Q · 30 min', reading: '40Q · 60 min', writing: '2T · 60 min', speaking: '3P · 11–14 min' }
+
+// One card per skill: what it tests, the exam format, your band as a small dot
+// board. For a free account the practice is shown blurred behind a Pro lock.
+function SkillTile({ skill, score, delta, locked }: { skill: string; score?: number; delta: number; locked: boolean }) {
   const { t } = useLanguage()
   const isPos = delta >= 0
   const skillLabel = t('dash.skill' + skill.charAt(0).toUpperCase() + skill.slice(1))
   return (
-    <Link href={SKILL_HREFS[skill] ?? '/dashboard'} style={{ textDecoration: 'none' }}>
-      <div className="card" style={{ padding: 20, position: 'relative', overflow: 'hidden', transition: 'transform .2s' }}
-        onMouseEnter={e => (e.currentTarget.style.transform = 'translateY(-2px)')}
-        onMouseLeave={e => (e.currentTarget.style.transform = 'none')}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <div style={{ width: 32, height: 32, borderRadius: 8, background: 'var(--bg-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="var(--text-2)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                {SKILL_ICONS[skill]}
-              </svg>
+    <Link href={locked ? '/subscription' : SKILL_HREFS[skill] ?? '/dashboard'} className="skill-tile" style={{ textDecoration: 'none', display: 'block' }}>
+      <div className="card" style={{ padding: 20, position: 'relative', overflow: 'hidden', height: '100%' }}>
+        <div style={{ filter: locked ? 'blur(4px)' : undefined, opacity: locked ? 0.55 : 1, pointerEvents: locked ? 'none' : undefined }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div className="nav-tile" style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--yellow)', display: 'grid', placeItems: 'center', transition: 'transform .3s cubic-bezier(.3,1.6,.5,1)' }}>
+                <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  {SKILL_ICONS[skill]}
+                </svg>
+              </div>
+              <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>{skillLabel}</span>
             </div>
-            <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>{skillLabel}</span>
+            {delta !== 0 ? (
+              <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 999, background: 'var(--accent-soft)', color: 'var(--accent)' }}>
+                {isPos ? '+' : ''}{delta.toFixed(1)}
+              </span>
+            ) : (
+              <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-3)' }}>{SKILL_META[skill]}</span>
+            )}
           </div>
-          {delta !== 0 && (
-            <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 7px', borderRadius: 999, background: 'var(--accent-soft)', color: 'var(--accent)' }}>
-              {isPos ? '+' : ''}{delta.toFixed(1)}
-            </span>
-          )}
+          <p style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--text-2)', margin: '0 0 14px', minHeight: '3em' }}>{t('dash.skillDesc_' + skill)}</p>
+          <div style={{ maxWidth: 150 }}><Board text={score && score > 0 ? score.toFixed(1) : '–'} label="" dim={!score} /></div>
         </div>
-        <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 40, lineHeight: 1, color: 'var(--text)', fontWeight: 500, marginBottom: 8 }}>
-          {score > 0 ? score.toFixed(1) : '—'}
-        </div>
-        {spark.length >= 2 ? <Sparkline data={spark} height={24} /> : <div style={{ height: 24 }} />}
+        {locked && (
+          <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center', padding: 16 }}>
+            <div style={{ display: 'grid', justifyItems: 'center', gap: 10 }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 10px', borderRadius: 999, background: 'var(--bg)', boxShadow: 'inset 0 0 0 1px var(--border-strong)', fontSize: 12, fontWeight: 600, color: 'var(--text)' }}>
+                <svg width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                {t('dash.proLocked')}
+              </span>
+              <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>{skillLabel}</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', minHeight: 40, padding: '0 18px', borderRadius: 999, background: 'var(--yellow)', color: '#111', fontWeight: 700, fontSize: 13 }}>{t('dash.proCta')}</span>
+            </div>
+          </div>
+        )}
       </div>
     </Link>
   )
@@ -416,6 +433,8 @@ export default function DashboardPage() {
   const [dailyKey, setDailyKey]       = useState<string>('')
   const [streakInfo, setStreakInfo]   = useState<StreakInfo | null>(null)
   const [loading, setLoading]         = useState(true)
+  const [lockedSkills, setLockedSkills] = useState<Set<string>>(new Set())
+  useEffect(() => { getEntitlement().then(e => setLockedSkills(new Set(e.subscribed ? [] : e.locked))) }, [])
 
   const hour = new Date().getHours()
   const greetingTime = hour < 6 ? t('dash.greetingNight') : hour < 12 ? t('dash.greetingMorning') : hour < 18 ? t('dash.greetingAfternoon') : t('dash.greetingEvening')
@@ -567,6 +586,13 @@ export default function DashboardPage() {
         </p>
       </div>
 
+      {/* Live score boards and the one next step */}
+      {(() => {
+        const next = todaySessions.find(x => !x.done)
+        return <ScoreHero current={typeof overall === 'number' && overall > 0 ? overall : null} target={typeof target === 'number' ? target : 7.5}
+          startHref={next?.href ?? '/mock-tests'} startLabel={next ? next.label + (next.meta ? ' · ' + next.meta : '') : t('dash.startMock')} />
+      })()}
+
       {/* Main grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16, marginBottom: 16 }}>
         <TodayCard sessions={todaySessions} daily={dailyMode} note={dailyMode && dailySummary ? whyToday(t, dailySummary) : undefined} onToggle={dailyMode ? toggleDaily : undefined} />
@@ -574,13 +600,11 @@ export default function DashboardPage() {
       </div>
 
       {/* Skill tiles */}
-      {skills.length > 0 && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))', gap: 14, marginBottom: 16 }}>
-          {skills.map(skill => (
-            <SkillTile key={skill} skill={skill} score={scores[skill]} delta={deltas[skill] ?? 0} spark={sparklines[skill] ?? []} />
-          ))}
-        </div>
-      )}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: 14, marginBottom: 16 }}>
+        {['listening', 'reading', 'writing', 'speaking'].map(skill => (
+          <SkillTile key={skill} skill={skill} score={scores[skill]} delta={deltas[skill] ?? 0} locked={lockedSkills.has(skill)} />
+        ))}
+      </div>
 
       {/* Bottom grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16 }}>

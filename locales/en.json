@@ -638,7 +638,18 @@
     "todayDone": "Done for today",
     "todayGoal": "Study {{mins}} min to earn today's streak",
     "bestStreak": "Best",
-    "toNextBadge": "{{n}} to next badge"
+    "toNextBadge": "{{n}} to next badge",
+    "heroNow": "Your band now",
+    "heroGoal": "Your goal",
+    "startHere": "Start here",
+    "startBtn": "Start",
+    "startMock": "A full mock test shows your real band in all four parts.",
+    "skillDesc_listening": "Four recordings, each played once. Every answer is checked with the line that proves it.",
+    "skillDesc_reading": "Three long texts and every question type, checked as soon as you finish.",
+    "skillDesc_writing": "Task 1 and Task 2, graded on the four official criteria with exact fixes.",
+    "skillDesc_speaking": "Three parts with an AI examiner, scored on fluency, vocabulary, grammar and pronunciation.",
+    "proLocked": "Opens with Pro",
+    "proCta": "Go Pro"
   },
   "speak": {
     "readyTitle": "Full speaking test",
@@ -1222,6 +1233,7 @@
     "sub": "Free diagnostic. No card required."
   },
   "freeTier": {
+    "freeBadge": "Free",
     "bannerTitle": "Your free mock test is ready",
     "bannerBody": "Take one full mock test — all four skills with real AI grading on Writing & Speaking. Free, no card. One time.",
     "bannerCta": "Start free mock",

@@ -2,7 +2,11 @@
 import { NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { getApiUser, canUseAiFeature, recordUsage, enforceAiLimits, err } from '@/lib/api/helpers'
+import { carefulText } from '@/lib/openai/models'
+import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
+import { reportError } from '@/lib/monitoring/report.server'
+
+export const maxDuration = 300
 
 /* Strict JSON schema — keeps the model's output in lockstep with what the page
  * renders. `qtype` lets a reading/listening task deep-link straight into the
@@ -60,11 +64,8 @@ export async function POST() {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
-  const allowed = await canUseAiFeature(user.id, 'study_plan')
-  if (!allowed) return err('Subscription required.', 403)
-
-  const limited = await enforceAiLimits(user.id, 'study_plan')
-  if (limited) return limited
+  const gate = await reserveAiUsage(user.id, 'study_plan')
+  if (gate.error) return gate.error
 
   const admin = createAdminClient()
   const userId = user.id
@@ -177,9 +178,7 @@ export async function POST() {
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o',
-      temperature: 0.4,
-      max_tokens: 4000,
+      ...carefulText(12000),
       response_format: {
         type: 'json_schema',
         json_schema: { name: 'ielts_study_plan', strict: true, schema: PLAN_SCHEMA },
@@ -234,14 +233,15 @@ Produce exactly ${weekCount} weeks. Each week has 6 day entries: Monday–Friday
       .single()
 
     if (saveErr) {
-      console.error('[AI study-plan] save', saveErr)
+      await gate.release()
+      await reportError('study plan not saved', saveErr)
       return err('Failed to save the study plan. Please try again.', 500)
     }
 
-    await recordUsage(user.id, 'study_plan')
     return NextResponse.json(saved)
   } catch (e) {
-    console.error('[AI study-plan]', e)
+    await gate.release()
+    await reportError('study plan failed', e)
     return err('Failed to generate study plan. Please try again.', 500)
   }
 }

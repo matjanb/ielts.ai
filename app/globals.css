@@ -324,3 +324,20 @@ html, body { max-width: 100%; overflow-x: hidden; }
 }
 
 @keyframes dotBlink { 0%, 100% { opacity: .25; transform: scale(.8) } 50% { opacity: 1; transform: none } }
+
+/* Page change: bubbles grow over the screen in a wave, then pop away */
+.dot-wipe { position: fixed; inset: -4px; z-index: 200; display: grid; pointer-events: none; overflow: hidden }
+.dot-wipe i { display: block; margin: -6px; border-radius: 50%; background: var(--yellow); transform: scale(0); animation: dotWipe .62s cubic-bezier(.6, 0, .3, 1) both }
+@keyframes dotWipe { 0% { transform: scale(0) } 45%, 55% { transform: scale(1.12) } 100% { transform: scale(0) } }
+
+/* Sidebar: the icon bubble bounces a little on hover */
+a:hover > .nav-tile { transform: scale(1.1) }
+
+/* Overview score boards: lit bubbles pop in, then breathe in a slow wave */
+.sb circle.on { transform-box: fill-box; transform-origin: center; animation: sbPop .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--r) * 40ms) both, sbWave 3.2s ease-in-out calc(700ms + var(--x) * 90ms) infinite }
+@keyframes sbPop { from { transform: scale(0) } to { transform: none } }
+@keyframes sbWave { 0%, 100% { transform: none } 50% { transform: scale(1.14) } }
+.sb-arrow { animation: dotBlink 1.2s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .sb circle.on, .sb-arrow { animation: none !important } }
+.skill-tile .card { transition: transform .25s cubic-bezier(.2, .8, .2, 1), border-color .25s }
+.skill-tile:hover .card { transform: translateY(-3px); border-color: var(--yellow) }

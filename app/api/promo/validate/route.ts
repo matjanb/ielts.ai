@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getApiUser, err } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { withinDailyLimit } from '@/lib/services/checkerQuota.server'
+
+// Enough for typos; too few to guess codes.
+const DAILY_TRIES = 20
 
 export const runtime = 'nodejs'
 
@@ -23,6 +27,9 @@ export async function POST(request: NextRequest) {
   if (!code) return err('Enter a promo code.', 400)
 
   const db = createAdminClient()
+  if (!(await withinDailyLimit(db, 'promo', user.id, DAILY_TRIES))) {
+    return err('Too many attempts. Please try again tomorrow.', 429)
+  }
   const { data: promo } = await db
     .from('promo_codes')
     .select('code, paddle_discount_id, description, percent_off, is_active, expires_at, max_redemptions, redemption_count')

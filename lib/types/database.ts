@@ -986,6 +986,7 @@ export type Database = {
           created_at: string | null
           difficulty: string | null
           id: string
+          is_free: boolean
           test_number: number
           title: string
           type: string
@@ -995,6 +996,7 @@ export type Database = {
           created_at?: string | null
           difficulty?: string | null
           id?: string
+          is_free?: boolean
           test_number?: number
           title: string
           type: string
@@ -1004,6 +1006,7 @@ export type Database = {
           created_at?: string | null
           difficulty?: string | null
           id?: string
+          is_free?: boolean
           test_number?: number
           title?: string
           type?: string

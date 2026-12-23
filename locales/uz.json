@@ -599,7 +599,18 @@
     "todayDone": "Bugun bajarildi",
     "todayGoal": "Bugun strik olish uchun {{mins}} daqiqa mashq qil",
     "bestStreak": "Rekord",
-    "toNextBadge": "belgigacha {{n}}"
+    "toNextBadge": "belgigacha {{n}}",
+    "heroNow": "Hozirgi balingiz",
+    "heroGoal": "Maqsadingiz",
+    "startHere": "Shu yerdan boshlang",
+    "startBtn": "Boshlash",
+    "startMock": "To‘liq sinov testi to‘rtta qism bo‘yicha balingizni ko‘rsatadi.",
+    "skillDesc_listening": "To‘rtta yozuv, har biri bir marta eshittiriladi. Har bir javob uni isbotlovchi gap bo‘yicha tekshiriladi.",
+    "skillDesc_reading": "Uchta uzun matn va barcha topshiriq turlari, topshirgan zahoti tekshiriladi.",
+    "skillDesc_writing": "Task 1 va Task 2, to‘rtta rasmiy mezon bo‘yicha aniq tuzatishlar bilan baholanadi.",
+    "skillDesc_speaking": "SI imtihonchi bilan uch qism: ravonlik, lug‘at, grammatika va talaffuz baholanadi.",
+    "proLocked": "Pro bilan ochiladi",
+    "proCta": "Pro’ga o‘tish"
   },
   "speak": {
     "readyTitle": "To‘liq gapirish testi",
@@ -1212,6 +1223,7 @@
     "sub": "Bepul diagnostika. Kartasiz."
   },
   "freeTier": {
+    "freeBadge": "Bepul",
     "bannerTitle": "Bepul sinov testingiz tayyor",
     "bannerBody": "Bitta to'liq sinov mock topshiring — 4 bo'lim, Writing va Speaking haqiqiy AI-baholash bilan. Bepul, kartasiz. Bir marta.",
     "bannerCta": "Bepul mock boshlash",

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAdminUser } from '@/lib/api/admin'
+import { getAdminUser, logAdminAction } from '@/lib/api/admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { err } from '@/lib/api/helpers'
 
@@ -56,6 +56,7 @@ export async function POST(request: NextRequest) {
     console.error('[admin/referrals] insert', error)
     return err('Failed to create referral code', 500)
   }
+  await logAdminAction(admin.id, 'referral.create', code)
   return NextResponse.json({ ok: true, code })
 }
 
@@ -85,6 +86,7 @@ export async function DELETE(request: NextRequest) {
     return err('Failed to deactivate referral code', 500)
   }
   if (!data || data.length === 0) return err('Referral code not found', 404)
+  await logAdminAction(admin.id, 'referral.deactivate', code)
   return NextResponse.json({ ok: true, code })
 }
 
@@ -113,5 +115,6 @@ export async function PATCH(request: NextRequest) {
     return err('Failed to update referral code', 500)
   }
   if (!data || data.length === 0) return err('Referral code not found', 404)
+  await logAdminAction(admin.id, 'referral.toggle', code, { is_active: body.is_active })
   return NextResponse.json({ ok: true, code, is_active: body.is_active })
 }
