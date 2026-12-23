@@ -1405,7 +1405,8 @@
     "again": "Check another essay",
     "signup": "Sign up free →",
     "errGeneric": "Something went wrong. Please try again.",
-    "errNetwork": "No connection. Please try again."
+    "errNetwork": "No connection. Please try again.",
+    "signedIn": "Check it in my account →"
   },
   "oops": {
     "errTitle": "Something went wrong",

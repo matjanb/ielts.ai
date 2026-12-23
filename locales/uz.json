@@ -1405,7 +1405,8 @@
     "again": "Boshqa inshoni tekshirish",
     "signup": "Bepul ro‘yxatdan o‘tish →",
     "errGeneric": "Nimadir xato ketdi. Qaytadan urinib ko‘ring.",
-    "errNetwork": "Aloqa yo‘q. Qaytadan urinib ko‘ring."
+    "errNetwork": "Aloqa yo‘q. Qaytadan urinib ko‘ring.",
+    "signedIn": "Shaxsiy kabinetimda tekshirish →"
   },
   "oops": {
     "errTitle": "Nimadir xato ketdi",

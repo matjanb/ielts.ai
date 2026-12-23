@@ -6,6 +6,7 @@ import Script from 'next/script'
 import { track } from '@/lib/analytics/track'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { AiScoreNote } from '@/components/ui/AiScoreNote'
+import { getUser } from '@/lib/services/auth'
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
 const MIN_WORDS_ESSAY = 50
@@ -242,14 +243,17 @@ export function EssayCheckerForm() {
   )
 }
 
+/** Sign-up for visitors; people who already have an account go to their Writing page. */
 function SignupCta() {
   const { t } = useLanguage()
+  const [signedIn, setSignedIn] = useState(false)
+  useEffect(() => { getUser().then(({ user }) => setSignedIn(!!user)).catch(() => {}) }, [])
   return (
-    <Link href="/signup" onClick={() => track('checker_signup_cta_clicked')} style={{
+    <Link href={signedIn ? '/dashboard/writing' : '/signup'} onClick={() => { if (!signedIn) track('checker_signup_cta_clicked') }} style={{
       display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 22px', borderRadius: 12,
       fontSize: 14, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', textDecoration: 'none',
     }}>
-      {t('checker.signup')}
+      {t(signedIn ? 'checker.signedIn' : 'checker.signup')}
     </Link>
   )
 }
