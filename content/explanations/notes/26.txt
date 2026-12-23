@@ -1,0 +1,240 @@
+1 9
+en: Appert "filled thick glass champagne bottles with peas, soup, beef and milk".
+ru: Аппер "filled thick glass champagne bottles with peas, soup, beef and milk", то есть брал бутылки для шампанского.
+kz: Аппер "filled thick glass champagne bottles with peas, soup, beef and milk", яғни шампан бөтелкелерін қолданған.
+uz: Apper "filled thick glass champagne bottles with peas, soup, beef and milk", ya'ni shampan shishalaridan foydalangan.
+kg: Аппер "filled thick glass champagne bottles with peas, soup, beef and milk", башкача айтканда, шампан бөтөлкөлөрүн колдонгон.
+2 9
+en: The bottles were closed "with corks held down by wire"; "held down" matches "kept in place".
+ru: Бутылки закрывали "with corks held down by wire"; "held down" соответствует "kept in place".
+kz: Бөтелкелер "with corks held down by wire" жабылған; "held down" тіркесі "kept in place" дегенге сәйкес.
+uz: Shishalar "with corks held down by wire" yopilgan; "held down" iborasi "kept in place" iborasiga mos.
+kg: Бөтөлкөлөр "with corks held down by wire" жабылган; "held down" деген "kept in place" дегенге туура келет.
+3 12,13
+en: He was paid "on condition that he publish his method", and he did so "in a book".
+ru: Ему заплатили "on condition that he publish his method", и он сделал это "in a book".
+kz: Оған ақша "on condition that he publish his method" берілген, ол мұны "in a book" жасаған.
+uz: Unga pul "on condition that he publish his method" berilgan, u buni "in a book" qilgan.
+kg: Ага акча "on condition that he publish his method" берилген, ал муну "in a book" жасаган.
+4 22
+en: Donkin's factory supplied beef "in cans made of iron coated with tin".
+ru: Фабрика Донкина поставляла говядину "in cans made of iron coated with tin", то есть в железных банках, покрытых оловом.
+kz: Донкин фабрикасы сиыр етін "in cans made of iron coated with tin", яғни қалайымен қапталған темір банкілерде жеткізген.
+uz: Donkin fabrikasi mol go'shtini "in cans made of iron coated with tin", ya'ni qalay qoplangan temir bankalarda yetkazgan.
+kg: Донкиндин фабрикасы уй этин "in cans made of iron coated with tin", башкача айтканда, калай менен капталган темир банкаларда жеткирген.
+5 24
+en: The instructions said: "cut round the top with a chisel and hammer".
+ru: В инструкции было написано: "cut round the top with a chisel and hammer".
+kz: Нұсқаулықта былай жазылған: "cut round the top with a chisel and hammer".
+uz: Yo'riqnomada shunday yozilgan: "cut round the top with a chisel and hammer".
+kg: Нускамада мындай деп жазылган: "cut round the top with a chisel and hammer".
+6 31
+en: "Soldiers returned home with a taste for condensed milk and tinned peaches", so they wanted to buy these products.
+ru: "Soldiers returned home with a taste for condensed milk and tinned peaches", поэтому на эти продукты появился спрос.
+kz: "Soldiers returned home with a taste for condensed milk and tinned peaches", сондықтан бұл өнімдерге сұраныс пайда болған.
+uz: "Soldiers returned home with a taste for condensed milk and tinned peaches", shuning uchun bu mahsulotlarga talab paydo bo'lgan.
+kg: "Soldiers returned home with a taste for condensed milk and tinned peaches", ошондуктан бул азыктарга суроо-талап пайда болгон.
+7 38
+en: They discovered bacteria "whose spores could survive in boiling water for hours".
+ru: Они открыли бактерии, "whose spores could survive in boiling water for hours".
+kz: Олар мынадай бактерияларды ашқан: "whose spores could survive in boiling water for hours".
+uz: Ular shunday bakteriyalarni kashf qilgan: "whose spores could survive in boiling water for hours".
+kg: Алар мындай бактерияларды ачышкан: "whose spores could survive in boiling water for hours".
+8 -
+en: The passage says that the prize was not claimed for fourteen years, but not whether other people tried to win it.
+ru: В тексте сказано, что приз не вручали четырнадцать лет, но пытались ли его получить другие, не сказано.
+kz: Мәтінде жүлде он төрт жыл бойы берілмегені айтылған, бірақ оны басқалар алуға тырысқан ба, айтылмаған.
+uz: Matnda mukofot o'n to'rt yil berilmagani aytilgan, lekin uni boshqalar olishga uringanmi, aytilmagan.
+kg: Текстте сыйлык он төрт жыл берилбегени айтылат, бирок аны башкалар алууга аракет кылганбы, айтылган эмес.
+9 16,17
+en: The chemists said that the secret was the absence of oxygen, but "they were mistaken".
+ru: Химики утверждали, что секрет в отсутствии кислорода, но "they were mistaken".
+kz: Химиктер құпия оттегінің жоқтығында деген, бірақ "they were mistaken".
+uz: Kimyogarlar sir kislorod yo'qligida degan, lekin "they were mistaken".
+kg: Химиктер сыр кычкылтектин жоктугунда дешкен, бирок "they were mistaken".
+10 21,22
+en: "Durand himself did not go into business"; he sold the patent, and Donkin's factory made the cans.
+ru: "Durand himself did not go into business": он продал патент, а банки делала фабрика Донкина.
+kz: "Durand himself did not go into business": ол патентті сатқан, ал банкілерді Донкин фабрикасы жасаған.
+uz: "Durand himself did not go into business": u patentni sotgan, bankalarni esa Donkin fabrikasi ishlab chiqargan.
+kg: "Durand himself did not go into business": ал патентти саткан, ал эми банкаларды Донкиндин фабрикасы жасаган.
+11 27,28
+en: The cans were larger, but the supplier used them "without increasing the heating time", so the middle never got hot enough.
+ru: Банки стали больше, но поставщик грел их "without increasing the heating time", и середина не прогревалась.
+kz: Банкілер үлкейген, бірақ жеткізуші оларды "without increasing the heating time" қыздырған, сондықтан ортасы жетерлік қызбаған.
+uz: Bankalar kattalashgan, lekin yetkazib beruvchi ularni "without increasing the heating time" qizdirgan, shuning uchun o'rtasi yetarlicha qizimagan.
+kg: Банкалар чоңойгон, бирок жеткирүүчү аларды "without increasing the heating time" ысыткан, ошондуктан ортосу жетиштүү ысыган эмес.
+12 34
+en: Calcium chloride raised the boiling point of water, "which cut the cooking time from about six hours to less than one".
+ru: Хлорид кальция повысил температуру кипения воды, "which cut the cooking time from about six hours to less than one".
+kz: Кальций хлориді судың қайнау температурасын көтерген, "which cut the cooking time from about six hours to less than one".
+uz: Kalsiy xlorid suvning qaynash haroratini oshirgan, "which cut the cooking time from about six hours to less than one".
+kg: Кальций хлориди суунун кайноо температурасын көтөргөн, "which cut the cooking time from about six hours to less than one".
+13 39
+en: They "gave their results freely to the entire industry", so nobody had to pay.
+ru: Они "gave their results freely to the entire industry", то есть платить никому не пришлось.
+kz: Олар "gave their results freely to the entire industry", яғни ешкім ақы төлемеген.
+uz: Ular "gave their results freely to the entire industry", ya'ni hech kim pul to'lamagan.
+kg: Алар "gave their results freely to the entire industry", башкача айтканда, эч ким акы төлөгөн эмес.
+14 14,16
+en: "Blue is rare in nature", and "we name what we need to talk about", so a word for it came late.
+ru: "Blue is rare in nature", а "we name what we need to talk about", поэтому слово для синего появилось поздно.
+kz: "Blue is rare in nature", ал "we name what we need to talk about", сондықтан көк түстің атауы кеш пайда болған.
+uz: "Blue is rare in nature", "we name what we need to talk about", shuning uchun ko'k rang nomi kech paydo bo'lgan.
+kg: "Blue is rare in nature", ал эми "we name what we need to talk about", ошондуктан көк түстүн аталышы кеч пайда болгон.
+15 30
+en: While the speakers repeated numbers silently, "their advantage disappeared"; it was lost only during that task.
+ru: Пока участники повторяли про себя числа, "their advantage disappeared", то есть преимущество пропало на время задания.
+kz: Қатысушылар іштей сандарды қайталағанда "their advantage disappeared", яғни артықшылық тапсырма кезінде ғана жоғалған.
+uz: Ishtirokchilar ichida sonlarni takrorlaganda "their advantage disappeared", ya'ni ustunlik faqat topshiriq paytida yo'qolgan.
+kg: Катышуучулар ичинен сандарды кайталаганда "their advantage disappeared", башкача айтканда, артыкчылык тапшырма учурунда гана жоголгон.
+16 46,47
+en: Painters and dyers distinguish shades better, and the vocabulary and the practice "are acquired together".
+ru: Художники и красильщики лучше различают оттенки, а слова и навык "are acquired together".
+kz: Суретшілер мен бояушылар реңктерді жақсырақ ажыратады, ал сөздік пен тәжірибе "are acquired together".
+uz: Rassomlar va bo'yoqchilar tuslarni yaxshiroq ajratadi, so'z boyligi va amaliyot esa "are acquired together".
+kg: Сүрөтчүлөр менен боёкчулар өңдөрдү жакшыраак айырмалашат, ал эми сөздөр менен тажрыйба "are acquired together".
+17 6,10
+en: Gladstone thought that the Greeks could not see colours as we do, but the idea of "defective eyes did not survive for long".
+ru: Гладстон думал, что греки видели цвета не так, как мы, но идея о "defective eyes did not survive for long".
+kz: Гладстон гректер түстерді бізше көрмеген деп ойлаған, бірақ "defective eyes did not survive for long" туралы пікір қате болып шықты.
+uz: Gladston yunonlar ranglarni bizdek ko'rmagan deb o'ylagan, lekin "defective eyes did not survive for long" haqidagi fikr xato bo'lib chiqdi.
+kg: Гладстон гректер түстөрдү биздей көргөн эмес деп ойлогон, бирок "defective eyes did not survive for long" тууралуу пикир ката болуп чыкты.
+18 33
+en: "Babies cannot speak, but they look longer at things that seem new to them", and researchers use this.
+ru: "Babies cannot speak, but they look longer at things that seem new to them", и этим пользуются исследователи.
+kz: "Babies cannot speak, but they look longer at things that seem new to them", зерттеушілер осыны пайдаланады.
+uz: "Babies cannot speak, but they look longer at things that seem new to them", tadqiqotchilar shundan foydalanadi.
+kg: "Babies cannot speak, but they look longer at things that seem new to them", изилдөөчүлөр ушуну пайдаланышат.
+19 40
+en: The claim comes from a television programme in which the results "were presented in a misleading way".
+ru: Это утверждение взято из телепередачи, где результаты "were presented in a misleading way".
+kz: Бұл пікір нәтижелер "were presented in a misleading way" көрсетілген телебағдарламадан шыққан.
+uz: Bu da'vo natijalar "were presented in a misleading way" ko'rsatilgan teledasturdan olingan.
+kg: Бул пикир жыйынтыктар "were presented in a misleading way" көрсөтүлгөн телепрограммадан чыккан.
+20 33
+en: Babies "look longer at things that seem new to them".
+ru: Младенцы "look longer at things that seem new to them", то есть дольше смотрят на новое.
+kz: Сәбилер "look longer at things that seem new to them", яғни жаңа нәрсеге ұзағырақ қарайды.
+uz: Chaqaloqlar "look longer at things that seem new to them", ya'ni yangi narsaga uzoqroq qaraydi.
+kg: Ымыркайлар "look longer at things that seem new to them", башкача айтканда, жаңы нерсеге узагыраак карашат.
+21 34
+en: At four months "infants already sort colours into about five groups".
+ru: В четыре месяца "infants already sort colours into about five groups".
+kz: Төрт айлығында "infants already sort colours into about five groups".
+uz: To'rt oyligida "infants already sort colours into about five groups".
+kg: Төрт айлыгында "infants already sort colours into about five groups".
+22 35
+en: When children learn to talk, "the groups are redrawn to fit the words".
+ru: Когда дети учатся говорить, "the groups are redrawn to fit the words".
+kz: Балалар сөйлеуді үйренгенде "the groups are redrawn to fit the words".
+uz: Bolalar gapirishni o'rganganda "the groups are redrawn to fit the words".
+kg: Балдар сүйлөгөндү үйрөнгөндө "the groups are redrawn to fit the words".
+23 37
+en: In her view "we are born with a rough map, and our language then moves the borders".
+ru: По её мнению, "we are born with a rough map, and our language then moves the borders".
+kz: Оның ойынша, "we are born with a rough map, and our language then moves the borders".
+uz: Uning fikricha, "we are born with a rough map, and our language then moves the borders".
+kg: Анын оюнча, "we are born with a rough map, and our language then moves the borders".
+24 20
+en: Russian has two terms for blue, "and a speaker is obliged to choose between them".
+ru: В русском два слова для синего, "and a speaker is obliged to choose between them".
+kz: Орыс тілінде көк түске екі сөз бар, "and a speaker is obliged to choose between them".
+uz: Rus tilida ko'k rang uchun ikkita so'z bor, "and a speaker is obliged to choose between them".
+kg: Орус тилинде көк түс үчүн эки сөз бар, "and a speaker is obliged to choose between them".
+25 21
+en: A number of languages "use one word for both blue and green".
+ru: Некоторые языки "use one word for both blue and green", то есть не различают их словами.
+kz: Кейбір тілдер "use one word for both blue and green", яғни оларды сөзбен ажыратпайды.
+uz: Ba'zi tillar "use one word for both blue and green", ya'ni ularni so'z bilan ajratmaydi.
+kg: Кээ бир тилдер "use one word for both blue and green", башкача айтканда, аларды сөз менен айырмалабайт.
+26 42,43
+en: English speakers have no everyday term for this skin, "but can find it without difficulty".
+ru: У англоговорящих нет обычного слова для этого места, "but can find it without difficulty".
+kz: Ағылшын тілділерде бұл жердің күнделікті атауы жоқ, "but can find it without difficulty".
+uz: Ingliz tilida gapiruvchilarda bu joyning oddiy nomi yo'q, "but can find it without difficulty".
+kg: Англис тилинде сүйлөгөндөрдө бул жердин күнүмдүк аталышы жок, "but can find it without difficulty".
+27 6,7,8
+en: The fly made the floor cleaner without a notice or a fine, so it shows how "small changes" can lead people to act differently.
+ru: Муха сделала пол чище без объявлений и штрафов. Это пример того, как "small changes" меняют поведение людей.
+kz: Шыбын суреті хабарландырусыз, айыппұлсыз еденді тазартқан. Бұл "small changes" адамдардың әрекетін өзгертетінінің мысалы.
+uz: Pashsha rasmi e'lonsiz va jarimasiz polni tozaroq qilgan. Bu "small changes" odamlar xulqini o'zgartirishiga misol.
+kg: Чымындын сүрөтү жарыясыз, айыпсыз полду тазараак кылган. Бул "small changes" адамдардын жүрүм-турумун өзгөртөрүнө мисал.
+28 19,20
+en: "If the fruit is at the front, more fruit will be eaten", so any order influences the choice.
+ru: "If the fruit is at the front, more fruit will be eaten", значит, любой порядок влияет на выбор.
+kz: "If the fruit is at the front, more fruit will be eaten", демек кез келген тәртіп таңдауға әсер етеді.
+uz: "If the fruit is at the front, more fruit will be eaten", demak har qanday tartib tanlovga ta'sir qiladi.
+kg: "If the fruit is at the front, more fruit will be eaten", демек ар кандай тартип тандоого таасир этет.
+29 28,29
+en: People were told exactly what was being done, and "the effect was barely reduced".
+ru: Людям прямо говорили, что с ними делают, и "the effect was barely reduced", то есть почти не уменьшился.
+kz: Адамдарға не істеліп жатқаны ашық айтылған, сонда да "the effect was barely reduced", яғни әсер азаймаған дерлік.
+uz: Odamlarga nima qilinayotgani ochiq aytilgan, shunda ham "the effect was barely reduced", ya'ni ta'sir deyarli kamaymagan.
+kg: Адамдарга эмне кылынып жатканы ачык айтылган, ошондо да "the effect was barely reduced", башкача айтканда, таасири дээрлик азайган эмес.
+30 33,34
+en: Small studies with disappointing results "were suspiciously scarce"; "presumably they had never been published".
+ru: Небольших исследований с плохими результатами "were suspiciously scarce"; "presumably they had never been published".
+kz: Нәтижесі нашар шағын зерттеулер "were suspiciously scarce"; "presumably they had never been published".
+uz: Natijasi yomon kichik tadqiqotlar "were suspiciously scarce"; "presumably they had never been published".
+kg: Жыйынтыгы начар чакан изилдөөлөр "were suspiciously scarce"; "presumably they had never been published".
+31 44,45
+en: "A painless remedy" makes people want strong measures less, and strong measures such as a carbon tax would hurt a mine owner.
+ru: "A painless remedy" ослабляет желание принимать серьёзные меры, а такие меры, например углеродный налог, невыгодны владельцу шахты.
+kz: "A painless remedy" адамдардың қатаң шараларға ынтасын азайтады, ал көміртек салығы сияқты шаралар шахта иесіне тиімсіз.
+uz: "A painless remedy" odamlarning qat'iy choralarga xohishini kamaytiradi, uglerod solig'i kabi choralar esa kon egasiga foydasiz.
+kg: "A painless remedy" адамдардын катаал чараларга болгон каалоосун азайтат, ал эми көмүртек салыгы сыяктуу чаралар шахта ээсине пайдасыз.
+32 14,16
+en: Employees can still leave the scheme, and "in neither case has anybody lost the freedom to act otherwise".
+ru: Работник может выйти из программы, и "in neither case has anybody lost the freedom to act otherwise".
+kz: Қызметкер бағдарламадан шыға алады, "in neither case has anybody lost the freedom to act otherwise".
+uz: Xodim dasturdan chiqishi mumkin, "in neither case has anybody lost the freedom to act otherwise".
+kg: Кызматкер программадан чыга алат, "in neither case has anybody lost the freedom to act otherwise".
+33 -
+en: The passage says that Britain set up a unit and that similar bodies exist elsewhere, but it does not compare their success.
+ru: Сказано, что в Британии создали такой отдел и что похожие есть в других странах, но их успехи не сравниваются.
+kz: Британияда арнайы бөлім құрылғаны және басқа елдерде де ұқсас ұйымдар бары айтылған, бірақ олардың табысы салыстырылмаған.
+uz: Britaniyada maxsus bo'lim tuzilgani va boshqa mamlakatlarda ham shundaylar borligi aytilgan, lekin ularning muvaffaqiyati solishtirilmagan.
+kg: Британияда атайын бөлүм түзүлгөнү жана башка өлкөлөрдө да ушундайлар бары айтылган, бирок алардын ийгилиги салыштырылган эмес.
+34 23
+en: "What we can reasonably demand is to know who is influencing us", so the writer sees this as our right.
+ru: "What we can reasonably demand is to know who is influencing us", то есть автор считает это нашим правом.
+kz: "What we can reasonably demand is to know who is influencing us", яғни автор мұны біздің құқығымыз деп санайды.
+uz: "What we can reasonably demand is to know who is influencing us", ya'ni muallif buni bizning huquqimiz deb biladi.
+kg: "What we can reasonably demand is to know who is influencing us", башкача айтканда, автор муну биздин укугубуз деп эсептейт.
+35 -
+en: The passage says that hearing about nudges lowered support for the carbon tax. It says nothing about explaining the tax better.
+ru: Сказано, что рассказ о «подталкивании» снизил поддержку углеродного налога. О том, помогло бы лучшее объяснение налога, речи нет.
+kz: «Итермелеу» туралы естігендер көміртек салығын азырақ қолдағаны айтылған. Салықты жақсырақ түсіндіру туралы ештеңе жоқ.
+uz: «Turtki» haqida eshitganlar uglerod solig'ini kamroq qo'llagani aytilgan. Soliqni yaxshiroq tushuntirish haqida hech narsa yo'q.
+kg: «Түртүү» тууралуу уккандар көмүртек салыгын азыраак колдогону айтылган. Салыкты жакшыраак түшүндүрүү тууралуу эч нерсе жок.
+36 36,37
+en: The writer says: "This does not mean that no nudge is effective. The pension scheme is real enough."
+ru: Автор пишет: "This does not mean that no nudge is effective. The pension scheme is real enough."
+kz: Автор былай дейді: "This does not mean that no nudge is effective. The pension scheme is real enough." Яғни кейбірі пайдалы.
+uz: Muallif shunday yozadi: "This does not mean that no nudge is effective. The pension scheme is real enough."
+kg: Автор мындай дейт: "This does not mean that no nudge is effective. The pension scheme is real enough."
+37 15
+en: The successful reminders mention "that most of one's neighbours have already paid".
+ru: Удачные напоминания сообщают, "that most of one's neighbours have already paid".
+kz: Сәтті ескертулер "that most of one's neighbours have already paid" екенін айтады.
+uz: Muvaffaqiyatli eslatmalar "that most of one's neighbours have already paid" ekanini aytadi.
+kg: Ийгиликтүү эскертүүлөр "that most of one's neighbours have already paid" экенин айтат.
+38 14
+en: Employees "are enrolled in a pension scheme automatically", so they do not have to do anything to join.
+ru: Работники "are enrolled in a pension scheme automatically", и для участия ничего делать не нужно.
+kz: Қызметкерлер "are enrolled in a pension scheme automatically", қосылу үшін ештеңе істеудің қажеті жоқ.
+uz: Xodimlar "are enrolled in a pension scheme automatically", qo'shilish uchun hech narsa qilish shart emas.
+kg: Кызматкерлер "are enrolled in a pension scheme automatically", кошулуу үчүн эч нерсе кылуунун кереги жок.
+39 50
+en: A nudge "requires no vote, makes no enemies", so a minister meets no political difficulty.
+ru: Такая мера "requires no vote, makes no enemies", поэтому у министра нет политических трудностей.
+kz: Мұндай шара "requires no vote, makes no enemies", сондықтан министрде саяси қиындық болмайды.
+uz: Bunday chora "requires no vote, makes no enemies", shuning uchun vazirda siyosiy qiyinchilik bo'lmaydi.
+kg: Мындай чара "requires no vote, makes no enemies", ошондуктан министрде саясий кыйынчылык болбойт.
+40 51
+en: Food prices and wages "are not matters that can be settled by moving the fruit", because their causes go deeper.
+ru: Цены на еду и зарплаты "are not matters that can be settled by moving the fruit": их причины глубже.
+kz: Азық бағасы мен жалақы "are not matters that can be settled by moving the fruit": олардың себебі тереңірек.
+uz: Oziq-ovqat narxi va maosh "are not matters that can be settled by moving the fruit": ularning sabablari chuqurroq.
+kg: Азык-түлүк баасы менен айлык "are not matters that can be settled by moving the fruit": алардын себептери тереңирээк.

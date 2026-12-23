@@ -127,7 +127,7 @@ kg: Айыл "had formerly bought its water from a lorry"; "formerly" мурда
 22 31
 en: The leaders "campaigned for a pipeline, which seemed to them the mark of a proper town".
 ru: Руководители деревни "campaigned for a pipeline, which seemed to them the mark of a proper town".
-kz: Ауыл басшылары "campaigned for a pipeline, which seemed to them the mark of a proper town".
+kz: Ауылдың басшылары "campaigned for a pipeline, which seemed to them the mark of a proper town".
 uz: Qishloq rahbarlari "campaigned for a pipeline, which seemed to them the mark of a proper town".
 kg: Айыл жетекчилери "campaigned for a pipeline, which seemed to them the mark of a proper town".
 23 35
@@ -211,7 +211,7 @@ kg: Автордун принциби: "a language belongs to those who speak it
 36 37
 en: In 1982 "grandparents began to run nurseries in which nothing but Maori was spoken".
 ru: В 1982 году "grandparents began to run nurseries in which nothing but Maori was spoken".
-kz: 1982 жылы "grandparents began to run nurseries in which nothing but Maori was spoken".
+kz: 1982 жылы былай болған: "grandparents began to run nurseries in which nothing but Maori was spoken".
 uz: 1982-yilda "grandparents began to run nurseries in which nothing but Maori was spoken".
 kg: 1982-жылы "grandparents began to run nurseries in which nothing but Maori was spoken".
 37 38

@@ -1,0 +1,240 @@
+1 4
+en: The flowers are gathered before the sun is high, "since heat makes them wilt".
+ru: Цветы собирают, пока солнце не поднялось высоко, "since heat makes them wilt", то есть от жары они вянут.
+kz: Гүлдерді күн көтерілмей тұрып жинайды, "since heat makes them wilt", яғни ыстықтан олар солып қалады.
+uz: Gullar quyosh ko'tarilmasdan yig'iladi, "since heat makes them wilt", ya'ni issiqdan ular so'liydi.
+kg: Гүлдөрдү күн көтөрүлө электе чогултушат, "since heat makes them wilt", башкача айтканда, ысыктан алар соолуп калат.
+2 5
+en: The petals are not sold: they "will be thrown away".
+ru: Лепестки не продают: они "will be thrown away", то есть их выбрасывают.
+kz: Күлтелері сатылмайды: олар "will be thrown away", яғни лақтырылады.
+uz: Gulbarglari sotilmaydi: ular "will be thrown away", ya'ni tashlab yuboriladi.
+kg: Желекчелери сатылбайт: алар "will be thrown away", башкача айтканда, ыргытылат.
+3 13
+en: The plants are almost identical, so a disease that could kill one field "could in principle kill them all".
+ru: Растения почти одинаковы, поэтому болезнь, убившая одно поле, "could in principle kill them all".
+kz: Өсімдіктер бірдей дерлік, сондықтан бір алқапты құртқан ауру "could in principle kill them all".
+uz: O'simliklar deyarli bir xil, shuning uchun bitta dalani nobud qilgan kasallik "could in principle kill them all".
+kg: Өсүмдүктөр дээрлик бирдей, ошондуктан бир талааны кырган оору "could in principle kill them all".
+4 18
+en: The ancient world valued it "less as a food than as a dye, a perfume and a drug".
+ru: В древности его ценили "less as a food than as a dye, a perfume and a drug", то есть не столько как еду.
+kz: Ежелгі дүниеде оны "less as a food than as a dye, a perfume and a drug" бағалаған, яғни тағам ретінде азырақ.
+uz: Qadimda uni "less as a food than as a dye, a perfume and a drug" qadrlashgan, ya'ni ovqat sifatida kamroq.
+kg: Байыркы дүйнөдө аны "less as a food than as a dye, a perfume and a drug" баалашкан, башкача айтканда, тамак катары азыраак.
+5 -
+en: The passage says that Alexander bathed in saffron water and that the crocus spread to Persia, but not who took it there.
+ru: Сказано, что Александр купался в воде с шафраном и что крокус попал в Персию, но кто его туда привёз, не сказано.
+kz: Александр запыран суына шомылғаны және крокус Персияға таралғаны айтылған, бірақ оны кім апарғаны айтылмаған.
+uz: Aleksandr za'faronli suvda cho'milgani va krokus Forsga tarqalgani aytilgan, lekin uni kim olib borgani aytilmagan.
+kg: Александр запыран суусуна жуунганы жана крокус Персияга тараганы айтылган, бирок аны ким алып барганы айтылган эмес.
+6 20
+en: The robes "were usually coloured with cheaper materials such as turmeric".
+ru: Одежды монахов "were usually coloured with cheaper materials such as turmeric", то есть более дешёвыми красителями.
+kz: Монахтардың киімі "were usually coloured with cheaper materials such as turmeric", яғни арзанырақ бояулармен боялған.
+uz: Rohiblarning liboslari "were usually coloured with cheaper materials such as turmeric", ya'ni arzonroq bo'yoqlar bilan bo'yalgan.
+kg: Монахтардын кийимдери "were usually coloured with cheaper materials such as turmeric", башкача айтканда, арзаныраак боёктор менен боёлгон.
+7 21
+en: After the Black Death "it was prescribed as a treatment for the plague".
+ru: После Чёрной смерти "it was prescribed as a treatment for the plague", то есть его назначали от чумы.
+kz: Қара өлімнен кейін "it was prescribed as a treatment for the plague", яғни оны обадан емге тағайындаған.
+uz: Qora o'limdan keyin "it was prescribed as a treatment for the plague", ya'ni u o'latga davo sifatida buyurilgan.
+kg: Кара өлүмдөн кийин "it was prescribed as a treatment for the plague", башкача айтканда, аны чумага дары катары жазышкан.
+8 22
+en: The supply came by sea and "was a tempting target for pirates".
+ru: Шафран везли морем, и он "was a tempting target for pirates".
+kz: Запыран теңізбен тасылған және "was a tempting target for pirates".
+uz: Za'faron dengiz orqali tashilgan va "was a tempting target for pirates".
+kg: Запыран деңиз менен ташылган жана "was a tempting target for pirates".
+9 25
+en: The town prospered for some ten years; "then the crop failed, and the experiment was abandoned".
+ru: Лет десять город процветал, "then the crop failed, and the experiment was abandoned".
+kz: Қала он жылдай гүлденген, "then the crop failed, and the experiment was abandoned".
+uz: Shahar o'n yilcha gullab-yashnagan, "then the crop failed, and the experiment was abandoned".
+kg: Шаар он жылдай гүлдөгөн, "then the crop failed, and the experiment was abandoned".
+10 27
+en: Nuremberg "appointed inspectors to examine every sack".
+ru: Нюрнберг "appointed inspectors to examine every sack", то есть назначил проверяющих для каждого мешка.
+kz: Нюрнберг "appointed inspectors to examine every sack", яғни әр қапты тексеретін адамдарды тағайындаған.
+uz: Nyurnberg "appointed inspectors to examine every sack", ya'ni har bir qopni tekshiradigan odamlarni tayinlagan.
+kg: Нюрнберг "appointed inspectors to examine every sack", башкача айтканда, ар бир капты текшере турган адамдарды дайындаган.
+11 29
+en: Cheats stored the threads "in damp cellars to increase their weight".
+ru: Мошенники держали нити "in damp cellars to increase their weight", то есть в сырых подвалах, чтобы они стали тяжелее.
+kz: Алаяқтар жіпшелерді "in damp cellars to increase their weight", яғни ауырлауы үшін дымқыл жертөледе сақтаған.
+uz: Firibgarlar iplarni "in damp cellars to increase their weight", ya'ni og'irroq bo'lishi uchun nam yerto'lalarda saqlagan.
+kg: Алдамчылар жипчелерди "in damp cellars to increase their weight", башкача айтканда, оорураак болсун деп нымдуу жертөлөлөрдө сакташкан.
+12 35
+en: "Its light, chalky soil was well suited to the plant"; "well suited" matches "right for".
+ru: "Its light, chalky soil was well suited to the plant"; "well suited" соответствует "right for".
+kz: "Its light, chalky soil was well suited to the plant"; "well suited" тіркесі "right for" дегенге сәйкес.
+uz: "Its light, chalky soil was well suited to the plant"; "well suited" iborasi "right for" iborasiga mos.
+kg: "Its light, chalky soil was well suited to the plant"; "well suited" деген "right for" дегенге туура келет.
+13 36
+en: "Wages were rising", and chocolate, coffee and vanilla were winning the wealthy.
+ru: "Wages were rising", а богатых привлекали шоколад, кофе и ваниль.
+kz: "Wages were rising", ал байларды шоколад, кофе және ваниль қызықтырған.
+uz: "Wages were rising", boylarni esa shokolad, qahva va vanil o'ziga tortgan.
+kg: "Wages were rising", ал эми байларды шоколад, кофе жана ваниль кызыктырган.
+14 7,8,9
+en: They moved the gates, "passengers now had to walk for six minutes", and complaints dropped practically to zero.
+ru: Выходы перенесли, "passengers now had to walk for six minutes", и жалобы почти прекратились.
+kz: Қақпалар көшірілген, "passengers now had to walk for six minutes", шағымдар тоқтаған дерлік.
+uz: Chiqish joylari ko'chirilgan, "passengers now had to walk for six minutes", shikoyatlar deyarli to'xtagan.
+kg: Чыгуу жерлери көчүрүлгөн, "passengers now had to walk for six minutes", даттануулар дээрлик токтогон.
+15 15,16
+en: Near full capacity "waiting times do not grow steadily but explode", as in the clinic that is ninety-five per cent busy.
+ru: При почти полной загрузке "waiting times do not grow steadily but explode", как в клинике, занятой на 95 процентов.
+kz: Жүктеме толуға жақындағанда "waiting times do not grow steadily but explode", 95 пайыз бос емес емханадағыдай.
+uz: Yuklama to'lishga yaqinlashganda "waiting times do not grow steadily but explode", 95 foiz band klinikadagi kabi.
+kg: Жүктөм толууга жакындаганда "waiting times do not grow steadily but explode", 95 пайыз бош эмес клиникадагыдай.
+16 20,21,22
+en: The paragraph lists what changes our feeling of time: empty and uncertain waits "seem longer", and occupied time seems shorter.
+ru: Абзац перечисляет, что меняет чувство времени: пустое и неопределённое ожидание "seem longer", а занятое кажется короче.
+kz: Абзац уақыт сезімін не өзгертетінін санайды: бос әрі белгісіз күту "seem longer", ал бір іспен өткен уақыт қысқарақ көрінеді.
+uz: Abzas vaqt hissini nima o'zgartirishini sanaydi: bo'sh va noaniq kutish "seem longer", band vaqt esa qisqaroq tuyuladi.
+kg: Абзац убакыт сезимин эмне өзгөртөрүн санайт: бош жана белгисиз күтүү "seem longer", ал эми бир иш менен өткөн убакыт кыскараак сезилет.
+17 25,26
+en: Customers "would tolerate a long delay" if the order was fair, but one person let in ahead made them very angry.
+ru: Люди "would tolerate a long delay", если порядок честный, но один пропущенный вперёд человек их сильно злил.
+kz: Кезек әділ болса, адамдар "would tolerate a long delay", бірақ алға өткізілген бір адам оларды қатты ашуландырған.
+uz: Tartib adolatli bo'lsa, odamlar "would tolerate a long delay", lekin oldinga o'tkazilgan bitta odam ularni juda g'azablantirgan.
+kg: Кезек адилет болсо, адамдар "would tolerate a long delay", бирок алдыга өткөрүлгөн бир адам аларды катуу ачуулантты.
+18 30,31
+en: The paragraph asks "What happens, then, when somebody pushes in?" and describes an experiment that shows how people react.
+ru: Абзац начинается с вопроса "What happens, then, when somebody pushes in?" и описывает опыт о том, как люди реагируют.
+kz: Абзац "What happens, then, when somebody pushes in?" деген сұрақтан басталып, адамдардың қалай әрекет ететіні туралы тәжірибені сипаттайды.
+uz: Abzas "What happens, then, when somebody pushes in?" savoli bilan boshlanib, odamlar qanday munosabat bildirishi haqidagi tajribani tasvirlaydi.
+kg: Абзац "What happens, then, when somebody pushes in?" деген суроо менен башталып, адамдар кандай мамиле кыларын көрсөткөн тажрыйбаны сүрөттөйт.
+19 41,42
+en: "Customs differ without being any less strict": in Spain a newcomer asks who is last instead of standing in a line.
+ru: "Customs differ without being any less strict": в Испании новый посетитель спрашивает, кто последний, а не встаёт в ряд.
+kz: "Customs differ without being any less strict": Испанияда жаңа келген адам қатарға тұрмай, кім соңғы екенін сұрайды.
+uz: "Customs differ without being any less strict": Ispaniyada yangi kelgan odam qatorga turmay, kim oxirgi ekanini so'raydi.
+kg: "Customs differ without being any less strict": Испанияда жаңы келген адам катарга турбай, ким акыркы экенин сурайт.
+20 46,50
+en: Companies sell a faster ticket, although in a queue "a millionaire and a cleaner are equal".
+ru: Компании продают ускоренный проход, хотя в очереди "a millionaire and a cleaner are equal".
+kz: Компаниялар жылдам өтетін билет сатады, ал кезекте "a millionaire and a cleaner are equal".
+uz: Kompaniyalar tezroq o'tish chiptasini sotadi, holbuki navbatda "a millionaire and a cleaner are equal".
+kg: Компаниялар тезирээк өтүүчү билет сатышат, ал эми кезекте "a millionaire and a cleaner are equal".
+21 12
+en: Erlang "worked out how many lines a telephone exchange needed".
+ru: Эрланг "worked out how many lines a telephone exchange needed", то есть считал линии для телефонной станции.
+kz: Эрланг "worked out how many lines a telephone exchange needed", яғни телефон станциясына қажет желілерді есептеген.
+uz: Erlang "worked out how many lines a telephone exchange needed", ya'ni telefon stansiyasiga kerakli liniyalarni hisoblagan.
+kg: Эрланг "worked out how many lines a telephone exchange needed", башкача айтканда, телефон станциясына керектүү линияларды эсептеген.
+22 18
+en: Katz concluded "that they overestimate by about a third".
+ru: Кац сделала вывод, "that they overestimate by about a third", то есть люди завышают время примерно на треть.
+kz: Кац "that they overestimate by about a third" деген қорытындыға келген, яғни адамдар уақытты үштен біріне асыра бағалайды.
+uz: Kats "that they overestimate by about a third" degan xulosaga kelgan, ya'ni odamlar vaqtni uchdan biriga oshirib baholaydi.
+kg: Кац "that they overestimate by about a third" деген жыйынтыкка келген, башкача айтканда, адамдар убакытты үчтөн бирине ашыра баалашат.
+23 34
+en: An objection usually came "from the person directly behind the intruder".
+ru: Возражал чаще всего тот, кто стоял сразу за нарушителем: "from the person directly behind the intruder".
+kz: Қарсылық көбіне "from the person directly behind the intruder", яғни кезексіз кіргеннің тура артындағы адамнан шыққан.
+uz: E'tiroz ko'pincha "from the person directly behind the intruder", ya'ni navbatsiz kirganning shundoq orqasidagi odamdan chiqqan.
+kg: Каршылык көбүнчө "from the person directly behind the intruder", башкача айтканда, кезексиз киргендин так артындагы адамдан чыккан.
+24 40
+en: The public "came to remember the poster and not the reality".
+ru: Люди "came to remember the poster and not the reality", то есть запомнили плакат, а не то, что было.
+kz: Жұрт "came to remember the poster and not the reality", яғни шындықты емес, плакатты есте сақтаған.
+uz: Odamlar "came to remember the poster and not the reality", ya'ni haqiqatni emas, plakatni eslab qolgan.
+kg: Эл "came to remember the poster and not the reality", башкача айтканда, чындыкты эмес, плакатты эстеп калган.
+25 27,28
+en: One long line now feeds all the counters, but "It is not always faster".
+ru: Теперь одна длинная очередь ведёт ко всем стойкам, но "It is not always faster".
+kz: Енді бір ұзын кезек барлық терезеге апарады, бірақ "It is not always faster".
+uz: Endi bitta uzun navbat hamma peshtaxtaga olib boradi, lekin "It is not always faster".
+kg: Эми бир узун кезек бардык терезелерге алып барат, бирок "It is not always faster".
+26 36
+en: If two people pushed in together, "protests were almost certain", which means that they were nearly always challenged.
+ru: Если нарушителей двое, люди почти всегда возмущаются: "protests were almost certain".
+kz: Кезексіз кіргендер екеу болса, адамдар әрдайым дерлік қарсы шығады: "protests were almost certain".
+uz: Navbatsiz kirganlar ikki kishi bo'lsa, odamlar deyarli har doim norozi bo'ladi: "protests were almost certain".
+kg: Кезексиз киргендер экөө болсо, адамдар дээрлик дайыма каршы чыгышат: "protests were almost certain".
+27 8,9
+en: "Good ideas are so often adopted for bad reasons": companies kept only the feature that saved money.
+ru: "Good ideas are so often adopted for bad reasons": компании оставили только то, что экономило деньги.
+kz: "Good ideas are so often adopted for bad reasons": компаниялар ақша үнемдейтін тұсын ғана қалдырған.
+uz: "Good ideas are so often adopted for bad reasons": kompaniyalar faqat pul tejaydigan tomonini qoldirgan.
+kg: "Good ideas are so often adopted for bad reasons": компаниялар акча үнөмдөгөн жагын гана калтырышкан.
+28 14,16
+en: Earlier studies asked for opinions, but these badges "recorded when, and for how long" people really met.
+ru: Раньше спрашивали мнения, а бейджи "recorded when, and for how long" люди встречались на самом деле.
+kz: Бұрын пікір сұралған, ал бұл белгішелер адамдардың шынымен кездескенін "recorded when, and for how long".
+uz: Ilgari fikr so'ralgan, bu nishonlar esa odamlar haqiqatda uchrashganini "recorded when, and for how long".
+kg: Мурда пикир суралчу, ал эми бул төш белгилер адамдардын чындап жолукканын "recorded when, and for how long".
+29 23
+en: The result "is just what we should expect" if we think how people behave in a crowded train.
+ru: Такой результат "is just what we should expect", если вспомнить, как люди ведут себя в набитом поезде.
+kz: Адамдардың лық толы пойыздағы мінезін ойласақ, бұл нәтиже "is just what we should expect".
+uz: Odamlarning gavjum poyezddagi xulqini o'ylasak, bu natija "is just what we should expect".
+kg: Адамдардын жык толгон поезддеги жүрүм-турумун ойлосок, бул жыйынтык "is just what we should expect".
+30 31
+en: "The most disturbing of all is one side of a telephone conversation", because we try to guess the other side.
+ru: "The most disturbing of all is one side of a telephone conversation", ведь мы невольно додумываем вторую половину.
+kz: "The most disturbing of all is one side of a telephone conversation", өйткені екінші жағын еріксіз ойдан толықтырамыз.
+uz: "The most disturbing of all is one side of a telephone conversation", chunki ikkinchi tomonini beixtiyor o'ylab topamiz.
+kg: "The most disturbing of all is one side of a telephone conversation", анткени экинчи жагын эрксизден ойлоп толуктайбыз.
+31 27
+en: Workers in open offices took more sick leave, and "there was no sign that the figure improved with the years".
+ru: В открытых офисах болели чаще, и "there was no sign that the figure improved with the years".
+kz: Ашық кеңседегілер көбірек ауырған, "there was no sign that the figure improved with the years".
+uz: Ochiq ofisdagilar ko'proq kasal bo'lgan, "there was no sign that the figure improved with the years".
+kg: Ачык кеңседегилер көбүрөөк ооруган, "there was no sign that the figure improved with the years".
+32 11,12
+en: "Nobody announces to the staff" that the aim is to save money; they are told that it helps collaboration.
+ru: "Nobody announces to the staff", что цель в экономии; людям говорят, что так легче работать вместе.
+kz: "Nobody announces to the staff": мақсат ақша үнемдеу екені айтылмайды, бірлескен жұмысқа пайдалы делінеді.
+uz: "Nobody announces to the staff": maqsad pul tejash ekani aytilmaydi, hamkorlikka foydali deyiladi.
+kg: "Nobody announces to the staff": максат акча үнөмдөө экени айтылбайт, биргелешкен ишке пайдалуу дешет.
+33 -
+en: The passage says that people generally disliked their offices, but it never compares the opinions of women and men.
+ru: Сказано, что люди в целом недовольны своими офисами, но мнения женщин и мужчин не сравниваются.
+kz: Адамдарға кеңселері жалпы ұнамайтыны айтылған, бірақ әйелдер мен ерлердің пікірі салыстырылмаған.
+uz: Odamlarga ofislari umuman yoqmasligi aytilgan, lekin ayollar va erkaklarning fikri solishtirilmagan.
+kg: Адамдарга кеңселери жалпысынан жакпаганы айтылган, бирок аялдар менен эркектердин пикири салыштырылган эмес.
+34 50
+en: Some kinds of work, such as a news desk, "really are done best by people who can shout to one another".
+ru: Некоторая работа, например в отделе новостей, "really are done best by people who can shout to one another".
+kz: Кейбір жұмыстар, мысалы, жаңалықтар бөліміндегі, "really are done best by people who can shout to one another".
+uz: Ba'zi ishlar, masalan, yangiliklar bo'limidagi, "really are done best by people who can shout to one another".
+kg: Кээ бир иштер, мисалы, жаңылыктар бөлүмүндөгү, "really are done best by people who can shout to one another".
+35 48,49
+en: To the question whether we should "put the corridors back" the writer answers "I do not think so".
+ru: На вопрос, нужно ли "put the corridors back", автор отвечает: "I do not think so".
+kz: "put the corridors back" керек пе деген сұраққа автор "I do not think so" деп жауап береді.
+uz: "put the corridors back" kerakmi degan savolga muallif "I do not think so" deb javob beradi.
+kg: "put the corridors back" керекпи деген суроого автор "I do not think so" деп жооп берет.
+36 36
+en: Rent and heating are less than a tenth of the cost of an employee, "while salaries account for more than four fifths".
+ru: Аренда и отопление составляют меньше десятой части расходов на сотрудника, "while salaries account for more than four fifths".
+kz: Жалдау мен жылыту қызметкерге кететін шығынның оннан біріне жетпейді, "while salaries account for more than four fifths".
+uz: Ijara va isitish xodimga ketadigan xarajatning o'ndan biriga yetmaydi, "while salaries account for more than four fifths".
+kg: Ижара менен жылытуу кызматкерге кеткен чыгымдын ондон бирине жетпейт, "while salaries account for more than four fifths".
+37 37,38
+en: "A small loss of concentration" cancels the saving, but it "does not appear in any budget".
+ru: "A small loss of concentration" сводит экономию на нет, но она "does not appear in any budget".
+kz: "A small loss of concentration" үнемді жоққа шығарады, бірақ ол "does not appear in any budget".
+uz: "A small loss of concentration" tejamni yo'qqa chiqaradi, lekin u "does not appear in any budget".
+kg: "A small loss of concentration" үнөмдү жокко чыгарат, бирок ал "does not appear in any budget".
+38 42,43
+en: "The manager who cannot see his staff must trust them", and in an open room the manager can see everyone.
+ru: "The manager who cannot see his staff must trust them", а в открытом зале начальник видит всех.
+kz: "The manager who cannot see his staff must trust them", ал ашық залда басшы бәрін көріп отырады.
+uz: "The manager who cannot see his staff must trust them", ochiq zalda esa rahbar hammani ko'rib turadi.
+kg: "The manager who cannot see his staff must trust them", ал эми ачык залда жетекчи баарын көрүп турат.
+39 45,47
+en: They stayed late only to be seen, and the writer says: "This is not work but theatre".
+ru: Люди задерживались только напоказ, и автор пишет: "This is not work but theatre".
+kz: Адамдар тек көзге түсу үшін кешке дейін қалған, автор "This is not work but theatre" дейді.
+uz: Odamlar faqat ko'rinish uchun kechgacha qolgan, muallif "This is not work but theatre" deydi.
+kg: Адамдар көзгө көрүнүү үчүн гана кечке калышкан, автор "This is not work but theatre" дейт.
+40 51
+en: "The sensible course is to supply a mixture of places": quiet rooms, tables for talking and doors that close.
+ru: "The sensible course is to supply a mixture of places": тихие комнаты, столы для разговоров и двери, которые закрываются.
+kz: "The sensible course is to supply a mixture of places": тыныш бөлмелер, сөйлесетін үстелдер және жабылатын есіктер.
+uz: "The sensible course is to supply a mixture of places": tinch xonalar, suhbat uchun stollar va yopiladigan eshiklar.
+kg: "The sensible course is to supply a mixture of places": тынч бөлмөлөр, сүйлөшүүчү үстөлдөр жана жабылуучу эшиктер.

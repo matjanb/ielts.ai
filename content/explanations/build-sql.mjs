@@ -43,7 +43,7 @@ for (const file of files) {
       }
       for (const [, words] of (note.en ?? '').matchAll(/"([^"]+)"/g))
         if (!text.includes(plain(words)) && !plain(q.text).includes(plain(words))) fail(`"${words}" is not in the passage or the question`)
-      const words = q.answer.split('//')[0].trim()
+      const words = q.answer.split('//')[0].replace(/\([^)]*\)/g, '').trim() // "(a) pistol": the part in brackets is optional
       if (!/^([A-Z]|[ivx]+|TRUE|FALSE|YES|NO|NOT GIVEN)$/.test(words) && !plain(proof.join(' ')).includes(plain(words))) fail('the evidence does not contain the answer')
       rows.push(`(${sql(q.id)}, ${proof.length ? `array[${proof.map(sql).join(', ')}]` : "'{}'"}::text[], ${sql(JSON.stringify(note))}::jsonb)`)
     }
