@@ -1,0 +1,240 @@
+1 5
+en: The outer bark can be stripped away "without injuring the living tissue underneath".
+ru: Внешнюю кору можно снять "without injuring the living tissue underneath", то есть не повредив живую часть дерева.
+kz: Сыртқы қабықты "without injuring the living tissue underneath", яғни ағаштың тірі бөлігіне зиян келтірмей алуға болады.
+uz: Tashqi po'stloqni "without injuring the living tissue underneath", ya'ni daraxtning tirik qismiga zarar yetkazmay olish mumkin.
+kg: Сырткы кабыкты "without injuring the living tissue underneath", башкача айтканда, дарактын тирүү бөлүгүнө зыян келтирбей алууга болот.
+2 8
+en: Hooke looked at a thin slice of cork, saw tiny chambers "and he called them 'cells'", which became a term in biology.
+ru: Гук рассматривал тонкий срез пробки, увидел крошечные камеры "and he called them 'cells'"; так появился термин в биологии.
+kz: Гук тығынның жұқа кесіндісінен кішкентай қуыстарды көріп, "and he called them 'cells'"; биология термині осылай пайда болған.
+uz: Guk po'kakning yupqa kesmasida mayda bo'shliqlarni ko'rgan "and he called them 'cells'"; biologiya atamasi shunday paydo bo'lgan.
+kg: Гук тыгындын жука кесиндисинен кичинекей көңдөйлөрдү көрүп, "and he called them 'cells'"; биология термини ушундайча пайда болгон.
+3 13
+en: It is rubber that bulges at the sides; cork "hardly spreads at all" when it is squeezed.
+ru: В стороны раздаётся резина, а пробка при сжатии "hardly spreads at all".
+kz: Жан-жағына шығатын резеңке, ал тығын қысқанда "hardly spreads at all".
+uz: Yon tomonlarga kengayadigan rezina, po'kak esa siqilganda "hardly spreads at all".
+kg: Капталдарга кеңейген резина, ал эми тыгын кысылганда "hardly spreads at all".
+4 -
+en: The passage gives examples of how Greeks and Romans used cork, but it does not say who made better use of it.
+ru: В тексте есть примеры, как пробку применяли греки и римляне, но не сказано, кто делал это лучше.
+kz: Мәтінде гректер мен римдіктердің тығынды қалай қолданғаны айтылған, бірақ кім жақсырақ пайдаланғаны айтылмаған.
+uz: Matnda yunonlar va rimliklar po'kakni qanday ishlatgani aytilgan, lekin kim yaxshiroq foydalangani aytilmagan.
+kg: Текстте гректер менен римдиктер тыгынды кантип колдонгону айтылат, бирок ким жакшыраак пайдаланганы айтылган эмес.
+5 18
+en: After the Roman Empire fell, "in northern Europe cork was largely forgotten", and this changed only in the seventeenth century.
+ru: После падения Римской империи "in northern Europe cork was largely forgotten", и это изменилось только в XVII веке.
+kz: Рим империясы құлағаннан кейін "in northern Europe cork was largely forgotten", бұл тек XVII ғасырда өзгерген.
+uz: Rim imperiyasi qulagach, "in northern Europe cork was largely forgotten", bu faqat XVII asrda o'zgargan.
+kg: Рим империясы кулагандан кийин "in northern Europe cork was largely forgotten", бул XVII кылымда гана өзгөргөн.
+6 -
+en: The passage describes how the workers strip the bark, but it says nothing about their pay.
+ru: В тексте описано, как рабочие снимают кору, но об их зарплате ничего не сказано.
+kz: Мәтінде жұмысшылардың қабықты қалай алатыны сипатталған, бірақ олардың жалақысы туралы ештеңе айтылмаған.
+uz: Matnda ishchilar po'stloqni qanday olishi tasvirlangan, lekin ularning maoshi haqida hech narsa aytilmagan.
+kg: Текстте жумушчулар кабыкты кантип алары сүрөттөлөт, бирок алардын айлыгы тууралуу эч нерсе айтылган эмес.
+7 20,21
+en: Glassmakers were forbidden to burn wood and "turned to coal", and the hotter furnaces made better bottles.
+ru: Стекольщикам запретили жечь дерево, и они "turned to coal"; более горячие печи дали бутылки лучшего качества.
+kz: Шыны жасаушыларға ағаш жағуға тыйым салынып, олар "turned to coal"; ыстығырақ пештерден сапалырақ бөтелкелер шыққан.
+uz: Shishasozlarga o'tin yoqish taqiqlangan va ular "turned to coal"; issiqroq pechlar sifatliroq shisha idishlar bergan.
+kg: Айнек жасоочуларга жыгач жагууга тыюу салынып, алар "turned to coal"; ысыгыраак мештерден сапаттуураак бөтөлкөлөр чыккан.
+8 27
+en: The workers make the cuts "using a specially shaped axe".
+ru: Рабочие делают надрезы, "using a specially shaped axe", то есть топором особой формы.
+kz: Жұмысшылар кесіктерді "using a specially shaped axe", яғни ерекше пішінді балтамен жасайды.
+uz: Ishchilar kesiklarni "using a specially shaped axe", ya'ni maxsus shakldagi bolta bilan qiladi.
+kg: Жумушчулар кесиктерди "using a specially shaped axe", башкача айтканда, өзгөчө формадагы балта менен жасашат.
+9 28
+en: "The final digit of the year is painted on the trunk" as a reminder of the last harvest.
+ru: "The final digit of the year is painted on the trunk", чтобы помнить, когда кору снимали в последний раз.
+kz: Қабық соңғы рет қашан алынғанын ұмытпас үшін "The final digit of the year is painted on the trunk".
+uz: Po'stloq oxirgi marta qachon olinganini eslab qolish uchun "The final digit of the year is painted on the trunk".
+kg: Кабык акыркы жолу качан алынганын унутпоо үчүн "The final digit of the year is painted on the trunk".
+10 29
+en: By law, "nine years must pass before it can be stripped again".
+ru: По закону "nine years must pass before it can be stripped again".
+kz: Заң бойынша "nine years must pass before it can be stripped again".
+uz: Qonunga ko'ra, "nine years must pass before it can be stripped again".
+kg: Мыйзам боюнча "nine years must pass before it can be stripped again".
+11 31
+en: The first two harvests are not good enough for stoppers, so the bark "is ground up for use in flooring".
+ru: Кора первых двух сборов не годится для пробок, поэтому она "is ground up for use in flooring".
+kz: Алғашқы екі жиналған қабық тығынға жарамайды, сондықтан ол "is ground up for use in flooring".
+uz: Dastlabki ikki hosil po'stlog'i tiqinga yaramaydi, shuning uchun u "is ground up for use in flooring".
+kg: Алгачкы эки жолку кабык тыгынга жарабайт, ошондуктан ал "is ground up for use in flooring".
+12 37
+en: "The dust is burned to heat the factory's boilers", so it is used as a fuel.
+ru: "The dust is burned to heat the factory's boilers", то есть пыль служит топливом.
+kz: "The dust is burned to heat the factory's boilers", яғни шаң отын ретінде пайдаланылады.
+uz: "The dust is burned to heat the factory's boilers", ya'ni chang yoqilg'i sifatida ishlatiladi.
+kg: "The dust is burned to heat the factory's boilers", башкача айтканда, чаң отун катары колдонулат.
+13 42
+en: Manufacturers now check stoppers one by one "with electronic sensors".
+ru: Теперь производители проверяют каждую пробку "with electronic sensors".
+kz: Қазір өндірушілер әр тығынды "with electronic sensors" тексереді.
+uz: Endi ishlab chiqaruvchilar har bir tiqinni "with electronic sensors" tekshiradi.
+kg: Азыр өндүрүүчүлөр ар бир тыгынды "with electronic sensors" текшеришет.
+14 4,5
+en: "The pilot was preparing to return" when the sonar showed something large, which proved to be a whale skeleton.
+ru: "The pilot was preparing to return", когда гидролокатор показал что-то большое. Это оказался скелет кита.
+kz: "The pilot was preparing to return", сол кезде сонар үлкен бірдеңені көрсеткен. Ол кит қаңқасы болып шықты.
+uz: "The pilot was preparing to return", shu payt sonar katta bir narsani ko'rsatgan. Bu kit skeleti bo'lib chiqdi.
+kg: "The pilot was preparing to return", ошол учурда сонар чоң бир нерсени көрсөткөн. Ал кит скелети болуп чыкты.
+15 9,12
+en: The paragraph explains "how hungry the deep sea is", so one whale, forty tonnes of food at once, matters enormously.
+ru: Абзац объясняет, "how hungry the deep sea is", поэтому один кит, то есть сорок тонн еды сразу, так важен.
+kz: Абзац "how hungry the deep sea is" екенін түсіндіреді, сондықтан бір кит, яғни бірден қырық тонна азық, өте маңызды.
+uz: Abzas "how hungry the deep sea is" ekanini tushuntiradi, shuning uchun bitta kit, ya'ni birdaniga qirq tonna oziq, juda muhim.
+kg: Абзац "how hungry the deep sea is" экенин түшүндүрөт, ошондуктан бир кит, башкача айтканда, дароо кырк тонна азык, өтө маанилүү.
+16 14,15
+en: The paragraph describes the stages from the beginning: "The first to arrive are the scavengers".
+ru: Абзац описывает стадии с самого начала: "The first to arrive are the scavengers".
+kz: Абзац кезеңдерді ең басынан сипаттайды: "The first to arrive are the scavengers".
+uz: Abzas bosqichlarni eng boshidan tasvirlaydi: "The first to arrive are the scavengers".
+kg: Абзац баскычтарды эң башынан сүрөттөйт: "The first to arrive are the scavengers".
+17 22,23
+en: Hydrogen sulphide is "poisonous to most creatures", yet some bacteria "can use it as a source of energy".
+ru: Сероводород "poisonous to most creatures", но некоторые бактерии "can use it as a source of energy".
+kz: Күкіртсутек "poisonous to most creatures", бірақ кейбір бактериялар "can use it as a source of energy".
+uz: Vodorod sulfidi "poisonous to most creatures", lekin ba'zi bakteriyalar "can use it as a source of energy".
+kg: Күкүрттүү суутек "poisonous to most creatures", бирок кээ бир бактериялар "can use it as a source of energy".
+18 29,30
+en: Every worm found at first was female, "a mystery" that was solved when tiny males were seen inside her tube.
+ru: Все найденные сначала черви были самками, и это была "a mystery", пока внутри трубки самки не увидели крошечных самцов.
+kz: Алғашында табылған құрттардың бәрі ұрғашы болған, бұл "a mystery" еді, кейін ұрғашының түтігінен ұсақ аталықтар табылған.
+uz: Dastlab topilgan qurtlarning hammasi urg'ochi bo'lgan, bu "a mystery" edi, keyin urg'ochining naychasi ichida mitti erkaklari ko'rilgan.
+kg: Башында табылган курттардын баары ургаачы болгон, бул "a mystery" эле, кийин ургаачынын түтүгүнөн кичинекей эркектери табылган.
+19 36,37
+en: Haddad proposed that "skeletons serve as stepping stones", which help animals to spread from one hot spring to the next.
+ru: Хаддад предположила, что "skeletons serve as stepping stones" и помогают животным переселяться от одного источника к другому.
+kz: Хаддад "skeletons serve as stepping stones" деген болжам айтты: олар жануарлардың бір бұлақтан екіншісіне таралуына көмектеседі.
+uz: Haddad "skeletons serve as stepping stones" degan taxminni aytgan: ular hayvonlarning bir buloqdan boshqasiga tarqalishiga yordam beradi.
+kg: Хаддад "skeletons serve as stepping stones" деген божомол айткан: алар жаныбарлардын бир булактан экинчисине таралышына жардам берет.
+20 45
+en: The full effect of whale hunting "may not yet have been felt", so the harm may still be going on.
+ru: Полные последствия охоты на китов "may not yet have been felt", то есть вред, возможно, ещё продолжается.
+kz: Кит аулаудың толық салдары "may not yet have been felt", яғни зиян әлі жалғасып жатуы мүмкін.
+uz: Kit ovlashning to'liq oqibati "may not yet have been felt", ya'ni zarar hali davom etayotgan bo'lishi mumkin.
+kg: Кит уулоонун толук кесепети "may not yet have been felt", башкача айтканда, зыян дагы эле уланып жатышы мүмкүн.
+21 16
+en: Some scavengers "have detected the smell from many kilometres away", and they tear off the soft tissue.
+ru: Некоторые падальщики "have detected the smell from many kilometres away", они и отрывают мягкие ткани.
+kz: Кейбір өлексе жегіштер "have detected the smell from many kilometres away", олар жұмсақ етті жұлып жейді.
+uz: Ba'zi o'limtikxo'rlar "have detected the smell from many kilometres away", ular yumshoq to'qimani yulib oladi.
+kg: Кээ бир өлөксө жечүлөр "have detected the smell from many kilometres away", алар жумшак этти жулуп жешет.
+22 18,19
+en: "The surrounding mud becomes soaked with fat", and small creatures settle there in extraordinary numbers.
+ru: "The surrounding mud becomes soaked with fat", и там в огромном количестве селятся мелкие существа.
+kz: "The surrounding mud becomes soaked with fat", сол жерге ұсақ жәндіктер өте көп қоныстанады.
+uz: "The surrounding mud becomes soaked with fat", u yerga mayda jonivorlar juda ko'p joylashadi.
+kg: "The surrounding mud becomes soaked with fat", ал жерге майда жандыктар өтө көп отурукташат.
+23 21,22
+en: Whale bones contain a lot of oil, and "bacteria break down this oil", releasing the gas.
+ru: В костях кита много жира, и "bacteria break down this oil", выделяя газ.
+kz: Кит сүйегінде май көп, "bacteria break down this oil" және газ бөледі.
+uz: Kit suyaklarida yog' ko'p, "bacteria break down this oil" va gaz ajratadi.
+kg: Кит сөөктөрүндө май көп, "bacteria break down this oil" жана газ бөлүп чыгарат.
+24 31,32
+en: The holes are a hundred million years old, and "whales did not then exist", so the worms are older than whales.
+ru: Отверстиям сто миллионов лет, а "whales did not then exist", значит, черви появились раньше китов.
+kz: Тесіктерге жүз миллион жыл болған, ал "whales did not then exist", демек құрттар киттерден бұрын пайда болған.
+uz: Teshiklar yuz million yillik, o'shanda esa "whales did not then exist", demak qurtlar kitlardan oldin paydo bo'lgan.
+kg: Тешиктерге жүз миллион жыл болгон, ал эми "whales did not then exist", демек курттар киттерден мурун пайда болгон.
+25 38
+en: Critics object that "only a small number of species have been found in both habitats".
+ru: Критики возражают, что "only a small number of species have been found in both habitats".
+kz: Сыншылар "only a small number of species have been found in both habitats" деп қарсы шығады.
+uz: Tanqidchilar "only a small number of species have been found in both habitats" deb e'tiroz bildiradi.
+kg: Сынчылар "only a small number of species have been found in both habitats" деп каршы чыгышат.
+26 42
+en: Species that depended on skeletons "could have vanished before anybody knew that they existed".
+ru: Виды, зависевшие от скелетов, "could have vanished before anybody knew that they existed".
+kz: Қаңқаларға тәуелді түрлер "could have vanished before anybody knew that they existed".
+uz: Skeletlarga bog'liq turlar "could have vanished before anybody knew that they existed".
+kg: Скелеттерге көз каранды түрлөр "could have vanished before anybody knew that they existed".
+27 6
+en: The writer finds it surprising "how seldom anyone inquires whether it is true", so people rarely question the idea.
+ru: Автора удивляет, "how seldom anyone inquires whether it is true", то есть эту идею редко ставят под сомнение.
+kz: Авторды "how seldom anyone inquires whether it is true" таңғалдырады, яғни бұл ойға сирек күмән келтіріледі.
+uz: Muallifni "how seldom anyone inquires whether it is true" hayratlantiradi, ya'ni bu fikrga kamdan-kam shubha qilinadi.
+kg: Авторду "how seldom anyone inquires whether it is true" таң калтырат, башкача айтканда, бул ойго сейрек шек келтиришет.
+28 10
+en: The writer says "No doubt the critics exaggerated", so their account was not completely accurate.
+ru: Автор пишет: "No doubt the critics exaggerated", значит, их описание было не совсем точным.
+kz: Автор "No doubt the critics exaggerated" дейді, демек олардың сипаттамасы толық дәл болмаған.
+uz: Muallif "No doubt the critics exaggerated" deydi, demak ularning tavsifi to'liq aniq bo'lmagan.
+kg: Автор "No doubt the critics exaggerated" дейт, демек алардын сүрөттөмөсү толук так болгон эмес.
+29 -
+en: The passage says that the Grand Tour was for wealthy young men, but it never compares its cost with that of a university.
+ru: В тексте сказано, что Гранд-тур был для богатых молодых людей, но его цену не сравнивают с учёбой в университете.
+kz: Мәтінде Гранд-тур бай жас жігіттерге арналғаны айтылады, бірақ оның құны университетпен салыстырылмаған.
+uz: Matnda Grand Tur boy yigitlar uchun bo'lgani aytilgan, lekin uning narxi universitet bilan solishtirilmagan.
+kg: Текстте Гранд-тур бай жаш жигиттер үчүн болгону айтылат, бирок анын баасы университет менен салыштырылган эмес.
+30 28
+en: The writer says clearly: "There is no shame in wanting a week of sunshine".
+ru: Автор прямо говорит: "There is no shame in wanting a week of sunshine".
+kz: Автор ашық айтады: "There is no shame in wanting a week of sunshine".
+uz: Muallif ochiq aytadi: "There is no shame in wanting a week of sunshine".
+kg: Автор ачык айтат: "There is no shame in wanting a week of sunshine".
+31 -
+en: The passage mentions both Kant's ideas and his dinners with merchants, but it does not say that one led to the other.
+ru: Упомянуты и идеи Канта, и его ужины с купцами, но не сказано, что одно привело к другому.
+kz: Канттың идеялары да, көпестермен кешкі астары да аталған, бірақ бірі екіншісіне себеп болғаны айтылмаған.
+uz: Kantning g'oyalari ham, savdogarlar bilan kechki ovqatlari ham tilga olingan, lekin biri ikkinchisiga sabab bo'lgani aytilmagan.
+kg: Канттын идеялары да, соодагерлер менен кечки тамактары да айтылат, бирок бири экинчисине себеп болгону айтылган эмес.
+32 14,15,16
+en: Students who went abroad scored higher on openness, but "they also did so before they left".
+ru: У студентов, уехавших за границу, открытость была выше, но "they also did so before they left".
+kz: Шетелге кеткен студенттердің ашықтық көрсеткіші жоғары болған, бірақ "they also did so before they left".
+uz: Chet elga ketgan talabalarning ochiqlik ko'rsatkichi yuqori bo'lgan, lekin "they also did so before they left".
+kg: Чет өлкөгө кеткен студенттердин ачыктык көрсөткүчү жогору болгон, бирок "they also did so before they left".
+33 23,24,25
+en: Contact works when people "meet as equals" and have time, but the visitor and the waiter are unequal and "will never meet again".
+ru: Общение полезно, когда люди "meet as equals" и у них есть время, а турист и официант не равны и "will never meet again".
+kz: Қарым-қатынас адамдар "meet as equals" және уақыты болғанда пайдалы, ал турист пен даяшы тең емес және "will never meet again".
+uz: Muloqot odamlar "meet as equals" va vaqti bo'lganda foydali, sayyoh va ofitsiant esa teng emas va "will never meet again".
+kg: Баарлашуу адамдар "meet as equals" жана убактысы болгондо пайдалуу, ал эми турист менен официант тең эмес жана "will never meet again".
+34 31
+en: Short-visit travellers "were more confident than others", although they did no better on factual questions.
+ru: Те, кто приезжал ненадолго, "were more confident than others", хотя на вопросы о фактах отвечали не лучше.
+kz: Қысқа мерзімге барғандар "were more confident than others", бірақ фактілер туралы сұрақтарға жақсырақ жауап бермеген.
+uz: Qisqa muddatga borganlar "were more confident than others", lekin faktlar haqidagi savollarga yaxshiroq javob bermagan.
+kg: Кыска мөөнөткө баргандар "were more confident than others", бирок фактылар тууралуу суроолорго жакшыраак жооп беришкен эмес.
+35 46,47
+en: The industry works "to remove friction, and friction is the teacher", so it takes away the difficulties that help us learn.
+ru: Индустрия старается "to remove friction, and friction is the teacher", то есть убирает трудности, которые нас учат.
+kz: Туризм саласы "to remove friction, and friction is the teacher" жұмыс істейді, яғни бізді үйрететін қиындықтарды алып тастайды.
+uz: Turizm sohasi "to remove friction, and friction is the teacher" ishlaydi, ya'ni bizga saboq beradigan qiyinchiliklarni olib tashlaydi.
+kg: Туризм тармагы "to remove friction, and friction is the teacher" иштейт, башкача айтканда, бизди үйрөткөн кыйынчылыктарды алып салат.
+36 18
+en: Solberg found that travel "did increase openness, but only slightly".
+ru: Сольберг выяснила, что поездки "did increase openness, but only slightly".
+kz: Сольберг саяхат "did increase openness, but only slightly" екенін анықтаған.
+uz: Solberg sayohat "did increase openness, but only slightly" ekanini aniqlagan.
+kg: Сольберг саякат "did increase openness, but only slightly" экенин аныктаган.
+37 18
+en: The gain was found in "those who had made friends among the local population".
+ru: Польза была у тех, "those who had made friends among the local population".
+kz: Пайда көргендер "those who had made friends among the local population" болған.
+uz: Foyda ko'rganlar "those who had made friends among the local population" bo'lgan.
+kg: Пайда көргөндөр "those who had made friends among the local population" болгон.
+38 19
+en: Students who stayed "in the company of their own compatriots" came home a little less tolerant.
+ru: Студенты, которые проводили время "in the company of their own compatriots", вернулись чуть менее терпимыми.
+kz: Уақытын "in the company of their own compatriots" өткізген студенттер төзімділігі сәл азайып оралған.
+uz: Vaqtini "in the company of their own compatriots" o'tkazgan talabalar biroz kamroq bag'rikeng bo'lib qaytgan.
+kg: Убактысын "in the company of their own compatriots" өткөргөн студенттер бир аз азыраак сабырдуу болуп кайткан.
+39 41
+en: The writer says "Not distance, evidently, and not expense"; "expense" is the money in the summary.
+ru: Автор пишет: "Not distance, evidently, and not expense"; "expense" это и есть деньги из задания.
+kz: Автор "Not distance, evidently, and not expense" дейді; "expense" тапсырмадағы ақшаны білдіреді.
+uz: Muallif "Not distance, evidently, and not expense" deydi; "expense" topshiriqdagi pulni bildiradi.
+kg: Автор "Not distance, evidently, and not expense" дейт; "expense" тапшырмадагы акчаны билдирет.
+40 43,45
+en: The students had "failed at simple tasks", and the writer thinks that this "experience of being incompetent" does us good.
+ru: Студенты "failed at simple tasks", и автор считает, что именно "experience of being incompetent" приносит нам пользу.
+kz: Студенттер "failed at simple tasks", автор дәл осы "experience of being incompetent" бізге пайдалы деп санайды.
+uz: Talabalar "failed at simple tasks", muallif aynan shu "experience of being incompetent" bizga foydali deb hisoblaydi.
+kg: Студенттер "failed at simple tasks", автор дал ушул "experience of being incompetent" бизге пайдалуу деп эсептейт.
