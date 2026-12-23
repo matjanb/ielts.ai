@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { AiScoreNote } from '@/components/ui/AiScoreNote'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { createClient } from '@/lib/supabase/client'
 import { blobToWavSegments, type SpeechSegment } from '@/lib/utils/wavEncode'
@@ -162,6 +163,7 @@ function FeedbackScreen({ result, onBack }: { result: FeedbackResult; onBack: ()
           })}
         </div>
       </div>
+      <AiScoreNote style={{ margin: '0 0 16px', maxWidth: 'none', textAlign: 'left' }} />
       {fb.overview && <div className="card" style={{ padding: 22, marginBottom: 16 }}><p style={{ fontSize: 14.5, lineHeight: 1.65, margin: 0, color: 'var(--text)' }}>{fb.overview}</p></div>}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16, marginBottom: 16 }}>
         {fb.strengths?.length > 0 && (

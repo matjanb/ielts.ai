@@ -59,7 +59,7 @@ export default function EssayCheckerPage() {
 const FAQ = [
   { q: 'How does the free IELTS essay checker work?', a: 'Paste your IELTS Writing Task 1 or Task 2 essay and our AI examiner instantly estimates your band score across the four official criteria — Task Achievement/Response, Coherence & Cohesion, Lexical Resource and Grammatical Range & Accuracy.' },
   { q: 'Is the IELTS band score checker free?', a: 'Yes. You get an instant overall band score and a sample of issues for free, no login required. Sign up free to unlock the full per-criterion feedback and corrections.' },
-  { q: 'How accurate is the AI IELTS writing score?', a: 'The checker is trained on the official IELTS band descriptors and gives a close estimate of your writing band. For exam-grade accuracy and detailed feedback on every mistake, create a free account.' },
+  { q: 'How accurate is the AI IELTS writing score?', a: 'The AI marks your essay against the four official IELTS Writing criteria. Treat the score as a guide, not an official band: your result in the exam may differ. A free account adds feedback on each criterion and corrections.' },
   { q: 'Can I check both Writing Task 1 and Task 2?', a: 'Yes — choose Task 1 (report/letter) or Task 2 (opinion/discussion essay) and the checker grades it against the right criteria.' },
 ]
 

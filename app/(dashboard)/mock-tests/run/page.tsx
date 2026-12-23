@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { getUser } from '@/lib/services/auth'
 import { track } from '@/lib/analytics/track'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { AiScoreNote } from '@/components/ui/AiScoreNote'
 import { loadCurrentMock, saveCurrentMock, clearCurrentMock, getMockProgress, type CurrentMock, type MockSkill } from '@/lib/services/mock'
 import { ListeningExam } from '@/app/(dashboard)/listening/[testId]/page'
 import { ReadingExam } from '@/app/(dashboard)/reading/[testId]/page'
@@ -143,6 +144,7 @@ export default function MockRunPage() {
             {overall != null ? overall.toFixed(1) : '—'}
           </div>
           <div style={{ fontSize: 12.5, color: 'var(--text-2)' }}>out of 9.0</div>
+          {(steps.includes('writing') || steps.includes('speaking')) && <AiScoreNote mock style={{ marginTop: 14 }} />}
         </div>
 
         {/* Per-skill tiles (label + band stacked — never collide) */}

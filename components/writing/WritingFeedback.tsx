@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { AiScoreNote } from '@/components/ui/AiScoreNote'
 
 export interface FeedbackResult {
   band_score: number
@@ -39,6 +40,7 @@ export function WritingFeedback({ result, taskType, style }: { result: FeedbackR
         <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 72, lineHeight: 1, color: '#3aa278', fontWeight: 500 }}>
           {result.band_score.toFixed(1)}
         </div>
+        <AiScoreNote style={{ marginTop: 12, color: 'inherit', opacity: 0.75 }} />
       </div>
 
       <div style={{ marginTop: 20, display: 'grid', gap: 10 }}>

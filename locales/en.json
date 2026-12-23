@@ -154,7 +154,7 @@
     "q1": "What is IELTS Camp and how does it work?",
     "a1": "IELTS Camp is an AI-powered IELTS preparation platform that provides personalised feedback on your writing and speaking, generates full mock tests, and creates study plans tailored to your target score and timeline.",
     "q2": "How accurate is the AI feedback?",
-    "a2": "Our AI is trained on thousands of IELTS responses and official marking criteria. It evaluates your work on the same four dimensions as official IELTS examiners: Task Achievement, Coherence & Cohesion, Lexical Resource, and Grammatical Range & Accuracy.",
+    "a2": "The AI marks your work against the four public IELTS criteria: Task Achievement, Coherence & Cohesion, Lexical Resource, and Grammatical Range & Accuracy. Treat the score as a guide: only the exam itself gives an official band.",
     "q3": "Can I use IELTS Camp on my phone?",
     "a3": "Yes. Our platform is fully responsive and works on all modern devices — phone, tablet, or computer — so you can practice wherever you are.",
     "q4": "How is IELTS Camp different from other prep apps?",
@@ -415,6 +415,8 @@
     "logout": "Sign Out"
   },
   "common": {
+    "aiScoreNote": "This is an AI estimate against the IELTS criteria, not an official result. Your exam band may differ.",
+    "aiScoreNoteMock": "Writing and Speaking are scored by AI against the IELTS criteria, so this is not an official result. Your exam band may differ.",
     "loading": "Loading…",
     "error": "An error occurred",
     "retry": "Try Again",

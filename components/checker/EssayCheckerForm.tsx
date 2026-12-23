@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Script from 'next/script'
 import { track } from '@/lib/analytics/track'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { AiScoreNote } from '@/components/ui/AiScoreNote'
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
 const MIN_WORDS_ESSAY = 50
@@ -189,6 +190,7 @@ export function EssayCheckerForm() {
             <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 72, lineHeight: 1, color: 'var(--accent)', fontWeight: 600, margin: '6px 0 16px' }}>
               {result.band.toFixed(1)}
             </div>
+            <AiScoreNote style={{ marginBottom: 18 }} />
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: 8 }}>
               {([[t('checker.cTask'), result.criteria.task], [t('checker.cCoherence'), result.criteria.coherence], [t('checker.cLexical'), result.criteria.lexical], [t('checker.cGrammar'), result.criteria.grammar]] as const).map(([label, v]) => (
                 <div key={label} style={{ padding: '10px 6px', background: 'var(--bg-soft)', borderRadius: 10 }}>

@@ -154,7 +154,7 @@
     "q1": "IELTS Camp nima va u qanday ishlaydi?",
     "a1": "IELTS Camp — yozish va gapirishga shaxsiylashtirilgan fikr-mulohaza beradigan, mashq testlarini yaratadigan va maqsadingizga moslashtirilgan o'quv rejalari tuziladigan SI asosida IELTS tayyorgarlik platformasi.",
     "q2": "SI fikr-mulohazasi qanchalik aniq?",
-    "a2": "Bizning SI minglab IELTS javoblari va rasmiy baholash mezonlarida o'qitilgan. U ishingizni rasmiy IELTS ekzaminatorlari kabi to'rtta parametr bo'yicha baholaydi.",
+    "a2": "Sunʼiy intellekt ishingizni IELTSning toʻrtta ochiq mezoni boʻyicha baholaydi: topshiriqqa javob, bogʻliqlik, lugʻat boyligi va grammatika. Bu taxminiy koʻrsatkich: rasmiy ballni faqat imtihonning oʻzi beradi.",
     "q3": "IELTS Camp-dan telefonda foydalanish mumkinmi?",
     "a3": "Ha. Platforma to'liq moslanuvchan va barcha zamonaviy qurilmalarda — smartfon, planshet yoki kompyuterda ishlaydi.",
     "q4": "IELTS Camp boshqa ilovalardan qanday farq qiladi?",
@@ -376,6 +376,8 @@
     "f6": "Natijalarning to‘liq tahlili"
   },
   "common": {
+    "aiScoreNote": "Bu — sunʼiy intellektning IELTS mezonlari boʻyicha bahosi, rasmiy natija emas. Imtihondagi ball boshqacha boʻlishi mumkin.",
+    "aiScoreNoteMock": "Writing va Speaking qismini sunʼiy intellekt IELTS mezonlari boʻyicha baholaydi, shuning uchun bu rasmiy natija emas. Imtihondagi ball boshqacha boʻlishi mumkin.",
     "loading": "Yuklanmoqda…",
     "error": "Xatolik yuz berdi",
     "retry": "Qayta urinish",
