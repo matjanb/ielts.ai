@@ -18,8 +18,8 @@ An animal survived a journey through the New York tubes. => TRUE ~ which emerged
 What did workers fire in order to find out where a tube was blocked? => (a) pistol ~ to fire a pistol into the open end
 What was used to remove ice from the pipes in Berlin? => alcohol ~ small quantities of alcohol were poured
 What structure carried the tubes from Manhattan to the neighbouring city? => Brooklyn Bridge ~ by way of the Brooklyn Bridge
-What did the owners of the New York tubes receive from the post office every year? => rent // annual rent // high rent ~ charged the post office a high annual rent
-Which form of transport replaced the tubes in New York? => motor truck // motor trucks ~ When the motor truck appeared
+What did the owners of the New York tubes receive from the post office every year? => rent // annual rent ~ charged the post office a high annual rent
+Which form of transport replaced the tubes in New York? => motor truck ~ When the motor truck appeared
 Which institutions, besides government offices, still used the Prague system in its last years? => banks ~ had continued to serve banks and government offices
 What are transported in the tubes of modern hospitals? => blood samples ~ which carry blood samples from the wards
 ### hard | The return of the repair
@@ -89,7 +89,7 @@ A) to examine the effect of music on people's mood
 B) to show that accepted methods could lead to an absurd conclusion
 C) to prove that researchers often lie about their work
 D) to test whether participants would remember their age
-=> B ~ They meant that their date of birth had changed
+=> B ~ according to the dates of birth they gave, they were younger
 Q: What does the writer say about the argument that culture affects results?
 A) It is completely without foundation.
 B) It was ignored by those who defended the original studies.

@@ -1,0 +1,23 @@
+const DISC = 'Discuss both these views and give your own opinion.', AGR = 'To what extent do you agree or disagree?'
+export const TASK2 = [
+`Some people think that private cars should be banned from city centres. Others believe that such a ban would do more harm than good.\n\n${DISC}`,
+`In many countries, people read fewer books for pleasure than they did in the past.\n\nWhat are the reasons for this?\n\nWhat could be done to encourage people to read more?`,
+`Some people believe that governments should give financial support to traditional crafts and small producers. Others think that these should be allowed to disappear if they cannot make a profit.\n\n${DISC}`,
+`In some countries, a growing number of young adults continue to live with their parents after they have finished their education.\n\nWhy is this the case?\n\nDo you think this is a positive or a negative development?`,
+`Museums and art galleries should be free for everyone, even if this means that people have to pay higher taxes.\n\n${AGR}`,
+`The companies that make products, rather than the people who buy them, should be responsible for the waste that these products create.\n\n${AGR}`,
+`Some people suggest that rich countries should pay poorer countries to protect their forests and other natural areas instead of using them for economic development.\n\nDo the advantages of this idea outweigh the disadvantages?`,
+`In many parts of the world, there is not enough clean water for everyone who needs it.\n\nWhat problems does this cause?\n\nWhat measures could governments and individuals take to deal with the situation?`,
+`Employers should be required to give their staff time for physical exercise during the working day.\n\n${AGR}`,
+`Public money should be spent on facilities that most people use, such as parks and sports centres, and not on arts such as theatre and opera, which only a minority enjoy.\n\n${AGR}`,
+`In many countries today, more people than ever before are choosing to live alone.\n\nDo the advantages of this trend outweigh the disadvantages?`,
+`Some people fear that machines and computer programs will leave large numbers of people without work. Others argue that new technology always creates more jobs than it destroys.\n\n${DISC}`,
+`Individuals can do very little to protect the environment. Only governments and large companies can make a real difference.\n\n${AGR}`,
+`In a number of countries, many university graduates are unable to find work that matches their qualifications.\n\nWhat are the causes of this situation?\n\nWhat can be done to improve it?`,
+`More and more people now work from home for at least part of the week. Some people believe that this mainly benefits employees, while others think that it is employers who gain most.\n\n${DISC}`,
+`When an area of a town is going to be redeveloped, the opinions of the people who live there should be more important than those of planners and other experts.\n\n${AGR}`,
+`In some countries, traditional festivals have become occasions mainly for shopping and entertainment, and their original meaning is being forgotten.\n\nWhy has this happened?\n\nDo you think this is a positive or a negative development?`,
+`It has become common for people to borrow money in order to buy things that they do not really need.\n\nWhat problems can this cause for individuals and for society?\n\nWhat could be done to solve these problems?`,
+`Some people think that schools should spend more time teaching practical skills, such as cooking and repairing things. Others believe that schools should concentrate on academic subjects.\n\n${DISC}`,
+`Some people believe that everyone should be encouraged to eat much less meat and fish in order to protect the natural world.\n\nDo the advantages of this outweigh the disadvantages?`,
+]
