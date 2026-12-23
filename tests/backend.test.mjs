@@ -283,3 +283,18 @@ test('audio links are swapped for signed ones, and unsigned ones are dropped', a
   const out = await signTestAudio(db, [{ audio_url: pub }, { audio_url: pub.replace('test-5', 'test-9') }, { audio_url: null }])
   assert.deepEqual(out.map(r => r.audio_url), ['signed:test-audio/test-5-section1.mp3', null, null])
 })
+
+test('audio stored in another Supabase project (dev copying live tests) is left untouched', async () => {
+  const before = process.env.NEXT_PUBLIC_SUPABASE_URL
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://dev.supabase.co'
+  try {
+    const live = 'https://live.supabase.co/storage/v1/object/public/test-audio/a.mp3'
+    assert.equal(testAudioPath(live), null)
+    assert.equal(testAudioPath('https://dev.supabase.co/storage/v1/object/public/test-audio/a.mp3'), 'a.mp3')
+    const out = await signTestAudio({ storage: { from: () => ({ createSignedUrls: async () => ({ data: [] }) }) } }, [{ audio_url: live }])
+    assert.equal(out[0].audio_url, live)
+  } finally {
+    if (before === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = before
+  }
+})

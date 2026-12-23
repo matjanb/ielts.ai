@@ -6,8 +6,20 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 const MARKER = '/test-audio/'
 const LIFETIME_SECONDS = 6 * 60 * 60 // a test and a slow review fit easily
 
+// Only links into THIS project's storage can be signed here. The dev site's
+// copied tests still point at the live project's files; those are left as is.
+function isOwnStorage(url: string): boolean {
+  const own = process.env.NEXT_PUBLIC_SUPABASE_URL
+  if (!own) return true
+  try {
+    return new URL(url).host === new URL(own).host
+  } catch {
+    return true
+  }
+}
+
 export function testAudioPath(url: string | null | undefined): string | null {
-  if (!url) return null
+  if (!url || !isOwnStorage(url)) return null
   const i = url.indexOf(MARKER)
   return i === -1 ? null : decodeURIComponent(url.slice(i + MARKER.length).split('?')[0])
 }
