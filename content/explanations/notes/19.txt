@@ -1,0 +1,240 @@
+1 4
+en: He "complied with his father's wish that he train as a schoolteacher"; to comply is to do what you are asked.
+ru: Он "complied with his father's wish that he train as a schoolteacher", то есть послушался отца.
+kz: Ол "complied with his father's wish that he train as a schoolteacher", яғни әкесінің айтқанын істеген.
+uz: U "complied with his father's wish that he train as a schoolteacher", ya'ni otasining aytganini qilgan.
+kg: Ал "complied with his father's wish that he train as a schoolteacher", башкача айтканда, атасынын айтканын кылган.
+2 7
+en: "In his first year, he spent most of his time drawing", so sculpture was not what he began with.
+ru: "In his first year, he spent most of his time drawing", то есть начинал он не со скульптуры.
+kz: "In his first year, he spent most of his time drawing", яғни ол мүсіннен бастамаған.
+uz: "In his first year, he spent most of his time drawing", ya'ni u haykaltaroshlikdan boshlamagan.
+kg: "In his first year, he spent most of his time drawing", башкача айтканда, ал скульптурадан баштаган эмес.
+3 -
+en: The passage says that he won a scholarship to this college. How good its sculpture teaching was is not mentioned.
+ru: Сказано, что он получил стипендию в этот колледж. Насколько хорошо там учили скульптуре, не сообщается.
+kz: Ол осы колледжге стипендия алғаны айтылған. Онда мүсінге қаншалықты жақсы оқытқаны айтылмаған.
+uz: U shu kollejga stipendiya olgani aytilgan. U yerda haykaltaroshlik qanchalik yaxshi o'qitilgani aytilmagan.
+kg: Ал ушул колледжге стипендия алганы айтылган. Ал жерде скульптураны канчалык жакшы окутканы айтылган эмес.
+4 9,10
+en: He visited the museums of London and there "discovered the power and beauty of ancient Egyptian and African sculpture".
+ru: Он ходил по музеям Лондона и там "discovered the power and beauty of ancient Egyptian and African sculpture".
+kz: Ол Лондон музейлеріне барып, "discovered the power and beauty of ancient Egyptian and African sculpture".
+uz: U London muzeylariga borib, "discovered the power and beauty of ancient Egyptian and African sculpture".
+kg: Ал Лондондун музейлерине барып, "discovered the power and beauty of ancient Egyptian and African sculpture".
+5 -
+en: The passage tells what Moore thought of this sculpture. What other visitors thought is not mentioned.
+ru: Рассказано, что думал об этой скульптуре Мур. О других посетителях ничего нет.
+kz: Бұл мүсін туралы Мурдың ойы айтылған. Басқа келушілер туралы ештеңе жоқ.
+uz: Bu haykal haqida Murning fikri aytilgan. Boshqa tashrif buyuruvchilar haqida hech narsa yo'q.
+kg: Бул скульптура жөнүндө Мурдун ою айтылган. Башка келүүчүлөр тууралуу эч нерсе жок.
+6 14
+en: He thought that it "had a power and originality no other stone sculpture possessed", so it was unlike the others.
+ru: Он считал, что она "had a power and originality no other stone sculpture possessed", то есть не похожа на другие.
+kz: Ол мүсін "had a power and originality no other stone sculpture possessed" деп санаған, яғни басқаларға ұқсамайды.
+uz: U haykal "had a power and originality no other stone sculpture possessed" deb hisoblagan, ya'ni boshqalarga o'xshamaydi.
+kg: Ал скульптура "had a power and originality no other stone sculpture possessed" деп эсептеген, башкача айтканда, башкаларга окшобойт.
+7 17
+en: Their aim was "to convince the English public of the merits" of modern art and architecture; merits are good qualities.
+ru: Их целью было "to convince the English public of the merits" современного искусства, то есть показать его достоинства.
+kz: Мақсаты "to convince the English public of the merits" болған, яғни жұртқа заманауи өнердің артықшылығын көрсету.
+uz: Maqsadi "to convince the English public of the merits" bo'lgan, ya'ni odamlarga zamonaviy san'atning afzalligini ko'rsatish.
+kg: Максаты "to convince the English public of the merits" болгон, башкача айтканда, элге заманбап искусствонун артыкчылыгын көрсөтүү.
+8 21
+en: "There were calls for his resignation from the Royal College"; calls here mean that people demanded it.
+ru: "There were calls for his resignation from the Royal College", то есть люди требовали, чтобы он ушёл.
+kz: "There were calls for his resignation from the Royal College", яғни адамдар оның кетуін талап еткен.
+uz: "There were calls for his resignation from the Royal College", ya'ni odamlar uning ketishini talab qilgan.
+kg: "There were calls for his resignation from the Royal College", башкача айтканда, адамдар анын кетишин талап кылышкан.
+9 26
+en: "A shortage of materials forced him to focus on drawing"; "shortage" matches "not readily available".
+ru: "A shortage of materials forced him to focus on drawing"; "shortage" соответствует "not readily available".
+kz: "A shortage of materials forced him to focus on drawing"; "shortage" сөзі "not readily available" дегенге сәйкес.
+uz: "A shortage of materials forced him to focus on drawing"; "shortage" so'zi "not readily available" iborasiga mos.
+kg: "A shortage of materials forced him to focus on drawing"; "shortage" сөзү "not readily available" дегенге туура келет.
+10 28
+en: He returned to Castleford "to make a series of sketches of the miners who worked there"; it was his hometown.
+ru: Он вернулся в родной Каслфорд, "to make a series of sketches of the miners who worked there".
+kz: Ол туған қаласы Каслфордқа оралған, "to make a series of sketches of the miners who worked there".
+uz: U tug'ilgan shahri Kaslfordga qaytgan, "to make a series of sketches of the miners who worked there".
+kg: Ал туулган шаары Каслфордго кайткан, "to make a series of sketches of the miners who worked there".
+11 29
+en: Harlow offered him "a commission for a sculpture depicting a family"; a commission is a paid order.
+ru: Харлоу предложил ему "a commission for a sculpture depicting a family", то есть оплачиваемый заказ.
+kz: Харлоу оған "a commission for a sculpture depicting a family" ұсынған, яғни ақылы тапсырыс.
+uz: Xarlou unga "a commission for a sculpture depicting a family" taklif qilgan, ya'ni pulli buyurtma.
+kg: Харлоу ага "a commission for a sculpture depicting a family" сунуштаган, башкача айтканда, акы төлөнүүчү буйрутма.
+12 32
+en: His work "became available to collectors all over the world", so they could now buy it.
+ru: Его работы "became available to collectors all over the world", то есть их смогли покупать.
+kz: Оның жұмыстары "became available to collectors all over the world", яғни оларды сатып алуға болатын болды.
+uz: Uning ishlari "became available to collectors all over the world", ya'ni ularni sotib olish mumkin bo'ldi.
+kg: Анын эмгектери "became available to collectors all over the world", башкача айтканда, аларды сатып алууга мүмкүн болду.
+13 33
+en: "The boost to his income enabled him to take on ambitious projects"; "boost" matches "increased".
+ru: "The boost to his income enabled him to take on ambitious projects"; "boost" соответствует "increased".
+kz: "The boost to his income enabled him to take on ambitious projects"; "boost" сөзі "increased" дегенге сәйкес.
+uz: "The boost to his income enabled him to take on ambitious projects"; "boost" so'zi "increased" so'ziga mos.
+kg: "The boost to his income enabled him to take on ambitious projects"; "boost" сөзү "increased" дегенге туура келет.
+14 2,3
+en: Janssen saw solar heaters in Thailand and "developed that basic idea into a portable device".
+ru: Янссен увидел солнечные нагреватели в Таиланде и "developed that basic idea into a portable device".
+kz: Янссен Таиландта күн жылытқыштарын көріп, "developed that basic idea into a portable device", яғни идеядан құрал жасаған.
+uz: Yanssen Tailandda quyosh isitgichlarini ko'rib, "developed that basic idea into a portable device", ya'ni g'oyadan qurilma yaratgan.
+kg: Янссен Таиландда күн жылыткычтарын көрүп, "developed that basic idea into a portable device", башкача айтканда, идеядан түзмөк жасаган.
+15 4
+en: It "can take water from different places, such as the sea, rivers, boreholes and rain"; places match "sources".
+ru: Прибор "can take water from different places, such as the sea, rivers, boreholes and rain", а это "sources", то есть разные источники.
+kz: Құрал "can take water from different places, such as the sea, rivers, boreholes and rain", бұл "sources", яғни су көздері.
+uz: Qurilma "can take water from different places, such as the sea, rivers, boreholes and rain", bular "sources", ya'ni suv manbalari.
+kg: Түзмөк "can take water from different places, such as the sea, rivers, boreholes and rain", булар "sources", башкача айтканда, суу булактары.
+16 8
+en: "Unlike standard desalination techniques, it doesn't require a generated power supply", and this is the difference.
+ru: "Unlike standard desalination techniques, it doesn't require a generated power supply", в этом и отличие.
+kz: "Unlike standard desalination techniques, it doesn't require a generated power supply", айырмашылығы осында.
+uz: "Unlike standard desalination techniques, it doesn't require a generated power supply", farqi shunda.
+kg: "Unlike standard desalination techniques, it doesn't require a generated power supply", айырмасы ушунда.
+17 16,17
+en: Numbers are given: "at least two-thirds of the world's population lives with severe water scarcity".
+ru: Приведены цифры: "at least two-thirds of the world's population lives with severe water scarcity".
+kz: Сандар келтірілген: "at least two-thirds of the world's population lives with severe water scarcity".
+uz: Raqamlar keltirilgan: "at least two-thirds of the world's population lives with severe water scarcity".
+kg: Сандар келтирилген: "at least two-thirds of the world's population lives with severe water scarcity".
+18 19
+en: "The device is aimed at a wide variety of users"; "wide variety" matches "range" and users are the customers.
+ru: "The device is aimed at a wide variety of users"; "wide variety" соответствует "range", а пользователи это покупатели.
+kz: "The device is aimed at a wide variety of users"; "wide variety" тіркесі "range" дегенге сәйкес, пайдаланушылар сатып алушылар.
+uz: "The device is aimed at a wide variety of users"; "wide variety" iborasi "range" so'ziga mos, foydalanuvchilar esa xaridorlar.
+kg: "The device is aimed at a wide variety of users"; "wide variety" деген "range" дегенге туура келет, колдонуучулар болсо кардарлар.
+19 25,26
+en: The company says: "We are a venture with a social mission", so helping people comes before money.
+ru: Компания говорит: "We are a venture with a social mission", то есть помощь людям важнее денег.
+kz: Компания "We are a venture with a social mission" дейді, яғни адамдарға көмек ақшадан маңызды.
+uz: Kompaniya "We are a venture with a social mission" deydi, ya'ni odamlarga yordam puldan muhimroq.
+kg: Компания "We are a venture with a social mission" дейт, башкача айтканда, адамдарга жардам акчадан маанилүү.
+20 28
+en: "It has raised 340,000 pounds in funding so far"; "funding" matches "finance".
+ru: "It has raised 340,000 pounds in funding so far"; "funding" соответствует "finance", то есть это сбор денег.
+kz: "It has raised 340,000 pounds in funding so far"; "funding" сөзі "finance" дегенге сәйкес, яғни қаржы жинау.
+uz: "It has raised 340,000 pounds in funding so far"; "funding" so'zi "finance" so'ziga mos, ya'ni mablag' yig'ish.
+kg: "It has raised 340,000 pounds in funding so far"; "funding" сөзү "finance" дегенге туура келет, башкача айтканда, каражат чогултуу.
+21 9
+en: It "is easy to transport thanks to its two wheels", so it can be moved to different places.
+ru: Он "is easy to transport thanks to its two wheels", поэтому его можно перевозить с места на место.
+kz: Ол "is easy to transport thanks to its two wheels", сондықтан оны әр жерге апаруға болады.
+uz: U "is easy to transport thanks to its two wheels", shuning uchun uni turli joyga olib borish mumkin.
+kg: Ал "is easy to transport thanks to its two wheels", ошондуктан аны ар кайсы жерге алып барууга болот.
+22 10
+en: Water "flows as a thin film between a sheet of double glazing and the surface of a solar panel".
+ru: Вода "flows as a thin film between a sheet of double glazing and the surface of a solar panel", то есть тонким слоем.
+kz: Су "flows as a thin film between a sheet of double glazing and the surface of a solar panel", яғни жұқа қабат болып ағады.
+uz: Suv "flows as a thin film between a sheet of double glazing and the surface of a solar panel", ya'ni yupqa qatlam bo'lib oqadi.
+kg: Суу "flows as a thin film between a sheet of double glazing and the surface of a solar panel", башкача айтканда, жука катмар болуп агат.
+23 13
+en: It has "a very simple filter to trap particles"; "trap" matches "caught".
+ru: В нём есть "a very simple filter to trap particles"; "trap" соответствует "caught".
+kz: Онда "a very simple filter to trap particles" бар; "trap" сөзі "caught" дегенге сәйкес.
+uz: Unda "a very simple filter to trap particles" bor; "trap" so'zi "caught" so'ziga mos.
+kg: Анда "a very simple filter to trap particles" бар; "trap" сөзү "caught" дегенге туура келет.
+24 14
+en: Of the two tubes, there is "one for the waste and another for the purified drinking water".
+ru: Трубок две: "one for the waste and another for the purified drinking water".
+kz: Екі түтік бар: "one for the waste and another for the purified drinking water", яғни қалдық бөлек шығады.
+uz: Ikkita naycha bor: "one for the waste and another for the purified drinking water", ya'ni chiqindi alohida chiqadi.
+kg: Эки түтүк бар: "one for the waste and another for the purified drinking water", башкача айтканда, калдык өзүнчө чыгат.
+25 15
+en: "The performance of the unit is shown on an LCD screen"; "shown" matches "displays" and "unit" matches "device".
+ru: "The performance of the unit is shown on an LCD screen"; "shown" соответствует "displays", а "unit" слову "device".
+kz: "The performance of the unit is shown on an LCD screen"; "shown" сөзі "displays" дегенге, "unit" сөзі "device" дегенге сәйкес.
+uz: "The performance of the unit is shown on an LCD screen"; "shown" so'zi "displays" so'ziga, "unit" so'zi "device" so'ziga mos.
+kg: "The performance of the unit is shown on an LCD screen"; "shown" сөзү "displays" дегенге, "unit" сөзү "device" дегенге туура келет.
+26 15
+en: The data goes to the company, "which provides servicing when necessary"; "when necessary" matches "requires".
+ru: Данные идут в компанию, "which provides servicing when necessary"; "when necessary" соответствует "requires".
+kz: Дерек компанияға барады, "which provides servicing when necessary"; "when necessary" тіркесі "requires" дегенге сәйкес.
+uz: Ma'lumot kompaniyaga boradi, "which provides servicing when necessary"; "when necessary" iborasi "requires" so'ziga mos.
+kg: Маалымат компанияга барат, "which provides servicing when necessary"; "when necessary" деген "requires" дегенге туура келет.
+27 3
+en: "The same story often takes a variety of forms in different parts of the world", so the plot varies from place to place.
+ru: "The same story often takes a variety of forms in different parts of the world", то есть сюжет в разных странах разный.
+kz: "The same story often takes a variety of forms in different parts of the world", яғни оқиға әр елде әртүрлі.
+uz: "The same story often takes a variety of forms in different parts of the world", ya'ni voqea har mamlakatda har xil.
+kg: "The same story often takes a variety of forms in different parts of the world", башкача айтканда, окуя ар өлкөдө ар башка.
+28 8,10
+en: Many think that tales live on because "they contain cautionary messages", "But his research suggests otherwise".
+ru: Многие думают, что сказки живут, потому что "they contain cautionary messages", "But his research suggests otherwise".
+kz: Көп адам ертегі "they contain cautionary messages" болғандықтан өмір сүреді деп ойлайды, "But his research suggests otherwise".
+uz: Ko'pchilik ertaklar "they contain cautionary messages" bo'lgani uchun yashaydi deb o'ylaydi, "But his research suggests otherwise".
+kg: Көптөр жомоктор "they contain cautionary messages" болгондуктан жашайт деп ойлошот, "But his research suggests otherwise".
+29 11,12
+en: There is a "huge gap in our knowledge about the history and prehistory of storytelling", so the ideas had not been tested.
+ru: Есть "huge gap in our knowledge about the history and prehistory of storytelling", то есть эти идеи никто не проверял.
+kz: "huge gap in our knowledge about the history and prehistory of storytelling" бар, яғни бұл ойларды ешкім тексермеген.
+uz: "huge gap in our knowledge about the history and prehistory of storytelling" bor, ya'ni bu g'oyalarni hech kim tekshirmagan.
+kg: "huge gap in our knowledge about the history and prehistory of storytelling" бар, башкача айтканда, бул ойлорду эч ким текшерген эмес.
+30 12,14
+en: Tehrani was "borrowing a technique from evolutionary biologists" to discover how the tales have changed.
+ru: Чтобы узнать, как менялись сказки, Техрани работал, "borrowing a technique from evolutionary biologists".
+kz: Ертегілердің қалай өзгергенін білу үшін Техрани биология әдісін алған: "borrowing a technique from evolutionary biologists".
+uz: Ertaklar qanday o'zgarganini bilish uchun Texrani biologiya usulini olgan: "borrowing a technique from evolutionary biologists".
+kg: Жомоктор кандай өзгөргөнүн билүү үчүн Техрани биология ыкмасын алган: "borrowing a technique from evolutionary biologists".
+31 16
+en: He had "58 stories recorded from oral traditions"; "oral" means spoken.
+ru: У него было "58 stories recorded from oral traditions"; "oral" значит устный, то есть их рассказывали вслух.
+kz: Онда "58 stories recorded from oral traditions" болған; "oral" ауызша деген сөз.
+uz: Unda "58 stories recorded from oral traditions" bo'lgan; "oral" og'zaki degani.
+kg: Анда "58 stories recorded from oral traditions" болгон; "oral" оозеки дегенди билдирет.
+32 17
+en: The analysis "had established that they were indeed related"; related stories have links between them.
+ru: Анализ "had established that they were indeed related", то есть между сказками есть связи.
+kz: Талдау "had established that they were indeed related", яғни ертегілер арасында байланыс бар.
+uz: Tahlil "had established that they were indeed related", ya'ni ertaklar orasida bog'liqlik bor.
+kg: Талдоо "had established that they were indeed related", башкача айтканда, жомоктордун ортосунда байланыш бар.
+33 18
+en: He tested "which aspects of the story alter least as it evolves"; "alter least" matches "fewest".
+ru: Он проверял, "which aspects of the story alter least as it evolves"; "alter least" соответствует "fewest".
+kz: Ол "which aspects of the story alter least as it evolves" екенін тексерген; "alter least" тіркесі "fewest" дегенге сәйкес.
+uz: U "which aspects of the story alter least as it evolves" ekanini tekshirgan; "alter least" iborasi "fewest" iborasiga mos.
+kg: Ал "which aspects of the story alter least as it evolves" экенин текшерген; "alter least" деген "fewest" дегенге туура келет.
+34 19,20
+en: He found "no significant difference in the rate of evolution of incidents compared with that of characters"; "incidents" are events.
+ru: Он нашёл "no significant difference in the rate of evolution of incidents compared with that of characters"; "incidents" это события.
+kz: Ол "no significant difference in the rate of evolution of incidents compared with that of characters" тапқан; "incidents" оқиғалар.
+uz: U "no significant difference in the rate of evolution of incidents compared with that of characters" topgan; "incidents" voqealar.
+kg: Ал "no significant difference in the rate of evolution of incidents compared with that of characters" тапкан; "incidents" окуялар.
+35 23,25
+en: What was "the really big surprise"? It was "the cautionary elements of the story"; "cautionary" means giving a warning.
+ru: "the really big surprise" касался "the cautionary elements of the story"; "cautionary" значит предостерегающий.
+kz: "the really big surprise" мынаған қатысты: "the cautionary elements of the story"; "cautionary" ескертетін деген сөз.
+uz: "the really big surprise" shunga tegishli: "the cautionary elements of the story"; "cautionary" ogohlantiruvchi degani.
+kg: "the really big surprise" мына буга тиешелүү: "the cautionary elements of the story"; "cautionary" эскертүүчү дегенди билдирет.
+36 26
+en: The "blood-thirsty and gruesome aspects of the story" were "the best preserved of all"; "gruesome" means full of horror.
+ru: "blood-thirsty and gruesome aspects of the story" оказались "the best preserved of all"; "gruesome" значит жуткий.
+kz: "blood-thirsty and gruesome aspects of the story" ең жақсы сақталған, "the best preserved of all"; "gruesome" сұмдық деген сөз, үрейлі.
+uz: "blood-thirsty and gruesome aspects of the story" eng yaxshi saqlangan, "the best preserved of all"; "gruesome" dahshatli degani.
+kg: "blood-thirsty and gruesome aspects of the story" эң жакшы сакталган, "the best preserved of all"; "gruesome" үрөй учурган дегенди билдирет.
+37 14,15
+en: His work "focused on Little Red Riding Hood in its many forms", so he compared versions of one story.
+ru: Его работа "focused on Little Red Riding Hood in its many forms", то есть он сравнивал версии одной сказки.
+kz: Оның жұмысы "focused on Little Red Riding Hood in its many forms", яғни бір ертегінің нұсқаларын салыстырған.
+uz: Uning ishi "focused on Little Red Riding Hood in its many forms", ya'ni bitta ertakning variantlarini solishtirgan.
+kg: Анын иши "focused on Little Red Riding Hood in its many forms", башкача айтканда, бир жомоктун варианттарын салыштырган.
+38 31
+en: Zipes says: "Even if they're gruesome, they won't stick unless they matter", so a deeper meaning is needed.
+ru: Зайпс говорит: "Even if they're gruesome, they won't stick unless they matter", то есть нужен более глубокий смысл.
+kz: Зайпстің сөзі: "Even if they're gruesome, they won't stick unless they matter", яғни терең мағына керек.
+uz: Zayps aytadi: "Even if they're gruesome, they won't stick unless they matter", ya'ni chuqurroq ma'no kerak.
+kg: Зайпстын сөзү: "Even if they're gruesome, they won't stick unless they matter", башкача айтканда, терең маани керек.
+39 32,33,34
+en: Zipes speaks of "women as victims", but in these versions "the villain is a woman", so his idea does not always work.
+ru: Зайпс говорит о "women as victims", но в этих версиях "the villain is a woman", то есть его теория верна не всегда.
+kz: Зайпс "women as victims" туралы айтады, бірақ бұл нұсқаларда "the villain is a woman", яғни оның ойы әрдайым дұрыс емес.
+uz: Zayps "women as victims" haqida gapiradi, lekin bu variantlarda "the villain is a woman", ya'ni uning fikri doim ham to'g'ri emas.
+kg: Зайпс "women as victims" жөнүндө айтат, бирок бул варианттарда "the villain is a woman", башкача айтканда, анын ою дайыма эле туура эмес.
+40 37
+en: Scary stories "teach us what it feels like to be afraid without having to experience real danger", so they are safe.
+ru: Страшные истории "teach us what it feels like to be afraid without having to experience real danger", то есть это безопасно.
+kz: Қорқынышты ертегілер "teach us what it feels like to be afraid without having to experience real danger", яғни бұл қауіпсіз.
+uz: Qo'rqinchli hikoyalar "teach us what it feels like to be afraid without having to experience real danger", ya'ni bu xavfsiz.
+kg: Коркунучтуу окуялар "teach us what it feels like to be afraid without having to experience real danger", башкача айтканда, бул коопсуз.
