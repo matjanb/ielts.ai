@@ -25,10 +25,10 @@ const GLYPHS: Record<string, string[]> = {
 // Every font pixel is drawn as a 2×2 block of bubbles, so digits read bold and solid.
 const K = 2, ROWS = 7 * K + 4, PAD_X = 2
 
-function layout(text: string) {
+function layout(text: string, minCols: number) {
   const glyphs = [...text].map(ch => GLYPHS[ch] ?? GLYPHS['–'])
   const inner = (glyphs.reduce((w, g) => w + g[0].length, 0) + Math.max(0, glyphs.length - 1)) * K
-  const cols = Math.max(inner + PAD_X * 2, 22)
+  const cols = Math.max(inner + PAD_X * 2, minCols)
   const on = new Set<number>()
   let cx = Math.floor((cols - inner) / 2)
   const top = Math.floor((ROWS - 7 * K) / 2)
@@ -42,8 +42,8 @@ function layout(text: string) {
   return { cols, on }
 }
 
-export function Board({ text, label, dim }: { text: string; label: string; dim?: boolean }) {
-  const { cols, on } = layout(text)
+export function Board({ text, label, dim, minCols = 22 }: { text: string; label: string; dim?: boolean; minCols?: number }) {
+  const { cols, on } = layout(text, minCols)
   const svg = useRef<SVGSVGElement>(null)
   const frame = useRef(0)
   const gid = useId().replace(/:/g, '')
@@ -99,11 +99,11 @@ export function ScoreHero({ current, target, startHref, startLabel }: { current:
   return (
     <section className="card score-hero" style={{ padding: 'clamp(20px, 4vw, 36px)', marginBottom: 16, overflow: 'hidden' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'clamp(12px, 3vw, 40px)' }}>
-        <Board text={current != null ? current.toFixed(1) : '–'} label={t('dash.heroNow')} dim />
+        <Board text={current != null ? current.toFixed(1) : '–'} label={t('dash.heroNow')} dim minCols={30} />
         <svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true" style={{ flexShrink: 0, marginBottom: 28 }}>
           {[0, 1, 2].map(i => <circle key={i} className="sb-arrow" cx={6 + i * 12} cy={10} r={4} fill="var(--yellow)" style={{ animationDelay: `${i * 0.18}s` }} />)}
         </svg>
-        <Board text={target.toFixed(1)} label={t('dash.heroGoal')} />
+        <Board text={target.toFixed(1)} label={t('dash.heroGoal')} minCols={30} />
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 14, marginTop: 24, paddingTop: 20, borderTop: '1px solid var(--border)' }}>
         <div style={{ minWidth: 0 }}>
