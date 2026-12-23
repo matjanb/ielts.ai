@@ -249,12 +249,19 @@ export async function getPracticeFilters(skill: 'listening' | 'reading'): Promis
   const sectionIds = (sections ?? []).map((s: any) => s.id)
   if (sectionIds.length === 0) return { types: [], countByTypeDifficulty: {} }
 
-  const { data: questions } = await supabase
-    .from('questions').select('section_id, question_type, question_subtype').in('section_id', sectionIds)
+  // Supabase returns at most 1000 rows per request, and Reading alone has more.
+  const questions: any[] = []
+  for (let from = 0; ; from += 1000) {
+    const { data } = await supabase
+      .from('questions').select('section_id, question_type, question_subtype').in('section_id', sectionIds)
+      .order('id').range(from, from + 999)
+    questions.push(...(data ?? []))
+    if (!data || data.length < 1000) break
+  }
 
   const total: Record<string, number> = {}
   const matrix: Record<string, Partial<Record<Difficulty, number>>> = {}
-  for (const q of (questions ?? []) as any[]) {
+  for (const q of questions) {
     if (q.question_type === 'essay') continue
     // Effective type: the granular subtype (listening) when present, else the
     // coarse question_type (reading already has granular types).

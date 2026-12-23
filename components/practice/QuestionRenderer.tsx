@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react'
 import type { Question } from '@/lib/types/database'
 import { isAnswerCorrect } from '@/lib/utils/answerChecking'
 import { parseMcOptions, mcQuestionText, parseImageUrl } from '@/lib/utils/mcOptions'
+import { splitInstruction } from '@/lib/utils/readingInstruction'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 
 /* Strip a leading "[...]" instruction block from the question text. */
@@ -75,6 +76,9 @@ export function QuestionRenderer({
   }
 
   const qText = type === 'multiple_choice' ? mcQuestionText(question.question_text) : stripPrefix(question.question_text)
+
+  // Gap-fill answers are marked by the word limit, so it has to be on screen.
+  const wordLimit = type === 'fill_blank' ? splitInstruction(question.question_text).instruction : ''
 
   let input: React.ReactNode = null
 
@@ -207,6 +211,7 @@ export function QuestionRenderer({
           Q{question.question_number}
         </span>
         <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+          {wordLimit && <p style={{ margin: 0, fontSize: 12.5, fontStyle: 'italic', lineHeight: 1.5, color: 'var(--text-3)' }}>{wordLimit}</p>}
           {qText && <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: 'var(--text)' }}>{qText}</p>}
           {input}
           {revealed && !isCorrect && (

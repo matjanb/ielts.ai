@@ -192,7 +192,9 @@ function PassageText({ text }: { text: string }) {
       {lines.map((line, i) => {
         const trimmed = line.trim()
 
-        if (i === 0 || i === 1) {
+        // The title, and a one-line subtitle when there is one. A long second line is
+        // already the first paragraph: it must keep its letter and normal weight.
+        if (i === 0 || (i === 1 && trimmed.length < 160)) {
           return <p key={i} style={{ fontWeight: 700, color: 'var(--text)', fontSize: 17, margin: 0 }}>{trimmed}</p>
         }
 

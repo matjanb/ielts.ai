@@ -145,10 +145,10 @@ export function TestCard({ test, href, icon, questionsLabel = '40 questions', ti
             {test.title}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 4 }}>
-            {(test.book_number != null || test.test_number != null) && (
+            {(test.book_number || test.test_number != null) && (
               <span style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>
-                {test.book_number != null ? `${t('hub.book')} ${test.book_number}` : ''}
-                {test.book_number != null && test.test_number != null ? ' · ' : ''}
+                {test.book_number ? `${t('hub.book')} ${test.book_number}` : ''}
+                {test.book_number && test.test_number != null ? ' · ' : ''}
                 {test.test_number != null ? `${t('hub.test')} ${test.test_number}` : ''}
               </span>
             )}
