@@ -1,0 +1,235 @@
+1 6
+en: The tools "may have been fashioned out of deer antlers"; "fashioned out of" matches "made from".
+ru: Инструменты "may have been fashioned out of deer antlers"; "fashioned out of" соответствует "made from".
+kz: Құралдар "may have been fashioned out of deer antlers"; "fashioned out of" тіркесі "made from" дегенге сәйкес.
+uz: Asboblar "may have been fashioned out of deer antlers"; "fashioned out of" iborasi "made from" iborasiga mos.
+kg: Куралдар "may have been fashioned out of deer antlers"; "fashioned out of" деген "made from" дегенге туура келет.
+2 7
+en: Deep pits inside the circle "may have once held a ring of timber posts".
+ru: Глубокие ямы внутри круга "may have once held a ring of timber posts", то есть в них стояли деревянные столбы.
+kz: Шеңбер ішіндегі терең шұңқырлар "may have once held a ring of timber posts", яғни оларда ағаш бағандар тұрған.
+uz: Doira ichidagi chuqur o'ralar "may have once held a ring of timber posts", ya'ni ularda yog'och ustunlar turgan.
+kg: Тегеректин ичиндеги терең чуңкурлар "may have once held a ring of timber posts", башкача айтканда, аларда жыгач мамылар турган.
+3 11
+en: The builders "fashioned sledges and rollers out of tree trunks" to move the stones.
+ru: Строители "fashioned sledges and rollers out of tree trunks", чтобы тащить камни.
+kz: Құрылысшылар тасты сүйреу үшін "fashioned sledges and rollers out of tree trunks".
+uz: Quruvchilar toshlarni tortish uchun "fashioned sledges and rollers out of tree trunks".
+kg: Куруучулар таштарды сүйрөө үчүн "fashioned sledges and rollers out of tree trunks".
+4 13
+en: The stones went in "supersized wicker baskets", which were "hauled by oxen"; "hauled" matches "pulled".
+ru: Камни везли в "supersized wicker baskets", и их "hauled by oxen"; "hauled" соответствует "pulled".
+kz: Тастарды "supersized wicker baskets" ішінде "hauled by oxen"; "hauled" сөзі "pulled" дегенге сәйкес.
+uz: Toshlar "supersized wicker baskets" ichida "hauled by oxen"; "hauled" so'zi "pulled" so'ziga mos.
+kg: Таштар "supersized wicker baskets" ичинде "hauled by oxen"; "hauled" сөзү "pulled" дегенге туура келет.
+5 15
+en: Some scientists say "it was glaciers, not humans, that carried the bluestones to Salisbury Plain".
+ru: Некоторые учёные считают: "it was glaciers, not humans, that carried the bluestones to Salisbury Plain".
+kz: Кейбір ғалымдардың ойынша: "it was glaciers, not humans, that carried the bluestones to Salisbury Plain".
+uz: Ba'zi olimlar fikricha: "it was glaciers, not humans, that carried the bluestones to Salisbury Plain".
+kg: Кээ бир окумуштуулардын оюнча: "it was glaciers, not humans, that carried the bluestones to Salisbury Plain".
+6 22
+en: In the 17th century Aubrey claimed "that Stonehenge was the work of druids", who were part of Celtic society.
+ru: В 17 веке Обри заявил, "that Stonehenge was the work of druids", а друиды были частью кельтского общества.
+kz: 17-ғасырда Обри "that Stonehenge was the work of druids" деп мәлімдеген, ал друидтер кельт қоғамына жатқан.
+uz: 17-asrda Obri "that Stonehenge was the work of druids" deb aytgan, druidlar esa kelt jamiyatidan bo'lgan.
+kg: 17-кылымда Обри "that Stonehenge was the work of druids" деп айткан, ал эми друиддер кельт коомунан болгон.
+7 31
+en: Most scholars agree that Stonehenge "once served the function of burial ground"; "ground" matches "site".
+ru: Большинство учёных согласны, что Стоунхендж "once served the function of burial ground"; "ground" соответствует "site".
+kz: Ғалымдардың көбі Стоунхендж "once served the function of burial ground" деп келіседі; "ground" сөзі "site" дегенге сәйкес.
+uz: Ko'pchilik olimlar Stounhenj "once served the function of burial ground" ekaniga rozi; "ground" so'zi "site" so'ziga mos.
+kg: Окумуштуулардын көбү Стоунхендж "once served the function of burial ground" дегенге макул; "ground" сөзү "site" дегенге туура келет.
+8 32
+en: Hawkins suggested that the stones "operated as a form of calendar"; "a form of" matches "a kind of".
+ru: Хокинс предположил, что камни "operated as a form of calendar"; "a form of" соответствует "a kind of".
+kz: Хокинс тастар "operated as a form of calendar" деген болжам айтқан; "a form of" тіркесі "a kind of" дегенге сәйкес.
+uz: Xokins toshlar "operated as a form of calendar" deb taxmin qilgan; "a form of" iborasi "a kind of" iborasiga mos.
+kg: Хокинс таштар "operated as a form of calendar" деп божомолдогон; "a form of" деген "a kind of" дегенге туура келет.
+9 18
+en: Slabs formed "an outer crescent or ring", and others stood "in the centre of Stonehenge".
+ru: Плиты поставили и снаружи, "an outer crescent or ring", и в середине, "in the centre of Stonehenge".
+kz: Тақталар сыртта да, "an outer crescent or ring", ортада да, "in the centre of Stonehenge", қойылған.
+uz: Plitalar tashqarida ham, "an outer crescent or ring", o'rtada ham, "in the centre of Stonehenge", qo'yilgan.
+kg: Плиталар сыртына да, "an outer crescent or ring", ортосуна да, "in the centre of Stonehenge", коюлган.
+10 20
+en: The bluestones were "being repositioned multiple times", so they did not stay in the same spot.
+ru: Камни много раз переставляли, "being repositioned multiple times", то есть на одном месте они не стояли.
+kz: Тастарды бірнеше рет ауыстырған, "being repositioned multiple times", яғни олар бір орында тұрмаған.
+uz: Toshlar bir necha marta ko'chirilgan, "being repositioned multiple times", ya'ni bir joyda turmagan.
+kg: Таштарды бир нече жолу жылдырышкан, "being repositioned multiple times", башкача айтканда, алар бир жерде турган эмес.
+11 25
+en: Dating showed that "Stonehenge stood more than 1,000 years before the Celts inhabited the region", so Aubrey was wrong.
+ru: Датировка показала: "Stonehenge stood more than 1,000 years before the Celts inhabited the region", то есть Обри ошибался.
+kz: Зерттеу көрсеткендей: "Stonehenge stood more than 1,000 years before the Celts inhabited the region", яғни Обри қателескен.
+uz: Tekshiruv ko'rsatdi: "Stonehenge stood more than 1,000 years before the Celts inhabited the region", ya'ni Obri xato qilgan.
+kg: Изилдөө көрсөттү: "Stonehenge stood more than 1,000 years before the Celts inhabited the region", башкача айтканда, Обри жаңылган.
+12 26,27
+en: Experts think that "several distinct tribes of people contributed", and artefacts "seem to support this hypothesis".
+ru: Учёные считают, что "several distinct tribes of people contributed", и находки "seem to support this hypothesis".
+kz: Ғалымдар "several distinct tribes of people contributed" деп санайды, табылған заттар "seem to support this hypothesis".
+uz: Olimlar "several distinct tribes of people contributed" deb hisoblaydi, topilmalar esa "seem to support this hypothesis".
+kg: Окумуштуулар "several distinct tribes of people contributed" деп эсептешет, ал эми табылгалар "seem to support this hypothesis".
+13 -
+en: The passage says that critics disagree with Hawkins. It does not say who these critics are or what job they do.
+ru: Сказано, что у Хокинса есть критики. Кто они и кем работают, не сообщается.
+kz: Хокинсті сынаушылар бар екені айтылған. Олардың кім екені, қандай маман екені айтылмаған.
+uz: Xokinsni tanqid qiluvchilar borligi aytilgan. Ular kimligi va kasbi aytilmagan.
+kg: Хокинсти сындагандар бар экени айтылган. Алар ким экени жана кесиби айтылган эмес.
+14 7,8,9
+en: Experts "believe this restriction is very temporary", and the writer sees "little reason to think it will stop there".
+ru: Эксперты "believe this restriction is very temporary", и автор видит "little reason to think it will stop there".
+kz: Сарапшылар "believe this restriction is very temporary", автор да "little reason to think it will stop there" дейді.
+uz: Ekspertlar "believe this restriction is very temporary", muallif ham "little reason to think it will stop there" deydi.
+kg: Эксперттер "believe this restriction is very temporary", автор да "little reason to think it will stop there" дейт.
+15 10,11
+en: Machines "will be free of many of the physical constraints on human intelligence", so they can become better than us.
+ru: Машины "will be free of many of the physical constraints on human intelligence", поэтому смогут нас обойти.
+kz: Машиналар "will be free of many of the physical constraints on human intelligence", сондықтан бізден асып түсе алады.
+uz: Mashinalar "will be free of many of the physical constraints on human intelligence", shuning uchun bizdan o'zib ketadi.
+kg: Машиналар "will be free of many of the physical constraints on human intelligence", ошондуктан бизден ашып кете алат.
+16 18,19
+en: Such tales are about "people who ask for the wrong thing, with disastrous consequences", so goals must be clear.
+ru: Это истории о "people who ask for the wrong thing, with disastrous consequences", то есть цель надо ставить точно.
+kz: Бұл "people who ask for the wrong thing, with disastrous consequences" туралы әңгіме, яғни мақсатты дәл қою керек.
+uz: Bu "people who ask for the wrong thing, with disastrous consequences" haqidagi hikoya, ya'ni maqsadni aniq qo'yish kerak.
+kg: Бул "people who ask for the wrong thing, with disastrous consequences" жөнүндө окуя, башкача айтканда, максатты так коюу керек.
+17 21,23
+en: The task is hard because "we are far from reliably human-friendly ourselves", and machines must "do a lot better than us".
+ru: Задача трудна, ведь "we are far from reliably human-friendly ourselves", а машины должны "do a lot better than us".
+kz: Міндет қиын, себебі "we are far from reliably human-friendly ourselves", ал машиналар "do a lot better than us" болуы керек.
+uz: Vazifa qiyin, chunki "we are far from reliably human-friendly ourselves", mashinalar esa "do a lot better than us" bo'lishi kerak.
+kg: Милдет кыйын, анткени "we are far from reliably human-friendly ourselves", ал эми машиналар "do a lot better than us" болушу керек.
+18 25,28
+en: Machines will find the right moral path, and "they'll be better than us at finding them".
+ru: Машины найдут верный нравственный путь: "they'll be better than us at finding them".
+kz: Машиналар дұрыс адамгершілік жолды табады: "they'll be better than us at finding them".
+uz: Mashinalar to'g'ri axloqiy yo'lni topadi: "they'll be better than us at finding them".
+kg: Машиналар туура адептик жолду табат: "they'll be better than us at finding them".
+19 31,32
+en: It "won't be easy, given that we are tribal creatures and conflicted about the ideals ourselves".
+ru: Дело в нас самих: "won't be easy, given that we are tribal creatures and conflicted about the ideals ourselves".
+kz: Мәселе өзімізде: "won't be easy, given that we are tribal creatures and conflicted about the ideals ourselves".
+uz: Gap o'zimizda: "won't be easy, given that we are tribal creatures and conflicted about the ideals ourselves".
+kg: Кеп өзүбүздө: "won't be easy, given that we are tribal creatures and conflicted about the ideals ourselves".
+20 34,35
+en: "We might lose our freedom to discriminate in favour of our own communities", so machines may stop us from doing it.
+ru: "We might lose our freedom to discriminate in favour of our own communities", то есть машины могут этому помешать.
+kz: "We might lose our freedom to discriminate in favour of our own communities", яғни машиналар бұған кедергі болуы мүмкін.
+uz: "We might lose our freedom to discriminate in favour of our own communities", ya'ni mashinalar bunga to'sqinlik qilishi mumkin.
+kg: "We might lose our freedom to discriminate in favour of our own communities", башкача айтканда, машиналар буга тоскоол болушу мүмкүн.
+21 -
+en: The writer asks whether we are ready for such police. The number of them that would be needed is not mentioned.
+ru: Автор спрашивает, готовы ли мы к такой полиции. Сколько её понадобится, не сказано.
+kz: Автор мұндай полицияға дайынбыз ба деп сұрайды. Оның қанша керек болатыны айтылмаған.
+uz: Muallif bunday politsiyaga tayyormizmi deb so'raydi. Undan qancha kerak bo'lishi aytilmagan.
+kg: Автор мындай полицияга даярбызбы деп сурайт. Андан канча керек болору айтылган эмес.
+22 38
+en: "Few of us are likely to welcome such a future", so most people would not be comfortable with it.
+ru: "Few of us are likely to welcome such a future", то есть большинству это не понравится.
+kz: "Few of us are likely to welcome such a future", яғни көпшілікке бұл ұнамайды.
+uz: "Few of us are likely to welcome such a future", ya'ni ko'pchilikka bu yoqmaydi.
+kg: "Few of us are likely to welcome such a future", башкача айтканда, көпчүлүккө бул жакпайт.
+23 45,46
+en: This "will require a cooperative spirit, and a willingness to set aside self-interest", so people must work together.
+ru: Это "will require a cooperative spirit, and a willingness to set aside self-interest", то есть нужна общая работа.
+kz: Бұл "will require a cooperative spirit, and a willingness to set aside self-interest", яғни бірлесіп жұмыс істеу керек.
+uz: Bu "will require a cooperative spirit, and a willingness to set aside self-interest", ya'ni birga ishlash kerak.
+kg: Бул "will require a cooperative spirit, and a willingness to set aside self-interest", башкача айтканда, чогуу иштөө керек.
+24 40
+en: "AI already has some input into how resources are used in our National Health Service"; "some" matches "limited".
+ru: "AI already has some input into how resources are used in our National Health Service"; "some" соответствует "limited".
+kz: "AI already has some input into how resources are used in our National Health Service"; "some" сөзі "limited" дегенге сәйкес.
+uz: "AI already has some input into how resources are used in our National Health Service"; "some" so'zi "limited" so'ziga mos.
+kg: "AI already has some input into how resources are used in our National Health Service"; "some" сөзү "limited" дегенге туура келет.
+25 41,42
+en: In the health service "we'd be depriving some humans of the control they presently enjoy"; there these people are the medical staff.
+ru: В здравоохранении "we'd be depriving some humans of the control they presently enjoy"; здесь это медицинские работники.
+kz: Денсаулық сақтауда "we'd be depriving some humans of the control they presently enjoy"; мұнда олар медицина қызметкерлері.
+uz: Sog'liqni saqlashda "we'd be depriving some humans of the control they presently enjoy"; bu yerda ular tibbiyot xodimlari.
+kg: Саламаттык сактоодо "we'd be depriving some humans of the control they presently enjoy"; бул жерде алар медицина кызматкерлери.
+26 skip
+27 -
+en: The passage says that Leonardo died 500 years ago and that he is called a genius. It does not say when people first did so.
+ru: Сказано, что Леонардо умер 500 лет назад и что его зовут гением. Когда его так назвали впервые, не сообщается.
+kz: Леонардоның 500 жыл бұрын қайтыс болғаны және данышпан аталатыны айтылған. Алғаш қашан солай аталғаны айтылмаған.
+uz: Leonardo 500 yil oldin vafot etgani va daho deb atalishi aytilgan. Birinchi marta qachon shunday atalgani aytilmagan.
+kg: Леонардо 500 жыл мурун каза болгону жана гений аталары айтылган. Биринчи жолу качан ушундай аталганы айтылган эмес.
+28 -
+en: The passage gives a number of deaths for the plague only. For the climate crisis it speaks of deaths but does not compare the two.
+ru: Число жертв названо только для чумы. О климатическом кризисе сказано лишь, что жертвы будут, сравнения нет.
+kz: Құрбандар саны тек оба үшін берілген. Климат дағдарысында өлім болатыны ғана айтылған, салыстыру жоқ.
+uz: Qurbonlar soni faqat vabo uchun berilgan. Iqlim inqirozida o'lim bo'lishi aytilgan xolos, solishtirish yo'q.
+kg: Курмандыктардын саны чума үчүн гана берилген. Климат кризисинде өлүм болору гана айтылган, салыштыруу жок.
+29 10
+en: "Then, as now, radical solutions were called for", so the writer compares that time with ours.
+ru: "Then, as now, radical solutions were called for", то есть автор сравнивает то время с нашим.
+kz: "Then, as now, radical solutions were called for", яғни автор сол заманды қазіргімен салыстырады.
+uz: "Then, as now, radical solutions were called for", ya'ni muallif o'sha davrni hozirgi bilan solishtiradi.
+kg: "Then, as now, radical solutions were called for", башкача айтканда, автор ошол доорду азыркы менен салыштырат.
+30 12
+en: The project, "due to its excessive costs - would remain unfulfilled", so the city was never built.
+ru: Проект "due to its excessive costs - would remain unfulfilled", то есть город так и не построили.
+kz: Жоба "due to its excessive costs - would remain unfulfilled", яғни қала салынбаған.
+uz: Loyiha "due to its excessive costs - would remain unfulfilled", ya'ni shahar qurilmagan.
+kg: Долбоор "due to its excessive costs - would remain unfulfilled", башкача айтканда, шаар курулган эмес.
+31 13
+en: "Unsustainable urban models are a key cause of global climate change today"; "key cause" matches "major contributor".
+ru: "Unsustainable urban models are a key cause of global climate change today"; "key cause" соответствует "major contributor".
+kz: "Unsustainable urban models are a key cause of global climate change today"; "key cause" тіркесі "major contributor" дегенге сәйкес.
+uz: "Unsustainable urban models are a key cause of global climate change today"; "key cause" iborasi "major contributor" iborasiga mos.
+kg: "Unsustainable urban models are a key cause of global climate change today"; "key cause" деген "major contributor" дегенге туура келет.
+32 -
+en: The passage names Pienza and Ferrara as examples of large projects. How local people reacted is not mentioned.
+ru: Пьенца и Феррара названы как примеры крупных проектов. Как к ним отнеслись жители, не сказано.
+kz: Пьенца мен Феррара ірі жобалардың мысалы ретінде аталған. Тұрғындардың қалай қарағаны айтылмаған.
+uz: Pyentsa va Ferrara yirik loyihalarga misol sifatida aytilgan. Aholi qanday munosabatda bo'lgani aytilmagan.
+kg: Пьенца менен Феррара ири долбоорлордун мисалы катары аталган. Тургундар кандай караганы айтылган эмес.
+33 17
+en: The passage mentions "his disordered way of working with notes and sketches"; "disordered" is the opposite of organised.
+ru: В тексте сказано про "his disordered way of working with notes and sketches"; "disordered" значит беспорядочный.
+kz: Мәтінде "his disordered way of working with notes and sketches" туралы айтылған; "disordered" ретсіз дегенді білдіреді.
+uz: Matnda "his disordered way of working with notes and sketches" haqida aytilgan; "disordered" tartibsiz degani.
+kg: Текстте "his disordered way of working with notes and sketches" жөнүндө айтылган; "disordered" иретсиз дегенди билдирет.
+34 19
+en: The city was planned "for the easy transport of goods and clean urban spaces"; goods mean trade and clean means less polluted.
+ru: Город задуман "for the easy transport of goods and clean urban spaces", то есть ради торговли и чистоты.
+kz: Қала "for the easy transport of goods and clean urban spaces" үшін ойластырылған, яғни сауда мен тазалық үшін.
+uz: Shahar "for the easy transport of goods and clean urban spaces" uchun o'ylangan, ya'ni savdo va tozalik uchun.
+kg: Шаар "for the easy transport of goods and clean urban spaces" үчүн ойлонулган, башкача айтканда, соода жана тазалык үчүн.
+35 23
+en: The levels were "linked with vertical outdoor staircases"; "outdoor" matches "on the exterior".
+ru: Уровни были "linked with vertical outdoor staircases"; "outdoor" соответствует "on the exterior".
+kz: Деңгейлер "linked with vertical outdoor staircases" болған; "outdoor" сөзі "on the exterior" дегенге сәйкес.
+uz: Qavatlar "linked with vertical outdoor staircases" bo'lgan; "outdoor" so'zi "on the exterior" iborasiga mos.
+kg: Деңгээлдер "linked with vertical outdoor staircases" болгон; "outdoor" сөзү "on the exterior" дегенге туура келет.
+36 27,28
+en: The vision was a "fusion of architecture and engineering", and he "designed extensive hydraulic plants to create artificial canals".
+ru: Его замысел это "fusion of architecture and engineering": он "designed extensive hydraulic plants to create artificial canals".
+kz: Оның ойы "fusion of architecture and engineering" болған: ол "designed extensive hydraulic plants to create artificial canals".
+uz: Uning g'oyasi "fusion of architecture and engineering" edi: u "designed extensive hydraulic plants to create artificial canals".
+kg: Анын ою "fusion of architecture and engineering" болгон: ал "designed extensive hydraulic plants to create artificial canals".
+37 30
+en: Streets should be as wide as the houses are high, and this is "a rule still followed in many contemporary cities across Italy".
+ru: Ширина улицы равна высоте домов, и это "a rule still followed in many contemporary cities across Italy".
+kz: Көшенің ені үйдің биіктігіне тең, бұл "a rule still followed in many contemporary cities across Italy".
+uz: Ko'cha kengligi uylar balandligiga teng, bu "a rule still followed in many contemporary cities across Italy".
+kg: Көчөнүн туурасы үйлөрдүн бийиктигине барабар, бул "a rule still followed in many contemporary cities across Italy".
+38 31
+en: "Some of these features existed in Roman cities"; "features" matches "aspects".
+ru: "Some of these features existed in Roman cities"; "features" соответствует "aspects".
+kz: "Some of these features existed in Roman cities"; "features" сөзі "aspects" дегенге сәйкес.
+uz: "Some of these features existed in Roman cities"; "features" so'zi "aspects" so'ziga mos.
+kg: "Some of these features existed in Roman cities"; "features" сөзү "aspects" дегенге туура келет.
+39 32,33
+en: Leonardo's idea "can be found in Georges-Eugene Haussmann's renovation of Paris" in the 19th century.
+ru: Идея Леонардо "can be found in Georges-Eugene Haussmann's renovation of Paris" в 19 веке.
+kz: Леонардоның идеясы 19-ғасырда "can be found in Georges-Eugene Haussmann's renovation of Paris".
+uz: Leonardo g'oyasi 19-asrda "can be found in Georges-Eugene Haussmann's renovation of Paris".
+kg: Леонардонун идеясы 19-кылымда "can be found in Georges-Eugene Haussmann's renovation of Paris".
+40 35
+en: Scholars prefer "the compact city, built upwards instead of outwards", so spreading out is no longer the best way.
+ru: Учёные выступают за "the compact city, built upwards instead of outwards", то есть расти вширь уже не лучший путь.
+kz: Ғалымдар "the compact city, built upwards instead of outwards" жақтайды, яғни жан-жаққа кеңею енді ең жақсы жол емес.
+uz: Olimlar "the compact city, built upwards instead of outwards" tarafdori, ya'ni yoniga kengayish endi eng yaxshi yo'l emas.
+kg: Окумуштуулар "the compact city, built upwards instead of outwards" дегенди колдошот, башкача айтканда, туурасынан кеңейүү эми эң жакшы жол эмес.

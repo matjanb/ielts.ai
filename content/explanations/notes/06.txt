@@ -1,0 +1,225 @@
+1 8
+en: From tubes of the same kind "burst row upon row of lettuces", and near them grow aromatic herbs.
+ru: Из таких же трубок "burst row upon row of lettuces", а рядом растут ароматные травы.
+kz: Дәл сондай түтіктерден "burst row upon row of lettuces", ал қасында хош иісті шөптер өседі.
+uz: Xuddi shunday quvurlardan "burst row upon row of lettuces", yonida esa xushbo'y o'tlar o'sadi.
+kg: Дал ушундай түтүктөрдөн "burst row upon row of lettuces", ал эми жанында жыттуу чөптөр өсөт.
+2 13
+en: Staff "will harvest up to 1,000 kg" of produce every day; "up to" matches "as much as".
+ru: Работники "will harvest up to 1,000 kg" каждый день; "up to" соответствует "as much as".
+kz: Жұмысшылар күн сайын "will harvest up to 1,000 kg"; "up to" тіркесі "as much as" дегенге сәйкес.
+uz: Ishchilar har kuni "will harvest up to 1,000 kg"; "up to" iborasi "as much as" iborasiga mos.
+kg: Жумушчулар күн сайын "will harvest up to 1,000 kg"; "up to" деген "as much as" дегенге туура келет.
+3 15
+en: Hardy hopes to reach "maybe between 5% and 10% of consumption", so 10% is the upper limit.
+ru: Арди надеется на "maybe between 5% and 10% of consumption", то есть 10% это верхняя граница.
+kz: Арди "maybe between 5% and 10% of consumption" деңгейіне үміттенеді, яғни 10% жоғарғы шек.
+uz: Ardi "maybe between 5% and 10% of consumption" darajasiga umid qiladi, ya'ni 10% yuqori chegara.
+kg: Арди "maybe between 5% and 10% of consumption" деңгээлине үмүттөнөт, башкача айтканда, 10% жогорку чек.
+4 17
+en: Intensively farmed produce is "treated with something like 17 different pesticides", which is a wide range.
+ru: Продукты с обычных ферм "treated with something like 17 different pesticides", то есть химикатов много и они разные.
+kz: Кәдімгі ферма өнімдері "treated with something like 17 different pesticides", яғни химикаттың түрі көп.
+uz: Oddiy ferma mahsulotlari "treated with something like 17 different pesticides", ya'ni kimyoviy moddalar turi ko'p.
+kg: Кадимки ферманын азыктары "treated with something like 17 different pesticides", башкача айтканда, химикаттын түрү көп.
+5 skip
+6 18
+en: "80% of the price I pay goes to wholesalers and transport companies, not the producers", so producers get little.
+ru: "80% of the price I pay goes to wholesalers and transport companies, not the producers", то есть фермерам достаётся мало.
+kz: "80% of the price I pay goes to wholesalers and transport companies, not the producers", яғни өндірушілерге аз тиеді.
+uz: "80% of the price I pay goes to wholesalers and transport companies, not the producers", ya'ni yetishtiruvchilarga kam tegadi.
+kg: "80% of the price I pay goes to wholesalers and transport companies, not the producers", башкача айтканда, өндүрүүчүлөргө аз тиет.
+7 21
+en: "You can select crop varieties for their flavour", not for how well they survive transport.
+ru: "You can select crop varieties for their flavour", а не за то, как они переносят перевозку.
+kz: "You can select crop varieties for their flavour", тасымалға төзімділігі үшін емес.
+uz: "You can select crop varieties for their flavour", tashishga chidamliligi uchun emas.
+kg: "You can select crop varieties for their flavour", ташууга чыдамдуулугу үчүн эмес.
+8 5,25
+en: There is a "rooftop farm" in Paris, and elsewhere people grow "mushrooms in underground carparks".
+ru: В Париже есть "rooftop farm", то есть ферма на крыше, а в других местах растят "mushrooms in underground carparks".
+kz: Парижде "rooftop farm", яғни шатырдағы ферма бар, ал басқа жерде "mushrooms in underground carparks" өсіреді.
+uz: Parijda "rooftop farm", ya'ni tomdagi ferma bor, boshqa joylarda esa "mushrooms in underground carparks" yetishtiriladi.
+kg: Парижде "rooftop farm", башкача айтканда, чатырдагы ферма бар, башка жерлерде "mushrooms in underground carparks" өстүрүшөт.
+9 -
+en: The passage says that the equipment is light and cheap to buy. It does not say that any of it can be made by hand.
+ru: Сказано, что оборудование лёгкое и недорогое. Можно ли сделать что-то из него своими руками, не сообщается.
+kz: Жабдықтың жеңіл әрі арзан екені айтылған. Оны қолдан жасауға бола ма, айтылмаған.
+uz: Uskuna yengil va arzon ekani aytilgan. Uni qo'lda yasash mumkinmi, aytilmagan.
+kg: Жабдуу жеңил жана арзан экени айтылган. Аны колдон жасоого болобу, айтылган эмес.
+10 skip
+11 28
+en: The prices "are lower than soil-based organic growers", so this produce is cheaper than organic food grown in soil.
+ru: Цены "are lower than soil-based organic growers", то есть ниже, чем у органических ферм с обычной почвой.
+kz: Бағасы "are lower than soil-based organic growers", яғни топырақта өсірілген органикалық өнімнен арзан.
+uz: Narxlari "are lower than soil-based organic growers", ya'ni tuproqda yetishtirilgan organik mahsulotdan arzon.
+kg: Баасы "are lower than soil-based organic growers", башкача айтканда, топуракта өстүрүлгөн органикалык азыктан арзан.
+12 skip
+13 -
+en: The passage says that beans need a lot of space and give little. It does not say how long they take to grow.
+ru: Сказано, что бобы занимают много места и дают мало урожая. Сколько времени они растут, не сообщается.
+kz: Бұршақ көп орын алып, аз өнім беретіні айтылған. Оның қанша уақыт өсетіні айтылмаған.
+uz: Loviya ko'p joy egallab, kam hosil berishi aytilgan. U qancha vaqt o'sishi aytilmagan.
+kg: Буурчак көп орун ээлеп, аз түшүм берери айтылган. Ал канча убакыт өсөрү айтылган эмес.
+14 8,10,12
+en: Owners "were solely interested in the value of their trees as high-quality timber", and this harmed "the health of a stand".
+ru: Владельцы "were solely interested in the value of their trees as high-quality timber", и от этого пострадало "the health of a stand".
+kz: Иелері "were solely interested in the value of their trees as high-quality timber", бұл "the health of a stand" үшін зиян болған.
+uz: Egalari "were solely interested in the value of their trees as high-quality timber", bu "the health of a stand" uchun zarar bo'lgan.
+kg: Ээлери "were solely interested in the value of their trees as high-quality timber", бул "the health of a stand" үчүн зыян болгон.
+15 4
+en: "A tree's value depends on several factors including its species, size, form"; "value" matches "worth".
+ru: "A tree's value depends on several factors including its species, size, form"; "value" соответствует "worth".
+kz: "A tree's value depends on several factors including its species, size, form"; "value" сөзі "worth" дегенге сәйкес.
+uz: "A tree's value depends on several factors including its species, size, form"; "value" so'zi "worth" so'ziga mos.
+kg: "A tree's value depends on several factors including its species, size, form"; "value" сөзү "worth" дегенге туура келет.
+16 16
+en: Wood can become "liquid fuels like ethanol and gasoline for lorries and cars", which are vehicles.
+ru: Из древесины делают "liquid fuels like ethanol and gasoline for lorries and cars", то есть топливо для машин.
+kz: Ағаштан "liquid fuels like ethanol and gasoline for lorries and cars", яғни көлікке жанармай жасалады.
+uz: Yog'ochdan "liquid fuels like ethanol and gasoline for lorries and cars", ya'ni mashinalarga yoqilg'i olinadi.
+kg: Жыгачтан "liquid fuels like ethanol and gasoline for lorries and cars", башкача айтканда, унааларга күйүүчү май алынат.
+17 21
+en: The paragraph names insects that harm forests, such as "Asian longhorned beetle, emerald ash borer, and gypsy moth".
+ru: Названы насекомые, которые вредят лесу: "Asian longhorned beetle, emerald ash borer, and gypsy moth".
+kz: Орманға зиян келтіретін жәндіктер аталған: "Asian longhorned beetle, emerald ash borer, and gypsy moth".
+uz: O'rmonga zarar yetkazadigan hasharotlar aytilgan: "Asian longhorned beetle, emerald ash borer, and gypsy moth".
+kg: Токойго зыян келтирген курт-кумурскалар аталган: "Asian longhorned beetle, emerald ash borer, and gypsy moth".
+18 10,11
+en: "Some people even call these junk trees", and this is the other name.
+ru: "Some people even call these junk trees": это и есть другое название.
+kz: "Some people even call these junk trees": екінші атауы осы.
+uz: "Some people even call these junk trees": ikkinchi nomi shu.
+kg: "Some people even call these junk trees": экинчи аталышы ушул.
+19 20,21
+en: A Salvage Cut deals with "the many pests and pathogens visiting forests", and pathogens cause disease.
+ru: Salvage Cut применяют из-за "the many pests and pathogens visiting forests", а патогены вызывают болезни.
+kz: Salvage Cut "the many pests and pathogens visiting forests" үшін қолданылады, ал патогендер ауру тудырады.
+uz: Salvage Cut "the many pests and pathogens visiting forests" uchun qo'llanadi, patogenlar esa kasallik keltiradi.
+kg: Salvage Cut "the many pests and pathogens visiting forests" үчүн колдонулат, ал эми патогендер оору жаратат.
+20 22,24
+en: It can create "a two-tier forest so that there are two harvests", so money comes in at different times.
+ru: Так можно получить "a two-tier forest so that there are two harvests", то есть доход придёт не один раз.
+kz: Осылайша "a two-tier forest so that there are two harvests" алуға болады, яғни табыс бір рет қана түспейді.
+uz: Shunday qilib "a two-tier forest so that there are two harvests" olish mumkin, ya'ni daromad bir marta emas.
+kg: Ошентип "a two-tier forest so that there are two harvests" алууга болот, башкача айтканда, киреше бир эле жолу түшпөйт.
+21 22,23
+en: This cut "leaves a young forest where all trees are at a similar point in their growth".
+ru: Такая рубка "leaves a young forest where all trees are at a similar point in their growth", то есть деревья почти ровесники.
+kz: Мұндай кесу "leaves a young forest where all trees are at a similar point in their growth", яғни ағаштар шамалас жаста.
+uz: Bunday kesish "leaves a young forest where all trees are at a similar point in their growth", ya'ni daraxtlar deyarli tengdosh.
+kg: Мындай кыюу "leaves a young forest where all trees are at a similar point in their growth", башкача айтканда, бак-дарактар дээрлик теңтуш.
+22 25
+en: The passage speaks of "dead wood removal for fire prevention"; "prevention" matches "avoid the possibility".
+ru: Говорится о "dead wood removal for fire prevention"; "prevention" соответствует "avoid the possibility".
+kz: Мәтінде "dead wood removal for fire prevention" туралы айтылған; "prevention" сөзі "avoid the possibility" дегенге сәйкес.
+uz: Matnda "dead wood removal for fire prevention" haqida aytilgan; "prevention" so'zi "avoid the possibility" iborasiga mos.
+kg: Текстте "dead wood removal for fire prevention" жөнүндө айтылган; "prevention" сөзү "avoid the possibility" дегенге туура келет.
+23 27
+en: The tops of cut trees should stay "so that their nutrients cycle back into the soil".
+ru: Верхушки срубленных деревьев оставляют, "so that their nutrients cycle back into the soil", и почва становится лучше.
+kz: Кесілген ағаштардың ұшын қалдырады, "so that their nutrients cycle back into the soil", сонда топырақ жақсарады.
+uz: Kesilgan daraxtlarning uchi qoldiriladi, "so that their nutrients cycle back into the soil", shunda tuproq yaxshilanadi.
+kg: Кыйылган дарактардын учу калтырылат, "so that their nutrients cycle back into the soil", ошондо топурак жакшырат.
+24 28
+en: "Trees with many cavities are extremely important habitats" for woodpeckers, bats and small mammals.
+ru: "Trees with many cavities are extremely important habitats" для дятлов, летучих мышей и мелких зверей.
+kz: "Trees with many cavities are extremely important habitats": оларда тоқылдақ, жарқанат және ұсақ аңдар тіршілік етеді.
+uz: "Trees with many cavities are extremely important habitats": ularda qizilishton, ko'rshapalak va mayda hayvonlar yashaydi.
+kg: "Trees with many cavities are extremely important habitats": аларда тоңкулдак, жарганат жана майда жаныбарлар жашайт.
+25 29
+en: "Many species like hawthorn provide food for wildlife"; "wildlife" means animals and insects.
+ru: "Many species like hawthorn provide food for wildlife"; "wildlife" это дикие животные и насекомые.
+kz: "Many species like hawthorn provide food for wildlife"; "wildlife" жабайы аңдар мен жәндіктер дегенді білдіреді.
+uz: "Many species like hawthorn provide food for wildlife"; "wildlife" yovvoyi hayvonlar va hasharotlar degani.
+kg: "Many species like hawthorn provide food for wildlife"; "wildlife" жапайы жаныбарлар менен курт-кумурскалар дегенди билдирет.
+26 30
+en: They should be kept: "rare species of trees in a forest should also stay behind as they add to its structural diversity".
+ru: Их нужно оставить: "rare species of trees in a forest should also stay behind as they add to its structural diversity".
+kz: Оларды қалдыру керек: "rare species of trees in a forest should also stay behind as they add to its structural diversity".
+uz: Ularni qoldirish kerak: "rare species of trees in a forest should also stay behind as they add to its structural diversity".
+kg: Аларды калтыруу керек: "rare species of trees in a forest should also stay behind as they add to its structural diversity".
+27 18
+en: "International groups" work together and "have developed guidelines on space sustainability".
+ru: "International groups" работают вместе и "have developed guidelines on space sustainability".
+kz: "International groups" бірлесіп жұмыс істейді және "have developed guidelines on space sustainability".
+uz: "International groups" birga ishlaydi va "have developed guidelines on space sustainability".
+kg: "International groups" чогуу иштешет жана "have developed guidelines on space sustainability".
+28 34
+en: Jah states his goal: "I want to make space a place that is safe to operate".
+ru: Джа называет свою цель: "I want to make space a place that is safe to operate".
+kz: Джа өз мақсатын айтады: "I want to make space a place that is safe to operate".
+uz: Ja o'z maqsadini aytadi: "I want to make space a place that is safe to operate".
+kg: Жа өз максатын айтат: "I want to make space a place that is safe to operate".
+29 8
+en: An Iridium satellite "smashed into an inactive Russian communications satellite"; "smashed into" describes a collision.
+ru: Спутник Iridium "smashed into an inactive Russian communications satellite"; "smashed into" значит врезался.
+kz: Iridium серігі "smashed into an inactive Russian communications satellite"; "smashed into" соқтығысты дегенді білдіреді.
+uz: Iridium sun'iy yo'ldoshi "smashed into an inactive Russian communications satellite"; "smashed into" to'qnashdi degani.
+kg: Iridium спутниги "smashed into an inactive Russian communications satellite"; "smashed into" кагылышты дегенди билдирет.
+30 26,28,29
+en: Controllers know where planes are "down to one metre in accuracy", but "The same can't be said for space debris".
+ru: Диспетчеры знают место самолётов "down to one metre in accuracy", но "The same can't be said for space debris".
+kz: Диспетчерлер ұшақтардың орнын "down to one metre in accuracy" біледі, бірақ "The same can't be said for space debris".
+uz: Dispetcherlar samolyotlar o'rnini "down to one metre in accuracy" biladi, lekin "The same can't be said for space debris".
+kg: Диспетчерлер учактардын ордун "down to one metre in accuracy" билишет, бирок "The same can't be said for space debris".
+31 13
+en: Some teams "are developing taxonomies of space debris"; a taxonomy is a system of classes.
+ru: Некоторые учёные "are developing taxonomies of space debris"; таксономия это система классов.
+kz: Кейбір ғалымдар "are developing taxonomies of space debris"; таксономия топтарға бөлу жүйесі.
+uz: Ba'zi olimlar "are developing taxonomies of space debris"; taksonomiya guruhlarga ajratish tizimi.
+kg: Кээ бир окумуштуулар "are developing taxonomies of space debris"; таксономия топторго бөлүү системасы.
+32 18
+en: The committee has "developed guidelines on space sustainability"; "guidelines" matches "advice".
+ru: Комитет "developed guidelines on space sustainability"; "guidelines" соответствует "advice".
+kz: Комитет "developed guidelines on space sustainability"; "guidelines" сөзі "advice" дегенге сәйкес.
+uz: Qo'mita "developed guidelines on space sustainability"; "guidelines" so'zi "advice" so'ziga mos.
+kg: Комитет "developed guidelines on space sustainability"; "guidelines" сөзү "advice" дегенге туура келет.
+33 19
+en: Old satellites are made safe by "venting pressurised materials or leftover fuel"; "leftover" matches "unused".
+ru: Старые спутники обезвреживают, "venting pressurised materials or leftover fuel"; "leftover" соответствует "unused".
+kz: Ескі серіктерді "venting pressurised materials or leftover fuel" арқылы залалсыздандырады; "leftover" сөзі "unused" дегенге сәйкес.
+uz: Eski yo'ldoshlar "venting pressurised materials or leftover fuel" orqali zararsizlantiriladi; "leftover" so'zi "unused" so'ziga mos.
+kg: Эски спутниктерди "venting pressurised materials or leftover fuel" аркылуу зыянсыз кылышат; "leftover" сөзү "unused" дегенге туура келет.
+34 19
+en: These materials "might lead to explosions"; "lead to" matches "cause".
+ru: Такие вещества "might lead to explosions"; "lead to" соответствует "cause".
+kz: Мұндай заттар "might lead to explosions"; "lead to" тіркесі "cause" дегенге сәйкес.
+uz: Bunday moddalar "might lead to explosions"; "lead to" iborasi "cause" so'ziga mos.
+kg: Мындай заттар "might lead to explosions"; "lead to" деген "cause" дегенге туура келет.
+35 21,22
+en: Krag asks about "those that fail or go bankrupt" and says that they "are probably not going to spend money" on this.
+ru: Краг спрашивает о "those that fail or go bankrupt" и говорит, что они "are probably not going to spend money" на это.
+kz: Краг "those that fail or go bankrupt" туралы сұрап, олар бұған "are probably not going to spend money" дейді.
+uz: Krag "those that fail or go bankrupt" haqida so'rab, ular bunga "are probably not going to spend money" deydi.
+kg: Краг "those that fail or go bankrupt" тууралуу сурап, алар буга "are probably not going to spend money" дейт.
+36 25
+en: Sorge says: "If you knew precisely where everything was, you would almost never have a problem".
+ru: Сордж говорит: "If you knew precisely where everything was, you would almost never have a problem".
+kz: Сордждың сөзі бойынша: "If you knew precisely where everything was, you would almost never have a problem".
+uz: Sorj aytadi: "If you knew precisely where everything was, you would almost never have a problem".
+kg: Сорж айтат: "If you knew precisely where everything was, you would almost never have a problem".
+37 34
+en: Jah wants space to be "free and useful for generations to come", so open to all and kept for the future.
+ru: Джа хочет, чтобы космос был "free and useful for generations to come", то есть доступен всем и сохранён на будущее.
+kz: Джа ғарыштың "free and useful for generations to come" болғанын қалайды, яғни бәріне ашық әрі болашаққа сақталған.
+uz: Ja koinot "free and useful for generations to come" bo'lishini xohlaydi, ya'ni hammaga ochiq va kelajak uchun saqlangan.
+kg: Жа космостун "free and useful for generations to come" болушун каалайт, башкача айтканда, баарына ачык жана келечекке сакталган.
+38 20
+en: Krag says that "only about half of all missions have abided by this 25-year goal", so the other half ignore it.
+ru: Краг говорит: "only about half of all missions have abided by this 25-year goal", то есть другая половина его не соблюдает.
+kz: Краг айтады: "only about half of all missions have abided by this 25-year goal", яғни қалған жартысы оны сақтамайды.
+uz: Krag aytadi: "only about half of all missions have abided by this 25-year goal", ya'ni qolgan yarmi unga amal qilmaydi.
+kg: Краг айтат: "only about half of all missions have abided by this 25-year goal", башкача айтканда, калган жарымы аны сактабайт.
+39 31,33
+en: In Jah's database US and Russian sources give "two completely different orbits for the same object".
+ru: В базе Джа источники США и России дают "two completely different orbits for the same object".
+kz: Джаның дерекқорында АҚШ пен Ресей деректері "two completely different orbits for the same object" көрсетеді.
+uz: Ja bazasida AQSH va Rossiya manbalari "two completely different orbits for the same object" ko'rsatadi.
+kg: Жанын базасында АКШ менен Россиянын булактары "two completely different orbits for the same object" көрсөтөт.
+40 16
+en: Frueh warns that "we will reach a point of no return", which means that the damage could not be undone.
+ru: Фрю предупреждает: "we will reach a point of no return", то есть исправить вред будет уже нельзя.
+kz: Фрю ескертеді: "we will reach a point of no return", яғни зиянды енді түзету мүмкін болмайды.
+uz: Fryu ogohlantiradi: "we will reach a point of no return", ya'ni zararni endi tuzatib bo'lmaydi.
+kg: Фрю эскертет: "we will reach a point of no return", башкача айтканда, зыянды эми оңдоого болбойт.

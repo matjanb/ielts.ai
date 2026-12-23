@@ -41,7 +41,7 @@ kz: "About 8,000 years ago, both were abandoned", адамдар тек мың �
 uz: "About 8,000 years ago, both were abandoned", odamlar faqat ming yilcha oldin qaytgan.
 kg: "About 8,000 years ago, both were abandoned", адамдар миң жылдай мурун гана кайтып келишкен.
 8 10
-en: They "found two caves containing prehistoric rock shelters"; "containing" shows that the shelters were inside.
+en: They "found two caves containing prehistoric rock shelters", so the shelters were inside the caves.
 ru: Они "found two caves containing prehistoric rock shelters", то есть укрытия были внутри пещер.
 kz: Олар "found two caves containing prehistoric rock shelters", яғни баспаналар үңгірлердің ішінде болған.
 uz: Ular "found two caves containing prehistoric rock shelters", ya'ni boshpanalar g'orlar ichida bo'lgan.
