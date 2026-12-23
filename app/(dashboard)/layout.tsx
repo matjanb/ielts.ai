@@ -18,6 +18,7 @@ import { getEntitlement, type Entitlement } from '@/lib/services/entitlement'
 import { loadCurrentMock } from '@/lib/services/mock'
 import type { ReactNode } from 'react'
 import { DotMark } from '@/components/brand/DotMark'
+import { DotWipe } from '@/components/motion/DotWipe'
 
 const RAIL_W = 56
 const EXPANDED_W = 240
@@ -569,6 +570,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
 
         {/* Page content — scrolls for normal pages; exam pages use flex:1 to fill */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, overflowY: 'auto', paddingBottom: isMobile && !isExam ? 'calc(58px + env(safe-area-inset-bottom))' : 0 }}>
+          <DotWipe routeKey={pathname} enabled={!isExam} />
           <div key={pathname} className={isExam ? undefined : 'page-in'} style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
             {children}
           </div>
