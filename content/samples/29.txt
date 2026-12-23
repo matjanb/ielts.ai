@@ -1,0 +1,51 @@
+== 1
+-- 6.0
+The charts show the rainfall in one city in every month of the year and how many trips people made on hire bicycles in the same year.
+
+{1|Overall, people used bicycles more in the summer and less in the winter, when there was more rain.}
+
+The highest rainfall was in November with 105 mm, and in December it was 100 mm. {2|In January it was 95 mm, in February 80 mm and in March 70 mm. The driest month was July with only 20 mm. In August it was 25 mm.}
+
+The number of trips was the lowest in December, at 38 thousand. Then {3|it was increasing every month and came to the top in June}, when there were 140 thousand trips. In July and August the number went down to 96 thousand and 88 thousand. {4|It is strange, because in these months was very little rain.} In September it went up again to 130 thousand. After that it decreased until the end of the year, and in November there were only 60 thousand trips.
+-- 7.5
+The charts give information about average monthly rainfall in a city and the number of journeys made on its hire bicycles over the same year.
+
+{1|Overall, the two tend to move in opposite directions, as people cycled least in the wettest months. The clear exception is the middle of the summer, when both rainfall and the number of trips were low.}
+
+{2|Between November and January, when the city received around 100 mm of rain a month, bicycle use was at its weakest, with a minimum of 38,000 trips in December. As the weather became drier in spring, the figure climbed quickly}, and {3|it reached a peak of 140,000 in June}.
+
+July and August do not follow this pattern. {4|Although these were the driest months of the year, with only 20 to 25 mm of rain, the number of trips fell to 96,000 and then to 88,000.} The chart does not explain the reason of this.
+
+In September there was a second, slightly lower peak of 130,000. After that, trips decreased in every month while the rainfall more than doubled, from 45 mm to 105 mm in November.
+-- why
+1 task | The 6.0 overview misses the most interesting feature. The 7.5 overview gives the general rule and the exception in summer.
+2 coherence | The 6.0 text describes the rain first and the trips later. The 7.5 text puts them together, so the reader sees the connection between the two charts.
+3 lexical | "Came to the top" is not used for numbers. "Reached a peak of" is the standard phrase.
+4 grammar | "In these months was very little rain" needs "there was". The 7.5 sentence compares two facts correctly with "although".
+
+== 2
+-- 6.0
+Today many people work in offices and they sit all day in front of a computer. Because of this, some people say that companies should give their workers time for sport during the working day. I agree with this idea, although it can be difficult for some companies.
+
+The first reason is health. {3|If a person sits for eight hours every day, he can have problems with his back, eyes and weight.} When workers do some exercise, they feel better and they are ill less often, so it is good for the company too. {2|The second reason is that people work better after sport. They have more energy. They are not so stressed. Also they can communicate with their colleagues.} For example, my uncle works in a company with a small gym, and he says that people there are more friendly.
+
+On the other hand, there are some difficulties. Small companies do not have money for a gym or free time for workers. In some jobs, such as doctors or drivers, {4|people cannot to stop working when they want}. In addition, some people do not like sport, and they would prefer to go home earlier.
+
+{1|In my opinion, companies should give time for exercise, but it depends on the company.} For example, big companies can have a gym, and small companies can give their workers thirty minutes for a walk. This is not very expensive and it is useful for everybody.
+
+In conclusion, I agree that employers should give time for physical exercise, because it is good for health and for work. However, every company should decide by itself how to do it.
+-- 7.5
+Many adults now spend most of the day at a desk, and it is sometimes argued that employers should be obliged to give them time to exercise. {1|I agree that companies should encourage this, but I do not think that a law which treats every workplace in the same way would be a good solution.}
+
+The case for exercise at work is strong. {3|Long hours of sitting have been linked to back pain, heart disease and poor sleep}, and these cost employers money whenever somebody is absent. {2|Even a short walk in the middle of the day can restore concentration, which usually drops in the afternoon. A company that gives up half an hour may therefore get it back in the form of better work.} For people with small children or a long journey home, the working day may also be the only time when exercise is realistic.
+
+The difficulty lies in the word "required". A bank can let its staff leave their desks at noon without any problem, but a hospital ward or a small shop with two assistants cannot simply stop. {4|If such employers were forced to provide the time, they would have to hire more people}, and many of them could not afford it. There are also employees whose jobs are already physical, such as builders, and who need a rest much more than a gym.
+
+A better approach would be to make exercise attractive for both sides. Governments could reduce taxes for firms that offer it, and flexible hours would allow people to choose whether they want to swim in the morning or go for a run at lunch.
+
+In conclusion, I support the aim completely, but I believe that incentives and flexibility will achieve more than an obligation for everyone.
+-- why
+1 task | "It depends on the company" makes the 6.0 opinion weak. The 7.5 writer separates two things, the aim and the law, and has a clear opinion on each.
+2 coherence | The 6.0 text gives a list of short facts. In the 7.5 text each sentence uses the one before: a walk, better concentration, better work.
+3 lexical | "Have problems with his back" is simple but correct. "Have been linked to back pain, heart disease and poor sleep" sounds academic and precise.
+4 grammar | "Cannot" is never followed by "to". The 7.5 sentence is a correct second conditional with a passive verb.

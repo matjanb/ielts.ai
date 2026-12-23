@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The diagrams show how a hydroelectric station works at night and during the day. It has two reservoirs, one is high and one is low, and there is a pipe between them.
+
+{1|Overall, the station uses electricity at night and makes electricity in the day.}
+
+At night people do not need a lot of electricity, so it is cheap. The station takes this electricity from the national network, and it is used for a pump. {4|The pump push the water up} through the pipe from the lower reservoir to the upper reservoir. {3|The water stays in there until the morning.}
+
+{2|During the day people need more electricity. The water goes down. It goes through the same pipe to the lower reservoir. It turns a turbine. The turbine is connected to a generator.} The generator makes electricity, and then it goes to homes and factories.
+
+After that the water is in the lower reservoir again, and the next night the process starts from the beginning. So the station can use the same water many times.
+-- 7.5
+The diagrams illustrate how a hydroelectric station with two reservoirs stores energy at night and generates electricity during the day.
+
+{1|Overall, the same water, pipe and reservoirs are used in both stages, and only the direction of the flow is different. The station consumes electricity when demand is low and produces it when demand is high.}
+
+At night, the national network has more electricity than people need, so it can be bought cheap. This electricity drives a pump, and {4|water is pushed uphill through a pipe from the lower reservoir to the upper one}. {3|The upper reservoir therefore acts as a store of energy.}
+
+{2|During the day, when demand rises, the process is reversed. Water is released from the upper reservoir and flows down through the same pipe, turning a turbine on its way. The turbine is connected to a generator, which supplies homes and factories by electricity.}
+
+By the evening, the water has returned to the lower reservoir, and the whole cycle can begin again in the next night.
+-- why
+1 task | The 6.0 overview gives the main idea. The 7.5 overview also explains the principle: everything is the same, only the direction changes.
+2 coherence | Five short sentences follow each other in the 6.0 text. The 7.5 text joins the steps with "when", "and" and "which", so it reads as one movement.
+3 lexical | "Stays in there" is only about place. "Acts as a store of energy" explains why the water is kept there.
+4 grammar | "The pump push" needs an -s: "pushes". The 7.5 text uses the passive, "water is pushed", which is typical for describing a process.
+
+== 2
+-- 6.0
+Some people say that one person cannot do much for the environment, and only governments and big companies can change something. I partly agree with this statement, because I think that everybody has some influence.
+
+On the one hand, governments and companies have more power. Governments can make laws, for example they can ban plastic bags or old cars. {2|Companies make a lot of pollution. They have factories. They use a lot of energy and water. Also they cut trees.} If they invest in cleaner technology, the effect will be much greater than if one person stops using plastic. For example, {3|one factory makes more dirty air than thousands of cars}.
+
+On the other hand, individuals can also make a difference. If one person recycles rubbish, it is a small thing, but {4|if millions of people will do it, it is a big change}. People can use public transport, save electricity and buy local products. Moreover, companies depend on their customers. If people refuse to buy products with a lot of plastic, companies will have to change their packaging. This has already happened in some supermarkets, where paper bags have replaced plastic ones.
+
+Parents can also teach their children to protect nature. When children see that their parents care about it, they will do the same in the future.
+
+{1|In conclusion, I partly agree with the statement.} Governments and companies can do more, but ordinary people should also help. If we all work together, our planet will be cleaner for the next generations.
+-- 7.5
+It is easy to feel that switching off a light achieves nothing while power stations continue to burn coal. {1|I accept that governments and large companies have the greatest influence on the environment, but I disagree that individuals can do very little, since these institutions rarely move without pressure from ordinary people.}
+
+There is no doubt where most of the direct power lies. {3|A single law on emissions can achieve more than years of voluntary effort}, and the way a city is built decides whether its residents can live without a car at all. When there is no bus, telling people to leave their cars at home is meaningless. In this sense, the statement is right: the big decisions are made at the top.
+
+{2|These decisions, however, do not appear from nowhere. Governments depend on voters, and companies depend on customers. Supermarkets did not begin to offer vegetarian products or remove plastic bags out of kindness, but because enough shoppers had started asking for them.} Each of these people made only a small choice, and together they changed the behaviour of an entire industry.
+
+Individuals also matter as examples. {4|When one family on a street puts solar panels on its roof, others often follow}, because they can see that it works and ask how much did it cost. No government campaign has the same effect as a neighbour's experience.
+
+In conclusion, it is wrong to place the whole burden on private people, and politicians sometimes do this to avoid difficult decisions. It would be just as wrong, though, to believe that we are powerless. Large institutions have the tools, but it is individuals who make them use these tools.
+-- why
+1 task | "I partly agree" without details is a weak position. The 7.5 writer says which part is true, which part is wrong and why.
+2 coherence | The 6.0 paragraph lists facts about companies. The 7.5 paragraph makes one claim, gives an example and explains what the example shows.
+3 lexical | "Makes more dirty air" should be "causes more air pollution". "A law on emissions" and "voluntary effort" are exact words for this topic.
+4 grammar | After "if" we don't use "will": "if millions of people do it". The 7.5 sentence uses the present simple in both parts for something that is generally true.

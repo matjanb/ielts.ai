@@ -1,0 +1,51 @@
+== 1
+-- 6.0
+The first graph shows what percentage of households in one country owned a washing machine, a refrigerator and a vacuum cleaner between 1920 and 2019, while the second graph shows how many hours a week were spent on housework.
+
+{1|Overall, more families had these machines at the end of the period, and people did less housework.}
+
+In 1920 about 40% of households had a washing machine and 30% had a vacuum cleaner. {2|Almost nobody had a refrigerator. In 1960 the refrigerator was 90% and the vacuum cleaner was 70%. In 1980 the refrigerator was 100%. In 2000 the vacuum cleaner was also 100%.} The washing machine was different, because {3|it grew slowly and it was only 75% in the end}.
+
+As for housework, people spent 50 hours a week on it in 1920, when these machines were still rare. {4|In 1960 it was 20 hours, what is less than half.} After this the number went down more slowly, reaching about 12 hours in 2019. It seems that these machines helped people to save a lot of time.
+-- 7.5
+The two graphs show the percentage of households in one country that owned three electrical appliances between 1920 and 2019, and the number of hours spent on housework per week over the same period.
+
+{1|Overall, as the appliances became more common, the time needed for housework fell to about a quarter of what it had been. By the end of the period, every home had a refrigerator and a vacuum cleaner, but not a washing machine.}
+
+{2|The refrigerator spread the fastest. Hardly any households owned one in 1920, but the figure reached 90% by 1960 and 100% twenty years later. The vacuum cleaner followed a steadier path, from 30% in 1920 to all the homes in 2000.}
+
+{3|Ownership of washing machines started from the highest level, at 40%, but grew much less.} It rose to about 70% in 1960, dipped slightly in 1980 and ended at 75%.
+
+Meanwhile, the amount of housework dropped from 50 hours a week in 1920 to 20 hours in 1960. {4|The decline then became much slower, with the figure reaching around 12 hours in 2019.} In other words, most of the time was saved in the first forty years, when the appliances were still new.
+-- why
+1 task | The 6.0 overview gives two separate facts. The 7.5 overview connects the two graphs and measures the result: about a quarter of the original time.
+2 coherence | The 6.0 text mixes all the appliances year by year. The 7.5 text takes one appliance at a time and compares the speed.
+3 lexical | "In the end" is used for the final result of a story. For a period we say "at the end". The 7.5 sentence uses the exact noun "ownership".
+4 grammar | "What" can't refer to the whole sentence; use "which". The 7.5 sentence adds a figure with the structure "with … reaching".
+
+== 2
+-- 6.0
+In some countries people want to know more about the history of the house where they live. {1|There are different reasons for this interest, and there are several ways to find information.}
+
+The first reason is that people are curious. {2|They want to know who lived in the house before them. They want to know when it was built. Maybe a famous person lived there. Also some people find old things.} For example, when my aunt repaired her kitchen, she found newspapers from 1950 under the floor, and after that she started to ask the neighbours about the old owners. Another reason is that people feel more connected with their home when they know its story.
+
+There is also a practical reason. {3|If the house has an interesting history, its price can be more expensive.} People who want to repair an old building also need to know how it looked in the past and what materials were used.
+
+There are many ways to do research. First, people can talk to neighbours, especially to old people who have lived in the area all their life. Secondly, they can go to the city archive or library, where there are old maps, photos and documents. {4|Nowadays many of these documents is on the internet}, so it is possible to find them without leaving the house. Finally, local history groups can give advice or help to read old papers.
+
+In conclusion, people are interested in the history of their houses because they are curious and because it can be useful. They can find information from neighbours, in archives and on the internet, and it can become a nice hobby for the whole family.
+-- 7.5
+Many homeowners can name every film star's address but have no idea who lived in their own kitchen a hundred years ago. In some countries, however, more and more people are trying to find out. {1|I think this interest comes from a need to belong somewhere, helped by the fact that the research has never been so easy.}
+
+{2|People today move more often than their grandparents did, and they frequently settle in towns where they have no family history at all. Learning that their house was once a bakery, or that three generations of teachers grew up in it, gives them a connection with a place that would otherwise be just an address.} Television has encouraged this, as programmes about old buildings turn dusty documents into detective stories. There are practical motives too. {3|Owners who plan to restore an old property need to know its original appearance}, and a building with an interesting past may be easier to sell.
+
+As for the research itself, the best place to start is the building. The style of the windows, dates above a door or old wallpaper under the new one can reveal its age. Neighbours who live in the street for decades are another valuable source, and they are often happy to be asked.
+
+After that, written records can fill the gaps. Local archives and libraries usually keep the maps, tax lists and photographs, and {4|many of these have been put online, where they can be searched by address}. National censuses show who lived in a house in a particular year, and even what were their jobs. If the handwriting or the language is difficult, a local history society can normally help.
+
+In conclusion, people look into the past of their homes to feel connected with it, and sometimes to repair or sell it. With a few conversations, a visit to an archive and an internet connection, almost anybody can do the same.
+-- why
+1 task | The 6.0 introduction only repeats the questions. The 7.5 introduction already gives the main reason and says why it is happening now.
+2 coherence | The 6.0 text lists what people want to know. The 7.5 text gives a cause, moving often, and shows how it leads to this interest.
+3 lexical | A price is "high" or "higher", not "more expensive". "Restore an old property" and "original appearance" are exact terms.
+4 grammar | "Documents" is plural, so "are on the internet". The 7.5 sentence uses the present perfect passive and a clause with "where".

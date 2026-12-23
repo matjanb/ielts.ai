@@ -1,0 +1,51 @@
+== 1
+-- 6.0
+The graph compares the percentage of people living in cities in four Asian countries between 1970 and 2020, and it also gives predictions for 2030 and 2040.
+
+{1|Overall, the percentage of people in cities increased in all four countries.}
+
+In 1970 the figures for the Philippines and Malaysia were similar, at 32% and 30%. {2|In 1990 the Philippines had 48% and Malaysia had 45%. In 2010 the Philippines had 42% and Malaysia had 70% or more. In 2040 the Philippines will have 56% and Malaysia will have 83%.} So Malaysia, which was slightly behind the Philippines at the beginning, will be the most urban country in the future.
+
+Thailand and Indonesia, which were much less urban at the beginning, started at 18% and 14%. In Thailand the percentage {3|increased very slow}, reaching only about 33% in 2020. In Indonesia, on the other hand, the growth was much faster, and more than half of the population lived in cities in 2020.
+
+According to the predictions, the proportion will continue to grow in all the countries. {4|Indonesia will has 63% in 2040}, and Thailand will have 50%, which will be the lowest figure of the four countries.
+-- 7.5
+The line graph shows what proportion of the population lived in cities in four Asian countries between 1970 and 2020, and how these figures are likely to change by 2040.
+
+{1|Overall, all four countries have become more urban, and this is expected to continue. Malaysia and Indonesia have developed the fastest, whereas the growth in the Philippines and Thailand has been slower and less regular.}
+
+In 1970, the Philippines and Malaysia were the most urban countries, with around 30% of people living in cities. {2|After 1990, however, they went in different directions. The Philippines fell from 48% to 42% by 2010 and is only expected to reach 56% in 2040, while Malaysia rose without a break and is predicted to end the period at 83%.}
+
+Indonesia started from the lowest position, at 14%, but {3|its urban population grew rapidly} and passed the 50% mark by 2020. A figure of 63% is forecast for 2040. In Thailand, by contrast, the proportion stayed close to 30% from 1990 until 2020, although {4|it is expected to climb to 50% over the next two decades}.
+-- why
+1 task | The 6.0 overview is true but gives no comparison. The 7.5 overview says which countries grew fastest and which slowest.
+2 coherence | The 6.0 text gives both countries year by year. The 7.5 text says that they went in different directions and then shows how.
+3 lexical | "Increased very slow" needs an adverb: "very slowly". "Grew rapidly" is an exact and natural pair of words.
+4 grammar | After "will" we use the first form: "will have". The 7.5 sentence uses "is expected to", which is the best form for predictions.
+
+== 2
+-- 6.0
+Science is very important in the modern world. Some people think that the main aim of science should be to make people's lives better. I agree with this opinion, but I think that science has other aims too.
+
+{2|First of all, science helps people in many ways. Doctors have new medicines. We have electricity and the internet. Farmers can grow more food. Also people can travel very fast.} A hundred years ago many children died from simple diseases, but today {3|they can get a vaccine and live long life}. For these reasons, governments should support scientists who work on practical problems, such as new medicines or sources of clean energy.
+
+On the other hand, sometimes scientists do not know if their work will be useful. For example, when people started to study space, it was not useful for ordinary life. However, this research later gave us satellites, which are now used for communication and for weather forecasts. {4|If scientists will study only useful things, they can miss something important.} Moreover, people are curious, and they want to know how the world works.
+
+There is also a dangerous side. Some scientists develop weapons, which do not improve anybody's life. I think that such research should be strictly controlled, because it can destroy our planet.
+
+{1|In conclusion, I agree that science should improve people's lives, but it is also important to study other things.} Governments should give money for both, but the first place should be for health, food and the environment, because these things are necessary for everyone.
+-- 7.5
+Few people would object to the idea that science should make life better. The question is whether this should be its most important aim. {1|I agree with the statement as a general principle, but I believe that it becomes harmful if it is understood too narrowly.}
+
+There are good reasons to put human needs first. Research is expensive and is often paid for by taxpayers, who have a right to expect something in return. {3|Vaccines, clean water and safer childbirth have saved more lives than any other human activity}, and there are still diseases that affect millions of people and receive very little attention because the patients are poor. If improving lives was really the main aim, more laboratories would work on them.
+
+{2|The difficulty is that nobody can predict which discoveries will turn out to be useful. The scientists who first studied electricity were driven by curiosity and could not have imagined a hospital full of machines that depend on it. Satellites, which now guide ships and warn us about storms, grew out of research that many people had called a waste of money.} {4|If every project had to prove its practical value in advance, discoveries of this kind would probably never be made.}
+
+For this reason, I would not separate knowledge and usefulness so strictly. Understanding how the world works is itself a part of a better life, and it also gives the material from which future inventions are made. A sensible policy would direct most of public money to urgent problems but protect a fixed share for the basic research.
+
+In conclusion, improving lives should be the final goal of science. However, the road to that goal is often indirect, so scientists need enough freedom to ask questions which seem useless today.
+-- why
+1 task | The 6.0 writer agrees and adds "other things" without saying what this means. The 7.5 writer agrees with a principle and explains when it becomes a problem.
+2 coherence | The 6.0 text names four benefits in four short sentences. The 7.5 text makes one point, that nobody can predict what will be useful, and proves it twice.
+3 lexical | "Live long life" needs an article and is simple. The 7.5 sentence gives exact examples: "vaccines, clean water and safer childbirth".
+4 grammar | After "if" we don't use "will": "if scientists study". The 7.5 sentence is a correct second conditional with a passive.

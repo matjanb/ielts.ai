@@ -1,0 +1,55 @@
+== 1
+-- 6.0
+The plans show an airport now and how it will look next year after the changes.
+
+{1|Overall, the airport will be much bigger, and passengers will have more services.}
+
+At the moment the airport has eight gates, and people go to them on foot by a walkway. {2|Next year there will be 18 gates. There will be a sky train to the gates. There will be shops after the security. There will be a place for bag drop.} The new gates will be arranged in the shape of the letter Y.
+
+In the departures hall there is a café and a check-in area now. {3|The check-in will change its place}, and the café will also be moved to another corner of the hall.
+
+The arrivals hall will change too. Now passengers go through passport control and customs, and there is nothing else. {4|After the redevelopment there will be a café, an ATM and place where people can rent a car.} There will be also more doors in the building, so people can go in and out more easy.
+-- 7.5
+The two plans show the layout of an airport at present and after the redevelopment that is planned for next year.
+
+{1|Overall, the airport will be able to handle far more flights, and both departing and arriving passengers will find more facilities. The basic division into a departures hall and an arrivals hall will be kept.}
+
+{2|The greatest change concerns the gates. Their number will more than double, from eight to eighteen, and the new ones will be arranged in the shape of a Y. Since the distances will be much longer, the present walkway is going to be replaced by a sky train.}
+
+In departures, {3|the check-in area will be moved to make room for a separate bag drop}, and the café will be relocated to a corner of the hall. After security, where there is nothing at the moment, passengers will be able to visit several shops.
+
+The arrivals side, which now has only passport control and customs, will become more comfortable as well. {4|A café, a cash machine and a car hire desk are to be added.} Finally, there will be more entrances in the front of the building, where today there is only one door for each of hall.
+-- why
+1 task | The 6.0 overview is correct but general. The 7.5 overview mentions both kinds of passenger and also what will not change.
+2 coherence | "There will be" starts four sentences. The 7.5 text gives one main change and then its result: longer distances, so a sky train.
+3 lexical | "Change its place" is a translation. We say "will be moved" or "will be relocated".
+4 grammar | "Place" needs an article: "a place where". The 7.5 sentence uses "are to be added", a formal way to describe plans.
+
+== 2
+-- 6.0
+Many products in supermarkets, for example cola, sweets and yoghurts, have a lot of sugar. This sugar causes health problems, and some people think that such products should be more expensive. {1|I agree with this idea, but I think that price is not the only solution.}
+
+The main reason why I agree is that price is important for customers. {2|If a bottle of cola costs more, people will buy it less often. Children will not have enough money for it. Parents will choose water. Also families will save money.} In some countries the government has already introduced a tax on sweet drinks, and people have started to buy less of them. The money from this tax can be spent on hospitals or on sports facilities near schools.
+
+Moreover, {3|sugar makes very bad influence on health}. People who consume too much of it often become overweight and may develop diabetes. The treatment of these diseases is expensive, and all taxpayers have to pay for it.
+
+On the other hand, there are some disadvantages. Poor families, who often buy cheap sweet food, will be affected by this tax more than rich people. {4|Also some people will buy sweets even if they costs twice more}, because it is their habit.
+
+For these reasons, the government should do other things too. Schools should teach children about healthy eating, and companies should show the amount of sugar clearly on the front of the package. At the same time, fruit and vegetables should become more affordable.
+
+In conclusion, I agree that sugary products should be more expensive, because higher prices can change people's habits. However, this measure will be more effective if people also understand why sugar is dangerous.
+-- 7.5
+A litre of cola is often cheaper than a litre of milk, which tells us a lot about why sugar has become a health problem. {1|I agree that sugary products should cost more, on condition that the extra money is used to make healthy food more affordable.}
+
+The case for higher prices rests on simple evidence: people, and teenagers in particular, react to them. Where taxes on sweet drinks have been introduced, sales have usually gone down. {2|There is a second effect which is even more useful. When a tax depends on the amount of sugar, producers have a reason to change the recipe, and customers end up consuming less without having to make any decision at all.} {3|Considering how much is spent on treating diabetes and tooth decay}, it also seems fair that these products should cover a part of the cost.
+
+The usual objection is that such a tax hits the poor hardest. This is a serious point, because families on low incomes spend a larger share of their money on food, and they often buy sweet products because these are filling and cheap. {4|However, if the money raised were spent on free fruit in schools or lower prices for vegetables, the same families would gain the most.} It is also these families who suffer most from the illnesses that sugar causes.
+
+Others say that adults should decide for themselves what they eat. They would still be free to do so. A higher price does not forbid anything. It only makes people to think for a moment, which advertising tries hard to prevent.
+
+In conclusion, I support making sugary food and drinks more expensive. Price alone will not teach anyone to cook or to like vegetables, but together with cheaper healthy food it would push millions of small daily choices in a better direction.
+-- why
+1 task | Both writers agree with a "but". The 7.5 condition is concrete: what must be done with the money. It is used again in the third paragraph.
+2 coherence | The 6.0 text lists four possible results. The 7.5 text explains one less obvious effect step by step, from the tax to the recipe to the customer.
+3 lexical | We say "has a bad influence on", not "makes". The 7.5 text names exact problems, "diabetes and tooth decay".
+4 grammar | "They" needs "cost", without -s, and we say "twice as much". The 7.5 sentence is a correct second conditional with "were spent".

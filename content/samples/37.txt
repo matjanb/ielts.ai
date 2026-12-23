@@ -1,0 +1,51 @@
+== 1
+-- 6.0
+The bar chart compares the percentage of adults in one country who took part in six cultural activities in 2005 and in 2023.
+
+{1|Overall, the cinema was the most popular activity in both years, but some activities changed a lot.}
+
+The proportion of adults who went to the cinema fell from 58% in 2005 to 43% in 2023, although it remained the highest in the chart. {2|The public library was 47% and then 25%. The museum was 31% and then 36%. Live music was 26% and then 39%. The theatre was 22% and then 17%. Festivals were 14% and then 33%.}
+
+It is clear that three activities became less popular: the cinema, the library and the theatre. {3|The library lost the most big part of visitors}, 22%. This may be because many people read books on their phones now.
+
+The other three activities, on the other hand, attracted more people than before. {4|Festivals was on the last place in 2005}, but in 2023 they were more popular than the library and the theatre. Live music also increased significantly, from 26% to 39%, and became the second most popular activity.
+-- 7.5
+The bar chart compares the share of adults in one country who took part in six cultural activities at least once in 2005 and in 2023.
+
+{1|Overall, the cinema remained the most popular choice in spite of a clear fall. Live events and museums attracted more people than before, while libraries and theatres lost part of their audience, so the differences between the activities became smaller.}
+
+Three activities declined. {2|The steepest drop was for public libraries, which had been the second most popular activity in 2005, at 47%, but were visited by only a quarter of adults in 2023. The cinema fell from 58% to 43%, and the theatre, which was never very popular, went down to 17%.}
+
+The other three moved in the opposite direction. {4|Festivals had been at the bottom of the list in 2005, with 14%, but this figure more than doubled to 33%.} Live music rose from 26% to 39% and took the second place. {3|Museums saw only a modest increase}, from 31% to 36%.
+-- why
+1 task | "Some activities changed a lot" says nothing about how. The 7.5 overview names the groups that rose and fell and sees that the gap became smaller.
+2 coherence | The 6.0 text goes through all six activities in the order of the chart. The 7.5 text groups them: first those that fell, then those that rose.
+3 lexical | "The most big part" should be "the biggest part". "A modest increase" is a precise way to describe a small change.
+4 grammar | "Festivals" is plural, so "were", and we say "in last place". The 7.5 sentence uses the past perfect for the earlier year.
+
+== 2
+-- 6.0
+In many countries people celebrate traditional festivals, but today a lot of people think only about shopping and entertainment. They forget the real meaning of these festivals. There are several reasons for this, and I think that it is mostly a negative development.
+
+The main reason is business. {3|Shops want to earn a lot of money, so they do a lot of advertising before every holiday.} People see these advertisements on television and on the internet, and they start to believe that they must buy expensive presents. {2|Another reason is that young people are not interested in traditions. They spend time on their phones. Also they do not go to religious places. Also families live in different cities.} {4|Before, grandparents was telling children stories about the festival, but now it happens not so often.}
+
+I think that this is a negative development. Firstly, people lose an important part of their culture. Children who do not know why a festival is celebrated will not be able to explain it to the next generation. Secondly, some families spend more than they can afford, and after the holiday they have debts, which makes them stressed instead of happy.
+
+{1|However, there are some positive sides too.} Shops and restaurants earn money, and new jobs are created. In addition, a festival is a good opportunity for families to spend time together, even if they do not remember its history.
+
+In conclusion, festivals have changed because of business and modern life. In my opinion, this change is more negative than positive, so schools and parents should make sure that children understand the meaning of our traditions.
+-- 7.5
+In many places, the weeks before a major festival are now marked by sales and advertising more than by any ritual. This change has economic and social causes, and {1|although it brings some benefits, I regard it as a loss on the whole}.
+
+The most powerful cause is commercial. {3|Retailers have learned that a celebration is the easiest time of the year to persuade people to spend}, and they begin to prepare for it months in advance. Social media adds to the pressure, since photographs of decorated tables and piles of presents quickly become a standard that others feel they have to meet. {2|A quieter cause is the way families live today. Customs used to be passed on by grandparents who lived in the same house, and children learned them by taking part. When relatives are spread over several cities, the meal and the gifts survive, but the stories behind them are often left out.}
+
+Some would say that festivals have always changed, and that a day which brings a family together has value even if nobody remembers its origin. There is some truth in this, and small businesses certainly depend on the holiday season.
+
+Nevertheless, something important disappears when the meaning goes. {4|A tradition that is only about shopping can be replaced by any other sale}, and it no longer tells people who they are or where they come from. It can also exclude the families who cannot afford to take part, although the original idea of many festivals was to share with those who have less.
+
+In conclusion, trade and modern family life have pushed the meaning of festivals into the background. I consider this as a negative change, but not a final one, because an hour spent in explaining and preparing a custom together costs nothing.
+-- why
+1 task | Both essays say the change is negative. The 6.0 text then adds the positive side as a separate list, while the 7.5 text weighs it against the loss.
+2 coherence | "Also" twice in a row leaves the ideas without a link. The 7.5 text explains one cause step by step: how customs were passed on and why this stopped.
+3 lexical | "Do a lot of advertising" is basic. "Retailers" and "persuade people to spend" are the exact words for this topic.
+4 grammar | "Grandparents was telling" should be "grandparents told". The 7.5 sentence uses a relative clause and a passive with "can" correctly.

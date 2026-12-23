@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The diagram shows how sugar is made from sugar cane. There are seven steps in this process.
+
+{1|Overall, the process begins on a field and ends with sugar which people can use.}
+
+First, sugar cane grows for 12 to 18 months. When it is ready, it is harvested by machines or by people. {2|After that, the sugar cane is crushed and juice is made. After that, the juice goes through a limestone filter, which makes it clean. After that, the juice is heated in an evaporator.} During this step {3|a lot of water goes out of the juice}, and it becomes a syrup.
+
+Then the syrup is put in a centrifuge. {4|This is a machine which spin very fast} and separates the sugar crystals from the syrup.
+
+In the last step the sugar is dried and cooled. After this it is ready, and it can be packed and sold in shops. The longest step is the first one, because the plants need more than a year to grow, while the other steps take place in a factory.
+-- 7.5
+The diagram shows the seven stages in the production of sugar from sugar cane.
+
+{1|Overall, the process consists of a long natural stage, in which the plant is grown, followed by a series of industrial steps that turn it first into juice, then into syrup and finally into dry crystals.}
+
+Sugar cane needs between 12 and 18 months to grow. It is then harvested, either by hand or with machines, and taken away to be crushed. {2|The juice which is obtained in this way still contains impurities, so it is passed through a limestone filter. The clean juice is then heated in an evaporator, where it gradually thickens and becomes a syrup.}
+
+{3|The next stage is essential, as it is here that the sugar itself appears.} The syrup is placed in {4|a centrifuge, which spins it at high speed and separates the crystals from the liquid}. All that remains to be done after this is to dry and cool the sugar, and then it is ready for use.
+
+It is worth noting that only the first two steps take place in the fields, while all the others are carried out in the factory.
+-- why
+1 task | The 6.0 overview gives only the start and the end. The 7.5 overview divides the process into two parts and names what the cane becomes at each point.
+2 coherence | "After that" is used three times. The 7.5 text shows why each step is needed: the juice contains impurities, so it is filtered.
+3 lexical | "Water goes out of the juice" is simple. The 7.5 text knows how to show which stage matters: "essential", "it is here that".
+4 grammar | "A machine" is singular, so "which spins". The 7.5 sentence has two verbs in the relative clause, both correct.
+
+== 2
+-- 6.0
+In advertisements today companies often say that their product is new. For example, we see "new recipe" on chocolate or "new formula" on shampoo. {1|In this essay I will explain why they do it and give my opinion about it.}
+
+The main reason is that people like new things. {2|They think that new is better than old. They are bored with old products. They want to have the same as their friends. Also young people follow fashion.} If a company says that its phone has a new camera, many people will buy it, although their old phone still works. Another reason is competition. There are many similar products in the shops, and the word "new" helps a product to be different.
+
+In my opinion, it is mostly a negative development. First of all, {3|very often it is not true, and only the package is new}. The customer pays more money for the same product. Secondly, people throw away things which are still good, and this is bad for the environment. For example, millions of phones become rubbish every year. In addition, some people feel unhappy if they cannot buy the latest model.
+
+On the other hand, there is a positive side. {4|If companies wants to be new all the time, they have to improve their products.} Today's cars are safer than the old ones, and medicines work better. So sometimes new really means better.
+
+In conclusion, businesses use the word "new" because it attracts customers and helps them to sell more. I think that it is more negative than positive, because it makes people buy things which they do not need.
+-- 7.5
+A shampoo that has been on the shelf for thirty years is suddenly sold with "a new formula", and nobody asks what was wrong with the old one. {1|Businesses stress novelty because it works on our curiosity and sets them apart from competitors, but in my view the result is negative more often than positive.}
+
+The first explanation is psychological. {2|People naturally pay attention to what is unfamiliar, and they tend to assume that the latest version must be an improvement. The word "new" therefore does two jobs at once: it makes us look, and it gives us a reason to replace something that still works.} The second is competition. When ten brands of toothpaste do practically the same thing, a small change in colour or taste may be the only difference which an advertiser can talk about.
+
+There are cases where this emphasis is justified. {3|Safer cars, lighter laptops and more effective medicines are real advances}, and customers need to hear about them. The need to have something new to announce also pushes companies to invest to research.
+
+In most advertising, however, the novelty is only on the surface. Buyers pay extra for a different package, and perfectly good products are thrown away because they look old next to the picture on the screen. {4|This is wasteful at a time when we are being asked to use fewer resources, and it teaches children in particular that things lose their value after a year.} It can also damage trust, since customers who were disappointed several times will not believe to a company even when it has something important to say.
+
+In conclusion, advertisers will continue to use the word as long as we react to it. I consider this a negative development on the whole, and it would be healthier if companies competed on how long their products last instead on how recently they appeared.
+-- why
+1 task | The 6.0 introduction only says what the essay will do. The 7.5 introduction answers both questions in one sentence.
+2 coherence | The 6.0 text gives four short reasons. The 7.5 text explains one reason fully and shows with "therefore" what the word "new" does.
+3 lexical | "The package is new" is clear but simple. "Real advances" with three exact examples shows a wider vocabulary.
+4 grammar | "Companies" is plural, so "want". The 7.5 sentence is long but controlled: a "when" clause, a passive and "teaches … that".

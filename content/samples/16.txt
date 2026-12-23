@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The diagram shows how plastic bottles are recycled. The process has nine steps, and it begins when people throw a bottle into a recycling bin.
+
+{1|Overall, old bottles are collected, changed in a factory and used for making new things.}
+
+After this a lorry collects the bottles and takes them to a recycling centre. {2|There the bottles are sorted by workers. Then they are pressed into big blocks. Then the blocks are crushed into small pieces. Then the pieces are washed.}
+
+In the next stage they make very small balls from the clean plastic. They are called pellets. {3|The pellets are heated and they become a raw material for the new products.}
+
+At the end of the process, factories use this material to produce different things. {4|For example, it can be use for new bottles, containers, T-shirts, bags and pencils.} When people do not need this products any more, they can recycle them again, so there is less rubbish.
+-- 7.5
+The diagram illustrates the process by which used plastic bottles are recycled and turned into new goods.
+
+{1|Overall, the process can be divided into three phases: the bottles are first collected and sorted, then broken down and turned into a raw material, and finally made into a variety of new products. As these can be recycled again, the process forms a cycle.}
+
+It begins when consumers put their empty bottles in a recycling bin. {2|These are picked up by a lorry and brought to a recycling centre, where they are sorted. The suitable bottles are then compressed into blocks, which makes them easier to handle, before being crushed and washed.}
+
+In the second phase, the clean plastic is made into small pellets. {3|Once these have been heated, they can be used as a raw material in manufacturing.}
+
+{4|The final products range from new bottles and containers to very different goods such as T-shirts, bags and pencils.} After use, these can be put back in the bin, and the whole process starts again.
+-- why
+1 task | The 6.0 overview is a short summary. The 7.5 overview divides the process into three phases and notices that it is a cycle.
+2 coherence | "Then" starts three sentences. The 7.5 text puts the steps into two connected sentences and explains why the bottles are pressed.
+3 lexical | The 6.0 sentence is correct but simple. "Raw material in manufacturing" and "once these have been heated" sound more professional.
+4 grammar | The passive needs the third form: "it can be used". The 7.5 sentence uses "range from … to …", a good structure for examples.
+
+== 2
+-- 6.0
+Scientists say that in the future cars, buses and trucks will drive without a driver. People will only sit inside as passengers. {1|This idea has both advantages and disadvantages, but I think that there are more advantages.}
+
+The most important advantage is safety. {2|Most accidents happen because of people. They drive too fast. They use their phones. Some of them drink alcohol. Also they can fall asleep.} A computer never gets tired and always follows the rules, so there will be fewer accidents on the roads. Another advantage is that people will be able to use their time better. They can read, work or sleep on the way to the office. It is also very useful for old people and disabled people, {3|who cannot drive a car by themself}.
+
+However, there are some disadvantages. First of all, many drivers will lose their jobs. Taxi drivers and truck drivers often do not have another profession, so it will be hard for them to find new work. Secondly, computers can break or be attacked by hackers, and it can be very dangerous if it happens on a fast road. {4|It is also not clear who will be guilty when a driverless car make an accident.}
+
+I think that these problems can be solved. The government can help drivers to learn a new profession, and companies should test their cars for many years before they sell them. In the beginning, such cars can be used only on special roads.
+
+In conclusion, driverless vehicles have some disadvantages, but the advantages are more important, because they can save many lives and make travelling easier for everyone.
+-- 7.5
+The idea of a road without drivers sounded like a film twenty years ago, but the first vehicles of this kind are already carrying passengers in several cities. {1|If the technology becomes reliable, I believe that its advantages will clearly outweigh its drawbacks, although the change will be painful for some.}
+
+The main benefit is a simple one: fewer people will die. {3|The great majority of crashes are caused by human error, such as speeding, tiredness or looking at a phone}, and a computer does none of these things. The second is freedom of movement. {2|At present, those who are too old, too young or too ill to drive depend on others, and in areas without buses this often means staying at home. For them, a car that comes when it is called would be more than a convenience.} Traffic might also flow better, since vehicles which communicate with each other can keep an even speed.
+
+The most serious disadvantage is the loss of jobs. Driving is one of the most common occupations in the world, and many drivers are over fifty and have few other qualifications. This would not happen in one night, but governments should begin to plan retraining now. There is also the danger of technical faults and of hackers, who could in theory stop thousands of vehicles at once. {4|Finally, somebody will have to decide who is responsible when a driverless car causes an accident: the owner, the manufacturer or the programmer.}
+
+None of these problems seems impossible to solve. Aeroplanes also rely heavily on computers, and strict rules have made them the safest way to travel.
+
+In conclusion, the drawbacks of driverless vehicles are real but mostly temporary, whereas the lives which they save and the independence they give would be a permanent gain.
+-- why
+1 task | The 6.0 introduction says there are "more advantages" without a reason. The 7.5 introduction gives a condition and admits the cost.
+2 coherence | The 6.0 text lists four mistakes of drivers. The 7.5 text develops one benefit and explains what it changes in people's lives.
+3 lexical | "By themself" should be "by themselves". The 7.5 sentence uses exact words: "crashes", "human error", "speeding", "tiredness".
+4 grammar | "A car" is singular, and we say "causes an accident". The 7.5 sentence includes an indirect question and a clear list.

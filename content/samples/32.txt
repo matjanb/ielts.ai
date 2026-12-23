@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The table compares the number of farms, their average size and the number of farm workers in four regions of one country in 1980 and 2020.
+
+{1|Overall, the number of farms decreased in all regions and the farms became bigger.}
+
+{2|In the North there were 12,400 farms in 1980 and 4,100 in 2020. In the South there were 18,900 farms and then 11,200. In the East there were 6,300 and then 3,800. In the West there were 9,800 and then 9,100.} So the biggest change was in the North.
+
+There were also significant changes in the size of farms. In the North {3|the average farm became three times more big}, from 22 to 71 hectares. The East, where farms were the largest in both years, saw an increase from 85 to 140 hectares. In the West, however, the size remained almost the same.
+
+The number of workers also decreased in three regions, because bigger farms probably use more machines. For example, in the North there were 31,000 workers in 1980, but {4|in 2020 there was only 7,900}. The West was the only exception, as the number of workers increased slightly, from 21,400 to 22,700.
+-- 7.5
+The table compares farming in four regions of a country in 1980 and 2020, looking at the number of farms, their average size and the number of people working on them.
+
+{1|Overall, farms became fewer and larger and needed fewer workers. The West was the only exception, as very little changed there over the forty years.}
+
+{2|The North saw the most dramatic changes. Two thirds of its farms disappeared, falling from 12,400 to 4,100, while the average size more than tripled to 71 hectares. At the same time, the number of workers dropped by about three quarters, from 31,000 to 7,900.}
+
+The South and the East followed the same trend, but less strongly. The South had the most farms and the largest workforce in both years, although {4|it lost over 20,000 workers during this period}. The East, on the other hand, always had the fewest farms and {3|by far the largest ones}, growing from 85 to 140 hectares on average.
+
+In the West, the number of farms went down only slightly, and the workforce even grew, from 21,400 to 22,700 people.
+-- why
+1 task | The 6.0 overview says that everything changed in the same way. The 7.5 overview adds the workers and points out the one region that is different.
+2 coherence | The 6.0 text gives eight numbers in a row for one column. The 7.5 text describes one region completely, so the reader understands what happened there.
+3 lexical | "Three times more big" is not a correct comparative; say "three times bigger". "By far the largest ones" compares simply and correctly.
+4 grammar | "Workers" is plural, so it should be "there were only 7,900". The 7.5 sentence uses the past simple with "during this period" without mistakes.
+
+== 2
+-- 6.0
+Nowadays technology is developing very fast. Some people are afraid that machines and computer programs will take their jobs, but others think that technology will create new jobs. In this essay I will discuss both views and give my opinion.
+
+On the one hand, many jobs can disappear in the future. In factories, robots already do the work of people because they are faster and they do not need a salary. {2|In supermarkets there are machines instead of cashiers. In banks people use apps. Also taxis without drivers will appear soon.} {3|A lot of peoples who do simple work can lose their jobs}, and it will be difficult for them to find another one, especially if they are over fifty.
+
+On the other hand, technology creates new professions. Twenty years ago nobody knew about bloggers, app developers or online teachers, but now many people earn money in this way. Moreover, somebody has to make the robots, control them and repair them. {4|If a person will learn new skills, he can find a better job than before.} In addition, machines can do dangerous and boring work, so people can do something more interesting.
+
+{1|In my opinion, both views are correct.} Some people will lose their jobs, but other people will get new ones. The government should organise free courses for workers, and schools should teach children how to use modern technology.
+
+In conclusion, technology can be a problem for some workers, but it also gives new opportunities. I think that people should not be afraid of it, but they should be ready to learn all their life.
+-- 7.5
+Every wave of new technology has led to the same argument. Some people predict mass unemployment, while others point out that such predictions have been wrong before. {1|In my opinion, technology will probably continue to create enough work, but not automatically for the same people who lose it.}
+
+Those who are worried have good reasons. Earlier machines mostly replaced physical labour, whereas today's programs can write letters, check documents and answer customers. {3|This means that office workers, who used to feel safe, are now at risk as well.} The speed of change is another difference. A new system can be introduced around the world within a year, which leaves a little time for anyone to adapt.
+
+{2|The optimists, however, have history on their side. When cash machines appeared, many people expected that bank employees would disappear. Instead, branches became cheaper to run, more of them were opened, and staff spent their time advising clients.} New inventions also make products cheaper, so people have money left for other things, from travel to private lessons, and this creates work which nobody planned.
+
+I find the second view more convincing in general, but it hides an important problem. {4|A driver who loses his job at fifty will not become a programmer simply because programmers are needed.} The total number of jobs may stay the same while thousands of individuals become poorer. For this reason, the real question is not how many jobs there will be, but who will be able to do them. Governments and companies should pay for the retraining before people will lose their work, not after it.
+
+In conclusion, I do not expect a world without work. The change will be painful, though, unless workers get a serious help to move from old jobs to new ones.
+-- why
+1 task | "Both views are correct" is not a real opinion. The 7.5 writer accepts one view, adds a condition and returns to it in the last paragraph.
+2 coherence | The 6.0 text gives three quick examples. The 7.5 text develops one example, bank employees, and shows what people expected and what happened.
+3 lexical | "Peoples" is wrong here: "people" is already plural. "At risk" and "used to feel safe" describe the danger naturally.
+4 grammar | After "if" we don't use "will": "if a person learns". The 7.5 sentence combines "who" and "because" clauses correctly.

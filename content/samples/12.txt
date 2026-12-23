@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The graph shows how many shops closed and how many new shops opened in one country every year from 2011 to 2018.
+
+{1|Overall, both numbers were lower at the end of the period than at the beginning, and there were many changes between these years.}
+
+In 2011 about 8,500 new shops opened, which was the highest number in the graph. {2|In 2012 it was only 3,900. In 2013 it was 5,000 and in 2014 it was 6,200. In 2015 and 2016 it was 4,000. In 2018 it was 3,000.} Therefore, 2018 was the worst year for new shops.
+
+The number of closed shops was 6,400 in 2011 and 7,200 in 2013, which was the highest point. {3|In 2015 it fell down very strong}, to only 600 shops. In the following year it returned to about 5,200, and after that it remained almost stable.
+
+{4|In the most years, more shops closed than opened.} For example, in 2018 about 5,200 shops closed, but only 3,000 opened, which means that the total number of shops became smaller.
+-- 7.5
+The line graph compares the number of shops that closed with the number that opened in one country each year between 2011 and 2018.
+
+{1|Overall, both figures went down over the period, but openings fell more. While there were more new shops than closures in 2011, the opposite was true in most of the following years, with the clear exception of 2015.}
+
+{2|In 2011, around 8,500 shops opened, compared with 6,400 that closed. The number of openings then fell by more than half in a single year, and although it recovered to 6,200 in 2014, it never came near its first level again. By 2018, only 3,000 new shops were opened, the lowest figure in the graph.}
+
+Closures were more stable. They reached a peak of 7,200 in 2013 and stood at slightly over 5,000 in the last three years. {3|The only dramatic change came in 2015, when the figure dropped to just 600}, before it returned to the previous level one year later.
+
+{4|In the final year, about 2,200 more shops closed than opened}, which suggests that the total number of the shops in the country was falling.
+-- why
+1 task | "There were many changes" gives no information. The 7.5 overview compares the two lines and names the exception.
+2 coherence | The 6.0 text gives a number for almost every year. The 7.5 text chooses the start, the recovery and the end, and links them with "then", "although" and "by 2018".
+3 lexical | "Fell down very strong" should be "fell sharply". "Dramatic change" and "dropped to just" are natural for this kind of data.
+4 grammar | We say "in most years", without "the". The 7.5 sentence makes an exact comparison with "more … than".
+
+== 2
+-- 6.0
+Today more and more people with health problems use alternative medicine and do not go to their doctor. For example, they use herbs, acupuncture or special massage. {1|I think that this is a negative development, although alternative medicine can sometimes help.}
+
+There are several reasons why people do this. {2|Doctors do not have much time. The patient has to wait for a long time. Medicines are expensive. Also some medicines have bad effects.} Alternative specialists usually listen to the person for an hour, so he feels that somebody cares about him. In addition, there are many stories on the internet about people who recovered from an illness without any medicines.
+
+However, it can be very dangerous. {3|If a person has a heavy illness, such as cancer, he loses the time.} When he finally comes to the hospital, it may be too late. Another problem is that nobody controls many of these treatments. Some people who call themselves healers do not have any medical qualifications and are only interested in money.
+
+On the other hand, I do not think that all alternative medicine is bad. Massage can help when somebody has back pain, and {4|herbal tea is useful for people who has a cold} or cannot sleep. The important thing is to visit a normal doctor first and to tell him about all the treatments.
+
+In conclusion, I believe that it is a negative development when people use alternative medicine instead of a doctor. It is safer to combine it with modern medicine, and governments should control the people who offer it.
+-- 7.5
+From herbal pills to acupuncture, alternative treatments have become a large industry, and many patients now turn to them before, or even instead of, seeing a doctor. {1|I regard this as a mainly negative trend. The treatments themselves are not always harmful, but the word "instead" is.}
+
+The popularity of these methods is easy to explain. {2|A visit to a family doctor may last seven minutes, whereas an alternative therapist will often listen for an hour. For a patient with a long-term problem such as back pain or poor sleep, this attention is a relief in itself, and some of them really do feel better afterwards.} Many people also distrust large drug companies and prefer something that is described as natural.
+
+The danger appears when the problem is serious. {3|Diseases such as cancer or diabetes can be controlled if they are found early}, and every month spent on a treatment that does not work makes the chances worse. "Natural" does not mean safe either, since some herbs react badly with the ordinary medicines, and patients rarely mention them to their doctor. {4|What is more, in many countries anyone can open a clinic of this kind without having to prove that the methods work.}
+
+This does not mean that the two worlds must be enemies. In some hospitals, acupuncture or massage is offered next to standard treatment, by qualified people and with the knowledge of the doctor. Used in this way, it can reduce pain and stress without replacing what is necessary.
+
+In conclusion, I see it as a negative development when patients leave their doctors for unproven treatments, because the price of the mistake can be a life. The best answer would be to control the sellers better and to give doctors enough time for listen to their patients.
+-- why
+1 task | Both writers think it is negative. The 7.5 writer explains the exact problem: not the treatments, but using them instead of a doctor.
+2 coherence | The 6.0 text gives four short reasons. The 7.5 text develops one, time and attention, and shows why patients feel better.
+3 lexical | We say "a serious illness" and "loses time". The 7.5 sentence uses exact words: "diseases", "controlled", "found early".
+4 grammar | "People" is plural, so "who have a cold". The 7.5 sentence uses "without having to prove" correctly, which is a difficult structure.

@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The pie chart shows what Anthropology graduates from one university did after they finished their studies. The table shows how much money they earned after five years in three types of work.
+
+{1|Overall, most of the graduates found a job, and many of them had a good salary after five years.}
+
+About half of the graduates, 52%, had full-time work. {2|Part-time work was 15%. Unemployed people were 12%. Full-time postgraduate study was 8%. Part-time work with postgraduate study was 5%.} The university does not know what happened to 8% of the graduates.
+
+The table shows that {3|the best salaries were in the government sector}. There 50% of people earned $100,000 or more, and only 5% earned less than $50,000. {4|Freelance consultants also had high salaries, because 40% of them was in the highest group} and 40% earned $75,000-$99,999.
+
+In private companies the situation was different. Only 30% earned $100,000 or more, and 35% earned $50,000-$74,999. So it was the worst place for salaries.
+-- 7.5
+The pie chart shows what anthropology graduates from one university did after their degree, and the table compares the salaries of those who were working as anthropologists five years later.
+
+{1|Overall, the majority of graduates went straight into work, although not always full-time. After five years, most of the anthropologists earned at least $75,000, and those employed by the government were paid the best.}
+
+{2|Just over half of the graduates (52%) found a full-time job, and a further 20% worked part-time, a quarter of whom combined this with postgraduate study. Another 8% continued their studies full-time. On the negative side, 12% were unemployed, and there is no information about the remaining 8%.}
+
+As for salaries, {4|half of the government employees were in the top group, with $100,000 or more}, compared with 40% of freelance consultants. {3|If the two highest groups are taken together, however, freelancers and government staff were equally successful, at 80%.} Private companies paid the least: only 55% of their employees earned over $75,000, and one in ten had less than $50,000, twice as more as in the other two sectors.
+-- why
+1 task | The 6.0 overview is correct but vague ("a good salary"). The 7.5 overview gives an exact limit and says who earned the most.
+2 coherence | The 6.0 text lists the parts of the pie chart. The 7.5 text groups them: people in work, people still studying, and "the negative side".
+3 lexical | The 6.0 sentence is accurate but only names the leader. "If the two highest groups are taken together" shows a useful way to compare data.
+4 grammar | "40% of them" is plural here, so "were". The 7.5 sentence is correct and adds the figure with "with".
+
+== 2
+-- 6.0
+In some cultures parents and teachers often tell children that they can achieve everything if they work hard. {1|This message has advantages, but it can also be harmful.}
+
+The main advantage is motivation. {2|When children hear these words, they believe in themselves. They try to study better. They are not afraid of difficult tasks. Also they have big dreams.} Many famous sportsmen and scientists say that their parents supported them in childhood, and this helped them to continue when they had problems. Moreover, {3|this message teaches children to not be lazy}, because they understand that success does not come by itself.
+
+However, there are also disadvantages. The first is that it is not completely true. {4|Some people works very hard, but they do not become champions}, because talent, health and money are also important. When a child tries his best and does not get the result, he can think that it is his fault. In this situation he can lose his confidence or even become depressed.
+
+The second disadvantage is that parents can put too much pressure on their children. They send them to many lessons, and the children do not have time to play and to rest. I had a classmate who studied until midnight every day, and she was always tired and nervous.
+
+I think that parents should support their children but tell them the truth. For example, they can say: "If you work hard, you will become better." It is also good to praise a child for the effort and not only for the result.
+
+In conclusion, this message can give children motivation and confidence, but it can also make them disappointed. Adults should use it carefully.
+-- 7.5
+"You can be anything you want" is a sentence that many children hear from the day they start school. {1|The message is meant to encourage them, and it often does, but it also contains a promise that nobody can keep.}
+
+Its greatest advantage is the attitude it creates. {2|Children who believe that effort makes a difference are more willing to try difficult things and less likely to give up after a failure. A pupil who gets a poor mark in mathematics may see it as a sign to practise more, and not as a proof that she has no talent.} This matters especially for children from families where nobody has been to university, since they may otherwise never think of applying. A society in which people believe they can improve their situation is also likely to be a more energetic and creative one.
+
+The disadvantage is that the message leaves out half of the truth. {3|Success also depends on ability, health, family income and plain luck.} Thousands of teenagers train every day to become professional footballers, and nearly all of them will be disappointed, however hard they work. {4|If they have been told that everything depends on effort, they can only conclude that the failure is their own fault.} The same belief can make those who succeed less sympathetic to others, because it suggests that the poor simply did not try enough. In some families it also leads to days filled with lessons and no time for play.
+
+It seems to me that the problem lies in one word. Telling children that they can achieve "a lot", rather than "anything", would keep the encouragement and remove the false promise.
+
+In conclusion, the message gives children courage and persistence, but it can turn a normal disappointment into the guilt. Adults should praise effort, be honest about its limits and help children to find the goals which suits them.
+-- why
+1 task | The 6.0 introduction names two sides. The 7.5 introduction explains the contradiction: good intentions, but a promise that can't be kept.
+2 coherence | The 6.0 text gives four short results. The 7.5 text makes one point about effort and shows it with a pupil and a poor mark.
+3 lexical | We say "not to be lazy". The 7.5 sentence gives a compact, varied list: "ability, health, family income and plain luck".
+4 grammar | "Some people" is plural, so "work". The 7.5 sentence uses the present perfect passive inside an "if" clause correctly.

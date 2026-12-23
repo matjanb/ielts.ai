@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The table gives information about five museums in one city. It shows the number of visitors in 2012 and 2022, the percentage of visitors under 25, the average time of a visit and the price of a ticket.
+
+{1|Overall, the Science Museum was the most popular museum in 2022, and the Maritime Museum was the least popular.}
+
+In 2012 the National History Museum had 820 thousand visitors, but in 2022 it had 760 thousand. The Science Museum had 640 thousand visitors in 2012 and 910 thousand in 2022, so {3|it grew up a lot}. {2|The Modern Art Museum had 350 thousand and then 590 thousand. The Transport Museum had 270 thousand and then 180 thousand. The Maritime Museum had 110 thousand and then 115 thousand.}
+
+The Science Museum also had the most young visitors, with 58%, and people spent there 3 hours and 10 minutes. In the Maritime Museum only 19% of visitors were under 25 and the visit was 1 hour and 15 minutes.
+
+The prices are also different. {4|The Modern Art Museum is most expensive, it costs $18}, and the National History Museum is free.
+-- 7.5
+The table compares five museums in one city in terms of visitor numbers in 2012 and 2022, and gives further details about visits in the second of these years.
+
+{1|Overall, the Science Museum replaced the National History Museum as the most popular attraction, and it also had the youngest visitors and the longest visits. The price of a ticket does not seem to be connected with popularity.}
+
+The number of people going to the Science Museum rose from 640,000 to 910,000, while the National History Museum fell from 820,000 to 760,000. {3|Modern Art saw the fastest growth}, from 350,000 to 590,000. {2|The two smallest museums developed differently: Transport lost a third of its visitors, whereas the figure for Maritime hardly changed, at just over 110,000.}
+
+In 2022, 58% of visitors of the Science Museum were under 25, and people stayed there over three hours on average. By contrast, the Maritime Museum had the lowest share of young people (19%) and the shortest visits, with 75 minutes.
+
+As for prices, {4|Modern Art was the most expensive at $18 but still grew, while the National History Museum lost visitors although it was free}.
+-- why
+1 task | The 6.0 overview names the first and the last museum. The 7.5 overview adds the change at the top and notices that price and popularity are not linked.
+2 coherence | The 6.0 text repeats "had … and then" for every museum. The 7.5 text puts two museums together because they show a contrast.
+3 lexical | "Grow up" is used for children, not for numbers. "Saw the fastest growth" is the right collocation and also compares.
+4 grammar | The 6.0 sentence joins two sentences with a comma and misses "the" before "most". The 7.5 sentence links three facts with "but", "while" and "although".
+
+== 2
+-- 6.0
+Some people think that museums and art galleries should be free for everyone, even if people have to pay higher taxes. I partly agree with this statement, and I will explain my reasons in this essay.
+
+On the one hand, free museums are good for society. Many families have a limited budget, and if a ticket is expensive, they will not be able to take their children. {3|In museums children can learn many new informations about history, science and art}, and it is often more interesting than school lessons. Moreover, if museums are free, people will visit them more often, which is better than sitting at home with a phone.
+
+{2|On the other hand, higher taxes are a problem for many people. They already pay a lot. Some people never go to museums. Why should they pay for them? Also, there are more important things, for example hospitals and roads.} In addition, people sometimes do not appreciate things that they get for free. For instance, they may come only because it is raining outside and disturb other visitors.
+
+{1|I think that museums should be free for some people, but not for everybody.} Children, students and pensioners should not pay, because they usually have a low income. {4|Tourists and people which have a good salary can buy a ticket}, and this money can be used for new exhibitions. It is also possible to offer one free day a month, when all visitors can enter without a ticket.
+
+In conclusion, I partly agree that museums should be free. It is beneficial for education, but the government should not increase taxes because of it. A better solution is to keep tickets cheap and provide free entrance for those who really need it.
+-- 7.5
+Many of the most valuable objects in a country are kept in its museums, and it is often said that everybody should be able to see them without paying. {1|I agree with this to a large extent, even though it means that taxpayers would have to cover the cost.}
+
+The strongest reason is that a ticket price keeps out exactly the people who would benefit most. For a family of five, the tickets can cost the same as food for a week, so they simply do not go. {3|When admission is free, children from poorer homes get the same access to art and science as anybody else}, and a short visit on a Saturday becomes something normal instead of a special event.
+
+{2|It is true that some taxpayers never set foot in a gallery and may see this as unfair. However, the same could be said about many public services. People without children pay for schools, and those who do not drive pay for roads, because society as a whole is better off when these things exist.} Also, the cost for one person is small when it is divided between millions.
+
+That said, free entry should not mean that money no longer matters. {4|If museums relied only on the state, they might suffer whenever the budget was cut.} For this reason, I would allow them to charge for special exhibitions and to earn money from shops and cafés, while keeping the main collection open to everyone. Several well-known museums already work in this way and attract huge numbers of visitors.
+
+In conclusion, I believe free admission is worth a modest rise in taxes, because it gives everyone a fair chance to learn. The additional income from exhibitions can guarantee that the quality will stay on a high level.
+-- why
+1 task | The 6.0 writer partly agrees but then suggests something different, free entry for some people. The 7.5 writer says how far they agree and defends this until the end.
+2 coherence | Short separate sentences and a direct question make the 6.0 paragraph jump. The 7.5 paragraph gives the opposite view, answers it and proves the answer with examples.
+3 lexical | "Information" has no plural, so "many new informations" is an error. "Get the same access to" is an exact phrase for this topic.
+4 grammar | It should be "people who", and "can" is never followed by "to". The 7.5 sentence is a correct second conditional.

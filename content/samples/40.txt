@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The graph shows how much fish was produced in one region from 1980 to 2020, and the pie chart shows which fish and shellfish the farms produced in 2020.
+
+{1|Overall, the fish farms became much more important, and the amount of wild fish decreased.}
+
+In 1980, 62 thousand tonnes of wild fish were caught at sea. {2|In 1990 it was 68 thousand tonnes, in 2000 it was 66 thousand, in 2010 it was 59 thousand and in 2020 it was 51 thousand.} So the catch increased slightly at first, but then it gradually declined.
+
+{3|The farms started from a very small number}, only 4 thousand tonnes in 1980. After that the production increased rapidly every ten years, reaching 64 thousand tonnes in 2020. {4|It was the first time when farms produced more fish than the sea gived.}
+
+The pie chart shows that salmon was the biggest part of the farm production with 46%. Sea bass was 21%, trout was 18%, and mussels were the smallest part with 15%.
+-- 7.5
+The line graph shows how much fish was caught at sea and produced on farms in one region between 1980 and 2020, and the pie chart gives details of farm production in the final year.
+
+{1|Overall, total production grew considerably, but only thanks to fish farms, which overtook fishing at sea towards the end of the period. Salmon was the main product of these farms.}
+
+{2|In 1980, almost all of the region's fish was wild. The catch rose slightly to 68,000 tonnes in 1990, but then it declined at an increasing speed and was down to 51,000 tonnes by 2020.}
+
+Fish farming developed in the opposite way. {3|Starting from just 4,000 tonnes, its output roughly doubled in every one of the first two decades} and then continued to rise strongly, reaching 64,000 tonnes in 2020. {4|By that time, farms were producing more than the sea for the first time.}
+
+As the pie chart shows, salmon accounted for nearly half of what the farms produced in 2020 (46%). The rest was divided fairly equally between the sea bass (21%), trout (18%) and mussels (15%).
+-- why
+1 task | The 6.0 overview gives two directions. The 7.5 overview adds the total, the moment when farms overtook the sea, and the main point of the pie chart.
+2 coherence | The 6.0 text puts four years and four numbers in one sentence. The 7.5 text chooses the start, the peak and the end, so the trend is clear.
+3 lexical | "Started from a very small number" is simple. "Its output roughly doubled" is precise, and "output" is the right word for production.
+4 grammar | "Gived" is not a word: the past form of "give" is "gave". The 7.5 sentence uses "by that time" with the past continuous correctly.
+
+== 2
+-- 6.0
+Some people say that everybody should eat less meat and fish, because it is good for nature. This idea has both advantages and disadvantages, which I will discuss in this essay.
+
+The biggest advantage is for the environment. {3|Farms with animals make a lot of bad gases, and people cut forests for making fields for cows.} If we eat less meat, more forests will be protected and the air will be cleaner. The same is true for fish, because some species are caught in such large numbers that they can disappear forever. Another advantage is health. {2|Doctors say that too much red meat is bad for the heart. Vegetables are cheap. They have a lot of vitamins. Also people who eat vegetables are not so fat.}
+
+On the other hand, there are some disadvantages. Firstly, meat and fish have protein, and {4|if children will not eat it, they can have problems with their health}. Secondly, many farmers and fishermen can lose their work. In my country, for example, there are many families in rural areas whose only income comes from their animals. Finally, meat is an important part of our traditions, and it is difficult to imagine a wedding or a holiday without it.
+
+{1|So this idea has good and bad sides.} I think that people do not have to give up meat completely, but they could reduce it to two or three times a week. The government can also support farmers who decide to grow vegetables and fruit instead of keeping animals.
+
+In conclusion, eating less meat and fish is good for nature and for health, but it can be a problem for farmers and for traditions. In my opinion, the advantages are greater if this change happens gradually.
+-- 7.5
+Producing meat and catching fish on today's scale puts heavy pressure on land, water and the oceans. It has been proposed that everybody should be encouraged to eat much less of both. {1|In my opinion, the advantages of this clearly outweigh the disadvantages, on condition that people are persuaded and not forced.}
+
+The environmental case is hard to deny. {3|Raising cattle requires far more land and water than growing the same amount of food from plants}, and in several parts of the world forests are still being cleared to make room for it. At sea, some species have been caught faster than they can reproduce. If a large number of people cut their consumption by half, the effect would be greater than that of most changes in private life. There would also be a benefit for health, as many people in richer countries eat more meat than doctors recommend.
+
+{2|The disadvantages are mainly economic and social. Whole regions depend on livestock or fishing, and a sudden fall in demand would destroy jobs that cannot easily be replaced. In poorer communities, a few animals may be the only source of protein and income that a family has, so the advice obviously cannot be the same for everyone.} Food is also a part of culture, and people react badly when they are told that a dish they grew up with is wrong.
+
+These problems call for a careful approach. {4|If prices, school meals and advertising slowly moved in favour of plant-based food, farmers would have time to adapt}, and the families could keep their traditional dishes for special days instead of giving them up.
+
+In conclusion, eating less meat and fish would help nature and, in many cases, our own health. The social costs are real, but they come from the speed of the change more than from the change itself.
+-- why
+1 task | The 6.0 essay says there are good and bad sides and decides only at the very end. The 7.5 essay answers the question directly and gives a condition.
+2 coherence | Four short facts about vegetables do not build an argument. The 7.5 text names the type of problem first and then shows who would suffer and why.
+3 lexical | "Make a lot of bad gases" is too simple. The 7.5 sentence compares two kinds of farming with "raising cattle" and "requires".
+4 grammar | After "if" we don't use "will": "if children do not eat it". The 7.5 sentence is a correct second conditional with three subjects.

@@ -1,0 +1,49 @@
+== 1
+-- 6.0
+The bar chart shows how many minutes adults in one country read every day in 2022. It gives information about four age groups and three types of material: printed books, newspapers and magazines, and text on screens.
+
+{1|Overall, it is clear that young people read more on screens and old people read more on paper.}
+
+People who are 16-24 years old read text on screens for 52 minutes per day. They read printed books for only 8 minutes and newspapers for 3 minutes. {2|The next group is people aged 25-44. They read on screens for 41 minutes, books for 11 minutes and newspapers for 6 minutes. The people aged 45-64 read on screens for 28 minutes, books for 19 minutes and newspapers for 17 minutes.}
+
+The oldest group is different from the other groups. {4|They spends 38 minutes on newspapers and magazines} and 34 minutes on printed books. However, they read text on screens for only 14 minutes, which is the lowest figure for this type. So people over 65 prefer paper, while {3|for young people the number of screens is the biggest}. If we count all the minutes, the oldest group reads more than the other groups, with 86 minutes per day.
+-- 7.5
+The bar chart compares how long adults of different ages in one country spent reading three types of material on an average day in 2022.
+
+{1|Overall, reading on screens fell steadily with age, while the time given to printed books and newspapers rose. As a result, screens were the main choice in the three younger groups, but the over-65s clearly preferred paper.}
+
+The youngest adults, aged 16 to 24, read on screens for 52 minutes a day, but this figure dropped in each older group and reached just 14 minutes among people of 65 and over. {2|The opposite was true of print. Books accounted for only 8 minutes a day in the youngest group, compared with 19 minutes among those aged 45 to 64 and 34 minutes in the oldest group.}
+
+The difference was even greater for newspapers and magazines. {3|Young adults hardly looked at them} (3 minutes), whereas they were the most popular material among the over-65s, at 38 minutes. {4|When the three types are added together, the oldest group read the most, at 86 minutes a day}, while the total for each of the other groups was around an hour.
+-- why
+1 task | The 6.0 overview gives the main idea, but only for two groups. The 7.5 overview shows the trend across all ages and the point where the preference changes.
+2 coherence | The 6.0 text goes through the groups one by one. The 7.5 text follows one type of reading across all ages, so the comparison is easy to see.
+3 lexical | "The number of screens is the biggest" is wrong: the chart shows time, not screens. "Hardly looked at them" gives the meaning in natural words.
+4 grammar | "They spends" is an agreement error: only he, she or it takes -s. The 7.5 text opens with a correct "when" clause in the passive.
+
+== 2
+-- 6.0
+In many countries people do not read books for pleasure as much as before. There are several reasons for this problem, and I think there are some ways to solve it.
+
+The first reason is technology. Today everybody has a smartphone and people use it all the time. They watch videos, play games and talk to friends on social networks. {3|It is more easy and more interesting than reading a book} for many people. Another reason is that people are very busy. They work long hours, and when they come home they feel exhausted, so they prefer to relax in front of a screen. {2|Also, books are expensive in some countries. Also, many children do not see their parents reading at home, and at school they must read books which are boring for them.}
+
+{1|To solve this problem, parents and schools should help children to read more.} Parents should read to their children every evening, because children who enjoy books at an early age usually continue to read when they are adults. Schools can also help. For example, teachers can let students choose books that they like, instead of reading only classic books. In addition, {4|the government should to open more libraries} where people can take books for free and spend time with their friends.
+
+Famous people can also talk about books on social networks. For example, if a popular singer or football player says that he is reading a good book, many young people will want to read it too. In this way technology, which is often seen as an enemy of books, can encourage reading.
+
+In conclusion, people read less because of technology and because they do not have time. I think that parents, schools and the government should work together to make reading popular again, because reading develops our imagination and our vocabulary.
+-- 7.5
+Reading for pleasure used to be one of the most common ways to spend an evening, but in many countries this is no longer true. I believe the main causes are competition from screens and the way reading is taught, and that both can be dealt with.
+
+The most obvious reason is that books now compete with entertainment which demands far less effort. {3|A phone offers an endless supply of short videos}, and after a long working day most people choose what is easiest. As a result, many of them gradually lose the ability to concentrate on a long text, which makes picking up a book even less attractive. {2|A second reason lies in schools. Pupils are often given difficult classics and then tested on them, so they come to see reading as a duty rather than a source of enjoyment, and stop as soon as they leave.}
+
+{1|The solutions should therefore begin at an early age. If schools set aside half an hour a day for pupils to read whatever they liked, including comics or sports magazines, children would have the chance to form a habit before phones took over.} Parents have a role as well, since children who see adults reading are more likely to copy them.
+
+Public libraries could also do more to reach adults. {4|Those that have introduced book clubs, evening opening hours and free e-books} have shown that people will read when it fits easily into their lives. The phone itself can even become part of the answer, as an audiobook turns a dull journey to work into reading time.
+
+In conclusion, people read less because easier entertainment is always available and because school gives many of them a poor first experience of books. Giving children more choice, and making books easier for adults to reach, would help to bring the habit back.
+-- why
+1 task | The 6.0 solution is general: parents and schools "should help". The 7.5 text gives one exact measure, says who should do it and explains why it would work.
+2 coherence | Two sentences in a row start with "Also", and none of these ideas is explained. The 7.5 text takes one reason and follows it from cause to result.
+3 lexical | "More easy" should be "easier". "An endless supply of short videos" is an accurate collocation that shows exactly what books compete with.
+4 grammar | After "should" there is no "to". The 7.5 text uses a correct complex subject: "Those that have introduced…".

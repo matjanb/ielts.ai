@@ -1467,5 +1467,13 @@
     "taskCard": "Mavzu kartochkasi",
     "notes": "Eslatmalaringiz",
     "notesPlaceholder": "Javob uchun qisqa eslatmalar"
+  },
+  "samples": {
+    "title": "Shu topshiriq 6.0 va 7.5 darajada",
+    "sub": "Inshongizni shu topshiriqqa yozilgan ikki javob bilan solishtiring. Ball farqini beradigan joylar raqamlar bilan belgilangan.",
+    "band": "{{band}} ballik javob",
+    "difference": "Farq nimada",
+    "disclaimer": "Misollarni ielts.camp tuzgan, bular imtihonning rasmiy ishlari emas.",
+    "failed": "Misollar yuklanmadi."
   }
 }

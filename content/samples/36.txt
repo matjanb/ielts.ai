@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The plans show the central square of a town now and how it will look in 2030 after the changes.
+
+{1|Overall, the square will be greener and more comfortable for people.}
+
+Now there is a big car park in the square with 120 spaces, a statue and a taxi rank. {2|In 2030 the car park will be a garden with trees and benches. The taxi rank will be an outdoor stage. The empty market hall will be a food market. The post office will be an entrance to an underground car park.} So people will still be able to park their cars in the centre.
+
+The roads around the square will change too. The road in the north will be {3|a street only for people who walk}. The road in the west will become a cycle path, and the road in the east will become a footpath. Only the road in the south will be for cars.
+
+{4|The town hall, the shops and the statue will stay in same place}, and the bus stops will also not change.
+-- 7.5
+The two plans show the central square of a town as it is today and as it will be after its redevelopment in 2030.
+
+{1|Overall, a space which is now dominated by vehicles will be given over to people on foot, with much more greenery and entertainment. The main buildings around it, however, will be kept.}
+
+The most important change concerns traffic. {2|At present, there are roads on all four sides. Three of them will be closed to cars: the northern one will become a pedestrian street, the western one a cycle path and the eastern one a footpath. As a result, vehicles will be able to use only southern road, where the bus stops will stay.}
+
+Inside the square, the car park with 120 spaces is going to be replaced by a garden with trees and benches, and {3|an outdoor stage will be built where taxis now wait}. The parking will move under the ground, with the entrance at the place of present post office. In the east, the old market hall, which is empty now, will be used as a food market.
+
+{4|The town hall, the statue and the shops on the western side will remain unchanged.}
+-- why
+1 task | "Greener and more comfortable" is an opinion about the result. The 7.5 overview says what the main change is, from vehicles to people, and what will be kept.
+2 coherence | "Will be" is repeated for four different places. The 7.5 text groups the three roads and then gives the result for traffic.
+3 lexical | "A street only for people who walk" is a long explanation of "a pedestrian street". The 7.5 text knows such words and can also describe a place exactly.
+4 grammar | "Same" needs "the": "in the same place". The 7.5 sentence is accurate and uses "remain unchanged".
+
+== 2
+-- 6.0
+When a part of a town is redeveloped, people often disagree about the plans. Some people think that the opinion of local residents is more important than the opinion of planners and experts. I agree with this statement, but not completely.
+
+The first reason is that local people live there every day. {3|They know very good all the problems of their area.} For example, they know which streets are dangerous at night and where children usually play, while experts who work in an office can see only maps and statistics. {2|The second reason is that people will be angry if nobody asks them. They can protest. They can write to newspapers. Also they will not use the new buildings.}
+
+On the other hand, experts have professional knowledge which ordinary people do not have. They know how to design safe roads and buildings, and they can calculate how much it costs. {4|If only residents will decide, there can be many mistakes.} In addition, residents often think only about their own interests. One person wants a park, while another needs a parking place near the house, so it is impossible to satisfy everybody.
+
+{1|I think that both groups are important.} First, the planners should ask residents what they need, for example with meetings or online questions. After that they should prepare several plans, so that residents can vote for the best one. In this way people will feel responsible for the project.
+
+In conclusion, I agree that the opinion of local people is very important, because they will live there for many years. However, they should work together with experts, who have more experience in construction.
+-- 7.5
+The history of town planning is full of projects that won prizes and were hated by the people who had to live in them. {1|For this reason, I agree that residents should have the stronger voice in deciding what an area needs, although I would leave the question of how to build it to professionals.}
+
+Residents have a type of knowledge that no expert can get from a map. {3|They know which shortcut becomes dangerous after dark and which corner shop keeps an elderly neighbour in contact with the world.} A planner who visits for two days may see only an ugly building in a good location. When such details are ignored, new squares stay empty and people drive to make shopping somewhere else. There is also the matter of the fairness, because those who take the decision go home afterwards, while residents live with the result during decades.
+
+{2|Of course, local opinion has its limits. Those who come to public meetings are often older and have more free time than the average resident, and they may oppose any change at all, including homes for people who do not live there yet. Technical questions, such as how much traffic a bridge can carry, cannot be decided by voting either.} In these areas, experts have to be able to say no.
+
+The best results are therefore achieved when the two roles are kept separate. {4|Residents should be asked at the very beginning, before any drawings have been made}, what they want to keep and what they are missing. Planners can then offer two or three realistic options and explain honestly what is the price of each of them.
+
+In conclusion, the people who live in an area should decide on the goals, and experts should find the way to reach them. When these views conflict about something that is not a matter of safety, I would give priority to the residents.
+-- why
+1 task | The 6.0 writer agrees "but not completely" and later says both are important. The 7.5 writer divides the decision clearly: residents decide what, experts decide how.
+2 coherence | The 6.0 text lists what angry people can do. The 7.5 paragraph has one topic, the limits of local opinion, and supports it with two examples.
+3 lexical | "Know very good" should be "know very well". The 7.5 sentence uses concrete words such as "shortcut", "after dark" and "elderly neighbour".
+4 grammar | After "if" we don't use "will": "if only residents decide". The 7.5 sentence combines a passive with "should" and the present perfect.

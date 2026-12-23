@@ -5,6 +5,7 @@ import { X } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { createClient } from '@/lib/supabase/client'
 import { getUser } from '@/lib/services/auth'
+import { SampleComparison } from './SampleComparison'
 import { WritingFeedback, type FeedbackResult } from './WritingFeedback'
 
 interface Submission {
@@ -104,6 +105,9 @@ export function WritingHistory() {
             <div style={{ padding: '0 24px 28px' }}>
               <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(245,245,243,0.4)', margin: '4px 0 8px' }}>{t('wtest.yourEssay')}</div>
               <div style={{ background: '#16191b', borderRadius: 10, padding: 16, color: '#d8d8d4', fontSize: 13, lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{open.content}</div>
+            </div>
+            <div style={{ padding: '0 24px 28px' }}>
+              <SampleComparison submissionId={open.id} />
             </div>
           </div>
         </div>

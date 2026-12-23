@@ -1,0 +1,55 @@
+== 1
+-- 6.0
+The chart shows information about people in five Australian cities and their habits of buying and drinking coffee and tea. It shows who bought fresh coffee, who bought instant coffee and who went to a café.
+
+{1|Overall, going to a café was the most popular in almost all cities, and fresh coffee was the least popular.}
+
+In Melbourne about 63% of people went to a café, and {2|in Hobart it was the same. In Sydney it was 61%. In Brisbane it was 55%. In Adelaide it was 49%.} So Adelaide was the only city where fewer than half of the people went to a café.
+
+{3|Instant coffee was more loved than fresh coffee in every city.} The highest number was in Hobart, with about 54%, and the lowest was in Sydney, with 45%.
+
+Fresh coffee was the most popular in Sydney, where 44% of people bought it. {4|In Brisbane and Adelaide only 34% of residents was buying it}, which was the lowest result in the chart. In Hobart it was a little higher, at about 38%.
+-- 7.5
+The bar chart shows the results of a survey on coffee and tea habits among the residents of five Australian cities.
+
+{1|Overall, visiting a café was the most common habit everywhere except in Adelaide, where instant coffee was slightly ahead. Buying fresh coffee was the least popular option in all five cities.}
+
+{2|Cafés attracted the most people in Melbourne and Hobart, at around 63% in each, closely followed by Sydney with 61%. The figure was clearly lower in Brisbane (55%), and in Adelaide it was just under half.}
+
+{3|Instant coffee was preferred to fresh coffee in every city}, but the size of the gap was different. In Sydney, the two were almost equal, at 45% and 44%, whereas in Brisbane 53% of residents bought instant coffee and only 34% bought fresh. The gap was similar in Hobart and Adelaide, at around 16 percentage points.
+
+{4|It is also noticeable that the two largest cities, Sydney and Melbourne, had the highest proportions of people who bought fresh coffee}, with 44% and 42% respectively.
+-- why
+1 task | "Almost all cities" leaves a question open. The 7.5 overview names the exception, Adelaide, and says what was different there.
+2 coherence | "In … it was" is repeated for each city. The 7.5 text puts the cities in order, from the highest to the lowest, in two sentences.
+3 lexical | "More loved" is not used for survey data. "Was preferred to" is the natural phrase.
+4 grammar | "Residents" is plural, and a survey result needs the past simple: "bought it". The 7.5 sentence is long but correct, with two relative ideas.
+
+== 2
+-- 6.0
+In some countries it is very important for people to own their home, and they do not want to rent it. {1|There are several reasons for this, and I think that it is mostly a positive situation.}
+
+The first reason is safety. {2|If you have your own flat, nobody can tell you to leave. You can change the walls. You can have a dog. Also you do not need to ask the owner about everything.} Families with children want to live in one place for a long time, because the children go to school there and have friends. Another reason is money. When people pay rent, this money is lost, but when they pay for their own home, {3|they receive a big property at the end}.
+
+Tradition is also important. In my country parents often help their children to buy a flat after the wedding, and {4|a person who rent a flat at the age of forty is not seen as successful}.
+
+I think that owning a home is positive for people and for society. When people own something, they take care of it. They repair the building, plant flowers and know their neighbours. In addition, when they are old and have a small pension, they do not need to pay rent.
+
+However, there is a negative side. Some families take a very big loan and pay it for thirty years, so they cannot travel or save money. It is also more difficult to move to another city if they find a better job there.
+
+In conclusion, people want to own a home because it gives them safety and because it is a tradition. In my opinion, it is a good thing, but people should not buy a home if it is too expensive for them.
+-- 7.5
+In some societies, renting is considered a perfectly normal way to live, while in others it is seen as something for students and people who have not yet succeeded. {1|The desire to own is usually a reasonable answer to insecurity, but when a whole country shares it, I believe that the effects are more negative than positive.}
+
+{2|The strongest motive is security. Where the law gives tenants little protection, a family can be asked to leave with a month's notice, and a rent increase can force children to change school. In such a place, buying is the only way to be sure of tomorrow.} Money is another reason. {3|A mortgage is often seen as a form of saving, since the payments end one day and leave the family with something valuable}, whereas rent goes on for ever. Finally, there is habit: parents who bought a home expect their children to do the same.
+
+For an individual, owning a home can certainly be a good decision. {4|Those who have paid off their loan before they retire need much less to live on}, and owners tend to look after their buildings and streets.
+
+On the level of society, though, the picture is different. When everybody wants to buy, prices rise until young people can afford it only with the help of their parents, so wealth stays in the same families. Many of those who succeed are tied to one place and to a large debt for twenty-five years, and cannot move if a better job appears in another region. In countries where long, safe rental contracts are common, people do not feel this pressure.
+
+In conclusion, the wish to own is understandable, but it is often a sign that renting does not work as it should. I would see it as a more positive situation if both options were equally safe, and people could choose freely between of them.
+-- why
+1 task | The 6.0 introduction gives an opinion without reasons. The 7.5 introduction already separates the individual and the country and answers both questions.
+2 coherence | The 6.0 text lists small freedoms of an owner. The 7.5 text explains one motive: what can happen to tenants and why buying solves it.
+3 lexical | We don't "receive a property at the end". The 7.5 sentence uses the topic words "mortgage", "payments" and "a form of saving".
+4 grammar | "A person" is singular, so "who rents". The 7.5 sentence uses the present perfect and "need much less to live on" correctly.

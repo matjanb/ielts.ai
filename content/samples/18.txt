@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The graph shows how many tourists visited an island in the Caribbean from 2010 to 2017. Some of them stayed on the island, and others stayed on cruise ships.
+
+{1|Overall, the total number of visitors increased a lot during this period.}
+
+In 2010 the total number was 1 million. {2|In 2011 it was 1.25 million. In 2012 it was 1.5 million, in 2013 it was 2 million and in 2014 it was 2.5 million.} After this it was almost the same for two years, and then it increased to 3.5 million in 2017.
+
+At the beginning, more people stayed on the island. In 2010 it was 0.75 million, and it went up to 1.5 million in 2013. {3|After this year the number stayed on one place}, and it was also 1.5 million in 2017.
+
+The number of tourists on cruise ships was very small in 2010, only 0.25 million. {4|But from 2012 it was growing every year, and in 2017 it reached to 2 million.} So at the end of the period, more tourists stayed on ships than on the island.
+-- 7.5
+The line graph shows the number of tourists who visited a Caribbean island between 2010 and 2017, divided into those who stayed on the island and those who stayed on cruise ships.
+
+{1|Overall, the total more than tripled over the period. The growth came first from visitors staying on the island and later from cruise passengers, who had become the larger group by the end.}
+
+{2|In 2010, the island received one million tourists, three quarters of whom stayed there overnight. This group doubled to 1.5 million by 2013,} but {3|then the figure levelled off} and even dipped slightly in 2016.
+
+Cruise ships developed later but more strongly. Until 2012, no more than half a million passengers arrived each year, with a small fall in that year to 250,000. {4|From then on, the number rose every year and reached 2 million in 2017}, half a million more than the number of tourists on the island.
+
+As a result of both trends, the total climbed from 1 million in 2010 to 3.5 million in 2017, with only a short pause between the 2015 and 2016.
+-- why
+1 task | The 6.0 overview gives only the total. The 7.5 overview explains where the growth came from and which group was larger at the end.
+2 coherence | The 6.0 text gives a number for each year. The 7.5 text follows one group and marks its phases: growth, then no change.
+3 lexical | "Stayed on one place" is a translation. "Levelled off" is the standard phrase when growth stops.
+4 grammar | "Reach" has no "to": "reached 2 million". The 7.5 sentence uses "from then on" with the past simple correctly.
+
+== 2
+-- 6.0
+Some people think that in the future nobody will buy printed newspapers or books, because everything will be free on the internet. {1|I partly agree with this, but I think that printed books will not disappear completely.}
+
+It is true that the situation is changing. {2|Many people read news on their phones. It is faster. It is free. They can read it on the bus. Also they can see videos.} Newspapers lose readers every year, and some of them already exist only online. Electronic books are also popular, because a person can have hundreds of books in one small device. {3|This is very comfortable for people who travel and for students who have to read a lot.}
+
+On the other hand, there are reasons why people will still buy printed books. Many people like to hold a real book and turn its pages, and their eyes do not become so tired. {4|A book is also a good present, and little children needs books with pictures} which they can touch. In my family we have a shelf with old books from my grandparents, and we will never change them for a computer.
+
+I also do not think that everything will be free. Writers and journalists need to earn money for their work. If nobody pays them, there will be no good books and no true news. Today many websites already ask people to pay for articles.
+
+In conclusion, I agree that printed newspapers can disappear, because news on the internet is faster. But I believe that people will continue to buy books, maybe not so many as in the past.
+-- 7.5
+The end of printed books has been announced so many times that one might expect bookshops to be museums by now. {1|I agree with the prediction as far as daily newspapers are concerned, but I disagree strongly when it comes to books, and I also doubt that everything online will be free.}
+
+Newspapers are in real danger because their product loses its value within hours. {2|A report which was printed at midnight is out of date at breakfast, whereas a website can be corrected every minute. Advertising, which used to pay for most of the costs of a paper, has moved online together with the readers, so each printed copy brings in less and costs more.} It is not hard to imagine that only weekend editions and specialist magazines will survive.
+
+Books are a different matter. A novel does not become old in a day, and many readers find that they concentrate better on paper, without messages appearing at the top of the page. {3|Printed books are also given as presents, collected, lent to friends and read to small children at bedtime}, and none of this works very well with a file. After the first wave of enthusiasm, the sales of electronic books stopped to grow quickly in several countries.
+
+The second half of the statement, that people will read without paying, seems to me even less likely. {4|If nobody paid, serious journalism and good literature would be left to people who can afford to work for nothing}, or to companies which want to sell something. For this reason, many news sites have already introduced the subscriptions.
+
+In conclusion, the printed newspapers may well become rare, but the printed book has qualities that a screen cannot replace. What we read will always have to be paid for by somebody, and I hope that this somebody will be the reader.
+-- why
+1 task | "I partly agree" becomes clear only at the end of the 6.0 essay. The 7.5 writer divides the statement into three parts at once and answers each.
+2 coherence | The 6.0 text gives short facts about phones. The 7.5 text explains why newspapers are in danger: old news and lost advertising.
+3 lexical | "Comfortable" is used for chairs and clothes; here we need "convenient". The 7.5 sentence has a range of exact verbs: "given", "collected", "lent".
+4 grammar | "Children" is plural, so "need". The 7.5 sentence is a correct second conditional with a passive.

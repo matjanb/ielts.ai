@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The graph shows how the prices of three metals, copper, nickel and zinc, changed every month in 2014. The figures show the monthly change in percent and not the price itself.
+
+{1|Overall, the changes were different for each metal, but nickel changed the most.}
+
+In January the price of nickel increased by 6%, which was the biggest change of the year. {2|In February it was 4% and in March and April it was 1%. In June it was -3%. From July to September it was -1% and in October it was -2%.} At the end of the year, however, the price started to grow again, by 1% a month.
+
+{3|Copper was the most calm metal.} Its monthly change stayed between 2% and -0.5%, which means that the price fell slightly only in May and June.
+
+{4|The change of zinc were 1% in January} and 3% in February. After this the growth became slower every month, and from June to October the price was falling. However, it recovered at the end of the year, when it increased by 1.5% and 2%.
+-- 7.5
+The line graph shows the average monthly change in the prices of copper, nickel and zinc during 2014.
+
+{1|Overall, all three metals followed a similar pattern: prices rose at the beginning of the year, fell around the middle and increased again at the end. The changes were by far the greatest for nickel and the smallest for copper.}
+
+{2|Nickel started the year with a rise of 6% in January, but the increases quickly became smaller and turned into losses. The sharpest fall, of 3%, came in June, and the price continued to go down by 1% to 2% a month until October. Only in the last two months did it grow again, by 1%.}
+
+Zinc behaved in a similar way, although less dramatically. Its best month was February, with a rise of 3%, and {4|the monthly change was negative from June to October} before it recovered to 2% in December.
+
+{3|Copper was the most stable of the three.} Its price fell only slightly in May and June, by 0.5%, and rose in every other month by between 0.5% and 2%.
+-- why
+1 task | The 6.0 overview says that the metals were different. The 7.5 overview finds what they had in common and then the main difference.
+2 coherence | The 6.0 text reads the graph month by month. The 7.5 text tells the story of one metal: a strong start, a fall and a small recovery.
+3 lexical | "Calm" describes people or the sea. For data we say "stable".
+4 grammar | "The change" is singular, so "was", not "were". The 7.5 sentence is accurate and uses "from … to …" correctly.
+
+== 2
+-- 6.0
+People live longer today, mainly because medicine and living conditions have improved. Some people think that a large number of old people is a problem for the government, but others see benefits. {1|In this essay I will look at the advantages and disadvantages of this situation.}
+
+The main disadvantage is money. Older people receive pensions, and they usually need medical care more often than younger people. {2|The government must pay for all of this. There are fewer workers. They pay taxes. Also hospitals are full.} In some countries there are only two workers for every pensioner, so the government may have to increase taxes. Another problem is that many elderly people live alone and depend on social workers, who help them with shopping and cleaning.
+
+However, there are many advantages too. {3|Old people have a lot of experience, and they can give good advices to young people.} At work they can train new employees, because they know their profession very well. In families, grandparents often look after children, which allows parents to work without paying for a kindergarten. Many older people also do volunteer work, which is valuable for museums, churches and charities.
+
+In addition, people who retire at 65 today are often healthier and more active than previous generations. {4|They travel, do sport and buys things}, so they also support the economy. If they want to continue working after retirement, they should have this opportunity.
+
+In conclusion, although an ageing society creates financial problems, I think that the advantages are greater. Governments should prepare for this change and encourage older people to stay healthy and active.
+-- 7.5
+Longer lives are one of the great achievements of the last century, yet they are usually discussed as if they were a threat. {1|An ageing population certainly puts pressure on public budgets, but I believe that the advantages can outweigh this, provided that we stop organising life around a retirement age from another era.}
+
+The financial difficulties are real. {2|Pension systems were designed at a time when most people lived only a few years after they stopped working. Today a retirement can last for a quarter of a century, while the number of younger workers who pay for it is shrinking. At the same time, the cost of healthcare rises, because most serious illnesses come late in life.} If nothing changes, either taxes will have to go up or services will become worse.
+
+These calculations, however, treat older people only as a cost. {3|Many of them provide unpaid work on an enormous scale}: they look after grandchildren, care for sick partners and keep charities and local clubs running. Without them, a lot of parents could not have job at all. Their experience is also worth something to employers, especially in professions where good judgement matters more than speed.
+
+Besides, being seventy no longer means what it used to. {4|If those who are healthy were allowed to work part-time without losing their pension, both their income and the state budget would benefit.} The money spent for keeping people fit in their fifties would return later in the form of the lower hospital bills.
+
+In conclusion, the disadvantages of an ageing society are mostly the result of old rules, and rules can be changed. The benefits, which are experience, care and time given to others, are much harder to replace.
+-- why
+1 task | The 6.0 introduction only promises to look at both sides. The 7.5 introduction already answers "to what extent" and names a condition.
+2 coherence | The 6.0 text puts four short facts together. The 7.5 text compares the past with today and shows why the system no longer works.
+3 lexical | "Advice" has no plural: say "good advice". "Unpaid work on an enormous scale" is a strong, exact phrase.
+4 grammar | All three verbs have the same subject "they", so "buy", without -s. The 7.5 sentence is a correct second conditional with "without losing".

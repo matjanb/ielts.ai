@@ -1,0 +1,49 @@
+== 1
+-- 6.0
+The diagram shows how ethanol, which is a biofuel, is produced from plants and trees. The process has several steps and it starts and finishes with nature.
+
+{1|Overall, the process begins with plants and ends with fuel for cars, lorries and planes.}
+
+At the beginning, plants and trees grow because they absorb sunlight and carbon dioxide. When they are large enough, they are harvested and then prepared in a stage which is called pre-processing. {2|After this stage cellulose is produced. The cellulose is processed. After this stage sugars are produced. Microbes are added to the sugars.} The microbes change the sugars into ethanol.
+
+The ethanol can then be used as fuel for different kinds of transport, for example cars, lorries and planes. When these vehicles use the fuel, {3|they throw carbon dioxide in the air}. {4|This gas is used by the plants again, which they need it for growing.} In this way the whole process can start again from the beginning.
+-- 7.5
+The diagram illustrates how ethanol, a type of biofuel, is made from plants and trees.
+
+{1|Overall, the process forms a natural cycle, since the carbon dioxide which is released when the fuel is burned is taken in again by the plants. Between these two points, the plant material is changed step by step into cellulose, sugars and finally ethanol.}
+
+The cycle begins with trees and other plants, which need sunlight and carbon dioxide to grow. Once they are fully grown, they are harvested and go through a pre-processing stage. {2|This produces cellulose, which is then processed further and broken down into sugars. In the next step, microbes are added to these sugars, and the result is ethanol.}
+
+The fuel is suitable for many kinds of vehicle, including cars, lorries and planes. {3|As they burn it, carbon dioxide is released into the atmosphere}, and {4|the plants absorb this gas as they grow}. The same process can therefore be repeated again and again.
+-- why
+1 task | The 6.0 overview gives the first and the last step. The 7.5 overview sees the main feature: the process is a cycle, and carbon dioxide connects its two ends.
+2 coherence | "After this stage" is repeated and the steps stand alone. The 7.5 text uses "which", "these sugars" and "the result" to join them.
+3 lexical | We don't "throw" gas. "Is released into the atmosphere" is the correct scientific phrase.
+4 grammar | "Which they need it" has one word too many: "which" already replaces "it". The 7.5 sentence is simple and correct.
+
+== 2
+-- 6.0
+Saving money is an important habit, and some people think that everyone should do it, even young people. I mostly agree with this statement, because nobody knows what will happen in the future.
+
+{2|The first reason is that life can change suddenly. A person can lose his job. He can become ill. Also repairs in the house can be very expensive.} If a family has some savings, it can live for several months without a salary and does not need to borrow money from a bank. I saw this in my own family when my father lost his job.
+
+The second reason is that savings help people to reach their goals. Education, a car or a flat cost a lot, and most people cannot pay for them from one salary. {3|If young people start to save early, even a little sum becomes big after ten years.} In addition, they learn to control their spending and to think before they buy something.
+
+{1|On the other hand, it is not always possible or necessary to save money.} Some people earn very little, and they need everything for food and rent. Also young people should enjoy their life. {4|Travelling and meeting friends gives an experience which are impossible to buy later}, when a person has children and a serious job.
+
+In conclusion, I agree that saving money is important for people of all ages. However, everybody should find a balance between the future and the present, and save only an amount which is comfortable.
+-- 7.5
+Advice about saving usually sounds sensible and slightly boring, which may be why so many young people ignore it. {1|I largely agree that everybody should put money aside, but I would add that for some people at certain times spending is the better investment.}
+
+The most convincing reason for saving is that it buys freedom. {2|Someone with three months' salary in the bank can leave a job where they are treated badly, move to another city or simply sleep well when the washing machine breaks. Someone without savings has to accept whatever happens, and often has to borrow at a high price.} Starting early matters as well. {3|Small amounts have decades to grow}, and the habit itself is easier to form at twenty than at forty, when there is a family to support.
+
+There are, however, two groups for whom the advice makes less sense. The first is people whose income hardly covers rent and food. Telling them to save suggests that poverty is a matter of discipline, which is rarely true. The second is young adults with a chance to develop. {4|A student who spends her savings on a language course or a professional qualification has not wasted them}, since they will probably come back in the form of a higher salary.
+
+It also seems to me that saving should have a purpose. People who only collect money and never use it, because they are afraid of the future, are not in a much better situation than those who spend everything on the first day of the month.
+
+In conclusion, I agree that saving is important at every age, and schools should teach how to do it. The amount and the moment, though, have to depend from the person's situation, and money spent on education should be counted as a kind of saving too.
+-- why
+1 task | The 6.0 writer agrees and then says it is "not always possible or necessary", without explaining how far. The 7.5 writer agrees and names two exact exceptions.
+2 coherence | The 6.0 text gives a list of bad events. The 7.5 text compares a person with savings and a person without them, so one idea becomes clear.
+3 lexical | "A little sum" should be "a small sum". "Small amounts have decades to grow" is short, natural and precise.
+4 grammar | "An experience which are" breaks agreement, and "gives" should be "give" after two subjects. The 7.5 sentence has a long subject and is still correct.

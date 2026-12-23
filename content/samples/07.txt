@@ -1,0 +1,55 @@
+== 1
+-- 6.0
+The plans show how a public library looked 20 years ago and how it looks now. The building is the same, but the rooms inside are different.
+
+{1|Overall, the library has more modern technology now and there are more places where visitors can relax.}
+
+Twenty years ago there was a room for CDs, videos and computer games in the north-west corner. Now {2|there is a children's fiction section with two sofas, where storytelling events take place. The room for children's books in the north-east is now a lecture room. The reading room in the south-west is now a computer room. The enquiry desk in the south-east is now a café.}
+
+There were tables and chairs in the middle of the library, but {3|now they put them away and the centre is empty}.
+
+The bookshelves changed too. Adult fiction was on the west side, but now it is on the east side, and {4|in the west there is all the reference books}. There are also three self-service machines and an information desk, so people can take books without a librarian.
+-- 7.5
+The two plans show the layout of a public library twenty years ago and at the present time.
+
+{1|Overall, the library has changed from a place mainly for borrowing and reading into a place with room for events, computers and refreshments as well. The outer walls and the entrance have not been altered.}
+
+{2|All four corner rooms have a new function. In the north, the room for CDs, videos and computer games has been turned into a children's area with sofas, where storytelling events take place, and the former children's room next to it is now used for lectures. In the south, the reading room has been replaced by a computer room, and there is a café where the enquiry desk used to be.}
+
+The main hall looks different too. {3|The tables and chairs in the middle have been removed to create an open space.} Adult fiction has moved from the west to the east side, and {4|the western wall is now used for reference books}. Finally, three self-service machines and an information desk have been installed on the right, so visitors no longer need help to borrow a book, and the former enquiry desk has disappeared.
+-- why
+1 task | The 6.0 overview mentions technology and relaxing. The 7.5 overview explains the new role of the library and says what has not changed.
+2 coherence | The 6.0 text goes room by room with "is now". The 7.5 text first says that all four corners changed and then takes them in order: north, then south.
+3 lexical | "They put them away" sounds temporary. "Have been removed to create an open space" is exact and gives the reason.
+4 grammar | "Books" is plural, so "there are". The 7.5 text uses the passive, "is now used for", which is typical for plans.
+
+== 2
+-- 6.0
+In many countries people leave villages and move to cities. As a result, there are fewer people in the countryside every year. {1|In my opinion, this development has some good sides, but in general it is negative.}
+
+It is easy to understand why people move. In cities there are more jobs, better schools and modern hospitals. {2|Young people want to have fun. There are cinemas and cafés in the city. There is fast internet. Also salaries are higher.} For one family this decision can be very good, because children get a better education and more opportunities in the future.
+
+However, for the country it creates many problems. {3|Villages become empty, and only old people stay there.} When there are not enough children, the school closes, and after that the shop and the bus also disappear. Another problem is agriculture. If nobody works on the land, the country will have to buy food from abroad, and it will become more expensive.
+
+Cities also suffer from this process. There are more cars, the air is worse and the prices for flats are too high. {4|Many people from villages cannot find a good job, so they lives in poor areas} without normal conditions.
+
+I think that the government should make life in villages better. If there are good roads, internet and doctors, many people will stay there, because life in nature is calm and healthy.
+
+In conclusion, moving to cities can be useful for some families, but it is mostly a negative development for society. It is necessary to support the countryside before it is too late.
+-- 7.5
+The movement from villages to cities is not new, but in many countries it has reached a point where whole regions are losing their future. {1|For the individuals who move, the decision is usually a good one. For society as a whole, however, I believe that the present speed of this change makes it a negative development.}
+
+It would be unfair to blame those who leave. Cities offer a wider choice of jobs, universities and specialised medical care, and many families have escaped poverty in this way. Economies also benefit up to a point, because companies grow faster when workers, suppliers and customers are close to each other.
+
+{2|The trouble is that the process feeds itself. When young families leave, the village school loses pupils and closes, and its closure persuades the next families to leave.} Within a generation, {3|what remains is an ageing population without a doctor, a shop or a bus}, and fields that nobody looks after. The knowledge of how to work a particular piece of land is lost at the same time, and it cannot be learned again quickly when food prices rise.
+
+At the other end, cities often grow faster than they can build. {4|New arrivals are pushed into expensive or unsafe housing on the outskirts, where they spend hours every day travelling to work.} In that sense, the problems of the empty village and of the crowded suburb are two sides of the same coin.
+
+Some of this could be prevented. Since many jobs can now be done online, a good internet connection and a reliable clinic may be enough to keep people in smaller towns, or even attract some of them back.
+
+In conclusion, moving to the city often makes sense for one family, but when everybody does it at once, both places suffer. The aim should not be to stop people but to give them a real reason for stay.
+-- why
+1 task | Both answers are "negative". The 7.5 writer separates the effect on one person from the effect on society, which makes the opinion more exact.
+2 coherence | The 6.0 text lists attractions of the city. The 7.5 text explains a circle: each step causes the next one.
+3 lexical | "Only old people stay there" is clear but simple. "What remains is an ageing population" is more academic and more precise.
+4 grammar | "They" needs "live", without -s. The 7.5 sentence has a passive and a clause with "where", both correct.

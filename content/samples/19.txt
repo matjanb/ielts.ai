@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The diagram shows how instant noodles are made in a factory. There are eight steps in the process.
+
+{1|Overall, it starts with flour and it finishes with cups of noodles which are ready for the shops.}
+
+First, a lorry brings the flour to the factory, and it is kept in big silos. {2|Then the flour goes to a mixer, where water and oil are added. Then the dough goes through rollers and becomes flat sheets. Then the sheets are cut into thin strips.}
+
+After this, the strips are made into round discs. {3|The discs are cooked in the oil and after it they are dried.} This is an important step, because dry noodles can be kept for a long time.
+
+{4|In the next step the noodles are putted into cups} together with vegetables and spices. Finally, every cup gets a label and is closed. After that the cups can be sent to supermarkets, and people only need to add hot water at home.
+-- 7.5
+The diagram shows the eight stages in the manufacture of instant noodles, from the delivery of flour to the sealed cup.
+
+{1|Overall, the process falls into two halves. In the first, basic ingredients are turned into dried noodle discs, and in the second, these are combined with other ingredients and packed for sale.}
+
+{2|Flour is brought to the factory by lorry and stored in silos until it is needed. It is then mixed with water and oil to form a dough, which passes between rollers and comes out as thin sheets. These are cut into strips, and the strips are shaped into round discs.}
+
+{3|The discs are then cooked in oil and dried, which completes the first half of the process.}
+
+What remains is mostly packaging. {4|Each disc is placed in a cup, and vegetables and spices are added.} In the final stage, the cups are labelled and sealed, after which they are ready to leave a factory. It is interesting that all the stages after the delivery seem to be done by machines, as no workers are shown in the diagram.
+-- why
+1 task | The 6.0 overview gives the first and last step. The 7.5 overview divides the eight steps into two halves and explains each one.
+2 coherence | "Then" starts two sentences in a row. The 7.5 text leads from one form to the next: dough, sheets, strips, discs.
+3 lexical | "After it" should be "after that" or "then". The 7.5 sentence also shows how important the step is: "completes the first half".
+4 grammar | "Put" does not change: "are put". The 7.5 sentence has two correct passives with different subjects.
+
+== 2
+-- 6.0
+Advertising is everywhere today: on television, on the internet, on buses and even on clothes. Some people think that it is very successful and makes us buy things, but others think that we do not notice it any more. {1|I will discuss both opinions and give my own.}
+
+On the one hand, companies spend millions of dollars on advertising, and they would not do it without a result. {2|People see a beautiful picture. They want to have the same thing. Children ask their parents to buy toys. Also famous people advertise clothes.} For example, my little brother always asks for the chocolate which he saw on television. {3|Advertisements on the internet are especially strong, because they know what we like and they follow us.}
+
+On the other hand, there are so many advertisements that people are tired of them. When an advertisement starts on television, many people go to the kitchen or change the channel. On the internet we close such windows without reading, and some people use special programmes which block them. {4|My friends says that they cannot remember any advertisement which they saw yesterday.}
+
+In my opinion, advertising still works, but not in the same way for everyone. We may think that we do not pay attention to it, but in the shop we often choose a brand that we already know. This happens because we saw its name many times. However, when we buy expensive things, we usually read reviews and ask other people.
+
+In conclusion, both views are partly true. People try to ignore advertisements, but I believe that advertising still has a big influence on what we buy, especially on children.
+-- 7.5
+The average city resident sees hundreds of advertisements a day and could probably describe two or three of them. {1|This makes it look as though advertising no longer works, but I believe that it is most effective precisely when we think that we are ignoring it.}
+
+There is good evidence for the view that people have stopped paying attention. Viewers pick up their phones during commercial breaks, internet users install software to block advertisements, and almost everyone has learned not to look at the edges of a web page. {3|Constant exposure has also made customers more sceptical}: a claim that a cream will make you look ten years younger is more likely to cause a smile than a purchase.
+
+{2|Nevertheless, companies would hardly go on spending enormous sums if they saw no return. What has changed is the way in which persuasion works. We may not remember an advertisement for washing powder, but when we stand in front of twenty similar boxes, we reach for the name that feels familiar.} Online, the effect is even more direct, since the messages are chosen according to what we have searched for. {4|Someone who has been looking at running shoes will keep seeing them until the moment comes when they decide to buy.} Many posts of popular bloggers are not even recognised as an advertising.
+
+In my opinion, the two views are therefore not in conflict. We ignore most advertising with our conscious attention, but it still influences on what seems normal and what we desire. Children, who cannot always tell a story from an advertisement, are the most easily influenced, and it is right that many countries limit what can be shown for them.
+
+In conclusion, advertising has become part of the background, but that does not make it weak. The adverts which we believe we have not noticed may be the ones that work the best.
+-- why
+1 task | The 6.0 introduction doesn't show an opinion. The 7.5 introduction gives an interesting one and explains the contradiction between the two views.
+2 coherence | The 6.0 text puts four examples together. The 7.5 text makes a claim, explains it and proves it with one situation in a shop.
+3 lexical | "Strong" is not the best word; advertisements are "effective". "Constant exposure" and "sceptical" are precise words for this topic.
+4 grammar | "Friends" is plural, so "say". The 7.5 sentence uses three different tenses correctly.

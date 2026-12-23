@@ -1,0 +1,55 @@
+== 1
+-- 6.0
+The maps show an industrial area in the town of Norbiton now and the plans for this area in the future.
+
+{1|Overall, the factories will disappear and the area will become a place where people live.}
+
+At the moment there are eight factories in the area. {2|Three factories are around the roundabout and five factories are next to the road in the east. There is one road from the main road. There is a river in the north. There is farmland behind the river.} The town is in the west.
+
+In the future all the factories will be replaced by houses. A new road will go to the north, and {3|there will be a bridge on the river}. On the other side of the river, the farmland will also be used for housing, and another road with houses will be built in the north-west.
+
+{4|There will be also some new buildings for the people which will live there.} Near the roundabout there will be shops and a medical centre. In addition, a school with a playground, which will be useful for families, will be built in the east.
+-- 7.5
+The maps show an industrial area in the town of Norbiton as it is at present and the changes that are planned for it.
+
+{1|Overall, the site will be transformed from a purely industrial zone into a residential district with its own services, and it will expand to the other side of the river. The existing road and the main roundabout will form the centre of the new district.}
+
+{2|At present, the area contains eight factories, three of which stand around a roundabout, while the others line the road to the east. To the north, a river separates it from farmland. All of the factories are going to be demolished to make way for housing.}
+
+The road system will also be extended. {3|A new road will cross the river by a bridge} and lead to more houses on what is now farmland, and another one will be built to the north-west. A small roundabout is planned where the site meets the main road.
+
+{4|Several facilities will be provided for the new residents.} Shops and a medical centre will open close to the roundabout, and there will be a school with playground at the eastern end.
+-- why
+1 task | The 6.0 overview gives the main idea. The 7.5 overview adds that the area will grow across the river and says what will stay.
+2 coherence | "There is" begins three sentences, so the map looks like a list. The 7.5 text describes the present in one paragraph and connects it to the plan.
+3 lexical | We say a bridge "over" or "across" a river. "Will cross the river by a bridge" is exact and natural.
+4 grammar | For people we use "who", and "also" comes before "be": "there will also be". The 7.5 sentence uses a correct future passive.
+
+== 2
+-- 6.0
+Some people like to take risks in their job and in their private life, and others prefer to live quietly. {1|I think that risks can be useful, but people should be careful.}
+
+The first advantage is that risk can bring success. {2|Many famous businessmen took a risk at the beginning. They left their job. They borrowed money. Some of them became rich. Also they gave jobs to other people.} If they had been afraid, they would not have built their companies. In professional life, people who are ready to try something new often get a better position than people who stay in the same place for thirty years.
+
+In personal life risks are also important. For example, it is a risk to move to another country or to start a relationship, but {3|without this the life would be very boring}. When people face a difficult challenge, they become stronger and more confident, even if the result is not perfect.
+
+On the other hand, there are serious disadvantages. A person who invests all his money in a bad project can lose everything, and his family will suffer too. {4|Some people takes stupid risks}, for example they drive too fast or do dangerous sports without preparation. In these situations the price can be their health or even their life.
+
+In my opinion, before taking a risk, a person should think carefully about the possible consequences and prepare a second plan. Young people can risk more, because they usually do not have children and they have time to correct mistakes.
+
+In conclusion, I think that the advantages are bigger than the disadvantages if the risk is not stupid. People who never risk do not lose much, but they also do not win.
+-- 7.5
+Almost every important decision, from changing career to getting married, contains an element of risk. {1|I believe that the benefits of accepting such risks are greater than the drawbacks, but only when people know what they might lose and can live with it.}
+
+In professional life, those who avoid every risk often pay for it without noticing. {3|Staying in a safe but shrinking industry may feel comfortable}, until the company closes and the employee has no other skills to offer. By contrast, a person who applies for a job that seems slightly too difficult will either get it or learn what is missing. {2|The same is true for whole economies. Every new business begins with somebody who gives up a regular salary for an idea that may fail, and if nobody was willing to do this, there would be neither new products nor new jobs.}
+
+Personal risks work in a similar way. Moving abroad, performing in public or simply telling somebody the truth can end badly, yet these are the moments that people remember with pride. {4|Someone who has failed once and recovered is usually less afraid of the next challenge}, and this confidence is hard to gain in any other way.
+
+The disadvantages should not be ignored, of course. Some risks have consequences that can never be corrected, and others are carried by people who did not choose them, such as the children of a parent who gambles the family's savings. This is why I would draw a line between a brave decision and a careless one. The first is prepared, limited and has a way back, whereas the second is only a bet.
+
+In conclusion, taking risks brings growth, opportunities and a richer life. As long as the possible loss is understood and mainly affects the person who is deciding, the advantages are clearly bigger that the disadvantages.
+-- why
+1 task | "Useful, but people should be careful" is a general opinion. The 7.5 writer says when the benefits are greater and uses this rule again in the conclusion.
+2 coherence | The 6.0 text tells a short story in five simple sentences. The 7.5 text moves from one person to the whole economy with "the same is true for".
+3 lexical | "Life" has no "the" here, and "boring" is basic. "A safe but shrinking industry" is an exact and interesting description.
+4 grammar | "People" is plural, so "take". The 7.5 sentence has a correct relative clause in the present perfect.

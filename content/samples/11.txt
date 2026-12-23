@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The chart shows how families in one country spent their money every week in 1968 and in 2018. There are eight categories of spending.
+
+{1|Overall, families spent more on leisure and housing in 2018, and less on food.}
+
+In 1968 food was the biggest category, with 35% of the weekly income. In 2018 it was only 17%, so it became half as big. {2|Leisure was 9% in 1968 and 22% in 2018. Housing was 10% and then 19%. Transport was 8% and then 14%.} This means that people had more money for free time and travelling than in the past.
+
+Some other categories also went down. {3|The spending for clothes and shoes became two times less}, from 10% to 5%, and personal goods fell from 8% to 4%. Fuel and power decreased from 6% to 4%.
+
+{4|Only the category household goods have not changed}, because it was 8% in both years. In 2018 the biggest category was leisure, while in 1968 it was one of the smaller ones.
+-- 7.5
+The bar chart compares how families in one country divided their weekly income between eight types of spending in 1968 and 2018.
+
+{1|Overall, basic needs such as food and clothing took up a much smaller part of the budget in 2018, whereas families spent considerably more on leisure, housing and transport. As a result, leisure replaced food as the largest category.}
+
+In 1968, food was by far the greatest expense, at 35%, but fifty years later its share had halved to 17%. {3|The proportion spent on clothing and footwear also fell by half}, from 10% to 5%, and so did the figure for personal goods, which went down from 8% to 4%.
+
+{2|This left more money for other things. Spending on leisure rose from 9% to 22%, the largest increase in the chart, while the share for housing almost doubled to 19%. Transport became more important as well, growing from 8% to 14%.}
+
+{4|Household goods were the only category that did not change}, at 8% in both the years, and fuel and power remained a small expense, with a slight decrease from 6% to 4%.
+-- why
+1 task | The 6.0 overview names three categories. The 7.5 overview explains the general shift, from basic needs to leisure and comfort, and says who is now first.
+2 coherence | The 6.0 text repeats "was … and then". The 7.5 text links the fall in food to the growth in other areas: "This left more money for other things".
+3 lexical | "Two times less" is a translation. In English we say "fell by half" or "halved".
+4 grammar | "The category" is singular, so "has not changed", and with 1968 and 2018 the past simple is better. The 7.5 sentence is correct on both points.
+
+== 2
+-- 6.0
+Some people think that doctors, engineers and other professionals should work in the country where they studied. Others think that they should be free to go to another country. {1|Both opinions have their reasons, and I will discuss them below.}
+
+On the one hand, education of a doctor or an engineer costs a lot of money, and in many countries the government pays for it. {2|If the doctor leaves after graduation, the country loses money. It also loses a specialist. Sick people have to wait. Other doctors have more work.} This is a serious problem in small towns and villages, where there are already not enough specialists. For these reasons, some people believe that professionals should work at home at least for some years.
+
+On the other hand, every person has the right to choose where to live. {3|In some countries the salary of a doctor is so little that he cannot support his family.} It is natural that he looks for better conditions. Professionals also get new experience abroad, and some of them come back and use it at home. Moreover, many of them send money to their parents, which helps the economy.
+
+In my opinion, governments should not forbid people to leave, but they can make a fair contract. For example, if the state pays for the studies, {4|the graduate must to work in the country for three or four years}. After this period he should be free. At the same time, the government should improve salaries and hospitals, because then fewer people will want to leave.
+
+In conclusion, countries need their professionals, but people also need freedom. A short contract and better conditions can be a good solution for both sides.
+-- 7.5
+When a surgeon trained in one country takes a job in another, one health system gains what the other has paid for. Some people conclude that such professionals should be obliged to stay, while others see this as an attack on personal freedom. {1|I believe that a limited obligation is fair where the training was free, but that nobody should be tied to a country for good.}
+
+Supporters of the obligation point to the cost. Training a doctor takes at least six years and a large amount of public money, and taxpayers expect to be treated by people whose studies they have financed. {2|The damage is greatest where resources are already scarce. When a rural hospital loses its only specialist, patients have to travel for hours, the remaining staff are overworked, and they too start to think about leaving.} From this point of view, a few years of service seems as a reasonable return.
+
+Those who disagree argue that a qualification belongs to the person who earned it. {3|Many professionals leave not out of greed but because the equipment is outdated, salaries are late and promotion depends on connections.} Forcing them to stay does not solve any of these problems, and a doctor who is kept against his or her will is unlikely to be a good one. Those who work abroad also often return with the skills that they could not learn at home.
+
+In my view, the fairest solution is a clear agreement signed before the course begins. {4|Students who accept free training would work in the country for, say, three years or pay back a part of the cost if they decided to leave earlier.} Those who pay for their own studies would have no such duty.
+
+In conclusion, society has the right to ask for something in return for its investment, but only for a limited time. In long term, good conditions keep people better than any contract.
+-- why
+1 task | The 6.0 introduction doesn't give an opinion. The 7.5 introduction gives one, with an exact limit: only where the training was free, and not forever.
+2 coherence | The 6.0 text puts four results next to each other. The 7.5 text shows a chain in one hospital: a specialist leaves, others are overworked, then they leave too.
+3 lexical | A salary is "low" or "small", not "little". The 7.5 sentence gives three concrete reasons with natural words such as "greed", "outdated" and "depends on connections".
+4 grammar | After "must" there is no "to". The 7.5 sentence describes an imagined rule with "would" and "if they decided", without mistakes.

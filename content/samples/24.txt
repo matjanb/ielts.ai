@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The maps show how the village of Ashcombe has changed from 1990 to today. There are many differences between the two maps.
+
+{1|Overall, the village became bigger and more modern, and there are many new buildings.}
+
+In 1990 there was a lot of farmland around the village. {2|In the north-west there was farmland, but now there are 12 new houses and a new road. In the north-east there was farmland, but now there is a golf course. In the south-west there was farmland, but now there is a supermarket with a car park.}
+
+There were also some changes in the centre of the village. The village shop is a café now, and {3|the primary school became more big than before}. In the south-east there was woodland near the river. Today half of it is a campsite, so tourists can stay there.
+
+However, some things are the same. The main road, the river and the bridge {4|did not changed, and the six old houses still there}. So Ashcombe is not a small farming village any more.
+-- 7.5
+The two maps compare the village of Ashcombe in 1990 with the village as it is today.
+
+{1|Overall, Ashcombe has changed from a small farming community into a larger place with more housing, shopping and leisure facilities. All of its farmland has gone, although the road, the bridge and the original houses have been kept.}
+
+The greatest changes have taken place on the land around the village. {2|Three areas of fields have been given a new use: those in the north-west are now a housing estate of 12 homes with its own road, those in the north-east have become a golf course, and the land in the south-west is occupied by a supermarket and its car park.}
+
+In the centre, the changes are not so big. The village shop has been turned into a café, while {3|the primary school next to it has been extended}. In the south-east, the half of the woodland has been cut down to make a space for a campsite.
+
+{4|The main road still runs from west to east, and the six houses that stood near the centre in 1990 are still there.}
+-- why
+1 task | The 6.0 overview says "bigger and more modern". The 7.5 overview names the real change, from farming to housing and leisure, and also says what stayed.
+2 coherence | "There was farmland, but now there is" is repeated three times. The 7.5 text puts all three changes into one organised sentence.
+3 lexical | "Became more big" should be "became bigger", but the exact word for a building is "extended".
+4 grammar | "Did not changed" and the missing verb in "houses still there" are errors. The 7.5 sentence controls two tenses: "stood in 1990" and "are still there".
+
+== 2
+-- 6.0
+Nowadays a lot of young adults live with their parents after they finish school or university. There are some reasons for this situation, and I think it has both good and bad sides.
+
+The main reason is money. {3|The prices of flats are very high and the salaries of young people are very low}, so they cannot buy or rent a flat. For example, in big cities a young person can spend more than half of the salary on rent. Another reason is that it is difficult to find a good job after university, so many people need help from their parents for some years. In some cultures it is also a tradition to live with parents until you get married.
+
+{1|This situation has positive and negative sides.} On the positive side, young people can save money for the future and they can help their parents at home. {2|Families are closer and they spend more time together. Also parents are not lonely. Also grandparents can help with children.} On the negative side, some young people do not learn how to live independently. {4|If mother cooks and cleans everything, her son will not know how to do it when he will live alone.} It can also be hard for parents, because they still have to pay for everything, and sometimes there are arguments in the family.
+
+In my opinion, it is a positive development if it is only for a few years. Young people should help with money and housework, and they should have a plan to move out in the future. Then it will be good for everybody in the family.
+
+In conclusion, many young adults live with their parents because of high prices and low salaries. It has some problems, but I think it is more positive than negative.
+-- 7.5
+It is becoming common for people in their twenties to stay in the family home long after their studies are over. The main cause is economic, and {1|I consider this a positive development as long as it is a stage and not a permanent arrangement}.
+
+{3|In most large cities, rents have risen much faster than starting salaries.} A graduate who pays for a small flat may have almost nothing left at the end of the month, whereas one who stays at home can save for a deposit. The job market adds to the problem, since many first contracts are short, and few landlords are happy to accept a tenant whose job may finish in six months. In some countries custom also plays a part, as leaving home before marriage has never been expected.
+
+{2|There are clear benefits to this. Living together allows families to share costs, and the support goes in both directions: parents get help with technology, shopping or younger children, while their sons and daughters avoid starting adult life in debt.} It also gives young people time to look for a career that suits them, instead of accepting the first job they find.
+
+The danger, of course, is that comfort turns into dependence. {4|Someone who has never paid a bill or cooked for themselves will find it much harder to manage later}, and parents may delay their own plans for years. However, this can be avoided if everyone helps at home from the beginning and the family agrees on how long it will last.
+
+In conclusion, young adults remain at home chiefly because independent life has become too expensive. Provided that they share the work and the costs, I believe that they and their parents gain more from it than they lose.
+-- why
+1 task | The 6.0 essay first says there are good and bad sides and gives its answer only at the end. The 7.5 essay answers in the first paragraph and adds a clear condition.
+2 coherence | The 6.0 text adds ideas with "also" and leaves them. In the 7.5 text one idea, support in both directions, holds the examples together.
+3 lexical | "Very high" and "very low" are correct but basic. "Rents have risen much faster than starting salaries" is precise and compares two trends.
+4 grammar | After "when" we don't use "will" for the future: "when he lives alone". The 7.5 sentence uses the present perfect inside a relative clause.

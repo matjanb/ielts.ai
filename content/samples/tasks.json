@@ -1,0 +1,262 @@
+{
+  "1.1": {
+    "prompt": "The graph below gives information about the percentage of the population in four Asian countries living in cities from 1970 to 2020, with predictions for 2030 and 2040.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "1.2": {
+    "prompt": "The most important aim of science should be to improve people's lives.\n\nTo what extent do you agree or disagree with this statement?"
+  },
+  "2.1": {
+    "prompt": "The plans below show a harbour in 2000 and how it looks today. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "2.2": {
+    "prompt": "The working week should be shorter and workers should have a longer weekend. Do you agree or disagree?"
+  },
+  "3.1": {
+    "prompt": "The diagram below shows how a biofuel called ethanol is produced. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "3.2": {
+    "prompt": "It is important for everyone, including young people, to save money for their future. To what extent do you agree or disagree with this statement?"
+  },
+  "4.1": {
+    "prompt": "The charts below give information on the location and types of dance classes young people in a town in Australia are currently attending. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "4.2": {
+    "prompt": "In many countries nowadays, consumers can go to a supermarket and buy food produced all over the world. Do you think this is a positive or negative development?"
+  },
+  "5.1": {
+    "prompt": "The graph below gives information about the percentage of the population in four Asian countries living in cities from 1970 to 2020, with predictions for 2030 and 2040. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "5.2": {
+    "prompt": "The most important aim of science should be to improve people's lives. To what extent do you agree or disagree with this statement?"
+  },
+  "6.1": {
+    "prompt": "The chart below shows the number of households in the US by their annual income in 2007, 2011 and 2015. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "6.2": {
+    "prompt": "Some university students want to learn about other subjects in addition to their main subjects. Others believe it is more important to give all their time and attention to studying for a qualification. Discuss both these views and give your own opinion."
+  },
+  "7.1": {
+    "prompt": "The diagram below shows the floor plan of a public library 20 years ago and how it looks now. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "7.2": {
+    "prompt": "In many countries around the world, rural people are moving to cities, so the population in the countryside is decreasing. Do you think this is a positive or a negative development?"
+  },
+  "8.1": {
+    "prompt": "The graph below shows the average monthly change in the prices of three metals during 2014. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "8.2": {
+    "prompt": "In many countries, people are now living longer than ever before. Some people say an ageing population creates problems for governments. Other people think there are benefits if society has more elderly people. To what extent do the advantages of having an ageing population outweigh the disadvantages?"
+  },
+  "9.1": {
+    "prompt": "The maps below show an industrial area in the town of Norbiton, and planned future development of the site. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "9.2": {
+    "prompt": "It is important for people to take risks, both in their professional lives and their personal lives. Do you think the advantages of taking risks outweigh the disadvantages?"
+  },
+  "10.1": {
+    "prompt": "The table and charts below give information on the police budget for 2017 and 2018 in one area of Britain. The table shows where the money came from and the charts show how it was distributed. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "10.2": {
+    "prompt": "Some children spend hours every day on their smartphones. Why is this the case? Do you think this is a positive or a negative development?"
+  },
+  "11.1": {
+    "prompt": "The chart below shows how families in one country spent their weekly income in 1968 and 2018. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "11.2": {
+    "prompt": "Some people believe that professionals, such as doctors and engineers, should be required to work in the country where they did their training. Others believe they should be free to work in another country if they wish. Discuss both these views and give your own opinion."
+  },
+  "12.1": {
+    "prompt": "The graph below shows the number of shops that closed and the number of new shops that opened in one country between 2011 and 2018. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "12.2": {
+    "prompt": "Nowadays, a growing number of people with health problems are trying alternative medicines and treatments instead of visiting their usual doctor. Do you think this is a positive or a negative development?"
+  },
+  "13.1": {
+    "prompt": "The charts below show the changes in ownership of electrical appliances and amount of time spent doing housework in households in one country between 1920 and 2019. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "13.2": {
+    "prompt": "In some countries, more and more people are becoming interested in finding out about the history of the house or building they live in. What are the reasons for this? How can people research this?"
+  },
+  "14.1": {
+    "prompt": "The diagram below shows the manufacturing process for making sugar from sugar cane. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "14.2": {
+    "prompt": "In their advertising, businesses nowadays usually emphasise that their products are new in some way. Why is this? Do you think it is a positive or negative development?"
+  },
+  "15.1": {
+    "prompt": "The plans below show the site of an airport now and how it will look after redevelopment next year. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "15.2": {
+    "prompt": "Many manufactured food and drink products contain high levels of sugar, which causes many health problems. Sugary products should be made more expensive to encourage people to consume less sugar. Do you agree or disagree?"
+  },
+  "16.1": {
+    "prompt": "The diagram below shows the process for recycling plastic bottles. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "16.2": {
+    "prompt": "In the future all cars, buses and trucks will be driverless. The only people travelling inside these vehicles will be passengers. Do you think the advantages of driverless vehicles outweigh the disadvantages?"
+  },
+  "17.1": {
+    "prompt": "The chart below shows the results of a survey about people's coffee and tea buying and drinking habits in five Australian cities. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "17.2": {
+    "prompt": "In some countries, owning a home rather than renting one is very important for people. Why might this be the case? Do you think this is a positive or negative situation?"
+  },
+  "18.1": {
+    "prompt": "The graph below shows the number of tourists visiting a particular Caribbean island between 2010 and 2017. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "18.2": {
+    "prompt": "In the future, nobody will buy printed newspapers or books because they will be able to read everything they want online without paying. To what extent do you agree or disagree with this statement?"
+  },
+  "19.1": {
+    "prompt": "The diagram below shows how instant noodles are manufactured. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "19.2": {
+    "prompt": "Some people say that advertising is extremely successful at persuading us to buy things. Other people think that advertising is so common that we no longer pay attention to it. Discuss both these views and give your own opinion."
+  },
+  "20.1": {
+    "prompt": "The chart below shows what Anthropology graduates from one university did after finishing their undergraduate degree course. The table shows the salaries of the anthropologists in work after five years. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+  },
+  "20.2": {
+    "prompt": "In some cultures, children are often told that they can achieve anything if they try hard enough. What are the advantages and disadvantages of giving children this message?"
+  },
+  "21.1": {
+    "prompt": "The graph below shows how people in one European city travelled to work between 1980 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\n | 1980 | 1990 | 2000 | 2010 | 2020\nCar | 32 | 45 | 54 | 47 | 35\nBus | 41 | 33 | 24 | 20 | 18\nTrain and metro | 18 | 16 | 16 | 19 | 20\nBicycle | 9 | 6 | 6 | 14 | 27\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- Bus was the most common way of travelling in 1980 (41%) and fell throughout the period to 18%, the lowest of the four in 2020.\n- Car use rose to a peak of 54% in 2000 and then fell back to 35%, but was still the highest in 2020.\n- Cycling was lowest until 2010 (6–14%) and then almost doubled to 27%, becoming the second most common.\n- Train and metro use was the most stable (16–20%)."
+  },
+  "21.2": {
+    "prompt": "Some people think that private cars should be banned from city centres. Others believe that such a ban would do more harm than good.\n\nDiscuss both these views and give your own opinion."
+  },
+  "22.1": {
+    "prompt": "The chart below shows the average number of minutes per day that adults in one country spent reading in 2022, by age group and type of material.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\n | 16–24 | 25–44 | 45–64 | 65 and over\nPrinted books | 8 | 11 | 19 | 34\nNewspapers and magazines | 3 | 6 | 17 | 38\nText on screens | 52 | 41 | 28 | 14\nTotals (calculated): 63, 58, 64, 86\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- Reading on screens falls steadily with age (52 to 14 minutes), while reading of printed books and newspapers rises with age.\n- Screens are the main material for the three younger groups; for the over-65s both print types are far ahead (38 and 34 minutes).\n- Newspapers and magazines show the widest gap between the youngest and oldest (3 against 38 minutes).\n- In total the oldest group reads most (86 minutes); the other three groups are close together (58–64)."
+  },
+  "22.2": {
+    "prompt": "In many countries, people read fewer books for pleasure than they did in the past.\n\nWhat are the reasons for this?\n\nWhat could be done to encourage people to read more?"
+  },
+  "23.1": {
+    "prompt": "The diagram below shows how olive oil is produced.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\n1 olives harvested (Oct–Jan) → 2 leaves and stems removed → 3 washed in cold water → 4 crushed by steel rollers into a paste → 5 paste mixed slowly for 30–40 minutes at 27°C → 6 centrifuge separates it into solid waste (→ fuel or animal feed), water (→ cleaned and reused) and oil → 7 oil filtered → 8 stored in steel tanks at 15–18°C → 9 bottled in dark glass\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- Nine main stages, from harvesting to bottling: preparation, extraction, and finishing.\n- The key stage is the centrifuge, which separates the paste into three products.\n- Almost nothing is wasted: solids become fuel or animal feed and water is reused.\n- A process should be described mainly in the present passive and in the correct order."
+  },
+  "23.2": {
+    "prompt": "Some people believe that governments should give financial support to traditional crafts and small producers. Others think that these should be allowed to disappear if they cannot make a profit.\n\nDiscuss both these views and give your own opinion."
+  },
+  "24.1": {
+    "prompt": "The maps below show the village of Ashcombe in 1990 and today.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\n1990: main road running west–east; farmland in the north-west, north-east and south-west; 6 houses near the centre; village shop and primary school just south of the main road, east of the centre; river to the south crossed by a bridge; woodland in the south-east.\nTODAY: north-west farmland → housing estate with 12 houses and a new road; north-east farmland → golf course; south-west farmland → supermarket with car park; village shop → café; primary school extended; eastern half of the woodland → campsite. Unchanged: main road, bridge, river, the 6 original houses.\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- All of the farmland has disappeared: it has been replaced by housing, a golf course, and a supermarket with a car park.\n- The village has grown (12 new houses beside 6 old ones) and is now used more for shopping and leisure.\n- The shop has become a café, the school has been enlarged, and half of the woodland is a campsite.\n- The road, bridge, river and original houses are unchanged."
+  },
+  "24.2": {
+    "prompt": "In some countries, a growing number of young adults continue to live with their parents after they have finished their education.\n\nWhy is this the case?\n\nDo you think this is a positive or a negative development?"
+  },
+  "25.1": {
+    "prompt": "The table below gives information about five museums in one city.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\nMuseum | Visitors in 2012 (thousands) | Visitors in 2022 (thousands) | Visitors under 25 in 2022 | Average length of visit in 2022 | Adult ticket in 2022\nScience | 640 | 910 | 58% | 3 hrs 10 mins | $14\nNational History | 820 | 760 | 31% | 1 hr 50 mins | Free\nModern Art | 350 | 590 | 44% | 1 hr 25 mins | $18\nTransport | 270 | 180 | 36% | 2 hrs 05 mins | $9\nMaritime | 110 | 115 | 19% | 1 hr 15 mins | $6\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- The Science Museum overtook the National History Museum as the most visited (640 to 910 thousand, against 820 to 760).\n- Modern Art grew fastest in proportion (350 to 590, about 69%); Transport lost a third of its visitors; Maritime hardly changed.\n- The Science Museum has the youngest visitors (58% under 25) and the longest visits (3 hrs 10 mins); Maritime has the lowest figures for both.\n- Price does not match popularity: the dearest museum (Modern Art, $18) grew strongly, while the free one lost visitors."
+  },
+  "25.2": {
+    "prompt": "Museums and art galleries should be free for everyone, even if this means that people have to pay higher taxes.\n\nTo what extent do you agree or disagree?"
+  },
+  "26.1": {
+    "prompt": "The charts below show what household waste consisted of in one country in 1990 and 2020. The table shows the average amount of waste produced per person.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\nMaterial | 1990 | 2020\nFood | 34% | 30%\nPaper and card | 28% | 17%\nPlastic | 8% | 24%\nGlass | 11% | 7%\nMetal | 7% | 4%\nOther | 12% | 18%\nWaste per person: 310 kg (1990), 465 kg (2020), i.e. up by half\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- Total waste per person rose by 50%, from 310 kg to 465 kg.\n- Plastic tripled its share, from 8% to 24%, overtaking paper to become the second largest.\n- Food stayed the largest category (34% and 30%), and in kilograms it actually increased because the total grew.\n- Paper fell most (28% to 17%); glass and metal also fell; other waste rose from 12% to 18%."
+  },
+  "26.2": {
+    "prompt": "The companies that make products, rather than the people who buy them, should be responsible for the waste that these products create.\n\nTo what extent do you agree or disagree?"
+  },
+  "27.1": {
+    "prompt": "The graph below shows the sources of electricity in one country from 1990 to 2020, with projections until 2040.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\n | 1990 | 2000 | 2010 | 2020 | 2030 | 2040\nCoal | 62 | 52 | 38 | 20 | 8 | 2\nGas | 14 | 24 | 32 | 30 | 22 | 12\nNuclear | 24 | 23 | 24 | 26 | 24 | 22\nWind and solar | 0 | 1 | 6 | 24 | 46 | 64\n2030 and 2040 are projections\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- Coal and wind/solar change places: coal falls from 62% to a projected 2%, wind and solar rise from nothing to a projected 64%.\n- Gas rose to a peak of 32% in 2010 and is expected to fall to 12%.\n- Nuclear is stable throughout, between 22% and 26%.\n- In 2020 the four sources were close together (20–30%), with gas the largest.\n- Figures after 2020 must be described as predictions."
+  },
+  "27.2": {
+    "prompt": "Some people suggest that rich countries should pay poorer countries to protect their forests and other natural areas instead of using them for economic development.\n\nDo the advantages of this idea outweigh the disadvantages?"
+  },
+  "28.1": {
+    "prompt": "The diagram below shows how drinking water is produced from sea water.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\n1 sea water passes metal screens (remove fish and seaweed) → 2 sand filters (remove small particles) → 3 high-pressure pump (about 60 bar) → 4 membranes that salt cannot pass through. Fresh water = 45%, brine = 55%. Fresh water → 5 minerals added → 6 storage tank → 7 homes and businesses. Brine → returned to the sea through a long pipe; energy recovered from the brine is used by the pump.\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- Seven stages: cleaning, separation under pressure, and preparation for use.\n- At the membranes the flow divides: less than half (45%) becomes fresh water and 55% becomes brine.\n- Two loops: brine goes back to the sea, and its energy goes back to the pump."
+  },
+  "28.2": {
+    "prompt": "In many parts of the world, there is not enough clean water for everyone who needs it.\n\nWhat problems does this cause?\n\nWhat measures could governments and individuals take to deal with the situation?"
+  },
+  "29.1": {
+    "prompt": "The charts below show the average monthly rainfall in one city and the number of trips made on the city’s hire bicycles in the same year.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\n | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec\nRainfall (mm) | 95 | 80 | 70 | 55 | 50 | 35 | 20 | 25 | 45 | 85 | 105 | 100\nTrips (thousands) | 42 | 48 | 70 | 95 | 118 | 140 | 96 | 88 | 130 | 104 | 60 | 38\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- In general the two move in opposite directions: the wettest months (November–January) have the fewest trips.\n- Trips peak at 140,000 in June, with a second peak of 130,000 in September.\n- The exception is July and August: they are the driest months (20–25 mm), yet trips fall to 96,000 and 88,000.\n- Lowest number of trips: 38,000 in December; heaviest rain: 105 mm in November.\n- The reason for the summer fall is not given, so an explanation would be speculation."
+  },
+  "29.2": {
+    "prompt": "Employers should be required to give their staff time for physical exercise during the working day.\n\nTo what extent do you agree or disagree?"
+  },
+  "30.1": {
+    "prompt": "The plans below show the ground floor of a cinema now and the proposed plans for converting it into an arts centre.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\nNOW: Screen 1 (320 seats) north-west, Screen 2 (180 seats) in the middle, storage and below it the manager’s office on the east side; lobby in the south with toilets on the left, ticket desk and snack bar on the right; entrance in the middle of the south side.\nPROPOSED: Screen 1 → theatre with 250 seats; Screen 2 → divided into an art studio and a dance studio; storage → changing rooms; lobby → exhibition area; snack bar → larger café with outdoor seats on the east side; ticket desk moved slightly to the left. Unchanged: manager’s office, toilets, entrance, outer walls.\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- The building keeps its outer shape, entrance, toilets and office, but changes from showing films only to several kinds of arts activity.\n- Screen 1 will become a theatre with fewer seats (320 to 250); Screen 2 will be split into two studios.\n- Storage will become changing rooms, the lobby an exhibition area, and the snack bar a larger café with outdoor seating.\n- The proposals should be described with future or \"is to be\" passive forms."
+  },
+  "30.2": {
+    "prompt": "Public money should be spent on facilities that most people use, such as parks and sports centres, and not on arts such as theatre and opera, which only a minority enjoy.\n\nTo what extent do you agree or disagree?"
+  },
+  "31.1": {
+    "prompt": "The chart below shows the proportion of different types of household in one country in three years, with a projection for 2031.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\n | 1971 | 1991 | 2011 | 2031 (projected)\nOne person | 17 | 27 | 34 | 41\nCouple without children | 26 | 28 | 27 | 27\nCouple with children | 48 | 34 | 27 | 21\nSingle parent | 4 | 8 | 9 | 8\nOther | 5 | 3 | 3 | 3\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- One-person households more than double their share (17% to a projected 41%), becoming the largest type by 2011.\n- Couples with children fall from almost half (48%) to a projected 21%.\n- Couples without children hardly change (26–28%).\n- Single parents doubled between 1971 and 1991 (4% to 8%) and then remained level; the 2031 figures are projections."
+  },
+  "31.2": {
+    "prompt": "In many countries today, more people than ever before are choosing to live alone.\n\nDo the advantages of this trend outweigh the disadvantages?"
+  },
+  "32.1": {
+    "prompt": "The table below gives information about farming in four regions of one country in 1980 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\nRegion | Number of farms 1980 | Number of farms 2020 | Average size (ha) 1980 | Average size (ha) 2020 | Farm workers 1980 | Farm workers 2020\nNorth | 12,400 | 4,100 | 22 | 71 | 31,000 | 7,900\nSouth | 18,900 | 11,200 | 14 | 23 | 52,000 | 30,500\nEast | 6,300 | 3,800 | 85 | 140 | 17,600 | 6,200\nWest | 9,800 | 9,100 | 19 | 20 | 21,400 | 22,700\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- Overall farms became fewer and larger and employed fewer people, except in the West, which hardly changed and gained some workers (21,400 to 22,700).\n- The North changed most: farms fell by two thirds, average size more than tripled (22 to 71 ha), and workers fell by three quarters.\n- The East had by far the largest farms in both years (85 and 140 ha).\n- The South had the most farms and the most workers in both years."
+  },
+  "32.2": {
+    "prompt": "Some people fear that machines and computer programs will leave large numbers of people without work. Others argue that new technology always creates more jobs than it destroys.\n\nDiscuss both these views and give your own opinion."
+  },
+  "33.1": {
+    "prompt": "The diagrams below show how a hydroelectric station stores energy at night and produces electricity during the day.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\nNIGHT (low demand): cheap surplus electricity from the national network drives a pump, which pushes water uphill through a pipe from the lower reservoir to the upper reservoir.\nDAY (high demand): water flows down through the same pipe from the upper to the lower reservoir and turns a turbine connected to a generator, which supplies electricity to homes and factories.\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- The same water, reservoirs and pipe are used in both stages; only the direction of flow changes.\n- At night the station uses electricity (pump, water moves up); in the day it produces electricity (turbine and generator, water moves down).\n- It is a cycle that can be repeated every day, with the upper reservoir acting as a store of energy.\n- The process should be described mainly in the present passive and in a clear order."
+  },
+  "33.2": {
+    "prompt": "Individuals can do very little to protect the environment. Only governments and large companies can make a real difference.\n\nTo what extent do you agree or disagree?"
+  },
+  "34.1": {
+    "prompt": "The graph below shows unemployment rates among adults with different levels of education in one country between 2000 and 2024.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\n | 2000 | 2004 | 2008 | 2012 | 2016 | 2020 | 2024\nNo secondary qualifications | 11 | 10 | 12 | 21 | 17 | 15 | 13\nSecondary qualifications | 6 | 5 | 6 | 11 | 8 | 7 | 5\nUniversity degree | 3 | 3 | 3 | 5 | 4 | 4 | 3\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- The lower the level of education, the higher the unemployment rate in every year.\n- All three groups reached a peak in 2012 and then fell.\n- The least qualified were hit hardest: 12% to 21% between 2008 and 2012, against 3% to 5% for graduates.\n- By 2024 graduates were back at 3% and those with secondary qualifications at 5% (below the 2000 level), but the least qualified were still above their 2000 level (13% against 11%)."
+  },
+  "34.2": {
+    "prompt": "In a number of countries, many university graduates are unable to find work that matches their qualifications.\n\nWhat are the causes of this situation?\n\nWhat can be done to improve it?"
+  },
+  "35.1": {
+    "prompt": "The charts below show how employees of one company spent their working time on days in the office and days at home. The table gives further information about the same employees.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\nActivity | Office | Home\nIndividual work | 37% | 44%\nMeetings | 28% | 34%\nEmail and messages | 17% | 15%\nInformal conversation | 13% | 3%\nOther | 5% | 4%\nLength of working day: 8 hrs 10 mins / 8 hrs 55 mins\nProductivity score: 6.2 / 7.1\nFelt part of a team: 78% / 46%\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- Individual work and meetings take most of the time in both places, and both are larger at home (44% and 34% against 37% and 28%).\n- The greatest difference is informal conversation: 13% in the office, 3% at home.\n- At home the working day is 45 minutes longer and the productivity score higher.\n- Far fewer employees feel part of a team at home (46% against 78%)."
+  },
+  "35.2": {
+    "prompt": "More and more people now work from home for at least part of the week. Some people believe that this mainly benefits employees, while others think that it is employers who gain most.\n\nDiscuss both these views and give your own opinion."
+  },
+  "36.1": {
+    "prompt": "The plans below show the central square of a town now and how it will look after redevelopment in 2030.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\nNOW: town hall in the north; roads on all four sides of the square; in the square a car park with 120 spaces, a statue and a taxi rank; shops to the west; an empty old market hall to the east; bus stops and post office on the south side.\n2030: northern road → pedestrian street; western road → cycle path; eastern road → footpath; car park → garden with trees and benches; taxi rank → outdoor stage; empty market hall → food market; post office → entrance to an underground car park. Unchanged: town hall, shops, statue, southern road, bus stops.\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- The square will change from a place for vehicles to a place for people: three of the four roads will be closed to cars.\n- The car park will become a garden and parking will move underground, with an entrance where the post office is now.\n- An outdoor stage will replace the taxi rank, and the empty market hall will be used as a food market.\n- The town hall, shops, statue, southern road and bus stops will remain.\n- Future forms are needed for the 2030 plan."
+  },
+  "36.2": {
+    "prompt": "When an area of a town is going to be redeveloped, the opinions of the people who live there should be more important than those of planners and other experts.\n\nTo what extent do you agree or disagree?"
+  },
+  "37.1": {
+    "prompt": "The chart below shows the percentage of adults in one country who took part in six cultural activities at least once in 2005 and in 2023.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\n | Cinema | Public library | Museum | Live music | Theatre | Festival\n2005 | 58 | 47 | 31 | 26 | 22 | 14\n2023 | 43 | 25 | 36 | 39 | 17 | 33\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- The cinema was most popular in both years but fell from 58% to 43%.\n- Three activities declined (cinema, library, theatre) and three grew (museum, live music, festival).\n- The library fell most, from 47% to 25%, dropping from second to fifth place.\n- Festivals rose most, from 14% (the lowest) to 33%; live music rose from 26% to 39% and became second.\n- The gap between the most and least popular narrowed (44 points to 26)."
+  },
+  "37.2": {
+    "prompt": "In some countries, traditional festivals have become occasions mainly for shopping and entertainment, and their original meaning is being forgotten.\n\nWhy has this happened?\n\nDo you think this is a positive or a negative development?"
+  },
+  "38.1": {
+    "prompt": "The chart below shows how household spending on eight categories changed in one country between 2012 and 2022, and the share of total spending that each category represented in 2022.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\nCategory | Change 2012–2022 | Share of spending in 2022\nHousing | 34% | 31%\nHealth | 27% | 7%\nRestaurants | 19% | 9%\nCommunication | 12% | 5%\nFood | 8% | 16%\nTransport | -6% | 13%\nClothing | -21% | 4%\nBooks and newspapers | -38% | 1%\nOther categories: 14% of spending\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- Spending rose in five categories and fell in three.\n- Housing rose most (+34%) and is also by far the largest share (31%), about twice as much as food (16%).\n- Books and newspapers fell most (−38%) and are only 1% of spending; clothing fell by 21% to 4% of spending.\n- Health rose by 27% but is still a small share (7%).\n- A growth rate must not be confused with a share: large changes also occur in small categories."
+  },
+  "38.2": {
+    "prompt": "It has become common for people to borrow money in order to buy things that they do not really need.\n\nWhat problems can this cause for individuals and for society?\n\nWhat could be done to solve these problems?"
+  },
+  "39.1": {
+    "prompt": "The diagram below shows how food waste is turned into energy and fertiliser.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\n1 food waste collected in sealed lorries → 2 plastic and metal removed → 3 crushed and mixed with water → 4 heated to 70°C for one hour → 5 sealed tank without oxygen, about 40°C, 3–4 weeks, bacteria break down the waste. Two products: liquid → fertiliser → spread on farmland; biogas → gas storage → (a) burned in an engine → electricity and heat (heat keeps the tank warm), (b) cleaned → fuel for buses.\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- A five-stage preparation and breakdown process followed by two separate product lines: fertiliser and biogas.\n- The longest stage is the sealed tank (3–4 weeks at about 40°C); the hottest is the heating at 70°C for one hour.\n- Biogas has two uses: electricity and heat, or fuel for buses.\n- Part of the process is circular: heat from the engine keeps the tank warm."
+  },
+  "39.2": {
+    "prompt": "Some people think that schools should spend more time teaching practical skills, such as cooking and repairing things. Others believe that schools should concentrate on academic subjects.\n\nDiscuss both these views and give your own opinion."
+  },
+  "40.1": {
+    "prompt": "The graph below shows the amount of fish produced in one region between 1980 and 2020. The pie chart shows what the region’s fish farms produced in 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "reference": "DATA SHOWN IN THE FIGURE:\n | 1980 | 1990 | 2000 | 2010 | 2020\nWild fish caught at sea | 62 | 68 | 66 | 59 | 51\nFish and shellfish from farms | 4 | 11 | 24 | 43 | 64\nFarm production in 2020: Salmon 46%, Sea bass 21%, Trout 18%, Mussels 15%\n\nKEY FEATURES A STRONG ANSWER REPORTS:\n- Wild catches rose slightly to 68 thousand tonnes in 1990 and then fell to 51.\n- Farm production rose sixteen-fold, from 4 to 64 thousand tonnes, and overtook wild fish between 2010 and 2020.\n- Total production therefore grew from 66 to 115 thousand tonnes.\n- Salmon made up almost half of farm production in 2020 (46%); the other three were between 15% and 21%."
+  },
+  "40.2": {
+    "prompt": "Some people believe that everyone should be encouraged to eat much less meat and fish in order to protect the natural world.\n\nDo the advantages of this outweigh the disadvantages?"
+  }
+}

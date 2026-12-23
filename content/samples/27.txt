@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The graph shows where one country got its electricity from between 1990 and 2020, and it also gives predictions until 2040. There are four sources: coal, gas, nuclear, and wind and solar.
+
+{1|Overall, coal is decreasing and wind and solar energy is increasing during this period.}
+
+In 1990 coal was the main source of electricity with 62%. It fell to 38% in 2010 and to 20% in 2020. {4|In 2040 it is only 2%.} Wind and solar was 0% in 1990 and it was still very low in 2010, at 6%. {3|After that it increased very much}, and in 2020 it reached 24%.
+
+{2|Gas was 14% in 1990. It was 24% in 2000 and 32% in 2010. It was 30% in 2020. Nuclear was 24% in 1990 and 26% in 2020.} So nuclear energy did not change a lot during these years.
+
+In the future, wind and solar will be the most important source with 64% in 2040. Gas will go down to 12%, and nuclear will be 22%, which is almost the same as in 1990.
+-- 7.5
+The line graph shows how the sources of electricity in one country changed between 1990 and 2020, and how they are expected to develop by 2040.
+
+{1|Overall, coal and renewable energy change places: the first falls from a dominant position to almost nothing, while the second is predicted to supply most of the country's electricity. Nuclear power is the only source that stays at a similar level.}
+
+In 1990, coal produced 62% of all electricity. Its share dropped steadily to 20% in 2020, and {4|it is expected to provide just 2% by 2040}. Wind and solar, by contrast, played almost no role until 2010, when they stood at 6%. {3|Their share then quadrupled in ten years} and is forecast to reach 64% at the end of the period.
+
+{2|Gas followed a different path. It grew from 14% to a peak of 32% in 2010, but it has started to decline since then and will probably fall to 12%.} Nuclear energy remained between 22% and 26% in all the years.
+
+It is interesting that in 2020 the four sources were very close to each other, with the figures from 20% to 30%.
+-- why
+1 task | The 6.0 overview gives two directions. The 7.5 overview shows that the two sources change places and also mentions the one that stays the same.
+2 coherence | The 6.0 text puts one number in each short sentence. The 7.5 text first says that gas is different and then tells its whole story.
+3 lexical | "Increased very much" is not natural English. "Quadrupled in ten years" is one exact verb that also saves words.
+4 grammar | 2040 is in the future, so the present tense "it is" is wrong. Predictions need "is expected to" or "will".
+
+== 2
+-- 6.0
+Some people think that rich countries should give money to poorer countries to protect their forests and nature. This idea has some advantages and disadvantages, and in this essay I will discuss both of them.
+
+The main advantage is that it is good for the whole planet. {3|Forests give us oxygen and they make the climate better}, so if poor countries cut them down, the whole world will suffer. If these countries receive financial support, they will not need to sell wood or create farms in the forest. Another advantage is that it is fair, because rich countries destroyed many of their own forests in the past and became wealthy because of it.
+
+However, there are also some disadvantages. {2|Firstly, the money can be stolen by corrupt politicians. Secondly, people in rich countries can be angry because they also have problems. Thirdly, poor countries can become dependent on this money.} For example, if one year the rich country has an economic crisis and stops the payments, the poor country will start cutting trees again.
+
+There is also a problem with local people. {4|If they will not be allowed to use the forest, they can lose their jobs.} For this reason, the money should go not only to the government but also to local communities. For example, people who used to cut trees can work as guides or guards in national parks.
+
+{1|In conclusion, this idea has both advantages and disadvantages.} I think it is a good idea because nature is very important for everybody, but countries should control how the money is used.
+-- 7.5
+Large areas of forest are found in countries that badly need income, and it has been suggested that wealthier nations should pay them to leave these areas untouched. {1|In my view, the benefits of such agreements are greater than the risks, as long as the payments depend on results.}
+
+The greatest advantage is that the plan deals with the real reason why forests disappear. Trees are rarely cut down out of carelessness. They are cut down because the land under them can feed a family or bring in money from exports. {3|Offering a stable alternative income removes the pressure to clear the land}, which laws alone have never managed to do. There is also a question of the fairness: rich nations became rich partly by using their own natural areas, and the whole world enjoys the benefits when others do not repeat this.
+
+{2|The most serious objection is that the money may never reach the people who need it. In countries where public spending is not well controlled, payments could disappear, and the forest might be cut down anyway.} Another worry is dependence, since a poor country could be in a difficult position if its partner suddenly stopped paying.
+
+Both problems, however, can be reduced. {4|Satellite images now make it possible to check every year how much forest is left}, so payments can be linked to what is really protected. If agreements were signed for twenty years or more, and a part of the money went directly to local communities, there would be much less danger for both sides.
+
+In conclusion, although paying for the conservation is not free from the risk, the disadvantages can be managed with good rules. The loss of the forests, on the other hand, could never be reversed.
+-- why
+1 task | The question asks which side is stronger. The 6.0 essay only says that both exist; the 7.5 essay answers in the first paragraph and repeats the answer at the end.
+2 coherence | "Firstly, secondly, thirdly" gives three points without explanation. The 7.5 text takes the most serious objection and shows how it could happen.
+3 lexical | "Make the climate better" is vague. The 7.5 sentence uses precise phrases: "stable alternative income" and "clear the land".
+4 grammar | After "if" we don't use "will": "if they are not allowed". The 7.5 sentence uses the difficult structure "make it possible to…" correctly.

@@ -1,0 +1,55 @@
+== 1
+-- 6.0
+The plans show the ground floor of a cinema now and how it will look after it becomes an arts centre.
+
+{1|Overall, there will be many changes inside the building, and it will have more functions than now.}
+
+At the moment, there are two screens in the cinema. {2|Screen 1 has 320 seats, and it will become a theatre with 250 seats. Screen 2 has 180 seats, and it will become two studios. One is for art and one is for dance. The storage will become changing rooms.}
+
+There will also be changes in the lobby. Now it is an empty area where people wait, but in the future {3|there will be an exhibition of pictures place}. The snack bar will be bigger and it will become a café with seats outside on the east side. The ticket desk will be moved a little to the left.
+
+{4|Some things will not changed}, for example the manager's office, the toilets and the entrance. The walls outside will also stay in the same place, so the size of the building will be the same.
+-- 7.5
+The two plans show the ground floor of a cinema at present and the way it is going to be converted into an arts centre.
+
+{1|Overall, the building will keep its shape, entrance and basic facilities, but instead of only showing films it will offer space for theatre, dance, art and exhibitions.}
+
+The two screens will see the greatest changes. Screen 1, which now has 320 seats, is to become a slightly smaller theatre for 250 people. {2|Next to it, Screen 2 will be divided into an art studio and a dance studio. To support these new activities, the storage area on the east side will be converted into changing rooms.}
+
+The front part of the building will be more useful for visitors as well. {3|The lobby will serve as an exhibition area}, and the snack bar will be replaced by a larger café with the outdoor seating on the east side. Because of this, the ticket desk will have to move slightly to the left.
+
+{4|The manager's office, the toilets and the main entrance will all remain where they are now.}
+-- why
+1 task | "More functions" is true, but it doesn't say which ones. The 7.5 overview names the new purpose of the building and what will stay the same.
+2 coherence | The 6.0 text is a list of rooms. The 7.5 text connects them: changing rooms are needed because there will be a theatre and a dance studio.
+3 lexical | "An exhibition of pictures place" is not possible word order in English. "Serve as an exhibition area" is short and exact.
+4 grammar | After "will not" we use the first form: "will not change". The 7.5 sentence uses "will all remain where they are" correctly.
+
+== 2
+-- 6.0
+Governments spend a lot of public money on different things. Some people think that this money should go to parks and sports centres, because many people use them, and not to theatre and opera. I partly agree with this opinion.
+
+{2|On the one hand, parks and sports centres are useful for everybody. Children can play there. Old people can walk there. Also, people can do sport, and it is good for their health.} If there are more places for sport, people will be healthier, and the government will spend less money on hospitals. In addition, parks are free, but a ticket to the opera is very expensive, so {3|only rich people can go there}.
+
+On the other hand, arts are also important. Theatre and opera are a part of our culture and history. If the government stops giving money to them, many theatres will close and {4|a lot of actors and musicians will lose their job}. Children should also have a chance to see a play or listen to classical music, because it helps them to develop their imagination.
+
+{1|In my opinion, the government should spend money on both, but more money on parks and sports centres.} For example, 70% can go to sport and parks, and 30% can go to arts. Theatres can also earn some money by themselves, for example they can make cheap tickets for students and invite famous actors.
+
+In conclusion, I think that parks and sports centres are more important because more people use them. However, we should not forget about arts, because they make our life more interesting.
+-- 7.5
+When public budgets are tight, it may seem logical to spend money only on what most people use. {1|However, I disagree with the idea that parks and sports centres should be supported at the expense of the arts, because popularity is a poor way of measuring public value.}
+
+It is easy to understand why many people hold the opposite view. A park is open to everyone, costs nothing to enter and brings clear health benefits, whereas the audience of an opera house is relatively small and often well paid. {3|From this point of view, a subsidised theatre ticket looks like a gift to those who need it least.}
+
+{2|The problem with this argument is that it confuses cause and effect. Opera is watched by a minority partly because tickets are expensive, and without public money they would become even more expensive. Taking the money away would therefore not make the arts fairer. It would make them a real privilege of the rich.} Where theatres receive support on the condition that they offer cheap seats and visit schools, the audience becomes much more mixed.
+
+Besides, the same principle would lead to strange results in other areas. Most people never use a mountain rescue service or a library for blind readers, but nobody suggests closing them. {4|A society is judged not only by how well it serves the majority but also by what it keeps alive for everybody else.}
+
+This does not mean that arts organisations should receive money without any control. They should be obliged to show that they are reaching new audiences, just as a sports centre should prove that its courts are not empty.
+
+In conclusion, both kinds of facility deserve public support. The number of users is one thing to consider about, but it should never be the only one.
+-- why
+1 task | The 6.0 writer agrees partly and divides the money 70 to 30 without a reason. The 7.5 writer has a clear position and a reason for it from the first paragraph.
+2 coherence | The 6.0 paragraph is a chain of short facts. The 7.5 paragraph takes the opposite argument and shows step by step why it doesn't work.
+3 lexical | "Only rich people can go there" is simple. The 7.5 text uses topic vocabulary, "a subsidised theatre ticket", and an image that is easy to remember.
+4 grammar | Many people have many jobs, so it should be "lose their jobs". The 7.5 sentence uses "not only … but also" with two balanced parts.

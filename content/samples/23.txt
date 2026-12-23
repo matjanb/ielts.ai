@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The diagram shows how olive oil is produced. The process consists of nine steps, from the harvest of the olives to the bottles.
+
+{1|Overall, it is a long process and many different machines are used in it.}
+
+First, the olives are harvested between October and January. After the leaves and stems have been removed, the olives are washed in cold water. {2|After that they are crushed by steel rollers and they become a paste. After that the paste is mixed slowly for 30-40 minutes, and the temperature is 27°C. After that it goes to a centrifuge.}
+
+This machine separates the paste into three parts: solid waste, water and oil. {3|The solid waste is used to make fuel or food of animals}, and the water is cleaned and used again. As a result, almost nothing is wasted.
+
+Finally, the oil is filtered and it is kept in steel tanks. {4|The temperature in the tanks must to be between 15 and 18°C.} In the last step, the oil is put into bottles which are made of dark glass, and then it is ready to be sold.
+-- 7.5
+The diagram illustrates the stages in the production of olive oil, from the harvest to the final bottled product.
+
+{1|Overall, the process has nine main stages, which can be divided into preparing the fruit, separating the oil and getting it ready for sale. It is also clear that very little is wasted along the way.}
+
+To begin with, the olives are picked in the period from October to January. Once the leaves and stems have been taken off, the fruit is washed in cold water and crushed into a paste by steel rollers. {2|This paste is then stirred slowly at 27°C for 30 to 40 minutes, which prepares it for the most important stage.}
+
+In a centrifuge, the paste is split into oil, water and solid waste. {3|The solids are turned into fuel or animal feed}, while the water is cleaned and it can be used again.
+
+The oil itself pass through three more steps. It is filtered first and {4|then stored in steel tanks, where the temperature is kept between 15 and 18°C}. Finally, it is poured into dark glass bottles.
+-- why
+1 task | The 6.0 overview is true but very general. The 7.5 overview groups the nine steps into three phases and notices that almost nothing is wasted.
+2 coherence | "After that" opens three sentences in a row. The 7.5 text joins the steps with "this paste", "then" and "which", so the reader sees how one leads to the next.
+3 lexical | "Food of animals" is a word-for-word translation. The correct term is "animal feed", and "turned into" shows the change clearly.
+4 grammar | After "must" there is no "to". The 7.5 text uses the passive correctly and adds the detail with "where".
+
+== 2
+-- 6.0
+In many countries there are traditional crafts and small producers which cannot earn a lot of money. Some people think that the government should help them with money, while others think that they should disappear if they are not profitable. I will discuss both opinions in this essay.
+
+On the one hand, there are good reasons to support traditional crafts. First of all, {3|they are a very important part of the culture and it is very important to keep them}. If older people do not teach the younger generation how to make carpets or pottery, this knowledge will be lost forever. Moreover, many tourists are interested in handmade products, so crafts can bring money to the country and create jobs in rural areas.
+
+{2|On the other hand, some people think it is a waste of money. The government has other problems. Hospitals and schools need money. Also, factories can make the same things cheaper and faster.} If people do not want to buy traditional products, maybe it means that nobody needs them any more. In addition, small producers may lose their motivation if they always receive money from the government.
+
+{1|I think that both opinions have good points and it depends on the situation.} The government should help the crafts which are really important for the history of the country, but it is not possible to help everybody. {4|For example, in my country there is many people which make national clothes}, and they need only a little support, such as free places at markets or business courses.
+
+In conclusion, there are arguments for and against supporting traditional crafts. In my opinion, the government should offer them some financial support, but these people should also try to earn money by themselves.
+-- 7.5
+In many places, people who make things by hand find it difficult to compete with factories. While some argue that the state should help them survive, others feel that a business which cannot make a profit should be allowed to close. {1|I believe that support is justified, but only for skills that would otherwise be lost for good.}
+
+The argument against support is mainly economic. Public money is limited, and every sum given to a small pottery workshop is a sum that is not spent on hospitals or schools. {2|Besides this, a business that receives regular payments has less reason to improve. It may go on making goods that few people want, simply because the money arrives whether they are sold or not.}
+
+However, this view treats crafts as if they were only products. {3|A weaving technique that has been passed down for centuries is also a form of knowledge}, and once the last person who knows it has died, no amount of money can bring it back. Factories can copy the pattern of a carpet, but they cannot keep the skill alive. There is also a practical benefit, as the tourists often choose a region because of its local food and handmade goods, and this supports hotels and cafés as well.
+
+For these reasons, I think governments should choose carefully. {4|Instead of paying every producer who is losing money, they could fund training for young people} and help craftspeople to sell their work online. This kind of help costs relatively little and allows many of them to become independent after a few years.
+
+In conclusion, although profit matters, it should not be the only thing that decides what survives. Limited support for rare skills, combined with help to find new customers, seems to me the most sensible solution.
+-- why
+1 task | "It depends on the situation" is not a clear position. The 7.5 writer says exactly when support is right and builds the whole essay around it.
+2 coherence | The 6.0 text puts four short ideas next to each other. The 7.5 text takes one idea, that support can remove the reason to improve, and explains how this happens.
+3 lexical | "Very important" appears twice in one sentence. "Passed down for centuries" and "a form of knowledge" say why the craft matters.
+4 grammar | "There is many people which" has two errors: it should be "there are many people who". The 7.5 sentence uses "instead of" and a relative clause without mistakes.

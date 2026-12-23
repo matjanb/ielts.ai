@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The chart shows the percentage of different types of households in one country in 1971, 1991 and 2011, and it also gives a projection for 2031.
+
+{1|Overall, more people live alone now, and fewer families have children.}
+
+In 1971 couples with children were the biggest group with 48%. {2|In 1991 they were 34%, in 2011 they were 27% and in 2031 they will be 21%. One-person households were 17% in 1971, 27% in 1991 and 34% in 2011. In 2031 they will be 41%.} So one-person households will be the biggest group in the future.
+
+Couples without children were almost the same in all years. The figure was between 26% and 28%, so {3|it did not have a big changing}.
+
+Single parents were 4% in 1971 and 8% in 1991. {4|After that this number stay at almost the same level}, with 9% in 2011 and 8% in 2031. Other types of households were 5% at the beginning and 3% in the other years, which is the smallest group in the chart.
+-- 7.5
+The chart compares the proportions of five types of household in one country in 1971, 1991 and 2011, and includes a projection for 2031.
+
+{1|Overall, the traditional family with children has lost its leading position to people who live alone, and this trend is expected to continue. The other types of household have changed much less.}
+
+In 1971, almost half of all households (48%) were couples with children. {2|This proportion fell to 27% over the next forty years, while one-person households doubled from 17% to 34% and became the largest group. By 2031, people living alone are predicted to make up 41% of households, about twice the figure for couples with children.}
+
+{3|Couples without children, by contrast, have remained remarkably stable}, at between 26% and 28% throughout the period.
+
+The proportion of single parents doubled from 4% to 8% between 1971 and 1991, but {4|it has hardly changed since then} and no further growth is expected. Other kinds of household represent only 3% since 1991.
+-- why
+1 task | The 6.0 overview is correct but short. The 7.5 overview shows that two groups changed places, says that the trend will continue and mentions the rest.
+2 coherence | The 6.0 text reads all the numbers for one group and then for the next. The 7.5 text puts the two groups together, because one falls while the other rises.
+3 lexical | "Changing" is not the noun here; we say "a big change". "Remained remarkably stable" is a natural phrase for this kind of data.
+4 grammar | "This number stay" has the wrong tense and no ending. The 7.5 sentence uses the present perfect with "since then" correctly.
+
+== 2
+-- 6.0
+In many countries an increasing number of people live alone. This trend has both advantages and disadvantages, which I will compare in this essay.
+
+The main advantage is freedom. {3|When you live alone, you can do everything what you want.} You can come home late, listen to loud music or invite friends, and nobody will be angry. People who live alone also become more independent, because they have to cook, clean and pay their bills without any help. {2|It is good for students and young workers. They can concentrate on their studies or career. Also there are no arguments with other people at home.}
+
+However, there are some serious disadvantages. The first is money. One person has to pay for rent, electricity and internet, which is more expensive than sharing these costs with a family. The second disadvantage is loneliness, which is especially common among elderly people. {4|If something will happen to them, nobody can help.} For example, my neighbour is 75 years old, and when she fell in the kitchen, she had to wait for help for several hours.
+
+It is also a problem for society. If every person needs a separate flat, there is a greater demand for housing, and prices become higher. People also consume more energy and water when they live separately.
+
+{1|In conclusion, living alone has advantages and disadvantages, and every person should decide what is better.} For young people it can be a valuable experience, but older people are usually safer and happier when they live with their family. In my opinion, the disadvantages are a little bigger.
+-- 7.5
+The number of people who live alone has grown in many countries, and in some large cities they are now the most common type of household. {1|Although this trend creates certain problems, I believe that its advantages are greater, mainly because for most people it is the result of a free choice.}
+
+The clearest benefit is independence. {3|Those who live by themselves learn to manage money, solve everyday problems and take responsibility for their decisions.} In the past, many people, and women in particular, stayed in unhappy homes because they had no way of supporting themselves. The fact that they can now afford to leave is surely a sign of progress. Living alone also makes it easier to move to another city for work or study.
+
+{2|The most common objection is loneliness. It is a real danger, especially for older people, but living alone and being lonely are not the same thing. Somebody with good neighbours and an active social life may feel far less isolated than a person in a family where nobody talks to each other.} Local clubs, regular visits and simple alarm systems can reduce most of the risks for the elderly.
+
+There are also costs for society. More flats have to be built, and each small household needs its own fridge, heating and internet. {4|These costs could be lowered if cities built more small homes with shared gardens, laundries and workspaces}, as some of them have already started doing.
+
+In conclusion, living alone is more expensive, and it can be difficult for the people who did not choose it. For the majority, however, it means freedom which earlier generations could only dream about, and the problems can be solved without giving it up.
+-- why
+1 task | The question asks which side is stronger. The 6.0 essay leaves the decision to "every person" and answers only in the last line. The 7.5 essay answers at once and gives the reason.
+2 coherence | The 6.0 text puts three separate facts together. The 7.5 text takes one objection, explains the difference between two ideas and answers it.
+3 lexical | "Everything what you want" should be "everything you want". The 7.5 sentence has three strong collocations: "manage money", "solve problems", "take responsibility".
+4 grammar | After "if" we don't use "will": "if something happens". The 7.5 sentence is a correct second conditional with a long, clear list.

@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The pie charts show what people in one country threw away in 1990 and 2020. The table shows how much waste one person produced.
+
+{1|Overall, food was the biggest part of the waste in both years, and people produced more waste in 2020.}
+
+In 1990 food was 34% of all waste, and in 2020 it was 30%. {2|Paper and card was 28% in 1990 and 17% in 2020. Plastic was 8% in 1990 and 24% in 2020. Glass was 11% and then 7%. Metal was 7% and then 4%. Other materials were 12% and then 18%.}
+
+{3|So the biggest growing was in plastic}, because it was three times higher than before. Paper, on the other hand, went down a lot. I think it is because people read news on the internet now.
+
+The table shows that one person produced 310 kg of waste in 1990. {4|In 2020 this number was increased to 465 kg.} This means that people throw away 155 kg more than thirty years ago, which is not good for the environment.
+-- 7.5
+The pie charts compare the materials in household waste in one country in 1990 and 2020, and the table gives the average amount of waste for one person.
+
+{1|Overall, people produced far more waste in 2020 than in 1990, and its composition changed considerably. The plastic grew the most, while paper, glass and metal all became less important.}
+
+The amount of waste per person increased by half, from 310 kg to 465 kg. Food was the largest category in both years, and although its share fell slightly from 34% to 30%, {4|the actual quantity of food thrown away rose, because the total was so much higher}.
+
+{2|The most noticeable change was on the second place. In 1990 this belonged to paper and card, at 28%, but by 2020 plastic had tripled its share from 8% to 24% and paper had dropped to 17%.}
+
+{3|Glass and metal accounted for a smaller proportion of waste in 2020}, at 7% and 4% respectively, whereas the other materials went up from 12% to 18%.
+-- why
+1 task | The 6.0 overview misses the main change, the growth of plastic. The 7.5 overview covers the total, the material that grew and those that fell.
+2 coherence | The 6.0 text reads the two charts aloud, material by material. The 7.5 text builds the paragraph around one question: which material was second?
+3 lexical | "The biggest growing" should be "the biggest growth". "Accounted for a smaller proportion of" is the standard phrase for shares in a pie chart.
+4 grammar | "Was increased" is wrong here: numbers "increase" or "increased", without "was". The 7.5 sentence gives a reason with a correct "because" clause.
+
+== 2
+-- 6.0
+Today we have a big problem with waste, because we buy many products and then we throw them away. Some people say that the companies which make products should be responsible for this waste, not the people who buy them. I agree with this opinion, but I think that people also have some responsibility.
+
+Firstly, companies decide how the products are made. {3|They use a lot of plastic packages because it is cheap for them}, and customers cannot change it. For example, when I buy biscuits, there is a box and inside there is plastic around every biscuit. If companies had to pay for this waste, they would use less packaging or they would use paper. Secondly, {2|big companies have a lot of money. They can build recycling factories. They can also collect old phones and computers. Some companies do it already.}
+
+On the other hand, people are also responsible for the waste. Nobody forces them to buy new clothes every month or a new phone every year. {4|If people will not separate their rubbish at home, even good factories cannot recycle it.} In my city there are different bins for paper, glass and plastic, but many people put everything in one bin because they are lazy.
+
+{1|So I think that both companies and people should be responsible for it.} The government should make strict laws for companies, and schools should teach children how to recycle. If everybody does something, we will have less waste.
+
+In conclusion, I agree that companies should be responsible for the waste of their products because they make it and they have money. However, customers should also help, because it is our planet and we all live here.
+-- 7.5
+Almost everything we buy ends up as rubbish sooner or later, and the question is who should deal with it. {1|I strongly believe that the main responsibility should lie with the companies that design and sell the products}, although buyers cannot be completely excused.
+
+The key point is that waste is largely decided before a product reaches the shop. {3|It is the manufacturer who chooses whether a phone can be repaired and whether a sandwich is wrapped in one layer of plastic or three.} Customers can only pick from what is on the shelf, and in many cases every option comes with the same packaging. It is not fair to make them responsible for choices which they never made.
+
+{2|Making companies pay would also change their behaviour. At the moment, the cost of collecting an empty bottle falls on the city, so the producer has no reason to think about it. If that cost appeared in the company's own accounts, lighter packaging and longer-lasting goods would quickly become good business.} In countries where shops have to take back old electrical equipment, much more of it is recycled.
+
+This does not mean that individuals have no part to play. A bottle that can be recycled is still waste if it is thrown into a river, and {4|people who replace their clothes every season create demand that companies are happy to meet}. However, it is much easier to change these habits when things are simple to return or repair, and again this depends from the producers.
+
+In conclusion, those who profit from a product and control its design should also pay for its disposal. Consumers have a duty to use the system properly, but they cannot be expected to build it.
+-- why
+1 task | The 6.0 writer agrees at first and then says that both sides are responsible. The 7.5 writer puts the main responsibility on one side and explains what is left for the other.
+2 coherence | The 6.0 text makes four separate statements about companies. The 7.5 text follows one chain: who pays now, what would change and what the result would be.
+3 lexical | "Plastic packages" should be "plastic packaging". The 7.5 sentence uses exact words such as "manufacturer", "repaired" and "wrapped in one layer".
+4 grammar | After "if" we don't use "will": "if people don't separate". The 7.5 sentence has two relative clauses, both correct.

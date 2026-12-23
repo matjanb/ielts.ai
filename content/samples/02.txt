@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The plans compare the layout of a harbour in 2000 and today. Although some parts of the harbour are the same, there are many differences between the two plans.
+
+{1|Overall, the harbour is more modern now and it has more things for tourists.}
+
+In 2000 there was a marina for private yachts in the north-west, while the fishing boats were located to the south of it. {2|Now the marina is in the south and the fishing boats are in the north. There is a new dock. There are new cafés and shops near the lifeboat. There is also a second building with showers and toilets.}
+
+The area around the castle has also been changed completely. In 2000 {3|it was an old castle which nobody used it}, but now it is a hotel. The public beach near the castle became private, so only the guests of the hotel can use it, and a new road was built to the hotel.
+
+{4|The car park in the south was maked bigger}, and it is now connected to the main road, which makes it easier to reach. The other public beach, the lifeboat and the northern car park have not changed since 2000.
+-- 7.5
+The two plans show how a harbour has changed since the year 2000.
+
+{1|Overall, the harbour has been developed for visitors, with new places to eat, shop and stay, and access by car has improved. The general shape of the harbour and the facilities in the north have hardly changed.}
+
+{2|The most striking change is in the south-east, where the disused castle has been converted into a hotel. A road now leads to it, and the beach beside it, which used to be open to the public, belongs to the hotel. As a result, only the beach in the north-east can still be used by everybody.}
+
+In the harbour itself, the fishing boats and the marina for private yachts have exchanged places, so that the yachts are now in the south. A second block of showers and toilets has been added, together with an extra dock. {3|Cafés and shops have opened next to the lifeboat station}, where there was nothing before.
+
+Finally, {4|the southern car park has been enlarged and connected to the main road}. The northern car park, on the other hand, looks exactly as it did in 2000.
+-- why
+1 task | "More modern" and "more things" are vague. The 7.5 overview says what the development is for and what has stayed the same.
+2 coherence | "There is" and "there are" make a list. The 7.5 text starts with the biggest change and shows its result for the public.
+3 lexical | "A castle which nobody used" can be said in one word: "disused". The 7.5 text also uses exact names such as "lifeboat station".
+4 grammar | "Was maked" is wrong: the form is "was made". The 7.5 sentence uses the present perfect passive, the best form for changes on a map.
+
+== 2
+-- 6.0
+In most countries people work five days a week and have two days of rest. Some people think that the working week should be shorter and the weekend should be longer. I agree with this idea, although it can be difficult for some companies.
+
+The main reason is that people are tired. {3|They work eight or nine hours every day and they also spend a lot of time in the traffic jam.} On Saturday they clean the house and go shopping, so they have only one day for real rest. {2|If the weekend is three days, they will have more time for their family. They can do sport. They can visit their parents. Also they will be less stressed.} When employees are well rested, they are more productive and make fewer mistakes.
+
+On the other hand, there are some problems. If people work less, companies will produce less, and salaries may become lower. Moreover, some jobs must be done every day. {4|For example, hospitals and shops cannot to close for three days}, so they will need to hire more workers, and it is expensive.
+
+I think that the government can try it slowly. First, big companies can give their workers one free Friday every month and look at the results. If the results are positive, they can introduce it every week.
+
+{1|In conclusion, I agree that a longer weekend is a good idea.} It is useful for people's health and for their families. However, every company is different, so some of them will need more time to change their system.
+-- 7.5
+The two-day weekend feels like a law of nature, but it is in fact a fairly recent invention. {1|I agree that the working week should become shorter, because in many jobs the fifth day adds much less than we think, although the change cannot look the same everywhere.}
+
+The strongest argument is that hours and results are not the same thing. {3|Office workers are rarely productive for eight hours in a row}, and a large part of the week disappears in meetings which could have been an email. {2|Companies that have tried a four-day week often report that the same work gets done, since people plan better when time is limited. They also find it easier to hire good staff, and fewer employees leave.} In this sense, a longer weekend is not a gift but a more intelligent way to organise work.
+
+The benefits outside the office are equally important. With three free days, parents can spend time with their children without having to do all the housework at the same moment, and there is a room for sport, study or helping older relatives. Less travelling to work also means less traffic and pollution.
+
+It must be admitted that not every sector can do this easily. {4|A hospital or a bakery cannot simply close on Fridays, and if nurses worked fewer hours, more of them would have to be trained and paid.} In such cases, the shorter week should be introduced step by step, with rotating days off, and the state may need to cover a part of the cost. It would be wrong, however, to refuse the idea for everybody only because it is difficult for some.
+
+In conclusion, I am in favour of a shorter week. Where the work can be done in four days, there is little reason to spend five on it, and where it cannot, we should begin to plan for it.
+-- why
+1 task | Both writers agree. The 7.5 writer also says why, "the fifth day adds much less than we think", and uses this reason in the whole essay.
+2 coherence | The 6.0 text lists what people can do on a free day. The 7.5 text gives a result, explains the reason and adds a second result.
+3 lexical | We say "in traffic", not "in the traffic jam". "Productive" and "in a row" let the writer make the point exactly.
+4 grammar | "Cannot" is never followed by "to". The 7.5 sentence joins a statement and a correct second conditional.

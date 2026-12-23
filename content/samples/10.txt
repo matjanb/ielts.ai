@@ -1,0 +1,55 @@
+== 1
+-- 6.0
+The table shows where the police in one area of Britain got money from in 2017 and 2018. The pie charts show how they spent this money.
+
+{1|Overall, the police had more money in 2018, and most of the money was for salaries in both years.}
+
+The total budget was £304.7m in 2017 and £318.6m in 2018. {2|The biggest part came from the national government. It was £175.5m in 2017 and £177.8m in 2018. Local taxes were £91.2m and then £102.3m. Other sources were £38m and then £38.5m.} So the biggest increase was in local taxes.
+
+The pie charts show that {3|the police paid for salaries 75% of the money in 2017}, but in 2018 it was only 69%. On the other hand, they spent more on technology. This part was 8% in the first year and 14% in the second year.
+
+{4|The money for buildings and transport were the same in both years}, at 17%. This means that the police saved money on salaries and used it for new technology.
+-- 7.5
+The table shows the sources of the police budget in one area of Britain in 2017 and 2018, and the pie charts show what the money was spent on.
+
+{1|Overall, the budget increased slightly, mainly thanks to higher local taxes. Salaries remained the largest expense in both years, but a growing share of the money went on technology.}
+
+The total rose from £304.7m to £318.6m. {2|More than half of this came from the national government, whose contribution grew only a little, from £175.5m to £177.8m. Local taxes, by contrast, brought in £11m more than the year before and were therefore responsible for most of the increase.} Income from other sources stayed at around £38m.
+
+As for spending, {3|salaries accounted for three quarters of the budget in 2017}, but this proportion fell to 69% a year later. The difference was used for technology, where the share almost doubled, from 8% to 14%. {4|The proportion spent on buildings and transport did not change, remaining at 17%.}
+
+Because the total budget was larger in 2018, the actual amount for salaries fell less than what the percentages suggest.
+-- why
+1 task | The 6.0 overview gives two true facts. The 7.5 overview adds the reason for the growth and the most important change in spending.
+2 coherence | The 6.0 text reads the table line by line. The 7.5 text compares two sources and explains which one caused the increase.
+3 lexical | The word order "paid for salaries 75% of the money" is not natural. "Accounted for three quarters of the budget" is the standard phrase.
+4 grammar | "Money" is singular, so "was the same". The 7.5 sentence adds the figure correctly with "remaining at".
+
+== 2
+-- 6.0
+Today many children spend a lot of time on their smartphones every day. There are several reasons for this, and {1|I think that it is mostly a negative development}.
+
+The first reason is that smartphones are very interesting for children. {2|They can play games there. They can watch videos. They can talk to friends. Also there is always something new.} Companies make their apps in such a way that it is difficult to stop. The second reason is parents. Many of them are busy or tired after work, so {3|they give a phone to the child to have a silence}. In addition, children see that adults also look at their phones all the time, and they do the same.
+
+In my opinion, this situation is bad for children. Firstly, it is not good for their health, because they do not move enough and their eyes become tired. Some of them also sleep badly, because they use the phone in bed. Secondly, children who are always online do not learn to communicate with real people. {4|It can also be dangerous, because there is many strangers and bad information on the internet.}
+
+Of course, smartphones have some advantages. Children can use them for learning languages, and parents can call them if they are late. But for this they do not need several hours a day.
+
+I think that parents should make rules, for example one hour a day and no phones during dinner. They should also offer something else, such as sport or board games.
+
+In conclusion, children use smartphones so much because of interesting apps and busy parents. It is a negative development, but parents can change it if they want.
+-- 7.5
+A child looking at a screen has become such a normal sight that we hardly notice it any more. This habit has clear causes, and {1|although phones can be useful, I consider several hours a day to be harmful, mostly because of what they replace}.
+
+One explanation lies in the design of the apps themselves. {3|Videos start automatically, games give small rewards every few minutes, and messages demand an immediate answer.} Adults find it hard to resist this, so it is unrealistic to expect more self-control from a ten-year-old. {2|A second explanation is that other ways of spending time have become less available. Streets are considered too dangerous for playing, parents come home late, and the friends whom a child would like to meet are online anyway. In this situation, a phone is the easiest babysitter there is.}
+
+It would be wrong to say that nothing good comes out of it. Children learn songs in foreign languages, make their own films and stay in touch with relatives abroad. An hour of this may be better than an hour of television.
+
+The problem is one of quantity. {4|Time spent on a phone is taken from sleep, movement and conversation, all of which a growing child needs far more than an adult does.} Teachers already report that some pupils have difficulty to listen to a story or to solve a conflict without help. Skills of this kind are learned by practice, and if the years for practising are missed, it is hard to catch up later.
+
+In conclusion, children spend so long on their phones because the devices are made to hold attention and because there is often nothing better to do. I see this as a negative development, but the solution is not only to take the phone away. It is also to give children back the time, the places and the people that it has replaced.
+-- why
+1 task | Both writers say it is negative. The 7.5 writer explains the reason at once, "because of what they replace", and builds the main paragraph on it.
+2 coherence | The 6.0 text lists what children do. The 7.5 text gives a second cause and shows three facts that lead to the same result.
+3 lexical | "To have a silence" should be "to get some peace". The 7.5 sentence describes exactly how apps work: "automatically", "rewards", "immediate".
+4 grammar | "Strangers" is plural, so "there are". The 7.5 sentence uses "all of which" correctly, which is typical for a higher band.

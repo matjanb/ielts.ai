@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The chart shows how many households in the US had different annual incomes in 2007, 2011 and 2015. There are five income groups, from less than $25,000 to $100,000 or more.
+
+{1|Overall, the richest group was the largest in 2007 and 2015, and the group with $75,000-$99,999 was the smallest in all years.}
+
+In 2007, about 29 million households earned $100,000 or more. {2|In 2011 this number went down to 28 million, and in 2015 it went up to 33 million. The group with less than $25,000 was 25 million in 2007, 29 million in 2011 and 28 million in 2015. The group with $25,000-$49,999 was 27 million, then 30 million and then 29 million.}
+
+The middle group did not change much. {3|There were about 21 million households with $50,000-$74,999 in every year.} The group with $75,000-$99,999 was also almost stable, with 14-15 million.
+
+{4|It is interesting that in 2011 the number of poor families were higher and the number of rich families was lower.} Maybe there was a crisis in this period.
+-- 7.5
+The bar chart compares the number of American households in five income groups in 2007, 2011 and 2015.
+
+{1|Overall, the figures at the two ends of the scale changed the most, while the middle groups stayed almost the same. By 2015, households with the highest incomes had become clearly the largest group.}
+
+{2|Between 2007 and 2011, household incomes generally fell. The number of households earning less than $25,000 rose from about 25 to 29 million, and those with $25,000 to $49,999 increased from 27 to almost 30 million. At the same time, the richest group, with $100,000 or more, shrank slightly to 28 million.}
+
+{4|Four years later, this trend had been reversed.} The two lowest groups had each shrunk by around one million households, whereas the number of those earning at least $100,000 had jumped to over 33 million.
+
+{3|Households in the middle were hardly affected.} There were approximately 21 million with $50,000 to $74,999 in all three years, and the group just above them was always the smallest, with 14 to 15 million.
+-- why
+1 task | The 6.0 overview names the largest and smallest groups. The 7.5 overview explains where the change happened and where it did not.
+2 coherence | The 6.0 text follows each group through three years. The 7.5 text first describes one period for all groups, so the reader sees one clear trend.
+3 lexical | The 6.0 sentence is correct but plain. "Were hardly affected" shows the meaning of the numbers, not only their size.
+4 grammar | "The number of families" is singular, so "was", not "were". The 7.5 sentence uses the past perfect passive correctly.
+
+== 2
+-- 6.0
+At university some students want to study other subjects together with their main subject, but other people believe that students should concentrate only on their qualification. {1|I will discuss both views and give my opinion.}
+
+On the one hand, learning different subjects is useful. {2|Students become more educated. They can meet people from other faculties. They can find a new hobby. Also it can help them to find a job.} For example, an engineer who speaks foreign languages or knows something about business has more chances than an engineer who knows only technical things. Moreover, many students are not sure about their choice when they are 18, and other subjects can show them a different way.
+
+On the other hand, there are good reasons to concentrate on one subject. {3|The programmes in universities are very heavy, and students already have a lot of exams and homework.} If they take extra courses, they can become tired and get worse marks. In some professions, such as medicine, this is dangerous, because a mistake of a doctor can cost a life. In addition, education is expensive, and {4|parents who pays for it want their children to finish on time}.
+
+In my opinion, students should give most of their time to the main subject, but one additional course every year is a good idea. In this way they will not lose their marks, and they will learn something new. Universities should let students choose this course by themselves.
+
+In conclusion, both views have strong arguments. I believe that the main subject is the most important thing, but other subjects can also be useful for the future career.
+-- 7.5
+Universities used to be places where students explored ideas widely, whereas today a degree is often treated as a ticket to a particular job. {1|While I understand why some people want students to focus on their qualification, I believe that a limited amount of study outside the main subject makes the qualification itself more valuable.}
+
+Those who recommend full concentration have a practical point. Degrees are demanding and costly, and the time spent on philosophy cannot be spent in the laboratory. {3|In fields such as medicine or civil engineering, gaps in knowledge can have serious consequences}, so it is reasonable to expect these students to put their own subject first. Students who have to work in evenings may simply not have energy for anything extra.
+
+{2|Even so, the borders between professions are not as clear as the borders between faculties. A biologist who has learned some statistics can analyse her own data, and a programmer who has studied psychology will probably design an app that people actually enjoy using. Employers often complain that graduates know their field but cannot explain it to anybody outside it, and this is exactly the skill that comes from working with people who think differently.} There is also a personal side. Many eighteen-year-olds choose a course without knowing much about it, and one lecture in other department can change the direction of a life.
+
+For these reasons, I would support a system where about a tenth of the credits must be earned in the other faculties. {4|This would be too little to weaken anyone's main subject, but enough to give students a second way of looking at problems.}
+
+In conclusion, depth should come first, as a degree without solid knowledge is worth little. A small window to other subjects does not reduce that depth, and for many students it is what they remember the best.
+-- why
+1 task | The 6.0 introduction hides the opinion until the end. The 7.5 introduction shows both views and the writer's position in one sentence.
+2 coherence | The 6.0 text gives four separate benefits. The 7.5 text makes one claim about professions and supports it with two examples and a result.
+3 lexical | "Very heavy" is not used for programmes; say "demanding". "Gaps in knowledge can have serious consequences" is precise and formal.
+4 grammar | "Parents" is plural, so "who pay". The 7.5 sentence balances two parts with "too little to…" and "enough to…".

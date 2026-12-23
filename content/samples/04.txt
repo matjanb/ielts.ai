@@ -1,0 +1,51 @@
+== 1
+-- 6.0
+The charts show information about dance classes for young people in a town in Australia. The pie chart shows where the classes take place, and the bar chart shows which types of dance two age groups choose.
+
+{1|Overall, private studios are the most popular place, and ballet is the most popular dance for young children.}
+
+Almost half of the classes, 48%, are in private studios. {2|School halls are in second place with 24%. Community halls and other places have 18%. College-based studios have only 10%.} So children usually go to special places for dancing and not to schools.
+
+The bar chart shows that about 600 children under 11 go to ballet classes, but {3|only 300 of older children do the same}. Tap is almost equal for both groups, with 450 younger and about 420 older students.
+
+{4|Modern dance have a different situation.} Here there are more students aged 11-16, about 520, while only 300 younger children attend these classes. This means that when children become older, they prefer modern dance.
+-- 7.5
+The pie chart shows where dance classes for young people are held in an Australian town, and the bar chart compares the types of dance chosen by two age groups.
+
+{1|Overall, private studios are by far the most common location, and tastes clearly change with age: ballet attracts mainly children under 11, while teenagers prefer modern dance.}
+
+Nearly half of all classes (48%) take place in private studios. {2|School halls, which are used after lessons, account for a further 24%, so these two locations together host almost three quarters of the classes. The rest are divided between community halls and other places (18%) and college studios (10%).}
+
+As for the types of dance, around 600 children under 11 attend ballet classes, but {3|this figure is only half as high among the 11 to 16 age group}. {4|Modern dance shows the reverse pattern, with approximately 520 older students and 300 younger ones.} Tap is the only style which is almost equally popular with the both groups, at about 450 and 420 students respectively.
+-- why
+1 task | The 6.0 overview covers only the younger group. The 7.5 overview shows the difference between the two ages, which is the main point of the bar chart.
+2 coherence | The 6.0 text lists four numbers. The 7.5 text adds two of them together and then gives "the rest", so the data has a structure.
+3 lexical | "300 of older children" is not natural. "Half as high" is a useful phrase for comparing two numbers.
+4 grammar | "Modern dance" is singular, so it "has". The 7.5 sentence adds the numbers correctly with "with".
+
+== 2
+-- 6.0
+Today people can buy food from all over the world in an ordinary supermarket. For example, in winter we can buy strawberries, bananas and fish from other continents. {1|I think that this development has positive and negative sides, but it is more positive.}
+
+The main advantage is choice. In the past people ate only local products, and in cold countries there were not many vegetables in winter. Now they can eat fruit all year, and it is good for their health. {2|People can also try new dishes. They can cook Italian or Japanese food at home. It makes life more interesting. Also immigrants can buy products from their country.} In addition, farmers in poor countries can sell their products abroad and earn more money for their families.
+
+However, there are also disadvantages. {3|The food travels thousands of kilometres by plane or ship, and this makes the air dirty.} Moreover, producers use chemicals to keep fruit fresh for a long time, so it is sometimes tasteless and not very healthy. Another problem is that local farmers cannot compete with cheap products from abroad, and some of them have to close their farms.
+
+{4|I think customers should to look at the label and choose local food when it is possible.} Supermarkets can help with this if they have a special place for products from local farms. The government can also support farmers, for example with lower taxes.
+
+In conclusion, I believe that it is a positive development because people have more choice and better food. But we should not forget about our own farmers and about the environment.
+-- 7.5
+A single supermarket shelf today can contain avocados from Mexico, lamb from New Zealand and rice from India. {1|I consider this development positive for most people, although its hidden costs should be made much more visible than they are now.}
+
+For consumers, the gains are easy to see. Fresh fruit and vegetables are available throughout the year, which has improved the diet in countries with long winters. Competition between producers also keeps prices down. {2|The benefits reach the other end of the chain too. For a small coffee farmer in Ethiopia, access to foreign buyers can mean the difference between a stable income and none at all, and whole regions have been able to build roads and schools with money from exports.}
+
+The strongest argument against this trade is environmental. {3|Products that are flown in out of season leave a large carbon footprint}, and some crops are grown in dry areas where water is badly needed for other purposes. Local producers can suffer as well when they are undercut by imports. These concerns are real, but it is important to not exaggerate them. Food that travels by ship may cause less pollution than local vegetables grown in heated greenhouses, so the distance alone tells us little.
+
+What is needed, in my view, is not less trade but the better information. {4|If labels showed how a product had been transported and how much water it had used, shoppers could make their own decisions}, and supermarkets would soon stop to sell the worst examples.
+
+In conclusion, international food trade has given consumers healthier choices and has given many farmers a market. Its damage to the environment is a reason to change how it works, not to give it up.
+-- why
+1 task | Both writers think it is positive. The 7.5 writer adds one clear condition, visible costs, and later explains how to do it.
+2 coherence | The 6.0 text adds four short ideas about variety. The 7.5 text moves from the buyer to the farmer and shows the whole effect of one benefit.
+3 lexical | "Makes the air dirty" is simple. "Leave a large carbon footprint" and "out of season" are the exact expressions for this topic.
+4 grammar | After "should" there is no "to". The 7.5 sentence uses the past perfect inside a conditional, a structure of a high level.

@@ -1467,5 +1467,13 @@
     "taskCard": "Task card",
     "notes": "Your notes",
     "notesPlaceholder": "Short notes for your talk"
+  },
+  "samples": {
+    "title": "The same task at 6.0 and at 7.5",
+    "sub": "Compare your essay with two answers to this task. The numbers mark the places that make the difference.",
+    "band": "Band {{band}} answer",
+    "difference": "What makes the difference",
+    "disclaimer": "These examples were written by ielts.camp. They are not official exam papers.",
+    "failed": "The sample answers didn't load."
   }
 }

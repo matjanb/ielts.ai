@@ -8,6 +8,7 @@ import type { IeltsTest } from '@/lib/types/database'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
 import { WritingFeedback, type FeedbackResult } from '@/components/writing/WritingFeedback'
+import { SampleComparison } from '@/components/writing/SampleComparison'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 
 // Writing practice: each task is graded on its own, with feedback on the spot.
@@ -31,7 +32,7 @@ function WritingExam({ testId }: { testId: string }) {
   const alreadyGraded = currentSig === gradedSig
 
   const [loading, setLoading]   = useState(false)
-  const [result, setResult]     = useState<FeedbackResult | null>(null)
+  const [result, setResult]     = useState<(FeedbackResult & { submission_id?: string }) | null>(null)
   // After grading we switch the whole pane to a full results screen (not a cramped
   // sidebar). "Back to essay" returns to editing; the result stays saved in the DB.
   const [showResult, setShowResult] = useState(false)
@@ -204,10 +205,15 @@ function WritingExam({ testId }: { testId: string }) {
         /* Full results screen */
         <div style={{ flex: 1, overflow: 'auto', background: '#0e1011' }}>
           <WritingFeedback result={result} taskType={taskType} style={{ background: 'transparent', maxWidth: 760, margin: '0 auto', width: '100%' }} />
-          <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 24px 60px' }}>
+          <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 24px 32px' }}>
             <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(245,245,243,0.4)', margin: '4px 0 8px' }}>{t('wtest.yourEssay')}</div>
             <div style={{ background: '#16191b', borderRadius: 10, padding: 16, color: '#d8d8d4', fontSize: 13, lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{content}</div>
           </div>
+          {result.submission_id && (
+            <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px 60px' }}>
+              <SampleComparison submissionId={result.submission_id} />
+            </div>
+          )}
         </div>
       ) : (
       /* Two-pane body: prompt + editor */

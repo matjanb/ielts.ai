@@ -1,0 +1,51 @@
+== 1
+-- 6.0
+The diagram shows how food waste is used to make energy and fertiliser. The process consists of several steps, and at the end there are two useful products.
+
+{1|Overall, it is a useful process because old food becomes something new.}
+
+First, the food waste is collected in closed lorries, and plastic and metal, which cannot be used, are removed. {2|Then the waste is crushed and mixed with water. Then it is heated to 70°C for one hour. Then it goes to a big tank without oxygen.} It stays there for 3-4 weeks at about 40°C, and {3|bacteria eat the waste into small parts}.
+
+After this step there are two products. The first one is a liquid, which is used as fertiliser on farmland. The second one is gas, and {4|it is keep in a gas storage}.
+
+The gas can be used in two ways. It can be burned in an engine to make electricity and heat, or it can be cleaned and used as fuel for buses. Some of the heat returns to the tank, which has to be kept warm.
+-- 7.5
+The diagram shows the process by which food waste is converted into fertiliser and energy.
+
+{1|Overall, the waste goes through five stages of preparation and breakdown, after which it gives two useful products: a liquid for farms and a gas with several uses. Part of the energy returns to the process itself.}
+
+First, the waste is brought in sealed lorries, and any plastic or metal is taken out. {2|What is left is crushed, mixed with water and heated to 70°C for an hour before it enters a sealed tank. This is the longest stage: for three to four weeks, the mixture is kept at around 40°C without oxygen}, while {3|bacteria break it down}.
+
+The liquid that comes out of the tank is spread on farmland as fertiliser. The biogas, on the other hand, {4|is collected in a storage container and then used in one of two ways}. It may be burned in an engine, which generates electricity and heat, or it may be cleaned and used as a fuel for the buses. The heat from the engine is not lost too, because it helps to keep the tank warm.
+-- why
+1 task | The 6.0 overview gives an opinion ("useful") but no facts. The 7.5 overview counts the stages and names the two products.
+2 coherence | "Then" starts three sentences. The 7.5 text joins three quick steps in one sentence and gives the longest stage its own explanation.
+3 lexical | "Eat the waste into small parts" is not a natural phrase for bacteria. The scientific phrase is "break it down".
+4 grammar | The passive needs the third form: "it is kept". The 7.5 sentence has two correct passives, "is collected" and "used".
+
+== 2
+-- 6.0
+Some people think that schools should teach more practical skills, for example cooking and repairing things. Others think that academic subjects like mathematics and history are more important. In this essay I will discuss both opinions.
+
+On the one hand, practical skills are very useful in life. {3|Every person need to eat every day}, so everybody should know how to cook simple food. If people can repair a chair or a bicycle, they can save money. {2|Many young people leave home and they cannot do anything. They eat fast food. They call their parents when something is broken. Also practical lessons are more fun.} In addition, some pupils are not good at academic subjects, and practical lessons give them a chance to show their talents.
+
+On the other hand, academic subjects are necessary for the future. Without mathematics and languages it is impossible to enter a good university or become a doctor or an engineer. Children can learn cooking at home with their parents, but {4|most of parents cannot teach them physics or chemistry}. Also, there are only six or seven lessons in a day, so if schools add practical lessons, they will have to cut something else.
+
+{1|I think that both types of subjects are important.} Schools should teach academic subjects most of the time, but they should also have one or two practical lessons every week. For example, in my school we had such lessons once a week, and I still remember how to make soup and use a hammer.
+
+In conclusion, academic subjects are important for a career and practical skills are important for everyday life. Schools should find time for both of them.
+-- 7.5
+Schools have limited time, so any decision about what to teach is also a decision about what to leave out. Some people want more lessons in skills such as cooking and repairs, while others would like schools to concentrate on academic subjects. {1|I believe that academic subjects should remain the core, but that a small and regular place for practical skills would actually support them.}
+
+The argument for academic subjects is that school is the only place where most children will ever meet them. Parents may be able to teach their child how to make an omelette, but {4|few of them can explain chemistry or a foreign language}. These subjects also open doors later. A teenager who gives up mathematics at fourteen has closed many careers before knowing that they exist.
+
+On the other side, there is a growing group of young adults who can write an excellent essay but cannot cook a meal or change a plug. {3|These gaps have real costs, such as an unhealthy diet and money wasted on things that could have been mended.} {2|Practical lessons also have a benefit that is often overlooked. When pupils measure ingredients or repair a bicycle, they are using fractions, planning and problem-solving, and those who struggle with books often discover that they are good at something.}
+
+For me, the solution is not to choose between the two but to get the proportion right. Two hours a week would be enough to teach the basics, and they would not threaten the exam results. These lessons should be for all pupils, not only for the weaker ones, since otherwise they would quickly be seen as a punishment.
+
+In conclusion, the main job of a school is to give knowledge which cannot be found at home. However, a short weekly lesson in practical skills makes pupils more independent and costs very little.
+-- why
+1 task | Saying that both types are important does not solve the question. The 7.5 writer says which one comes first, how much time the other should get and why.
+2 coherence | The 6.0 text describes the problem in four short sentences. The 7.5 text names a hidden benefit and then explains it with two examples.
+3 lexical | "Need to eat every day" is a weak argument in basic words. The 7.5 sentence uses "real costs", "unhealthy diet" and "mended", the exact word for repaired things.
+4 grammar | We say "most parents", without "of". The 7.5 sentence uses "few of them" correctly with a negative meaning.

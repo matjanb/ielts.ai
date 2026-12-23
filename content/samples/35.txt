@@ -1,0 +1,51 @@
+== 1
+-- 6.0
+The charts show how employees of one company spend their time when they work in the office and at home. The table gives some more information about the same people.
+
+{1|Overall, individual work takes the most time in both places, and people work longer at home.}
+
+In the office, individual work is 37% of the day, and at home it is 44%. {2|Meetings are 28% in the office and 34% at home. Email and messages are 17% in the office and 15% at home. Informal conversation is 13% in the office and 3% at home. Other activities are 5% and 4%.} So {3|people speak less between each other at home}.
+
+The table shows that the working day at home is 8 hours and 55 minutes, and in the office it is 8 hours and 10 minutes. {4|The productivity is also more high at home}, with 7.1 compared with 6.2.
+
+However, there is one negative point. In the office 78% of employees feel that they are part of a team, but at home it is only 46%.
+-- 7.5
+The pie charts show how the employees of a company divide their working time on office days and on days at home, and the table adds three further measures.
+
+{1|Overall, days at home are longer and more productive and contain a larger share of concentrated work, but this comes at the cost of contact with colleagues.}
+
+Individual work and meetings take up most of the time in both places. {2|Both are more important at home, where they represent 44% and 34% of the day, compared with 37% and 28% in the office. This extra time seems to come mainly from informal conversation, which falls from 13% to just 3%.} The share of email and other tasks is almost the same.
+
+According to the table, employees work 45 minutes longer at home, and {4|their productivity score is also higher, at 7.1 against 6.2}. On the other hand, {3|the sense of belonging is much weaker}: only 46% of people feel part of a team when they work from home, while in the office this figure is 78%.
+-- why
+1 task | The 6.0 overview gives two facts. The 7.5 overview shows the main contrast: better results, but less contact with colleagues.
+2 coherence | The 6.0 text reads the charts category by category. The 7.5 text explains where the extra time comes from, so two figures become one idea.
+3 lexical | "Speak less between each other" should be "speak less to each other". "Sense of belonging" is the exact phrase for feeling part of a team.
+4 grammar | "More high" should be "higher". The 7.5 sentence gives both scores after a correct comparative.
+
+== 2
+-- 6.0
+Nowadays more and more people work from home one or two days a week. Some people think that it is better for employees, and others say that employers get more advantages. I will discuss both views in this essay.
+
+On the one hand, working from home is very good for employees. They do not waste time on travelling, so {3|they can sleep more and spend time with their family}. They also save money, because they do not need to buy lunch in a café or pay for public transport. {2|People can work in comfortable clothes. They can choose when to have a break. Also parents can look after their children.} For example, my sister works from home on Fridays, and she says it is her favourite day of the week.
+
+On the other hand, employers also have benefits. {4|If a half of the workers is at home, the company can rent a smaller office} and pay less for electricity. Moreover, companies can hire people from other cities or even other countries. Some studies show that employees are more productive at home because nobody disturbs them. However, there are also risks for employers, as it is difficult to control what the staff are doing.
+
+{1|In my opinion, working from home is good for both sides.} Employees get more free time and employers save money. However, it depends on the job, because doctors, drivers and shop assistants cannot work from home.
+
+In conclusion, both employees and employers get advantages from this way of working. I think that two or three days at home is the best option, because people also need to meet their colleagues.
+-- 7.5
+Working from home, which used to be a rare privilege, is now a normal part of the week for millions of people. Opinions differ on who gains the most from it. {1|I believe that employees usually feel the benefits first, but that in the long term employers may profit even more.}
+
+For workers, the greatest advantage is time. Somebody who normally travels for an hour each way gets back ten hours a week, and {3|this can make a real difference to family life, sleep and health}. They also spend less on transport and meals, and they have more control over how they organise the day. It is not surprising that many people say they would refuse a job which did not offer this option.
+
+{2|The advantages for employers are less visible, but they are considerable. A firm that needs only half as many desks can move to a cheaper building, and it can choose from candidates in the whole country instead of one city. What is more, part of the time that employees save on travelling often goes back into work, and the company does not pay anything for it.} At the same time, the costs of heating, equipment and a quiet room are moved to the staff.
+
+This is why I do not see the arrangement as a simple gift to workers. {4|Unless there are clear rules about hours, the working day tends to become longer}, and people who are rarely seen in the office may be forgotten when promotions are decided. Employees with small flats are in a particularly weak position.
+
+In conclusion, both sides benefit, but not equally in every case. Employees gain comfort at once, whereas employers gain lower costs and longer hours, so I would say that the balance is slightly in the favour of companies.
+-- why
+1 task | "Good for both sides" does not answer who gains more. The 7.5 writer compares now with the long term and keeps this idea until the conclusion.
+2 coherence | The 6.0 text adds three small facts one after another. In the 7.5 text the first sentence gives the main idea and the next ones prove it.
+3 lexical | "Sleep more" is correct but simple. "Make a real difference to" is a natural collocation that shows how important the change is.
+4 grammar | It should be "if half of the workers are at home". The 7.5 sentence uses "unless" correctly, which is a sign of a higher level.

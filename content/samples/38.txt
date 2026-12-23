@@ -1,0 +1,51 @@
+== 1
+-- 6.0
+The chart shows how household spending on eight categories changed between 2012 and 2022 in one country. It also shows what part of all spending every category had in 2022.
+
+{1|Overall, people spent more money on five categories and less money on three categories.}
+
+{2|Spending on housing increased by 34%. Spending on health increased by 27%. Spending on restaurants increased by 19%, on communication by 12% and on food by 8%.} So the biggest increase was in housing.
+
+On the other hand, spending on transport decreased by 6% and on clothing by 21%. {3|Books and newspapers had the most strong decrease}, with 38%. I think it is because people read on the internet now.
+
+{4|If we look at the shares in 2022, the housing also was the biggest category with 31%.} Food was in second place with 16% and transport was 13%. Health was only 7%, although it increased a lot. Books and newspapers were only 1% of all spending.
+-- 7.5
+The chart shows how household spending on eight categories changed in one country between 2012 and 2022, together with the share of total spending that each of them represented in 2022.
+
+{1|Overall, housing stands out on both measures, as it grew the fastest and also took by far the largest part of the budget. Spending rose in five categories and fell in three, but a big change did not always mean a big share.}
+
+{2|Housing costs went up by 34% and reached 31% of all spending, almost twice as much as food, which grew by only 8%. Health showed a similar increase (27%), but it still accounted for just 7% of the total.} Spending on restaurants and communication rose by 19% and 12%, and their shares were 9% and 5% respectively.
+
+Among the categories that declined, {3|books and newspapers were hit hardest, with a fall of 38%}, which left them with only 1% of spending. Clothing went down by 21% to a share of 4%. Transport fell by just 6%, and {4|it was still the third largest category, at 13%}.
+-- why
+1 task | The 6.0 overview counts the categories. The 7.5 overview finds the most important one and connects the two kinds of figures.
+2 coherence | "Spending on … increased by" is repeated, and the shares come much later. The 7.5 text gives the change and the share together, so they are easy to compare.
+3 lexical | "The most strong" should be "the strongest". "Were hit hardest" is a natural expression for the biggest loss.
+4 grammar | We say "housing was also", without "the" and with "also" after the verb. The 7.5 sentence is accurate and places "still" correctly.
+
+== 2
+-- 6.0
+Today it is very easy to borrow money from a bank, and many people do it to buy things which they do not really need. This can cause serious problems for individuals and for society, but there are several ways to solve them.
+
+The first problem is debts. People who take out a loan for a new phone or a holiday often forget that they have to pay it back with interest. {4|If a person will lose his job, he will not be able to pay}, and the debt will become bigger. {2|This makes people stressed. They argue with their families. They cannot sleep. Also they cannot save money for important things like a flat or education.}
+
+There are also problems for society. If many people cannot repay their loans, banks lose money, and this can lead to an economic crisis. In addition, {3|people buy a lot of not necessary things} and then throw them away, so there is more rubbish.
+
+{1|To solve these problems, people should think before they borrow money.} Schools should teach children how to manage money, because many young people do not understand how a loan works until it is too late. The government should control banks and limit advertising of quick loans. For example, a bank should check a person's income before it offers a loan. People can also plan their spending every month and save a small amount of money.
+
+In conclusion, borrowing money for unnecessary things is dangerous for people and for the whole country. I believe that education and stricter rules for banks can help to solve this problem in the future.
+-- 7.5
+Buying now and paying later has become so simple that many people hardly notice they are borrowing. When the money goes on things they could easily live without, the consequences can be serious, both for them and for the economy. Education and better rules could reduce the damage.
+
+For individuals, the greatest danger is that small debts add up. {2|A phone, a sofa and a holiday may each seem affordable, but together the monthly payments can take a third of somebody's salary. This leaves nothing for emergencies, so when the car breaks down or a contract ends, the person has to borrow again just to pay the earlier loans.} The stress of such a situation often damages health and relationships as well.
+
+{3|Society pays a price too. Households that are deep in debt stop spending as soon as conditions get worse}, which makes any economic downturn longer. If large numbers of borrowers cannot pay, banks become unwilling to lend even to healthy businesses. There is also an environmental cost, as goods bought on impulse are often thrown away within a year.
+
+{1|The most effective measure would be to slow the process down. Lenders could be obliged to show the full cost of a purchase in large print, including interest, and to wait for a day before the money is paid out.} Many people would change their mind in that time. Schools have a role as well: {4|a teenager who has calculated what a loan really costs is less likely to take one without thinking}. For those who are already in trouble, free advice should be available, because shame often prevents people to ask for help early.
+
+In conclusion, unnecessary borrowing weakens families first and the economy later. Clearer information, a short delay and some basic lessons about money would not remove the temptation, but they would make it much easier to resist.
+-- why
+1 task | "People should think before they borrow" is advice, not a solution. The 7.5 text suggests an exact rule, says who must follow it and what would happen.
+2 coherence | The 6.0 text gives four separate results of debt. The 7.5 text shows how one small loan leads to the next, like a story.
+3 lexical | "Not necessary things" should be "unnecessary things". "Deep in debt" is a fixed expression that examiners notice.
+4 grammar | After "if" we don't use "will": "if he loses his job". The 7.5 sentence has two clauses inside the subject and is still correct.

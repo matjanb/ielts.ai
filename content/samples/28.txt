@@ -1,0 +1,53 @@
+== 1
+-- 6.0
+The diagram shows how drinking water is made from sea water. There are seven steps in this process.
+
+{1|Overall, the water goes through different filters and machines, and in the end people can drink it.}
+
+At the beginning, sea water goes through metal screens which stop fish and seaweed. {2|Then it goes through sand filters which remove small particles. Then it goes to a pump with high pressure of about 60 bar. Then it goes to the membranes.} The salt cannot pass through these membranes, so {3|the water is separated on two parts}: 45% is fresh water and 55% is very salty water, which is called brine.
+
+After this, minerals are added to the fresh water, which is then kept in a storage tank. Finally, it is supplied to homes and businesses.
+
+{4|The brine is return to the sea} through a long pipe. Before this, the energy from the brine is used again for the pump, which makes the process cheaper.
+-- 7.5
+The diagram shows the process by which sea water is turned into water that is suitable for drinking.
+
+{1|Overall, there are seven stages, in which the water is first cleaned, then separated from its salt under high pressure and finally prepared for use. Less than half of the sea water becomes drinking water.}
+
+First, the water passes through metal screens, which hold back fish and seaweed, and then through sand filters, where smaller particles are removed. {2|A pump then pushes the clean water at a pressure of around 60 bar towards the membranes. This is the key stage, because salt is not able to pass through them.}
+
+{3|As a result, the flow is divided into two}: 45% becomes fresh water, while the remaining 55% is a very salty liquid called brine. Minerals are added to the fresh water before it is stored in a tank and delivered to homes and businesses.
+
+The brine is not simply wasted. {4|It is returned to the sea through a long pipe, but its energy is recovered first} and used for run the pump.
+-- why
+1 task | The 6.0 overview could describe any factory. The 7.5 overview gives the number of stages, the three phases and the main result.
+2 coherence | "Then it goes" is used for every step, so all the steps look equal. The 7.5 text shows which stage is the most important and why.
+3 lexical | The preposition is wrong: things are divided or separated "into" parts. "The flow is divided into two" is exact.
+4 grammar | In the passive we need the third form: "is returned". The 7.5 sentence has two correct passives joined with "but".
+
+== 2
+-- 6.0
+In many parts of the world people do not have access to clean water. This is a very serious problem, which both governments and ordinary people should try to solve.
+
+The first problem is health. {3|When people drink dirty water, they get different sicks}, and many children die because of this. Hospitals in poor countries often do not have enough medicine, which makes the situation even worse. The second problem is that agriculture is impossible without water. {2|As a result, there is not enough food and prices go up. Also, women and children walk many kilometres to bring water. Also, there can be wars between countries because of rivers.}
+
+There are several solutions to this problem. {1|Governments should build more modern systems for water and repair the old pipes, because a lot of water is lost.} They can also build factories which produce drinking water from the sea. As this technology is expensive for poor countries, richer countries should support them.
+
+Individuals can also do something. {4|If everyone will use less water at home, we can save a lot of it.} For example, people can take a shower instead of a bath and turn off the tap while they are brushing their teeth. Farmers can use modern systems that deliver water directly to the plants and waste much less of it.
+
+In conclusion, the lack of clean water causes problems with health and food. I think that governments are responsible for the most important changes, but every person can also contribute by using water more carefully.
+-- 7.5
+Clean water is something that many people take for granted, yet for millions of others it is a daily struggle to find it. This essay will look at the main consequences of the shortage and suggest some steps that could be taken.
+
+The most direct effect is on health. {3|Where the supply is polluted, diseases such as cholera spread quickly}, and small children are usually the first to suffer. The damage goes further than illness, however. {2|In many villages it is girls who are sent to collect water, sometimes for several hours a day. This means they miss school, and as a result they have fewer chances to escape from poverty when they grow up.} Shortages can also push up food prices, since farming needs far more water than households do.
+
+{1|Governments are in the best position to act, and the first step should be to stop losing the water they already have. In some cities, up to a third of the supply disappears through broken pipes, so repairing them can be cheaper than building a new reservoir.} Farmers could be given financial help to install systems that bring water directly to the roots of each plant. In dry regions near the coast, turning sea water into drinking water is another option, although it needs a lot of energy.
+
+The role of individuals is smaller but not unimportant. Households can collect the rain water for their gardens and choose machines that use less. {4|If water were priced so that basic use stayed cheap but waste became expensive}, most people would soon change their habits.
+
+In conclusion, a lack of clean water harms health, education and food supplies at the same time. Better pipes and more careful farming should come first, with ordinary users doing their part.
+-- why
+1 task | Both essays suggest repairing pipes. The 6.0 essay only mentions it; the 7.5 essay explains how much is lost and why this step should come first.
+2 coherence | The 6.0 text adds two new problems with "also" and leaves them. The 7.5 text follows one example from cause to long-term result.
+3 lexical | "Sicks" is not a noun; the word is "diseases" or "illnesses". "Diseases such as cholera spread quickly" is natural and specific.
+4 grammar | After "if" we don't use "will": "if everyone uses". The 7.5 text uses the correct form "if water were priced" for an imagined situation.

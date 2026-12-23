@@ -1,0 +1,49 @@
+== 1
+-- 6.0
+The line graph shows how people went to work in one European city from 1980 to 2020. There are four kinds of transport: car, bus, train and metro, and bicycle.
+
+{1|Overall, the use of buses went down and the use of bicycles went up, and the car was the most popular transport in 2020.}
+
+In 1980 the bus was the most popular way to travel, with 41% of people. After that {3|it decreased to 33% in 1990 and decreased again to 24% in 2000}. In 2020 it was only 18%, which was the lowest figure in the graph. The car started at 32% and increased quickly to 54% in 2000. However, after 2000 it decreased, and in 2020 it was 35%, so it was almost the same as in 1980.
+
+{2|The bicycle was used by 9% of people in 1980 and by 6% in 1990 and 2000. In 2010 it was 14% and in 2020 it was 27%.} This means that cycling became much more popular in the last twenty years. The train and metro was at 18% in 1980, then 16% in 1990 and 2000, and it finished at 20%. {4|This type of transport did not changed a lot} compared with the others.
+-- 7.5
+The line graph compares four ways of travelling to work in a European city between 1980 and 2020.
+
+{1|Overall, the bus went from being the most common choice to the least popular one, while cycling grew quickly after 2000. The car was the leading option for most of the period, although its popularity was falling by the end.}
+
+In 1980, 41% of commuters took the bus and 32% went by the car. Ten years later the situation was the opposite, and {3|car use went on climbing to a peak of 54% in 2000}. After that it dropped to 35% in 2020, which was close to its starting level. The bus, meanwhile, became less popular in every decade and was used by just 18% of people in the end of the period.
+
+{2|Cycling followed the opposite pattern to driving: it was used by fewer than one commuter in ten until 2000, but its share then more than quadrupled, from 6% to 27%, which made it the second most common way of getting to work.} Train and metro travel, by contrast, {4|remained fairly stable, staying between 16% and 20% in all the years}.
+-- why
+1 task | The 6.0 overview says what went up and down, but not that the bus and the car changed places. The 7.5 overview shows how the order changed and that car use had already passed its peak.
+2 coherence | The 6.0 answer lists the figures year by year. The 7.5 answer joins them into one story and compares it with another line.
+3 lexical | "It decreased" is used again and again in the 6.0 text. "Went on climbing to a peak" shows both the direction and the turning point.
+4 grammar | "Did not changed" is an error: after "did" the verb has no ending. The 7.5 sentence adds the figures correctly with an -ing form.
+
+== 2
+-- 6.0
+Nowadays there are too many cars in big cities. Some people think that private cars should be banned from city centres, but other people think this is a bad idea. In this essay I will discuss both views and give my opinion.
+
+On the one hand, banning cars has some advantages. Firstly, the air will be cleaner because {3|cars produce a lot of bad gases which are bad for people's health}. In big cities many people have problems with breathing because of this. Secondly, there will be less traffic, so buses can go faster and people will not be late for work. The streets will also be safer for children and old people.
+
+{2|On the other hand, there are some disadvantages. Firstly, many people need a car because they live far from the centre. Secondly, some people have health problems and they cannot walk a lot. Also, shops can lose customers.} For example, if a person has a small shop in the centre, he will have less customers because people will go to big shopping malls where they can park their cars.
+
+{1|In my opinion, banning cars is a good idea, but it also has some problems.} The government should improve public transport first. {4|If there will be more buses and metro stations, people will not need to use their cars} so much. It should also be cheap, because not everybody can pay a lot of money for transport every day.
+
+In conclusion, there are advantages and disadvantages of banning cars from city centres. I believe that it is good for the environment and for people, but the government must think about public transport before they do it.
+-- 7.5
+Many cities are thinking about closing their centres to private cars. Some people see this as the only way to deal with pollution and traffic, while others believe it would cause more problems than it solves. In my view, a ban is worth introducing, {1|provided that people are first given a reliable alternative}.
+
+Those who support a ban usually point to health. {3|Exhaust fumes are at their worst in the busiest streets}, which is exactly the place where people walk, shop and wait buses. Removing cars would therefore improve the lives of a lot of people very quickly. Another point is space. Parked cars take up a lot of room that could be used for wider pavements, trees or cycle lanes, and this would make the centre a nicer place to spend time.
+
+{2|Opponents, however, argue that many people have no real choice. A nurse who finishes work at midnight, for example, may have no bus to take her home, and someone with a disability may not be able to walk from a car park outside the zone.} Small shops might also lose money if customers from other towns decide to go to a shopping mall instead. These are serious problems, and a sudden ban would be unfair for such people.
+
+However, I believe that these are arguments against a badly planned ban, not against the idea itself. {4|If cities invested in frequent buses and trams first, and allowed exceptions for disabled drivers and night workers, most of these difficulties would disappear}, while the air would still be cleaner than now.
+
+In conclusion, although a ban could harm some groups if it were introduced too quickly, I think it would benefit most residents as long as good public transport is already in place.
+-- why
+1 task | The 6.0 writer agrees and disagrees at the same time, so the position is unclear. The 7.5 writer gives a clear opinion with one condition and keeps to it until the end.
+2 coherence | The 6.0 paragraph lists three points with "firstly, secondly, also" and explains only one. The 7.5 paragraph has one main idea and develops it with two real examples.
+3 lexical | "Bad gases which are bad" repeats a basic word. "Exhaust fumes are at their worst" is precise and natural.
+4 grammar | "If there will be" is an error: after "if" we don't use "will" for the future. The 7.5 text uses a correct second conditional with two verbs.

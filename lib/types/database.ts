@@ -1229,6 +1229,20 @@ export type Database = {
           },
         ]
       }
+      writing_samples: {
+        Row: { high: string; low: string; points: Json; question_id: string }
+        Insert: { high: string; low: string; points: Json; question_id: string }
+        Update: { high?: string; low?: string; points?: Json; question_id?: string }
+        Relationships: [
+          {
+            foreignKeyName: "writing_samples_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: true
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       writing_submissions: {
         Row: {
           ai_feedback: string | null
@@ -1290,6 +1304,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_open_test: { Args: { p_test_id: string }; Returns: boolean }
       admin_crm_students: {
         Args: { p_user?: string | null }
         Returns: {

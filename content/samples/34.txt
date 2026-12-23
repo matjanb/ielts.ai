@@ -1,0 +1,51 @@
+== 1
+-- 6.0
+The graph shows the unemployment rate of adults with three different levels of education in one country from 2000 to 2024.
+
+{1|Overall, people with a university degree had the lowest unemployment, and people without qualifications had the highest.}
+
+In 2000, 11% of people with no secondary qualifications were unemployed, which was already the highest figure. {2|In 2004 it was 10%, and in 2008 it was 12%. In 2012 it was 21%, which was the highest point. Then it was 17% in 2016, 15% in 2020 and 13% in 2024.}
+
+People with secondary qualifications had 6% in 2000. This figure also went up, reaching 11% in 2012, but after that it gradually decreased to 5% in 2024. So {3|for this group the situation became more better} than in 2000.
+
+Unemployment among people with a degree was much lower during the whole period. It remained at 3% until 2008 and then increased slightly to 5% in 2012, but by 2024 it had returned to 3%. {4|This shows that people which have good education can find a job more easily.}
+-- 7.5
+The line graph compares unemployment among adults with three levels of education in one country between 2000 and 2024.
+
+{1|Overall, the better educated people were, the less likely they were to be unemployed. All three groups were affected by a sharp rise that peaked in 2012, but the least qualified suffered the most and did not fully recover by the end.}
+
+Until 2008, figures were fairly stable, at 10% to 12% for people without secondary qualifications, 5% to 6% for those who had them, and 3% for graduates. {2|The next four years changed this picture. The rate for the least educated group jumped to 21%, and the figure for the middle group almost doubled to 11%, whereas graduates reached only 5%.}
+
+{3|After 2012, unemployment fell gradually in all three groups.} By 2024, {4|graduates were back at 3%, and those with secondary qualifications were even in a better position than in 2000}, at 5%. For people without qualifications, however, the rate was still 13%, on two points higher than at the start.
+-- why
+1 task | The 6.0 overview names the highest and the lowest group. The 7.5 overview adds the peak in 2012 and who recovered.
+2 coherence | The 6.0 text says "it was" for every year. The 7.5 text compares the three groups in the same period, so the difference is clear.
+3 lexical | "More better" is wrong; "better" is already comparative. "Fell gradually" describes both the direction and the speed.
+4 grammar | For people we use "who", not "which". The 7.5 sentence joins two results with "and" and compares them with the past correctly.
+
+== 2
+-- 6.0
+In some countries many young people finish university, but they cannot find a job which matches their qualifications. There are several causes of this problem, and there are also some solutions.
+
+The first cause is that too many people study the same subjects. For example, in my country everybody wants to be a lawyer or an economist, but there are not enough jobs for them. At the same time, there are not enough engineers and doctors. {2|The second cause is that universities give only theory. Students read books and pass exams. They do not have practice. Also employers want people with experience.} {3|So graduates cannot get a job because they have no experience, and they cannot get an experience because they have no job.}
+
+There are several ways to improve the situation. {1|Universities should work together with companies and give students more practice.} For example, students can work in a company for three months every year. {4|If they will show good results, the company can offer them a job after graduation.} In addition, schools should tell pupils which professions will be needed in the future, so that they can choose the right subject.
+
+The government can also help. It can give money to companies that hire young people without experience, or support graduates who want to open their own business.
+
+In conclusion, many graduates cannot find suitable work because they choose popular subjects and do not have practical skills. If universities, companies and the government work together, this problem can be solved.
+-- 7.5
+A university degree used to be almost a guarantee of a good career, but today many graduates end up in jobs that do not require one. This essay will argue that the main causes are a mismatch between courses and the economy and a lack of practical experience, and that both can be reduced.
+
+The first cause is simply numbers. {3|Universities have expanded much faster than the number of jobs for graduates}, especially in subjects that are cheap to teach, such as business or law. A second reason is that employers and universities want different things. {2|A course may test how well students remember theories, while a company needs somebody who can write a clear report or deal with an angry client. As a result, firms prefer applicants with experience, and new graduates are caught in a circle: without a job they cannot get the experience which they need to be hired.}
+
+{1|The most effective solution would be to make a period of paid work a normal part of every degree. In countries where students spend a semester in a company, many of them are offered a contract before they graduate, because the employer already knows what they can do.} Young people should also be given honest information before they choose a course. {4|If every university had to publish how many of its graduates were working in their field after three years}, both applicants and the universities themselves would make better decisions.
+
+Finally, attitudes should change. Good technical training often leads to a higher salary than an average degree, but many families still see it as a second choice.
+
+In conclusion, the problem is caused less by lazy graduates than by a system which prepares them for the wrong things. More work experience and better information would help to solve it.
+-- why
+1 task | The 6.0 solution is good but general. The 7.5 solution is concrete, paid work inside every degree, and explains why employers then offer contracts.
+2 coherence | The 6.0 text has four short sentences without links. The 7.5 text uses "while" and "as a result" to lead to one conclusion.
+3 lexical | "Experience" has no article here: "get experience". The 7.5 sentence compares two processes with a precise verb, "have expanded".
+4 grammar | After "if" we don't use "will": "if they show". The 7.5 text uses "if every university had to publish" correctly for an imagined rule.
