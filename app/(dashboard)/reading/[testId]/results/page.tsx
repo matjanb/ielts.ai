@@ -6,6 +6,8 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import type { Question, TestSection } from '@/lib/types/database'
 import { getSectionsByTestId, getTestQuestions } from '@/lib/services/tests'
 import { getAttemptWithAnswers } from '@/lib/services/attempts'
+import { groupQuestions } from '@/lib/utils/multiSelect'
+import { splitInstruction } from '@/lib/utils/readingInstruction'
 import { ReactionBanner } from '@/components/agent/ReactionBanner'
 
 type QuestionWithSection = Question & { sectionNumber: number; sectionTitle: string }
@@ -67,6 +69,12 @@ export default function ReadingResultsPage() {
 
   const bandColor = band >= 7 ? 'var(--accent)' : band >= 5.5 ? 'var(--info)' : 'var(--warn)'
   const passageQuestions = questions.filter(q => q.sectionNumber === activePassage)
+  // "Choose TWO" answers count in any order, so both keys are shown for either row.
+  const jointKeys = new Map(groupQuestions(passageQuestions).flatMap(item => {
+    if (item.kind !== 'multi') return []
+    const keys = item.questions.map(q => correctAnswers[q.id]).filter(Boolean).join(', ')
+    return item.questions.map(q => [q.id, keys] as const)
+  }))
 
   if (loading) {
     return (
@@ -201,7 +209,7 @@ export default function ReadingResultsPage() {
                 <div style={{ flex: 1 }}>
                   <p style={{ fontSize: 13.5, fontWeight: 500, color: 'var(--text)', margin: '0 0 6px', lineHeight: 1.45 }}>
                     <span style={{ color: 'var(--text-3)', marginRight: 6 }}>Q{q.question_number}.</span>
-                    {q.question_text}
+                    {splitInstruction(q.question_text).text}
                   </p>
                   <div style={{ fontSize: 12, display: 'flex', flexWrap: 'wrap', gap: 16 }}>
                     <span>
@@ -211,7 +219,7 @@ export default function ReadingResultsPage() {
                     {!isCorrect && (
                       <span>
                         <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{t('reading.correctAnswer')}:</span>
-                        <span style={{ color: 'var(--accent)', marginLeft: 6 }}>{correctAnswers[q.id]}</span>
+                        <span style={{ color: 'var(--accent)', marginLeft: 6 }}>{jointKeys.get(q.id) ?? correctAnswers[q.id]}</span>
                       </span>
                     )}
                   </div>

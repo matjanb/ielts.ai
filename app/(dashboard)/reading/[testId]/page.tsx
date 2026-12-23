@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { Fragment, useState, useEffect, useCallback, useRef } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { Send, Clock, BookOpen } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
@@ -9,6 +9,7 @@ import { getTestById, getSectionsByTestId, getTestQuestions } from '@/lib/servic
 import { createAttempt, saveAnswer as saveAnswerService } from '@/lib/services/attempts'
 import { getUser } from '@/lib/services/auth'
 import { groupQuestions as groupMultiSelect } from '@/lib/utils/multiSelect'
+import { splitInstruction, trueFalseChoices, letterRange } from '@/lib/utils/readingInstruction'
 import { MultiSelectQuestion } from '@/components/practice/MultiSelectQuestion'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { useAbandonTracker } from '@/lib/agent/useAbandonTracker'
@@ -60,7 +61,7 @@ function ReadingQuestion({
   onChange: (v: string) => void
 }) {
   const { t } = useLanguage()
-  const qText = question.question_text.replace(/^\[.*?\]\s*/, '')
+  const qText = splitInstruction(question.question_text).text
 
   const selectStyle: React.CSSProperties = {
     padding: '6px 10px', borderRadius: 8, fontSize: 14,
@@ -77,7 +78,7 @@ function ReadingQuestion({
           onBlur={e => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
         >
           <option value="">{t('reading.select')}</option>
-          <option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option>
+          {trueFalseChoices(question.question_text).map(c => <option key={c}>{c}</option>)}
         </select>
         <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.6, margin: 0 }}>{qText}</p>
       </div>
@@ -85,7 +86,7 @@ function ReadingQuestion({
   }
 
   if (question.question_type === 'multiple_choice') {
-    const text = question.question_text.replace(/^\[.*?\]\s*/, '')
+    const text = qText
     const questionPart = text.split(/[A-D]\)/)[0].trim()
     const optionMatches = text.match(/[A-D]\) [\s\S]+?(?=[A-D]\)|$)/g) ?? []
     const letters = ['A', 'B', 'C', 'D']
@@ -116,21 +117,22 @@ function ReadingQuestion({
     )
   }
 
-  if (question.question_type === 'matching') {
-    const bracketMatch = question.question_text.match(/^\[(.+?)\]/)
-    const allOptions = bracketMatch ? bracketMatch[1].match(/[A-H]=[^ ].*?(?= [A-H]=|\]|$)/g) ?? [] : []
+  if (question.question_type === 'matching' || question.question_type === 'matching_headings') {
+    const { options } = splitInstruction(question.question_text)
+    const choices = options.length > 0
+      ? options
+      : question.question_type === 'matching_headings'
+        ? ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'].map(key => ({ key, label: '' }))
+        : letterRange(question.question_text).map(key => ({ key, label: '' }))
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.6, margin: 0 }}>{qText}</p>
-        <select value={answer} onChange={e => onChange(e.target.value)} style={selectStyle}
+        <select value={answer} onChange={e => onChange(e.target.value)} style={{ ...selectStyle, maxWidth: '100%' }}
           onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
           onBlur={e => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
         >
           <option value="">{t('reading.selectDash')}</option>
-          {(allOptions.length > 0 ? allOptions.map(o => o.split('=')[0].trim()) : ['A','B','C','D','E','F','G','H']).map(l => {
-            const desc = allOptions.find(o => o.startsWith(l + '='))?.replace(l + '=', '').trim() ?? ''
-            return <option key={l} value={l}>{desc ? `${l} — ${desc}` : l}</option>
-          })}
+          {choices.map(({ key, label }) => <option key={key} value={key}>{label ? `${key} — ${label}` : key}</option>)}
         </select>
       </div>
     )
@@ -150,6 +152,30 @@ function ReadingQuestion({
         onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
         onBlur={e => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
       />
+    </div>
+  )
+}
+
+// ── Block instruction ─────────────────────────────────────────────────────────
+// Word limits, "NB you may use any letter more than once" and the box of headings,
+// people or endings, exactly as a printed paper shows them above the questions.
+
+function BlockInstruction({ question }: { question: Question }) {
+  const { instruction, options } = splitInstruction(question.question_text)
+  if (!instruction && options.length === 0) return null
+  return (
+    <div style={{ marginBottom: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
+      {instruction && <p style={{ fontSize: 14, fontStyle: 'italic', color: 'var(--text-2)', lineHeight: 1.55, margin: 0 }}>{instruction}</p>}
+      {options.length > 0 && (
+        <div style={{ padding: '12px 14px', borderRadius: 10, border: '1px solid var(--border-strong)', background: 'var(--bg-soft)', display: 'grid', gridTemplateColumns: 'max-content 1fr', columnGap: 12, rowGap: 6, fontSize: 14, lineHeight: 1.5 }}>
+          {options.map(o => (
+            <Fragment key={o.key}>
+              <span style={{ fontWeight: 700, color: 'var(--text)' }}>{o.key}</span>
+              <span style={{ color: 'var(--text)' }}>{o.label}</span>
+            </Fragment>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
@@ -428,11 +454,16 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
     const groups: { label: string; questions: QuestionWithSection[] }[] = []
     let currentGroup: QuestionWithSection[] = []
     let currentType = ''
+    let currentKey = ''
+    // A new block starts when the type OR its instruction changes: two gap-fill
+    // blocks in a row can have different word limits.
     for (const q of qs) {
-      if (q.question_type !== currentType) {
+      const key = `${q.question_type}|${q.question_text.match(/^\s*\[([\s\S]*?)\]/)?.[1] ?? ''}`
+      if (key !== currentKey) {
         if (currentGroup.length > 0) groups.push({ label: getGroupLabel(currentType, currentGroup), questions: currentGroup })
         currentGroup = [q]
         currentType = q.question_type
+        currentKey = key
       } else {
         currentGroup.push(q)
       }
@@ -443,9 +474,9 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
 
   function getGroupLabel(type: string, qs: QuestionWithSection[]) {
     const nums = `${t('reading.questions')} ${qs[0].question_number}${qs.length > 1 ? `-${qs[qs.length-1].question_number}` : ''}`
-    if (type === 'true_false') return `${nums} — TRUE / FALSE / NOT GIVEN`
+    if (type === 'true_false') return `${nums} — ${trueFalseChoices(qs[0].question_text).join(' / ')}`
     if (type === 'multiple_choice') return `${nums} — ${t('reading.gChoose')}`
-    if (type === 'matching') return `${nums} — ${t('reading.gMatch')}`
+    if (type === 'matching' || type === 'matching_headings') return `${nums} — ${t('reading.gMatch')}`
     if (type === 'fill_blank') return `${nums} — ${t('reading.gComplete')}`
     return nums
   }
@@ -542,6 +573,7 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
                 <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 10, paddingBottom: 8, borderBottom: '1px solid var(--border)' }}>
                   {group.label}
                 </div>
+                <BlockInstruction question={group.questions[0]} />
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
                   {groupMultiSelect(group.questions).map(item => {
                     if (item.kind === 'multi') {

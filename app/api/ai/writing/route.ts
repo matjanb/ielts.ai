@@ -36,9 +36,19 @@ export async function POST(request: NextRequest) {
   if (gate.error) return gate.error
 
   try {
-    const { scored, feedback } = await gradeWriting({ content, taskType: task_type, prompt })
-
     const admin = createAdminClient()
+
+    // Task 1 figures of our own tests come with a description for the examiner.
+    // It is kept in `correct_answer`, a column the browser cannot read.
+    let reference: string | null = null
+    if (task_type === '1') {
+      const { data } = await admin.from('questions')
+        .select('correct_answer').eq('question_type', 'essay').eq('question_text', prompt).limit(1).maybeSingle()
+      reference = data?.correct_answer ?? null
+    }
+
+    const { scored, feedback } = await gradeWriting({ content, taskType: task_type, prompt, reference })
+
     const row = {
       user_id:     user.id,
       task_type,

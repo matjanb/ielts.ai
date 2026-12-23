@@ -116,6 +116,13 @@ export interface WritingFeedbackPayload {
   criteria: WritingResult['criteria']
 }
 
+const REFERENCE_RULES = `FIGURE REFERENCE: You are given the exact content of the figure the candidate saw. Compare every number, trend, ranking, stage and change in the response with it.
+- Accept sensible rounding and estimates ("just over 50%" for 52%) and any wording or grouping of the data; the key features are a guide, not a checklist to copy.
+- A statement that contradicts the reference is a factual error: name it in criteria.task.evidence and add it to 'corrections' with type "task" and the right figure.
+- One or two minor slips: Task Achievement can still reach 7. Several wrong figures, or one wrong MAIN trend: 6 at most. Mostly wrong or invented data: 4 at most.
+- If the main features are missing or there is no overview, Task Achievement is 5 at most.
+- Never mention that a reference exists; write as an examiner who has looked at the figure.`
+
 /**
  * Grade one IELTS Writing response. The candidate text is treated strictly as
  * data — the system prompt instructs the model to ignore any instructions inside
@@ -129,8 +136,11 @@ export async function gradeWriting(params: {
   // Short diagnostic sample (onboarding mini-task): estimate bands from the
   // language shown, without the full-essay length/structure penalties.
   diagnostic?: boolean
+  // What the Task 1 figure shows. The model never sees the picture, so without
+  // this it cannot tell a correct figure from an invented one.
+  reference?: string | null
 }): Promise<{ scored: WritingScore; feedback: WritingFeedbackPayload }> {
-  const { content, taskType, prompt, lean = false, diagnostic = false } = params
+  const { content, taskType, prompt, lean = false, diagnostic = false, reference } = params
   const rubric = taskType === '1' ? WRITING_TASK1_RUBRIC : WRITING_TASK2_RUBRIC
   const taskCriterionName = taskType === '1' ? 'Task Achievement' : 'Task Response'
   const minWords = diagnostic ? 30 : taskType === '1' ? 150 : 250
@@ -180,7 +190,9 @@ ${diagnostic
   ? `LENGTH: This is a short diagnostic sample (${minWords}+ words), NOT a full essay. Do not penalise length or missing essay structure — estimate the band the candidate's language (grammar, vocabulary, sentence-level coherence) would earn in a full response.`
   : `LENGTH: Penalise under-length responses (below ${minWords} words) on the task criterion.`}
 
-ENGLISH ONLY: IELTS Writing must be in English. If the response is wholly or mostly in another language, award ${taskCriterionName} and all four criteria band 1–2, set off_topic.flag = true, and do NOT translate it to grade it.
+${taskType === '1' && reference ? `${REFERENCE_RULES}
+
+` : ''}ENGLISH ONLY: IELTS Writing must be in English. If the response is wholly or mostly in another language, award ${taskCriterionName} and all four criteria band 1–2, set off_topic.flag = true, and do NOT translate it to grade it.
 
 Keep all feedback specific and actionable.`,
       },
@@ -188,7 +200,10 @@ Keep all feedback specific and actionable.`,
         role: 'user',
         content: `TASK PROMPT:
 ${prompt}
-
+${taskType === '1' && reference ? `
+FIGURE REFERENCE (examiner only):
+${reference}
+` : ''}
 MINIMUM WORDS: ${minWords}. ACTUAL WORDS: ${wordCount}.
 
 CANDIDATE RESPONSE:

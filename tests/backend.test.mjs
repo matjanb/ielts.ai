@@ -43,6 +43,8 @@ const { POST: track } = await import('../app/api/track/route.ts')
 const { POST: validatePromo } = await import('../app/api/promo/validate/route.ts')
 const { POST: telegramWebhook } = await import('../app/api/telegram/webhook/route.ts')
 const { PLANS } = await import('../lib/pricing.ts')
+const { gradeChoiceGroups } = await import('../lib/services/grading.server.ts')
+const { splitInstruction, trueFalseChoices, letterRange } = await import('../lib/utils/readingInstruction.ts')
 const { testAudioPath, signTestAudio } = await import('../lib/services/testAudio.ts')
 
 // A tiny in-memory stand-in for the Supabase query builder.
@@ -57,6 +59,7 @@ function fakeDb(tables, files) {
       select: (_, o) => { head = !!o?.head; return q },
       eq: (k, v) => { filters.push(r => r[k] === v); return q },
       gte: (k, v) => { filters.push(r => r[k] >= v); return q },
+      limit: () => q,
       single: () => { one = 'single'; return q },
       maybeSingle: () => { one = 'maybe'; return q },
       insert: row => { action = () => {
@@ -297,4 +300,48 @@ test('audio stored in another Supabase project (dev copying live tests) is left 
     if (before === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
     else process.env.NEXT_PUBLIC_SUPABASE_URL = before
   }
+})
+
+// ── Reading blocks ──
+test('"choose TWO" gives one mark per right letter in any order, and none for repeats', () => {
+  const stem = '[Choose TWO letters, A-E.] Which TWO are true? A) one B) two C) three D) four E) five'
+  const row = (id, n, key) => ({ id, section_id: 's', question_number: n, question_type: 'multiple_choice', question_text: stem, options: null, correct_answer: key })
+  const rows = [row('q2', 2, 'D'), row('q1', 1, 'B')]
+  const marks = (a, b) => { const m = gradeChoiceGroups(rows, { q1: a, q2: b }); return [m.get('q1'), m.get('q2')] }
+  assert.deepEqual(marks('B', 'D'), [true, true])
+  assert.deepEqual(marks('D', 'E'), [true, false])   // used to score 0
+  assert.deepEqual(marks('A', 'B'), [false, true])
+  assert.deepEqual(marks('B', 'B'), [true, false])
+  assert.deepEqual(marks(undefined, 'C'), [false, false])
+  assert.equal(gradeChoiceGroups([{ ...rows[0], question_text: 'What? A) x B) y C) z D) w' }], {}).size, 0)
+})
+
+test('the reading page gets the instruction, the option box and the question separately', () => {
+  const h = splitInstruction('[Choose the correct heading. Headings: i=A cold start ii=Second try iii=The end] Paragraph A')
+  assert.equal(h.instruction, 'Choose the correct heading.')
+  assert.deepEqual(h.options.map(o => o.key), ['i', 'ii', 'iii'])
+  assert.equal(h.options[1].label, 'Second try')
+  assert.equal(h.text, 'Paragraph A')
+  const m = splitInstruction('[Match to person: A=Ann B=Bob J=Jo Li. NB You may use any letter more than once.] She left.')
+  assert.deepEqual(m.options, [{ key: 'A', label: 'Ann' }, { key: 'B', label: 'Bob' }, { key: 'J', label: 'Jo Li' }])
+  assert.match(m.instruction, /^Match to person\. NB You may/)
+  assert.deepEqual(trueFalseChoices('[Write YES if it agrees, NO if not, NOT GIVEN otherwise.] x')[0], 'YES')
+  assert.deepEqual(trueFalseChoices('[Write TRUE, FALSE or NOT GIVEN.] x')[0], 'TRUE')
+  assert.equal(letterRange('[Which paragraph contains it? A–G] x').length, 7)
+  assert.equal(splitInstruction('No bracket').text, 'No bracket')
+})
+
+test('a Task 1 figure description reaches the examiner only for its own prompt', async () => {
+  // Its own user: the burst limiter remembers u1 from the tests above.
+  fake.user = { id: 'u-task1' }
+  fake.tables.profiles.push({ id: 'u-task1', subscription_status: 'pro', subscription_expires_at: '2099-01-01T00:00:00Z', lifetime_access: false })
+  fake.tables.questions = [{ question_type: 'essay', question_text: 'Graph prompt', correct_answer: 'Cars 32% to 35%' }]
+  const band = { band: 6, evidence: 'x' }
+  let seen = ''
+  fake.ai = async p => { seen = JSON.stringify(p.messages); return { choices: [{ message: { content: JSON.stringify({ criteria: { task: band, coherence: band, lexical: band, grammar: band }, corrections: [] }) } }] } }
+  const content = 'word '.repeat(160)
+  await gradeWriting(json({ content, task_type: '1', prompt: 'Graph prompt' }))
+  assert.match(seen, /Cars 32% to 35%/)
+  await gradeWriting(json({ content, task_type: '1', prompt: 'Another prompt' }))
+  assert.doesNotMatch(seen, /FIGURE REFERENCE/)
 })

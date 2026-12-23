@@ -1,6 +1,8 @@
 import 'server-only'
 import { createAdminClient } from '@/lib/supabase/admin'
+import type { Question } from '@/lib/types/database'
 import { isAnswerCorrect } from '@/lib/utils/answerChecking'
+import { groupQuestions } from '@/lib/utils/multiSelect'
 import { listeningRawToBand, readingRawToBand } from '@/lib/utils/bandScore'
 
 /**
@@ -44,6 +46,28 @@ export interface GradeResult {
   replay?: boolean
 }
 
+type ChoiceRow = Pick<Question, 'id' | 'section_id' | 'question_number' | 'question_type' | 'question_text' | 'options' | 'correct_answer'>
+
+/** Marks for the rows of "choose N letters" blocks; other questions are not in the map. */
+export function gradeChoiceGroups(questions: ChoiceRow[], answers: Record<string, unknown>): Map<string, boolean> {
+  const marks = new Map<string, boolean>()
+  for (const sectionId of new Set(questions.map(q => q.section_id))) {
+    const rows = questions.filter(q => q.section_id === sectionId).sort((a, b) => a.question_number - b.question_number)
+    for (const item of groupQuestions(rows)) {
+      if (item.kind !== 'multi') continue
+      // Each key can be used once, so repeating one right letter earns one mark.
+      const left = item.questions.map(q => q.correct_answer ?? '')
+      for (const q of item.questions) {
+        const pick = answers[q.id]
+        const hit = typeof pick === 'string' && pick ? left.findIndex(key => isAnswerCorrect(pick, key)) : -1
+        if (hit >= 0) left.splice(hit, 1)
+        marks.set(q.id, hit >= 0)
+      }
+    }
+  }
+  return marks
+}
+
 export async function gradeAttempt(input: GradeAttemptInput): Promise<GradeResult> {
   const { userId, testId, skill, answers } = input
   const admin = createAdminClient()
@@ -69,7 +93,7 @@ export async function gradeAttempt(input: GradeAttemptInput): Promise<GradeResul
   // Authoritative question set WITH the correct answers — server-only.
   const { data: questions, error: questionsError } = await admin
     .from('questions')
-    .select('id, section_id, correct_answer')
+    .select('id, section_id, question_number, question_type, question_text, options, correct_answer')
     .in('section_id', sectionIds)
   if (questionsError) throw new Error(`Failed to load questions: ${questionsError.message}`)
   if (!questions || questions.length === 0) throw new Error('Test has no questions')
@@ -122,6 +146,10 @@ export async function gradeAttempt(input: GradeAttemptInput): Promise<GradeResul
   const sectionTally: Record<number, { correct: number; total: number }> = {}
   const results: GradedQuestion[] = []
 
+  // "Choose TWO letters" is stored as two rows. IELTS gives one mark per correct
+  // letter in any order, so the picks are compared with the whole set of keys.
+  const choiceMarks = gradeChoiceGroups(questions, answers)
+
   // Iterate the DB question set (not the client payload) so a client can't omit
   // questions to inflate its percentage.
   for (const q of questions) {
@@ -129,7 +157,7 @@ export async function gradeAttempt(input: GradeAttemptInput): Promise<GradeResul
     if (!sectionTally[n]) sectionTally[n] = { correct: 0, total: 0 }
     sectionTally[n].total++
     const userAnswer = typeof answers[q.id] === 'string' ? answers[q.id] : null
-    const isCorrect = isAnswerCorrect(userAnswer ?? '', q.correct_answer ?? '')
+    const isCorrect = choiceMarks.get(q.id) ?? isAnswerCorrect(userAnswer ?? '', q.correct_answer ?? '')
     if (isCorrect) { totalCorrect++; sectionTally[n].correct++ }
     results.push({ questionId: q.id, userAnswer, isCorrect, correctAnswer: q.correct_answer ?? null })
   }
