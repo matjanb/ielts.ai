@@ -12,3 +12,13 @@ export function DotMark({ size = 22 }: { size?: number }) {
     </svg>
   )
 }
+
+// The word "ielts.camp", one span per letter, so the letters can hop in turn
+// when the logo is hovered (see .dm-word in globals.css).
+export function Wordmark({ text = 'ielts.camp' }: { text?: string }) {
+  return (
+    <span className="dm-word" aria-label={text}>
+      {[...text].map((ch, i) => <span key={i} aria-hidden="true" style={{ ['--i' as string]: i }}>{ch}</span>)}
+    </span>
+  )
+}

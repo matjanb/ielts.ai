@@ -55,15 +55,21 @@
 }
 
 /* The ielts.camp mark: dots jump in a wave on hover */
-.dm circle { transform-box: fill-box; transform-origin: center; transition: stroke .3s }
-a:hover .dm circle.on, .dm-host:hover .dm circle.on, a:hover .dm circle.off, .dm-host:hover .dm circle.off { animation: dmJump .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) * 45ms) both }
-a:hover .dm circle.off, .dm-host:hover .dm circle.off { stroke: #ffd400 }
+.dm circle { transform-box: fill-box; transform-origin: center; transition: fill .45s ease calc(var(--d) * 60ms), stroke .45s ease calc(var(--d) * 60ms) }
+/* Hover on the logo: empty bubbles fill with yellow in a wave, all bubbles hop, then the letters hop one by one */
+a:hover .dm circle, .dm-host:hover .dm circle, .dm-host-a:hover .dm circle { animation: dmJump .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) * 45ms) both }
+a:hover .dm circle.off, .dm-host:hover .dm circle.off, .ll-ftlogo:hover .dm circle.off { fill: #ffd400; stroke: #ffd400 }
+.ll-ftlogo:hover .dm circle { animation: dmJump .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) * 45ms) both }
+.dm-word { display: inline-flex; white-space: nowrap }
+.dm-word > span { display: inline-block; transition: color .35s ease calc(var(--i) * 30ms) }
+a:hover .dm-word > span, .dm-host:hover .dm-word > span, .ll-ftlogo:hover .dm-word > span { animation: dmHop .5s cubic-bezier(.3, 1.6, .5, 1) calc(200ms + var(--i) * 40ms) both }
+@keyframes dmHop { 0%, 100% { transform: none } 40% { transform: translateY(-.28em) } }
 @keyframes dmJump { 0% { transform: none } 35% { transform: translateY(-5px) scale(1.25) } 100% { transform: none } }
 
 /* Each page of the signed-in area slides in when you open it */
 @keyframes pageIn { from { opacity: 0; transform: translateY(14px) scale(.995); filter: blur(3px) } to { opacity: 1; transform: none; filter: none } }
 .page-in { animation: pageIn .45s cubic-bezier(.2, .8, .2, 1) both }
-@media (prefers-reduced-motion: reduce) { .page-in, .dm circle { animation: none !important } }
+@media (prefers-reduced-motion: reduce) { .page-in, .dm circle, .dm-word > span { animation: none !important } }
 
 /* ── Base ────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }

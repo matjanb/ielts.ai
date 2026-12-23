@@ -5,7 +5,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
-import { DotMark } from '@/components/brand/DotMark'
+import { DotMark, Wordmark } from '@/components/brand/DotMark'
 import './admin.css'
 
 const NAV = [
@@ -34,7 +34,7 @@ export function AdminShell({ title, subtitle, actions, children }: { title: stri
         <Link href="/admin" className="adm-brand dm-host">
           <DotMark size={26} />
           <span>
-            <b>ielts.camp</b>
+            <b><Wordmark /></b>
             <small>админка</small>
           </span>
         </Link>

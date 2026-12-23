@@ -11,6 +11,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { PLANS } from '@/lib/pricing'
 import { createClient } from '@/lib/supabase/client'
+import { DotMark, Wordmark } from '@/components/brand/DotMark'
 import './live-landing.css'
 
 const M9 = ['111', '101', '111', '001', '111']
@@ -18,12 +19,10 @@ const SCHOOLS_MAIL = 'mailto:schools@ielts.camp?subject=ielts.camp%20for%20schoo
 
 function Logo({ h = 34 }: { h?: number }) {
   return (
-    <svg className="ll-logo" viewBox="0 0 230 60" height={h} width={Math.round((230 * h) / 60)} aria-hidden="true">
-      {M9.flatMap((l, y) => [...l].map((d, x) => d === '1'
-        ? <circle key={`${x}${y}`} className="on" style={{ '--d': x + y } as React.CSSProperties} cx={x * 12 + 6} cy={y * 12 + 6} r={5.2} fill="#ffd400" />
-        : <circle key={`${x}${y}`} className="off" style={{ '--d': x + y } as React.CSSProperties} cx={x * 12 + 6} cy={y * 12 + 6} r={4.1} fill="none" stroke="#7a7a7a" strokeWidth={1.6} />))}
-      <text className="wd" x="46" y="44" fill="#fff" fontWeight="800" fontSize="40" letterSpacing="-1.6" style={{ fontFamily: 'inherit' }}>ielts.camp</text>
-    </svg>
+    <span className="ll-logo" style={{ display: 'inline-flex', alignItems: 'center', gap: h * 0.18, height: h }}>
+      <DotMark size={h} />
+      <span style={{ fontSize: h * 0.68, fontWeight: 800, letterSpacing: '-0.04em', color: '#fff', lineHeight: 1 }}><Wordmark /></span>
+    </span>
   )
 }
 

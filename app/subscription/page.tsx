@@ -12,7 +12,7 @@ import { getProfile } from '@/lib/services/user'
 import { isSubscriptionActive } from '@/lib/subscription'
 import { track } from '@/lib/analytics/track'
 import { PLANS } from '@/lib/pricing'
-import { DotMark } from '@/components/brand/DotMark'
+import { DotMark, Wordmark } from '@/components/brand/DotMark'
 
 // Open the Paddle overlay checkout for the chosen plan, applying a promo
 // discount when one has been validated.
@@ -154,7 +154,7 @@ function SubscriptionContent() {
         ) : (
           <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, letterSpacing: '-0.02em', fontSize: 16, color: 'var(--text)', textDecoration: 'none' }}>
             <DotMark size={22} />
-            <span>ielts.camp</span>
+            <Wordmark />
           </Link>
         )}
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>

@@ -59,14 +59,8 @@ html.lenis, html.lenis body { height: auto }
 .ll-fnav .ll-fnav-logo:hover { background: none }
 
 /* logo: the dots of the 9 jump in a wave on hover, the empty ones light up */
-.ll-logo circle { transform-box: fill-box; transform-origin: center; transition: fill .3s, stroke .3s }
-.ll-logo .wd { transition: letter-spacing .35s cubic-bezier(.2, .8, .2, 1) }
-a:hover > .ll-logo circle.on, .ll-ftlogo:hover .ll-logo circle.on { animation: ll-dot .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) * 45ms) both }
-a:hover > .ll-logo circle.off, .ll-ftlogo:hover .ll-logo circle.off { stroke: var(--y); animation: ll-dot .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) * 45ms) both }
-a:hover > .ll-logo .wd, .ll-ftlogo:hover .ll-logo .wd { letter-spacing: -.6px }
-@keyframes ll-dot { 0% { transform: none } 35% { transform: translateY(-5px) scale(1.25) } 100% { transform: none } }
 .ll-top .ll-btn { min-height: 46px; padding: 0 22px; font-size: 16px }
-.ll-logo { display: block; flex: none }
+.ll-logo { flex: none }
 .ll-lang { color: var(--w) }
 .ll-hh { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; align-items: end; flex: none; padding-top: 20px }
 .ll-hh p { font-size: 19px; color: var(--g); margin-bottom: 22px }

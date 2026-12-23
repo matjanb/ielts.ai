@@ -3,7 +3,7 @@ import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { LanguageProvider } from '@/lib/i18n/LanguageContext'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import type { ReactNode } from 'react'
-import { DotMark } from '@/components/brand/DotMark'
+import { DotMark, Wordmark } from '@/components/brand/DotMark'
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
@@ -14,7 +14,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 32px', borderBottom: '1px solid var(--border)' }}>
             <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, letterSpacing: '-0.02em', fontSize: 15, color: 'var(--text)', textDecoration: 'none' }}>
               <DotMark size={22} />
-              <span>ielts.camp</span>
+              <Wordmark />
             </Link>
             <ThemeToggle />
           </div>

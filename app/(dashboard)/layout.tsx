@@ -19,7 +19,7 @@ import { loadCurrentMock } from '@/lib/services/mock'
 import type { ReactNode } from 'react'
 
 const noopSubscribe = () => () => {}
-import { DotMark } from '@/components/brand/DotMark'
+import { DotMark, Wordmark } from '@/components/brand/DotMark'
 import { DotWipe } from '@/components/motion/DotWipe'
 
 const RAIL_W = 56
@@ -326,7 +326,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
             <DotMark size={24} />
             {expanded && (
               <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', color: 'var(--text)' }}>
-                <span>ielts.camp</span>
+                <Wordmark />
               </span>
             )}
           </Link>

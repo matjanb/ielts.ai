@@ -11,7 +11,7 @@ import { createClient } from '@/lib/supabase/client'
 import { saveOnboardingData, completeOnboarding } from '@/lib/services/user'
 import { track } from '@/lib/analytics/track'
 import type { CurrentLevel, Timeline } from '@/lib/types/database'
-import { DotMark } from '@/components/brand/DotMark'
+import { DotMark, Wordmark } from '@/components/brand/DotMark'
 
 const TOTAL_STEPS = 3
 const BAND_MIN = 4
@@ -187,7 +187,7 @@ function OnboardingContent() {
       }}>
         <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, letterSpacing: '-0.02em', fontSize: 16, color: 'var(--text)', textDecoration: 'none' }}>
           <DotMark size={22} />
-          <span>ielts.camp</span>
+          <Wordmark />
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <LanguageSwitcher />
