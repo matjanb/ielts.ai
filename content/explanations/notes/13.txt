@@ -1,0 +1,240 @@
+1 5,7
+en: People cut the forests down: they are "converted to agricultural land". Insects eat the rice, not the trees.
+ru: Леса вырубают люди: их "converted to agricultural land". Насекомые едят рис, а не деревья.
+kz: Орманды адамдар кеседі: ол "converted to agricultural land". Жәндіктер ағашты емес, күрішті жейді.
+uz: O'rmonni odamlar kesadi: u "converted to agricultural land". Hasharotlar daraxtni emas, sholini yeydi.
+kg: Токойду адамдар кыйышат: ал "converted to agricultural land". Курт-кумурскалар даракты эмес, күрүчтү жешет.
+2 8,9
+en: "Some of the island's insectivorous bats are currently thriving", so they are doing well.
+ru: "Some of the island's insectivorous bats are currently thriving", то есть им сейчас хорошо, а не плохо.
+kz: "Some of the island's insectivorous bats are currently thriving", яғни олардың жағдайы жаман емес, жақсы.
+uz: "Some of the island's insectivorous bats are currently thriving", ya'ni ularning ahvoli yomon emas, yaxshi.
+kg: "Some of the island's insectivorous bats are currently thriving", башкача айтканда, алардын абалы жаман эмес, жакшы.
+3 -
+en: The passage describes only his study in Madagascar. Whether he has studied bats in other countries is not mentioned.
+ru: Описано только его исследование на Мадагаскаре. Изучал ли он летучих мышей в других странах, не сказано.
+kz: Тек Мадагаскардағы зерттеуі сипатталған. Басқа елдерде жарқанаттарды зерттеді ме, айтылмаған.
+uz: Faqat Madagaskardagi tadqiqoti tasvirlangan. Boshqa mamlakatlarda ko'rshapalaklarni o'rganganmi, aytilmagan.
+kg: Мадагаскардагы изилдөөсү гана сүрөттөлгөн. Башка өлкөлөрдө жарганаттарды изилдегенби, айтылган эмес.
+4 16,18
+en: Bats "are taking advantage of habitat modification to hunt insects", which gives farmers "a valuable free service".
+ru: Мыши "are taking advantage of habitat modification to hunt insects", а для фермеров это "a valuable free service".
+kz: Жарқанаттар "are taking advantage of habitat modification to hunt insects", ал фермерлерге бұл "a valuable free service".
+uz: Ko'rshapalaklar "are taking advantage of habitat modification to hunt insects", fermerlar uchun esa bu "a valuable free service".
+kg: Жарганаттар "are taking advantage of habitat modification to hunt insects", ал эми дыйкандар үчүн бул "a valuable free service".
+5 -
+en: This bat is only named in a list with three others. The passage does not say which species is the most common.
+ru: Этот вид лишь назван в списке с тремя другими. Какой из них встречается чаще, не сообщается.
+kz: Бұл түр басқа үшеуімен бірге тізімде ғана аталған. Қайсысы жиірек кездесетіні айтылмаған.
+uz: Bu tur boshqa uchtasi bilan ro'yxatda aytilgan xolos. Qaysi biri ko'proq uchrashi aytilmagan.
+kg: Бул түр башка үчөө менен тизмеде гана аталган. Кайсынысы көбүрөөк кездешери айтылган эмес.
+6 19
+en: Bats eat the pests of rice, "including the paddy swarming caterpillar and grass webworm".
+ru: Мыши едят вредителей риса, "including the paddy swarming caterpillar and grass webworm".
+kz: Жарқанаттар күріш зиянкестерін жейді, "including the paddy swarming caterpillar and grass webworm".
+uz: Ko'rshapalaklar sholi zararkunandalarini yeydi, "including the paddy swarming caterpillar and grass webworm".
+kg: Жарганаттар күрүчтүн зыянкечтерин жейт, "including the paddy swarming caterpillar and grass webworm".
+7 23
+en: They "used DNA barcoding techniques to analyse droppings collected from bats at the different sites".
+ru: Учёные "used DNA barcoding techniques to analyse droppings collected from bats at the different sites".
+kz: Ғалымдар "used DNA barcoding techniques to analyse droppings collected from bats at the different sites".
+uz: Olimlar "used DNA barcoding techniques to analyse droppings collected from bats at the different sites".
+kg: Окумуштуулар "used DNA barcoding techniques to analyse droppings collected from bats at the different sites".
+8 27
+en: Bats also eat "the black twig borer (which infests coffee plants)", so they protect this crop too.
+ru: Мыши едят и "the black twig borer (which infests coffee plants)", то есть защищают и кофе.
+kz: Жарқанаттар "the black twig borer (which infests coffee plants)" дегенді де жейді, яғни кофені де қорғайды.
+uz: Ko'rshapalaklar "the black twig borer (which infests coffee plants)"ni ham yeydi, ya'ni qahvani ham himoya qiladi.
+kg: Жарганаттар "the black twig borer (which infests coffee plants)" дегенди да жейт, башкача айтканда, кофени да коргойт.
+9 31
+en: The bats feed "also on mosquitoes", which carry malaria, and on blackflies.
+ru: Мыши питаются "also on mosquitoes", то есть и комарами, которые переносят малярию, а ещё мошками.
+kz: Жарқанаттар "also on mosquitoes", яғни безгек тарататын масаларды да, шіркейлерді де жейді.
+uz: Ko'rshapalaklar "also on mosquitoes", ya'ni bezgak tarqatadigan chivinlarni ham, pashshalarni ham yeydi.
+kg: Жарганаттар "also on mosquitoes", башкача айтканда, безгек тараткан чиркейлерди да, кара чымындарды да жейт.
+10 33
+en: When there is little food, people eat them: "bats become a crucial source of protein for local people".
+ru: Когда еды мало, мышей едят: "bats become a crucial source of protein for local people".
+kz: Тамақ аз кезде оларды жейді: "bats become a crucial source of protein for local people".
+uz: Ovqat kam paytda ularni yeyishadi: "bats become a crucial source of protein for local people".
+kg: Тамак аз кезде аларды жешет: "bats become a crucial source of protein for local people".
+11 35
+en: People do not want bats in buildings, "because they make them unclean".
+ru: В домах им не рады, "because they make them unclean", то есть они пачкают здания.
+kz: Үйлерде оларға қуанбайды, "because they make them unclean", яғни олар ғимаратты ластайды.
+uz: Uylarda ularni xush ko'rishmaydi, "because they make them unclean", ya'ni ular binoni iflos qiladi.
+kg: Үйлөрдө аларды жактырышпайт, "because they make them unclean", башкача айтканда, алар имаратты булгайт.
+12 36
+en: Bats are linked with sacred caves, "which makes them very significant in the culture of the people".
+ru: Мышей связывают со священными пещерами, "which makes them very significant in the culture of the people".
+kz: Оларды қасиетті үңгірлермен байланыстырады, "which makes them very significant in the culture of the people".
+uz: Ularni muqaddas g'orlar bilan bog'lashadi, "which makes them very significant in the culture of the people".
+kg: Аларды ыйык үңкүрлөр менен байланыштырышат, "which makes them very significant in the culture of the people".
+13 38
+en: Rocha hopes that farmers will help the bats "by installing bat houses".
+ru: Роша надеется, что фермеры помогут мышам, "by installing bat houses", то есть поставят для них домики.
+kz: Роша фермерлер жарқанаттарға көмектеседі деп үміттенеді, "by installing bat houses", яғни үйшік орнатады.
+uz: Rosha fermerlar ko'rshapalaklarga yordam beradi deb umid qiladi, "by installing bat houses", ya'ni uychalar o'rnatadi.
+kg: Роша дыйкандар жарганаттарга жардам берет деп үмүттөнөт, "by installing bat houses", башкача айтканда, үйчөлөр орнотушат.
+14 27,28,29
+en: The method is to follow "different people with the same level of wealth over a period of time".
+ru: Метод в том, чтобы следить за "different people with the same level of wealth over a period of time".
+kz: Әдіс мынада: "different people with the same level of wealth over a period of time" өмірін бақылау.
+uz: Usul shunday: "different people with the same level of wealth over a period of time" hayotini kuzatish.
+kg: Ыкма мындай: "different people with the same level of wealth over a period of time" жашоосун байкоо.
+15 4
+en: The sources are listed: "court records, guild ledgers, parish registers, village censuses, tax lists".
+ru: Источники перечислены: "court records, guild ledgers, parish registers, village censuses, tax lists".
+kz: Дереккөздер аталған: "court records, guild ledgers, parish registers, village censuses, tax lists".
+uz: Manbalar sanab o'tilgan: "court records, guild ledgers, parish registers, village censuses, tax lists".
+kg: Булактар саналган: "court records, guild ledgers, parish registers, village censuses, tax lists".
+16 22,23
+en: Juliana was warned, but she "continued taking jobs reserved for male guild members".
+ru: Юлиане сделали выговор, но она "continued taking jobs reserved for male guild members", то есть не послушалась.
+kz: Юлианаға ескерту жасалған, бірақ ол "continued taking jobs reserved for male guild members", яғни тыңдамаған.
+uz: Yulianaga tanbeh berilgan, lekin u "continued taking jobs reserved for male guild members", ya'ni quloq solmagan.
+kg: Юлианага эскертүү берилген, бирок ал "continued taking jobs reserved for male guild members", башкача айтканда, уккан эмес.
+17 35
+en: The region suits this research: "German-speaking central Europe is an excellent laboratory for testing theories".
+ru: Регион подходит отлично: "German-speaking central Europe is an excellent laboratory for testing theories".
+kz: Бұл аймақ өте қолайлы: "German-speaking central Europe is an excellent laboratory for testing theories".
+uz: Bu hudud juda mos: "German-speaking central Europe is an excellent laboratory for testing theories".
+kg: Бул аймак абдан ылайыктуу: "German-speaking central Europe is an excellent laboratory for testing theories".
+18 12
+en: Examples are given: "From badger skins to Bibles, sewing machines to scarlet bodices".
+ru: Примеры вещей даны: "From badger skins to Bibles, sewing machines to scarlet bodices".
+kz: Заттардың мысалы берілген: "From badger skins to Bibles, sewing machines to scarlet bodices", яғни әртүрлі дүние.
+uz: Buyumlarga misollar berilgan: "From badger skins to Bibles, sewing machines to scarlet bodices".
+kg: Буюмдардын мисалдары берилген: "From badger skins to Bibles, sewing machines to scarlet bodices".
+19 18
+en: Ogilvie says that the team can follow people "and their descendants" for 300 years.
+ru: Огилви говорит, что можно проследить людей "and their descendants", то есть и их потомков, на протяжении 300 лет.
+kz: Огилви адамдарды "and their descendants", яғни ұрпақтарын да 300 жыл бойы бақылауға болады дейді.
+uz: Ogilvi odamlarni "and their descendants", ya'ni avlodlarini ham 300 yil davomida kuzatish mumkin deydi.
+kg: Огилви адамдарды "and their descendants", башкача айтканда, урпактарын да 300 жыл бою байкоого болот дейт.
+20 20
+en: They were punished "for reading books in church instead of listening to the sermon".
+ru: Их отчитали "for reading books in church instead of listening to the sermon", то есть надо было слушать проповедь.
+kz: Оларға "for reading books in church instead of listening to the sermon" үшін ұрысқан, уағызды тыңдау керек болған.
+uz: Ularga "for reading books in church instead of listening to the sermon" uchun tanbeh berilgan, va'zni tinglash kerak edi.
+kg: Аларды "for reading books in church instead of listening to the sermon" үчүн урушушкан, насаатты угуш керек болчу.
+21 23
+en: She was "told to pay a fine equivalent to one third of a servant's annual wage".
+ru: Ей велели заплатить штраф: "told to pay a fine equivalent to one third of a servant's annual wage".
+kz: Оған айыппұл төлеуді бұйырған: "told to pay a fine equivalent to one third of a servant's annual wage".
+uz: Unga jarima to'lash buyurilgan: "told to pay a fine equivalent to one third of a servant's annual wage".
+kg: Ага айып төлөөнү буйрушкан: "told to pay a fine equivalent to one third of a servant's annual wage".
+22 25
+en: Guilds "held back even the simplest industrial innovation"; "held back" matches "prevent".
+ru: Гильдии "held back even the simplest industrial innovation"; "held back" соответствует "prevent".
+kz: Гильдиялар "held back even the simplest industrial innovation"; "held back" тіркесі "prevent" дегенге сәйкес.
+uz: Gildiyalar "held back even the simplest industrial innovation"; "held back" iborasi "prevent" so'ziga mos.
+kg: Гильдиялар "held back even the simplest industrial innovation"; "held back" деген "prevent" дегенге туура келет.
+23 9
+en: At that time "Germany and Scandinavia had excellent literacy rates"; "excellent" matches "very good".
+ru: В то время "Germany and Scandinavia had excellent literacy rates"; "excellent" соответствует "very good".
+kz: Ол кезде "Germany and Scandinavia had excellent literacy rates"; "excellent" сөзі "very good" дегенге сәйкес.
+uz: O'sha paytda "Germany and Scandinavia had excellent literacy rates"; "excellent" so'zi "very good" iborasiga mos.
+kg: Ал кезде "Germany and Scandinavia had excellent literacy rates"; "excellent" сөзү "very good" дегенге туура келет.
+24 10
+en: "There is plenty of evidence that growth increases education", so growth can raise literacy.
+ru: "There is plenty of evidence that growth increases education", то есть рост экономики улучшает образование.
+kz: "There is plenty of evidence that growth increases education", яғни экономика өссе, білім де жақсарады.
+uz: "There is plenty of evidence that growth increases education", ya'ni iqtisodiyot o'ssa, ta'lim ham yaxshilanadi.
+kg: "There is plenty of evidence that growth increases education", башкача айтканда, экономика өссө, билим да жакшырат.
+25 38
+en: "Guilds blocked labour migration", which means that they did not want people to move for work.
+ru: "Guilds blocked labour migration", то есть мешали людям переезжать ради работы.
+kz: "Guilds blocked labour migration", яғни адамдардың жұмыс үшін көшуіне кедергі жасаған.
+uz: "Guilds blocked labour migration", ya'ni odamlarning ish uchun ko'chishiga to'sqinlik qilgan.
+kg: "Guilds blocked labour migration", башкача айтканда, адамдардын жумуш үчүн көчүшүнө тоскоол болушкан.
+26 37
+en: They "legislated against anything that undermined their monopolies"; a monopoly is full control over a trade.
+ru: Они "legislated against anything that undermined their monopolies", то есть защищали свою власть над ремеслом.
+kz: Олар "legislated against anything that undermined their monopolies", яғни кәсіпке билігін қорғаған.
+uz: Ular "legislated against anything that undermined their monopolies", ya'ni hunar ustidan nazoratini himoya qilgan.
+kg: Алар "legislated against anything that undermined their monopolies", башкача айтканда, өнөргө болгон бийлигин коргошкон.
+27 25,26,27
+en: "Displays of the feat go back centuries", and games from Florence and from 1947 are given as examples.
+ru: "Displays of the feat go back centuries", и примеры даны: игра во Флоренции и сеанс 1947 года.
+kz: "Displays of the feat go back centuries", мысалдары да бар: Флоренциядағы ойын мен 1947 жылғы сеанс.
+uz: "Displays of the feat go back centuries", misollar ham bor: Florensiyadagi o'yin va 1947 yilgi seans.
+kg: "Displays of the feat go back centuries", мисалдары да бар: Флоренциядагы оюн жана 1947-жылкы сеанс.
+28 34
+en: The paragraph explains the work: "the positions of each piece on every board" must be remembered, recalled and updated.
+ru: Описано, что нужно делать: запоминать "the positions of each piece on every board", вспоминать их и обновлять.
+kz: Не істеу керегі түсіндірілген: "the positions of each piece on every board" есте сақтап, жаңартып отыру.
+uz: Nima qilish kerakligi tushuntirilgan: "the positions of each piece on every board"ni yodda saqlash va yangilab turish.
+kg: Эмне кылуу керектиги түшүндүрүлгөн: "the positions of each piece on every board" эсте сактап, жаңыртып туруу.
+29 43,44
+en: Rissman says: "We didn't find anything other than playing chess that he seems to be supremely gifted at".
+ru: Риссман говорит: "We didn't find anything other than playing chess that he seems to be supremely gifted at".
+kz: Риссманның сөзі: "We didn't find anything other than playing chess that he seems to be supremely gifted at".
+uz: Rissman aytadi: "We didn't find anything other than playing chess that he seems to be supremely gifted at".
+kg: Риссмандын сөзү: "We didn't find anything other than playing chess that he seems to be supremely gifted at".
+30 14
+en: The researchers tested him "In the hope of understanding how he and others like him can perform such mental feats".
+ru: Учёные позвали его, "In the hope of understanding how he and others like him can perform such mental feats".
+kz: Ғалымдар оны шақырған, "In the hope of understanding how he and others like him can perform such mental feats".
+uz: Olimlar uni chaqirgan, "In the hope of understanding how he and others like him can perform such mental feats".
+kg: Окумуштуулар аны чакырышкан, "In the hope of understanding how he and others like him can perform such mental feats".
+31 57,58
+en: He tells what matters to him: "The most important part of blindfold chess for me" is a thing to give himself to.
+ru: Он говорит, что для него главное: "The most important part of blindfold chess for me" это дело, которому можно отдаться целиком.
+kz: Ол өзі үшін не маңызды екенін айтады: "The most important part of blindfold chess for me" бар ынтасымен берілетін іс.
+uz: U o'zi uchun nima muhimligini aytadi: "The most important part of blindfold chess for me" butunlay berilib qiladigan ish.
+kg: Ал өзү үчүн эмне маанилүү экенин айтат: "The most important part of blindfold chess for me" толугу менен берилип жасай турган иш.
+32 36
+en: "The ends of games are taxing too, as exhaustion sets in"; the player is already very tired.
+ru: "The ends of games are taxing too, as exhaustion sets in", то есть к концу игрок сильно устаёт.
+kz: "The ends of games are taxing too, as exhaustion sets in", яғни соңына қарай ойыншы қатты шаршайды.
+uz: "The ends of games are taxing too, as exhaustion sets in", ya'ni oxiriga borib o'yinchi juda charchaydi.
+kg: "The ends of games are taxing too, as exhaustion sets in", башкача айтканда, аягында оюнчу катуу чарчайт.
+33 5
+en: "His challengers will play the games as normal", and only Gareyev will wear a blindfold.
+ru: "His challengers will play the games as normal", повязка будет только у Гареева.
+kz: "His challengers will play the games as normal", көзі тек Гареевтің байланады, қалғандары көріп ойнайды.
+uz: "His challengers will play the games as normal", ko'zi faqat Gareyevniki bog'lanadi.
+kg: "His challengers will play the games as normal", көзү Гареевдики гана байланат.
+34 -
+en: The passage says that he enjoys BASE jumping. It does not mention any competitions in this sport.
+ru: Сказано, что он любит бейсджампинг. О соревнованиях по нему ничего нет.
+kz: Оның бейсджампингті жақсы көретіні айтылған. Бұл спорт бойынша жарыстар туралы ештеңе жоқ.
+uz: U beysjampingni yaxshi ko'rishi aytilgan. Bu sport bo'yicha musobaqalar haqida hech narsa yo'q.
+kg: Ал бейсжампингди жакшы көрөрү айтылган. Бул спорт боюнча мелдештер тууралуу эч нерсе жок.
+35 -
+en: The passage describes the tests at UCLA, but it does not say whether other universities did such research earlier.
+ru: Описаны опыты в UCLA. Проводили ли такие исследования раньше в других университетах, не сказано.
+kz: UCLA университетіндегі тәжірибелер сипатталған. Бұрын басқа университеттер мұны зерттеді ме, айтылмаған.
+uz: UCLA universitetidagi tajribalar tasvirlangan. Oldin boshqa universitetlar buni o'rganganmi, aytilmagan.
+kg: UCLA университетиндеги тажрыйбалар сүрөттөлгөн. Мурда башка университеттер муну изилдегенби, айтылган эмес.
+36 16
+en: Playing with closed eyes "is not a far reach for most accomplished players", so good players can do it.
+ru: Игра вслепую "is not a far reach for most accomplished players", то есть сильным игрокам она по силам.
+kz: Көзді жұмып ойнау "is not a far reach for most accomplished players", яғни мықты ойыншылардың қолынан келеді.
+uz: Ko'zni yumib o'ynash "is not a far reach for most accomplished players", ya'ni kuchli o'yinchilar buni uddalaydi.
+kg: Көздү жумуп ойноо "is not a far reach for most accomplished players", башкача айтканда, күчтүү оюнчулардын колунан келет.
+37 39
+en: "The scientists first had Gareyev perform some standard memory tests"; "first" matches "started by".
+ru: "The scientists first had Gareyev perform some standard memory tests"; "first" соответствует "started by".
+kz: "The scientists first had Gareyev perform some standard memory tests"; "first" сөзі "started by" дегенге сәйкес.
+uz: "The scientists first had Gareyev perform some standard memory tests"; "first" so'zi "started by" iborasiga mos.
+kg: "The scientists first had Gareyev perform some standard memory tests"; "first" сөзү "started by" дегенге туура келет.
+38 41
+en: The test shows "how many numbers a person can repeat, both forwards and backwards"; "backwards" matches "in reverse order".
+ru: Тест показывает, "how many numbers a person can repeat, both forwards and backwards"; "backwards" соответствует "in reverse order".
+kz: Тест "how many numbers a person can repeat, both forwards and backwards" екенін көрсетеді; "backwards" сөзі "in reverse order" дегенге сәйкес.
+uz: Test "how many numbers a person can repeat, both forwards and backwards" ekanini ko'rsatadi; "backwards" so'zi "in reverse order" iborasiga mos.
+kg: Тест "how many numbers a person can repeat, both forwards and backwards" экенин көрсөтөт; "backwards" сөзү "in reverse order" дегенге туура келет.
+39 47,50
+en: The scans found "much greater than average communication" in a network that helps "to allocate attention".
+ru: Снимки показали "much greater than average communication" в сети, которая помогает "to allocate attention".
+kz: Сканерлеу "much greater than average communication" көрсеткен, бұл желі "to allocate attention" үшін керек.
+uz: Skanerlash "much greater than average communication" ko'rsatgan, bu tarmoq "to allocate attention" uchun kerak.
+kg: Сканерлөө "much greater than average communication" көрсөткөн, бул тармак "to allocate attention" үчүн керек.
+40 53
+en: The areas "that process visual images" may "be more powerful than normal"; "process" matches "deal with".
+ru: Области, "that process visual images", могут "be more powerful than normal"; "process" соответствует "deal with".
+kz: "that process visual images" аймақтары "be more powerful than normal" болуы мүмкін; "process" сөзі "deal with" дегенге сәйкес.
+uz: "that process visual images" sohalari "be more powerful than normal" bo'lishi mumkin; "process" so'zi "deal with" iborasiga mos.
+kg: "that process visual images" аймактары "be more powerful than normal" болушу мүмкүн; "process" сөзү "deal with" дегенге туура келет.

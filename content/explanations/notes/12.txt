@@ -1,0 +1,240 @@
+1 7
+en: In feeding "it was exclusively carnivorous", so it ate only meat; "exclusively" matches "entirely".
+ru: В питании "it was exclusively carnivorous", то есть он ел только мясо; "exclusively" соответствует "entirely".
+kz: Қоректенуі "it was exclusively carnivorous", яғни ол тек ет жеген; "exclusively" сөзі "entirely" дегенге сәйкес.
+uz: Oziqlanishda "it was exclusively carnivorous", ya'ni u faqat go'sht yegan; "exclusively" so'zi "entirely" so'ziga mos.
+kg: Тамактануусу "it was exclusively carnivorous", башкача айтканда, ал эт гана жеген; "exclusively" сөзү "entirely" дегенге туура келет.
+2 9
+en: They probably "relied more on scent than any other sense", so smell was the most important.
+ru: Вероятно, они "relied more on scent than any other sense", то есть больше всего полагались на запах.
+kz: Олар бәлкім "relied more on scent than any other sense", яғни көбіне иіске сүйенген.
+uz: Ular ehtimol "relied more on scent than any other sense", ya'ni ko'proq hidga suyangan.
+kg: Алар балким "relied more on scent than any other sense", башкача айтканда, көбүнчө жытка таянышкан.
+3 15
+en: Newborns "crawled into the pouch on the belly of their mother" and stayed there for up to three months.
+ru: Новорождённые "crawled into the pouch on the belly of their mother" и жили там до трёх месяцев.
+kz: Жаңа туған күшіктер "crawled into the pouch on the belly of their mother", онда үш айға дейін болған.
+uz: Yangi tug'ilganlar "crawled into the pouch on the belly of their mother" va u yerda uch oygacha qolgan.
+kg: Жаңы төрөлгөндөр "crawled into the pouch on the belly of their mother" жана ал жерде үч айга чейин калышкан.
+4 18
+en: The latest sign on the mainland "is a carbon-dated fossil from Murray Cave in Western Australia", about 3,100 years old.
+ru: Последний след на материке "is a carbon-dated fossil from Murray Cave in Western Australia", ему около 3100 лет.
+kz: Құрлықтағы соңғы із "is a carbon-dated fossil from Murray Cave in Western Australia", оған 3100 жылдай болған.
+uz: Materikdagi so'nggi iz "is a carbon-dated fossil from Murray Cave in Western Australia", unga 3100 yilcha bo'lgan.
+kg: Материктеги акыркы из "is a carbon-dated fossil from Murray Cave in Western Australia", ага 3100 жылдай болгон.
+5 23
+en: Among the causes are "loss of habitat along with the disappearance of prey species"; "loss" matches "reduction".
+ru: Среди причин "loss of habitat along with the disappearance of prey species"; "loss" соответствует "reduction".
+kz: Себептер арасында "loss of habitat along with the disappearance of prey species" бар; "loss" сөзі "reduction" дегенге сәйкес.
+uz: Sabablar orasida "loss of habitat along with the disappearance of prey species" bor; "loss" so'zi "reduction" so'ziga mos.
+kg: Себептердин арасында "loss of habitat along with the disappearance of prey species" бар; "loss" сөзү "reduction" дегенге туура келет.
+6 21
+en: The decline from the 1830s is linked to "the relentless efforts of sheep farmers and bounty hunters with shotguns".
+ru: Спад с 1830-х связывают с "the relentless efforts of sheep farmers and bounty hunters with shotguns", то есть их убивали люди.
+kz: 1830 жылдардан басталған азаю "the relentless efforts of sheep farmers and bounty hunters with shotguns" әрекетінен, яғни адамдар өлтірген.
+uz: 1830-yillardan kamayish "the relentless efforts of sheep farmers and bounty hunters with shotguns" tufayli, ya'ni odamlar o'ldirgan.
+kg: 1830-жылдардан азайышы "the relentless efforts of sheep farmers and bounty hunters with shotguns" себебинен, башкача айтканда, адамдар өлтүрүшкөн.
+7 24
+en: "There was only one successful attempt to breed a thylacine in captivity", so it did not happen several times.
+ru: "There was only one successful attempt to breed a thylacine in captivity", то есть такое удалось лишь однажды.
+kz: "There was only one successful attempt to breed a thylacine in captivity", яғни бұл бір-ақ рет болған.
+uz: "There was only one successful attempt to breed a thylacine in captivity", ya'ni bu faqat bir marta bo'lgan.
+kg: "There was only one successful attempt to breed a thylacine in captivity", башкача айтканда, бул бир гана жолу болгон.
+8 -
+en: The passage gives Gould's prediction. How biologists reacted to it at the time is not mentioned.
+ru: Предсказание Гулда приведено. Как на него отреагировали биологи, в тексте не сказано.
+kz: Гулдтың болжамы келтірілген. Оған биологтар қалай қарағаны мәтінде айтылмаған.
+uz: Guldning bashorati keltirilgan. Biologlar bunga qanday munosabat bildirgani matnda aytilmagan.
+kg: Гулддун божомолу келтирилген. Ага биологдор кандай караганы текстте айтылган эмес.
+9 27,28
+en: Scientists were not very worried: "nor was much concern expressed by scientists"; Flynn was an exception.
+ru: Учёные почти не тревожились: "nor was much concern expressed by scientists"; Флинн был исключением.
+kz: Ғалымдар онша алаңдамаған: "nor was much concern expressed by scientists"; Флинн ғана бөлек болған.
+uz: Olimlar deyarli tashvishlanmagan: "nor was much concern expressed by scientists"; faqat Flinn bundan mustasno.
+kg: Окумуштуулар анча тынчсызданган эмес: "nor was much concern expressed by scientists"; Флинн гана өзгөчө болгон.
+10 -
+en: The passage says that Flynn suggested an island. Whether anyone tried it and what came of it is not mentioned.
+ru: Сказано, что Флинн предложил остров. Пробовали ли это сделать и что вышло, не сообщается.
+kz: Флиннің аралды ұсынғаны айтылған. Мұны біреу жасап көрді ме, нәтижесі қандай, айтылмаған.
+uz: Flinn orolni taklif qilgani aytilgan. Buni kimdir sinab ko'rdimi va natijasi qanday, aytilmagan.
+kg: Флинн аралды сунуштаганы айтылган. Муну бирөө жасап көрдүбү, жыйынтыгы кандай, айтылган эмес.
+11 30
+en: The motion was passed in 1929, "with the species on the very edge of extinction", so few animals were left.
+ru: Решение приняли в 1929 году, "with the species on the very edge of extinction", то есть зверей почти не осталось.
+kz: Шешім 1929 жылы қабылданған, "with the species on the very edge of extinction", яғни аң дерлік қалмаған.
+uz: Qaror 1929 yilda qabul qilingan, "with the species on the very edge of extinction", ya'ni hayvon deyarli qolmagan.
+kg: Чечим 1929-жылы кабыл алынган, "with the species on the very edge of extinction", башкача айтканда, жаныбар дээрлик калган эмес.
+12 31,32
+en: The last wild one was shot in 1930, "leaving just captive specimens"; the last of all died in a zoo in 1936.
+ru: Последнего дикого застрелили в 1930 году, "leaving just captive specimens", то есть остались лишь звери в неволе.
+kz: Соңғы жабайысын 1930 жылы атқан, "leaving just captive specimens", яғни тек тұтқындағылары қалған.
+uz: So'nggi yovvoyisi 1930 yilda otilgan, "leaving just captive specimens", ya'ni faqat tutqundagilari qolgan.
+kg: Акыркы жапайысын 1930-жылы атышкан, "leaving just captive specimens", башкача айтканда, туткундагылары гана калган.
+13 -
+en: The passage says that there have been many searches over the years. It does not say how often they take place now.
+ru: Сказано, что за годы было много поисков. Часто ли их проводят сейчас, не сообщается.
+kz: Жылдар бойы көп іздеу болғаны айтылған. Қазір қаншалықты жиі өтетіні айтылмаған.
+uz: Yillar davomida ko'p qidiruv bo'lgani aytilgan. Hozir qanchalik tez-tez o'tkazilishi aytilmagan.
+kg: Жылдар бою көп издөө болгону айтылган. Азыр канчалык көп өткөрүлөрү айтылган эмес.
+14 25,32
+en: The high yield "is potentially also an ecological benefit", and the trees "might actually sequester more carbon".
+ru: Высокий урожай "is potentially also an ecological benefit", а деревья "might actually sequester more carbon".
+kz: Жоғары өнім "is potentially also an ecological benefit", ал ағаштар "might actually sequester more carbon".
+uz: Yuqori hosil "is potentially also an ecological benefit", daraxtlar esa "might actually sequester more carbon".
+kg: Жогорку түшүм "is potentially also an ecological benefit", ал эми дарактар "might actually sequester more carbon".
+15 33,35
+en: "The industry is now regulated by a group called the Roundtable on Sustainable Palm Oil"; to regulate means to control.
+ru: "The industry is now regulated by a group called the Roundtable on Sustainable Palm Oil", то есть эта группа следит за отраслью.
+kz: "The industry is now regulated by a group called the Roundtable on Sustainable Palm Oil", яғни саланы осы топ бақылайды.
+uz: "The industry is now regulated by a group called the Roundtable on Sustainable Palm Oil", ya'ni sohani shu guruh nazorat qiladi.
+kg: "The industry is now regulated by a group called the Roundtable on Sustainable Palm Oil", башкача айтканда, тармакты ушул топ көзөмөлдөйт.
+16 4
+en: It is "in the soap we wash with in the morning, the sandwich we have for lunch, and the biscuits we snack on".
+ru: Оно "in the soap we wash with in the morning, the sandwich we have for lunch, and the biscuits we snack on".
+kz: Ол күнделікті заттарда бар: "in the soap we wash with in the morning, the sandwich we have for lunch, and the biscuits we snack on".
+uz: U kundalik narsalarda bor: "in the soap we wash with in the morning, the sandwich we have for lunch, and the biscuits we snack on".
+kg: Ал күнүмдүк нерселерде бар: "in the soap we wash with in the morning, the sandwich we have for lunch, and the biscuits we snack on".
+17 40,41
+en: "The bird's nest fern" could "allow these areas to recover their biodiversity".
+ru: Папоротник "The bird's nest fern" мог бы "allow these areas to recover their biodiversity".
+kz: "The bird's nest fern" деген өсімдік "allow these areas to recover their biodiversity" мүмкіндік берер еді.
+uz: "The bird's nest fern" degan o'simlik "allow these areas to recover their biodiversity" imkonini berar edi.
+kg: "The bird's nest fern" деген өсүмдүк "allow these areas to recover their biodiversity" мүмкүнчүлүгүн берет эле.
+18 8,9
+en: The land "grew from 6 to 17 million hectares" between 1990 and 2012.
+ru: Площадь посадок "grew from 6 to 17 million hectares" с 1990 по 2012 год.
+kz: Егіс алқабы 1990 жылдан 2012 жылға дейін "grew from 6 to 17 million hectares".
+uz: Ekin maydoni 1990 yildan 2012 yilgacha "grew from 6 to 17 million hectares".
+kg: Эгин аянты 1990-жылдан 2012-жылга чейин "grew from 6 to 17 million hectares".
+19 20
+en: Palm oil helps in "lifting many millions of people in the developing world out of poverty".
+ru: Пальмовое масло помогает людям выйти из бедности: "lifting many millions of people in the developing world out of poverty".
+kz: Пальма майы адамдарды кедейліктен шығаруға көмектеседі: "lifting many millions of people in the developing world out of poverty".
+uz: Palma yog'i odamlarni qashshoqlikdan chiqarishga yordam beradi: "lifting many millions of people in the developing world out of poverty".
+kg: Пальма майы адамдарды жакырчылыктан чыгарууга жардам берет: "lifting many millions of people in the developing world out of poverty".
+20 12
+en: The animals are named: "the Sumatran orangutan, but also rhinos, elephants, tigers".
+ru: Животные названы: "the Sumatran orangutan, but also rhinos, elephants, tigers".
+kz: Жануарлар аталған: "the Sumatran orangutan, but also rhinos, elephants, tigers", олар зардап шеккен.
+uz: Hayvonlar aytilgan: "the Sumatran orangutan, but also rhinos, elephants, tigers", ular zarar ko'rgan.
+kg: Жаныбарлар аталган: "the Sumatran orangutan, but also rhinos, elephants, tigers", алар жабыр тартышкан.
+21 35
+en: "The RSPO insists upon no virgin forest clearing, transparency", and transparency means being open and honest.
+ru: "The RSPO insists upon no virgin forest clearing, transparency", а прозрачность это открытость и честность.
+kz: "The RSPO insists upon no virgin forest clearing, transparency", ал ашықтық адал әрі жасырмай жұмыс істеу деген сөз.
+uz: "The RSPO insists upon no virgin forest clearing, transparency", shaffoflik esa ochiq va halol ishlash degani.
+kg: "The RSPO insists upon no virgin forest clearing, transparency", ал эми ачыктык чынчыл жана жашырбай иштөө дегенди билдирет.
+22 34
+en: "Over the past decade or so, an agreement has gradually been reached regarding standards", so it took years.
+ru: "Over the past decade or so, an agreement has gradually been reached regarding standards", то есть на это ушли годы.
+kz: "Over the past decade or so, an agreement has gradually been reached regarding standards", яғни бұған жылдар кеткен.
+uz: "Over the past decade or so, an agreement has gradually been reached regarding standards", ya'ni bunga yillar ketgan.
+kg: "Over the past decade or so, an agreement has gradually been reached regarding standards", башкача айтканда, буга жылдар кеткен.
+23 6
+en: One of its properties is "remaining solid at room temperature", so it needs no fridge.
+ru: Одно из его свойств "remaining solid at room temperature", то есть холодильник не нужен.
+kz: Оның бір қасиеті "remaining solid at room temperature", яғни тоңазытқыш қажет емес.
+uz: Uning bir xususiyati "remaining solid at room temperature", ya'ni muzlatkich kerak emas.
+kg: Анын бир касиети "remaining solid at room temperature", башкача айтканда, муздаткычтын кереги жок.
+24 12
+en: The words "most famously the Sumatran orangutan" match "the best known of the animals".
+ru: Слова "most famously the Sumatran orangutan" соответствуют "the best known of the animals".
+kz: "most famously the Sumatran orangutan" деген сөз "the best known of the animals" дегенге сәйкес.
+uz: "most famously the Sumatran orangutan" so'zlari "the best known of the animals" iborasiga mos.
+kg: "most famously the Sumatran orangutan" деген сөз "the best known of the animals" дегенге туура келет.
+25 35
+en: The RSPO demands "regular assessment of carbon stocks"; "regular" matches "routine" and to assess is to check.
+ru: RSPO требует "regular assessment of carbon stocks"; "regular" соответствует "routine", то есть проверять надо постоянно.
+kz: RSPO "regular assessment of carbon stocks" талап етеді; "regular" сөзі "routine" дегенге сәйкес, яғни үнемі тексеру керек.
+uz: RSPO "regular assessment of carbon stocks" talab qiladi; "regular" so'zi "routine" so'ziga mos, ya'ni doim tekshirish kerak.
+kg: RSPO "regular assessment of carbon stocks" талап кылат; "regular" сөзү "routine" дегенге туура келет, дайыма текшерүү керек.
+26 41
+en: The fern could "allow these areas to recover their biodiversity"; "recover" matches "restore".
+ru: Папоротник мог бы "allow these areas to recover their biodiversity"; "recover" соответствует "restore".
+kz: Бұл өсімдік "allow these areas to recover their biodiversity" алады; "recover" сөзі "restore" дегенге сәйкес.
+uz: Bu o'simlik "allow these areas to recover their biodiversity" oladi; "recover" so'zi "restore" so'ziga mos.
+kg: Бул өсүмдүк "allow these areas to recover their biodiversity" алат; "recover" сөзү "restore" дегенге туура келет.
+27 5
+en: The book "combines geology, history, economics, and a lot of data", so it looks at many factors.
+ru: Книга "combines geology, history, economics, and a lot of data", то есть рассматривает много причин.
+kz: Кітап "combines geology, history, economics, and a lot of data", яғни көп себепті қарастырады.
+uz: Kitob "combines geology, history, economics, and a lot of data", ya'ni ko'p omillarni ko'rib chiqadi.
+kg: Китеп "combines geology, history, economics, and a lot of data", башкача айтканда, көп себепти карайт.
+28 15,17
+en: Shester says "it is not obvious why slum clearance would be limiting, while more expensive foundations would not".
+ru: Шестер замечает: "it is not obvious why slum clearance would be limiting, while more expensive foundations would not".
+kz: Шестер күмән айтады: "it is not obvious why slum clearance would be limiting, while more expensive foundations would not".
+uz: Shester shubha bildiradi: "it is not obvious why slum clearance would be limiting, while more expensive foundations would not".
+kg: Шестер күмөн айтат: "it is not obvious why slum clearance would be limiting, while more expensive foundations would not".
+29 26
+en: "It is probably more technical than would be preferred by a general audience", so it is hard for ordinary readers.
+ru: "It is probably more technical than would be preferred by a general audience", то есть обычному читателю сложно.
+kz: "It is probably more technical than would be preferred by a general audience", яғни қарапайым оқырманға қиын.
+uz: "It is probably more technical than would be preferred by a general audience", ya'ni oddiy o'quvchiga qiyin.
+kg: "It is probably more technical than would be preferred by a general audience", башкача айтканда, жөнөкөй окурманга кыйын.
+30 34
+en: Some discussions "may serve as a distraction to readers primarily interested in New York".
+ru: Часть рассуждений "may serve as a distraction to readers primarily interested in New York", то есть понравится не всем.
+kz: Кейбір бөлімдер "may serve as a distraction to readers primarily interested in New York", яғни бәріне ұнамайды.
+uz: Ba'zi qismlar "may serve as a distraction to readers primarily interested in New York", ya'ni hammaga yoqmaydi.
+kg: Кээ бир бөлүктөр "may serve as a distraction to readers primarily interested in New York", башкача айтканда, баарына жакпайт.
+31 38,39
+en: "The data work that went into these estimations is particularly impressive", so she admires the research.
+ru: "The data work that went into these estimations is particularly impressive", то есть её восхищает само исследование.
+kz: "The data work that went into these estimations is particularly impressive", яғни оны зерттеудің өзі тәнті еткен.
+uz: "The data work that went into these estimations is particularly impressive", ya'ni uni tadqiqotning o'zi lol qoldirgan.
+kg: "The data work that went into these estimations is particularly impressive", башкача айтканда, аны изилдөөнүн өзү суктанткан.
+32 9
+en: She calls it "a fascinating account of how the New York landscape in 1609 might have looked", so it is interesting.
+ru: Она называет это "a fascinating account of how the New York landscape in 1609 might have looked", то есть ей интересно.
+kz: Ол мұны "a fascinating account of how the New York landscape in 1609 might have looked" дейді, яғни оған қызық.
+uz: U buni "a fascinating account of how the New York landscape in 1609 might have looked" deydi, ya'ni unga qiziq.
+kg: Ал муну "a fascinating account of how the New York landscape in 1609 might have looked" дейт, башкача айтканда, ага кызык.
+33 14
+en: Both chapters "set the stage for the economic analysis that comes later in the book"; to set the stage is to prepare.
+ru: Обе главы "set the stage for the economic analysis that comes later in the book", то есть готовят читателя.
+kz: Екі тарау да "set the stage for the economic analysis that comes later in the book", яғни оқырманды дайындайды.
+uz: Ikkala bob ham "set the stage for the economic analysis that comes later in the book", ya'ni o'quvchini tayyorlaydi.
+kg: Эки бөлүм тең "set the stage for the economic analysis that comes later in the book", башкача айтканда, окурманды даярдайт.
+34 -
+en: The passage says that Barr looked at the amenities near these areas. It does not say which problem was the biggest.
+ru: Сказано, что Барр изучал удобства рядом с этими районами. Какая проблема была главной, не сообщается.
+kz: Баррдың осы аудандар маңындағы қолайлылықты зерттегені айтылған. Ең үлкен мәселе қайсысы болғаны айтылмаған.
+uz: Barr bu mahallalar yaqinidagi qulayliklarni o'rgangani aytilgan. Eng katta muammo qaysi bo'lgani aytilmagan.
+kg: Барр бул райондордун жанындагы ыңгайлуулуктарды изилдегени айтылган. Эң чоң көйгөй кайсы болгону айтылган эмес.
+35 20
+en: Most were "between the industries located on the waterfront and the wealthy neighborhoods", so not at the harbour itself.
+ru: Большинство было "between the industries located on the waterfront and the wealthy neighborhoods", то есть не у самой гавани.
+kz: Көбі "between the industries located on the waterfront and the wealthy neighborhoods" орналасқан, яғни айлақтың өзінде емес.
+uz: Ko'pi "between the industries located on the waterfront and the wealthy neighborhoods" joylashgan, ya'ni bandargohning o'zida emas.
+kg: Көбү "between the industries located on the waterfront and the wealthy neighborhoods" жайгашкан, башкача айтканда, порттун өзүндө эмес.
+36 27
+en: The areas are named: the land "between Downtown and Midtown New York", where skyscrapers were not built.
+ru: Место названо: "between Downtown and Midtown New York", там небоскрёбы не строили.
+kz: Орны аталған: "between Downtown and Midtown New York", онда зәулім үйлер салынбаған.
+uz: Joyi aytilgan: "between Downtown and Midtown New York", u yerda osmono'par binolar qurilmagan.
+kg: Жери аталган: "between Downtown and Midtown New York", ал жерде асман тиреген үйлөр курулган эмес.
+37 28
+en: "These costs were neither prohibitively high nor were they large"; "prohibitively high" matches "excessive expense".
+ru: "These costs were neither prohibitively high nor were they large"; "prohibitively high" соответствует "excessive expense".
+kz: "These costs were neither prohibitively high nor were they large"; "prohibitively high" тіркесі "excessive expense" дегенге сәйкес.
+uz: "These costs were neither prohibitively high nor were they large"; "prohibitively high" iborasi "excessive expense" iborasiga mos.
+kg: "These costs were neither prohibitively high nor were they large"; "prohibitively high" деген "excessive expense" дегенге туура келет.
+38 28
+en: They were not large "compared to the overall cost of building a skyscraper"; "overall cost" matches "total expenditure".
+ru: Они невелики "compared to the overall cost of building a skyscraper"; "overall cost" соответствует "total expenditure".
+kz: Олар "compared to the overall cost of building a skyscraper" үлкен емес; "overall cost" тіркесі "total expenditure" дегенге сәйкес.
+uz: Ular "compared to the overall cost of building a skyscraper" katta emas; "overall cost" iborasi "total expenditure" iborasiga mos.
+kg: Алар "compared to the overall cost of building a skyscraper" чоң эмес; "overall cost" деген "total expenditure" дегенге туура келет.
+39 30
+en: Caissons "enable workers to dig down for considerable distances", and that means deep excavations.
+ru: Кессоны "enable workers to dig down for considerable distances", то есть позволяют копать очень глубоко.
+kz: Кессондар "enable workers to dig down for considerable distances", яғни өте терең қазуға мүмкіндік береді.
+uz: Kessonlar "enable workers to dig down for considerable distances", ya'ni juda chuqur qazishga imkon beradi.
+kg: Кессондор "enable workers to dig down for considerable distances", башкача айтканда, өтө терең казууга мүмкүндүк берет.
+40 31
+en: He discusses "not only how caissons work, but also the dangers involved"; "dangers" matches "risks".
+ru: Он пишет "not only how caissons work, but also the dangers involved"; "dangers" соответствует "risks".
+kz: Ол "not only how caissons work, but also the dangers involved" туралы жазады; "dangers" сөзі "risks" дегенге сәйкес.
+uz: U "not only how caissons work, but also the dangers involved" haqida yozadi; "dangers" so'zi "risks" so'ziga mos.
+kg: Ал "not only how caissons work, but also the dangers involved" жөнүндө жазат; "dangers" сөзү "risks" дегенге туура келет.
