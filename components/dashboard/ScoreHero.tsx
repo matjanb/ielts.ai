@@ -6,7 +6,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 
 // Top of the overview: your band now and your goal, drawn as live dot boards
 // (the same answer-sheet bubbles as the logo), and one "Start here" button.
-const COLS = 15, ROWS = 9
+const COLS = 25, ROWS = 13
 
 function sample(text: string): boolean[] {
   const c = document.createElement('canvas'); c.width = COLS; c.height = ROWS
@@ -32,8 +32,8 @@ export function Board({ text, label, dim }: { text: string; label: string; dim?:
     return () => { live = false }
   }, [text])
   return (
-    <figure style={{ margin: 0, flex: '1 1 0', minWidth: 0 }}>
-      <svg className="sb" viewBox={`0 0 ${COLS * 10} ${ROWS * 10}`} role="img" aria-label={label ? `${label} ${text}` : text} style={{ width: '100%', height: 'auto', display: 'block' }}>
+    <figure style={{ margin: 0, flex: '1 1 0', minWidth: 0, maxWidth: 330 }}>
+      <svg className="sb" viewBox={`0 0 ${COLS * 10} ${ROWS * 10}`} role="img" aria-label={label ? `${label} ${text}` : text} style={{ width: '100%', height: 'auto', maxHeight: 170, display: 'block' }}>
         {Array.from({ length: COLS * ROWS }, (_, i) => {
           const on = !!mask?.[i], x = i % COLS, y = (i / COLS) | 0
           return <circle key={i} className={on ? 'on' : undefined} cx={x * 10 + 5} cy={y * 10 + 5} r={4.2}
@@ -50,8 +50,8 @@ export function ScoreHero({ current, target, startHref, startLabel }: { current:
   const { t } = useLanguage()
   return (
     <section className="card score-hero" style={{ padding: 'clamp(20px, 4vw, 36px)', marginBottom: 16, overflow: 'hidden' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(12px, 3vw, 32px)' }}>
-        <Board text={current != null ? current.toFixed(1) : '?'} label={t('dash.heroNow')} dim />
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'clamp(12px, 3vw, 40px)' }}>
+        <Board text={current != null ? current.toFixed(1) : '–'} label={t('dash.heroNow')} dim />
         <svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true" style={{ flexShrink: 0, marginBottom: 28 }}>
           {[0, 1, 2].map(i => <circle key={i} className="sb-arrow" cx={6 + i * 12} cy={10} r={4} fill="var(--yellow)" style={{ animationDelay: `${i * 0.18}s` }} />)}
         </svg>
