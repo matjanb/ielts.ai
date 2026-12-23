@@ -35,7 +35,7 @@ kz: Жеміс көп әйелге табыс береді, бірақ ол кө
 uz: Meva ko'p ayollarga daromad beradi, lekin u sabzavot yetishtiradiganlar daromadi bilan solishtirilmagan.
 kg: Мөмө көп аялга киреше берет, бирок ал жашылча өстүргөндөрдүн кирешеси менен салыштырылган эмес.
 7 27
-en: "The bark is stripped and beaten to make rope, baskets and cloth"; cloth is used for clothing.
+en: "The bark is stripped and beaten to make rope, baskets and cloth"; "cloth" is what clothing is made of.
 ru: "The bark is stripped and beaten to make rope, baskets and cloth"; "cloth" это ткань для одежды.
 kz: "The bark is stripped and beaten to make rope, baskets and cloth"; "cloth" киім тігетін мата.
 uz: "The bark is stripped and beaten to make rope, baskets and cloth"; "cloth" kiyim tikiladigan mato.
