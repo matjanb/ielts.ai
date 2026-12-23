@@ -47,39 +47,40 @@ export function clearCurrentMock() {
   localStorage.removeItem(STORAGE_KEY)
 }
 
-export type MockProgress = Partial<Record<MockSkill, number>>
+export type MockAttempts = Partial<Record<'listening' | 'reading', { id: string; band: number }>>
 
 /**
- * Listening/reading bands for an in-progress mock, derived from completed
+ * Listening/reading attempts of a mock, derived from completed
  * attempts on the chosen tests since `since`. Writing/speaking are NOT
  * recovered from the DB — their submissions carry no test id, so any
  * standalone drill would masquerade as a mock section. They resume from
  * CurrentMock.progress instead.
  */
-export async function getMockProgress(opts: {
+export async function getMockAttempts(opts: {
   userId: string
   listeningTestId: string | null
   readingTestId: string | null
   since: string
-}): Promise<MockProgress> {
+}): Promise<MockAttempts> {
   const testIds = [opts.listeningTestId, opts.readingTestId].filter(Boolean) as string[]
   if (testIds.length === 0) return {}
 
   const { data } = await db()
     .from('user_attempts')
-    .select('test_id, band_score, completed_at')
+    .select('id, test_id, band_score, completed_at')
     .eq('user_id', opts.userId)
     .in('test_id', testIds)
     .not('completed_at', 'is', null)
     .gte('completed_at', opts.since)
     .order('completed_at', { ascending: false })
 
-  const progress: MockProgress = {}
+  const attempts: MockAttempts = {}
   // first (newest) completed attempt per chosen test id
   for (const a of (data ?? []) as any[]) {
     if (a.band_score == null) continue
-    if (a.test_id === opts.listeningTestId && progress.listening == null) progress.listening = Number(a.band_score)
-    if (a.test_id === opts.readingTestId && progress.reading == null) progress.reading = Number(a.band_score)
+    const found = { id: a.id as string, band: Number(a.band_score) }
+    if (a.test_id === opts.listeningTestId) attempts.listening ??= found
+    if (a.test_id === opts.readingTestId) attempts.reading ??= found
   }
-  return progress
+  return attempts
 }

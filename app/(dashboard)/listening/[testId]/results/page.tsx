@@ -3,13 +3,10 @@
 import { useEffect, useState } from 'react'
 import { useRouter, useParams, useSearchParams } from 'next/navigation'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
-import type { Question, TestSection } from '@/lib/types/database'
-import { isAnswerCorrect } from '@/lib/utils/answerChecking'
-import { getSectionsByTestId, getTestQuestions } from '@/lib/services/tests'
-import { getAttemptWithAnswers } from '@/lib/services/attempts'
+import { loadAttemptReview, type AttemptReview } from '@/lib/services/review'
+import { MistakeReview, MistakesFailed } from '@/components/test/MistakeReview'
 import { ReactionBanner } from '@/components/agent/ReactionBanner'
 
-type QuestionWithSection = Question & { sectionNumber: number; sectionTitle: string }
 interface SectionScore { correct: number; total: number }
 
 export default function ListeningResultsPage() {
@@ -27,47 +24,20 @@ export default function ListeningResultsPage() {
   try { sectionScores = JSON.parse(decodeURIComponent(searchParams.get('sections') ?? '{}')) } catch { /* use empty */ }
   const sectionNums = Object.keys(sectionScores).map(Number).sort((a, b) => a - b)
 
-  const [questions, setQuestions]   = useState<QuestionWithSection[]>([])
-  const [userAnswers, setUserAnswers] = useState<Record<string, string>>({})
-  const [correctAnswers, setCorrectAnswers] = useState<Record<string, string>>({})
-  const [sections, setSections]     = useState<TestSection[]>([])
+  const [review, setReview] = useState<AttemptReview | null>(null)
   const [reviewLoading, setReviewLoading] = useState(true)
+  const [round, setRound] = useState(0)
 
   useEffect(() => {
-    if (!testId) { setReviewLoading(false); return }
-    async function load() {
-      try {
-        const secs = await getSectionsByTestId(testId)
-        setSections(secs)
-        if (secs.length > 0) {
-          const sectionIds = secs.map((s: TestSection) => s.id)
-          // Questions load WITHOUT correct answers; correct answers come from the
-          // authorized results endpoint (owner + completed attempt only).
-          const questionsData = await getTestQuestions(sectionIds)
-          const sectionMap = new Map(secs.map((s: TestSection) => [s.id, s]))
-          const enriched: QuestionWithSection[] = (questionsData as Question[]).map(q => ({
-            ...q,
-            sectionNumber: (sectionMap.get(q.section_id) as TestSection | undefined)?.section_number ?? 0,
-            sectionTitle:  (sectionMap.get(q.section_id) as TestSection | undefined)?.title ?? '',
-          }))
-          setQuestions(enriched)
-        }
-        if (attemptId) {
-          const { answers } = await getAttemptWithAnswers(attemptId)
-          const map: Record<string, string> = {}
-          for (const a of answers) map[a.question_id] = a.user_answer ?? ''
-          setUserAnswers(map)
-          try {
-            const res = await fetch(`/api/attempts/${attemptId}/results`)
-            if (res.ok) setCorrectAnswers((await res.json()).correctAnswers ?? {})
-          } catch { /* correct answers stay hidden if this fails */ }
-        }
-      } catch { /* review is best-effort */ }
-      finally { setReviewLoading(false) }
-    }
-    load()
-  }, [testId, attemptId])
+    let alive = true
+    loadAttemptReview(testId, attemptId)
+      .then(r => { if (alive) setReview(r) })
+      .catch(() => { /* the page offers to try again */ })
+      .finally(() => { if (alive) setReviewLoading(false) })
+    return () => { alive = false }
+  }, [testId, attemptId, round])
 
+  const { sections = [], questions = [], answers = {}, correctAnswers = {} } = review ?? {}
   const bandColor = band >= 7 ? 'var(--accent)' : band >= 6 ? 'var(--info)' : band >= 5 ? 'var(--warn)' : 'var(--danger)'
 
   return (
@@ -133,6 +103,10 @@ export default function ListeningResultsPage() {
         )}
       </div>
 
+      {review
+        ? <MistakeReview review={review} skill="listening" />
+        : !reviewLoading && attemptId && <MistakesFailed onRetry={() => { setReviewLoading(true); setRound(n => n + 1) }} />}
+
       {/* Answer review */}
       {reviewLoading ? (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '32px 0', fontSize: 13, color: 'var(--text-3)' }}>
@@ -157,8 +131,8 @@ export default function ListeningResultsPage() {
                 </div>
                 <div>
                   {qs.map((q, i) => {
-                    const userAns = userAnswers[q.id] ?? ''
-                    const isCorrect = isAnswerCorrect(userAns, correctAnswers[q.id] ?? '')
+                    const userAns = answers[q.id]?.user_answer ?? ''
+                    const isCorrect = answers[q.id]?.is_correct ?? false
                     return (
                       <div key={q.id} style={{ padding: '14px 20px', borderTop: i === 0 ? 'none' : '1px solid var(--border)', display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                         <div style={{ flexShrink: 0, marginTop: 1 }}>

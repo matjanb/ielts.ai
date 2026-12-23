@@ -8,7 +8,8 @@ import { track } from '@/lib/analytics/track'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { AiScoreNote } from '@/components/ui/AiScoreNote'
-import { loadCurrentMock, saveCurrentMock, clearCurrentMock, getMockProgress, type CurrentMock, type MockSkill } from '@/lib/services/mock'
+import { AttemptMistakes } from '@/components/test/MistakeReview'
+import { loadCurrentMock, saveCurrentMock, clearCurrentMock, getMockAttempts, type CurrentMock, type MockAttempts, type MockSkill } from '@/lib/services/mock'
 import { ListeningExam } from '@/app/(dashboard)/listening/[testId]/page'
 import { ReadingExam } from '@/app/(dashboard)/reading/[testId]/page'
 import { MockWriting } from '@/components/mock/MockWriting'
@@ -38,6 +39,7 @@ export default function MockRunPage() {
   const [stepIdx, setStepIdx] = useState(0)
   const [bands, setBands] = useState<Partial<Record<MockSkill, number>>>({})
   const [leaving, setLeaving] = useState(false)
+  const [attempts, setAttempts] = useState<MockAttempts>({})
   const savedRef = useRef(false)
   const startedTracked = useRef(false)
 
@@ -51,13 +53,14 @@ export default function MockRunPage() {
       // recoverable from completed attempts on the chosen tests.
       if (m && user) {
         try {
-          const fromDb = await getMockProgress({
+          const done = await getMockAttempts({
             userId: user.id,
             listeningTestId: m.listeningTestId,
             readingTestId: m.readingTestId,
             since: m.startedAt,
           })
-          const p = { ...fromDb, ...(m.progress ?? {}) }
+          const fromDb = Object.fromEntries(Object.entries(done).map(([skill, a]) => [skill, a.band]))
+          const p: Partial<Record<MockSkill, number>> = { ...fromDb, ...(m.progress ?? {}) }
           if (active && Object.keys(p).length) {
             setBands(p)
             const order = stepsOf(m)
@@ -104,6 +107,16 @@ export default function MockRunPage() {
     }).catch(() => {})
     track('mock_test_completed', { overall })
   }, [allDone, userId, overall]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Mistakes can be opened only here, when the whole mock is behind.
+  useEffect(() => {
+    if (!allDone || !userId || !mock) return
+    let alive = true
+    getMockAttempts({ userId, listeningTestId: mock.listeningTestId, readingTestId: mock.readingTestId, since: mock.startedAt })
+      .then(found => { if (alive) setAttempts(found) })
+      .catch(() => { /* the bands are still shown */ })
+    return () => { alive = false }
+  }, [allDone, userId, mock])
 
   function complete(skill: MockSkill, band: number) {
     setBands(prev => {
@@ -171,8 +184,14 @@ export default function MockRunPage() {
           ))}
         </div>
 
+        <div style={{ marginTop: 16 }}>
+          {(['listening', 'reading'] as const).map(s => attempts[s] && (
+            <AttemptMistakes key={s} skill={s} label={t('dashboard.' + s)} attemptId={attempts[s].id} testId={(s === 'listening' ? mock.listeningTestId : mock.readingTestId)!} />
+          ))}
+        </div>
+
         <button onClick={finish} style={{
-          marginTop: 24, width: '100%', padding: '14px', borderRadius: 12, fontSize: 14, fontWeight: 700,
+          marginTop: 4, width: '100%', padding: '14px', borderRadius: 12, fontSize: 14, fontWeight: 700,
           background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer',
         }}>
           {t('mock.finishClear')}

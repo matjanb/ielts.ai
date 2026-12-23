@@ -5,9 +5,10 @@ import { createAdminClient } from '@/lib/supabase/admin'
 export const runtime = 'nodejs'
 
 /**
- * Returns the correct answers for a COMPLETED attempt, and only to its owner.
- * This is the only path through which the browser ever receives correct_answer
- * for a scored test — strictly after the attempt is submitted.
+ * Returns the correct answers for a COMPLETED attempt, with the explanations
+ * that are ready, and only to its owner. This is the only path through which the
+ * browser ever receives correct_answer for a scored test — strictly after the
+ * attempt is submitted.
  */
 export async function GET(
   _request: NextRequest,
@@ -33,15 +34,22 @@ export async function GET(
   const { data: sections } = await admin
     .from('test_sections').select('id').eq('test_id', attempt.test_id)
   const sectionIds = (sections ?? []).map(s => s.id)
-  if (sectionIds.length === 0) return NextResponse.json({ correctAnswers: {} })
+  if (sectionIds.length === 0) return NextResponse.json({ correctAnswers: {}, explanations: {} })
 
   const { data: questions } = await admin
     .from('questions').select('id, correct_answer').in('section_id', sectionIds)
+  const { data: rows, error } = await admin
+    .from('question_explanations').select('question_id, quotes, note')
+    .in('question_id', (questions ?? []).map(q => q.id))
+  // The answers are useful without the explanations.
+  if (error) console.error('[attempts/results] explanations', error.message)
 
   const correctAnswers: Record<string, string> = {}
   for (const q of questions ?? []) {
     correctAnswers[q.id] = q.correct_answer ?? ''
   }
 
-  return NextResponse.json({ correctAnswers })
+  const explanations = Object.fromEntries((rows ?? []).map(r => [r.question_id, { quotes: r.quotes, note: r.note }]))
+
+  return NextResponse.json({ correctAnswers, explanations })
 }

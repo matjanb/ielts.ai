@@ -1475,5 +1475,22 @@
     "difference": "Farq nimada",
     "disclaimer": "Misollarni ielts.camp tuzgan, bular imtihonning rasmiy ishlari emas.",
     "failed": "Misollar yuklanmadi."
+  },
+  "mistakes": {
+    "button": "Xatolar ustida ishlash",
+    "sub": "Birma-bir ko‘rib chiqing, jami: {{n}}.",
+    "none": "Barcha javoblar to‘g‘ri, tuzatadigan narsa yo‘q. Barakalla!",
+    "close": "Yopish",
+    "back": "Orqaga",
+    "next": "Keyingi",
+    "done": "Tayyor",
+    "counter": "{{total}} tadan {{n}}",
+    "yourAnswer": "Sizning javobingiz",
+    "noAnswer": "Javob yo‘q",
+    "correctAnswer": "To‘g‘ri javob",
+    "why": "Nega bu javob to‘g‘ri",
+    "passage": "Matn",
+    "failed": "Xatolaringizni yuklab bo‘lmadi.",
+    "question": "{{n}}-savol"
   }
 }

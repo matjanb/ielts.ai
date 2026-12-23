@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getApiUser, hasActiveSubscription, recordUsage, err } from '@/lib/api/helpers'
-import { gradeAttempt, type GradeSkill } from '@/lib/services/grading.server'
+import { gradeAttempt, type GradeResult, type GradeSkill } from '@/lib/services/grading.server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { buildInstantReaction, type ReactionContext } from '@/lib/agent/reactions'
 
@@ -8,6 +8,15 @@ export const runtime = 'nodejs'
 
 const MAX_ANSWERS = 200
 const MAX_ANSWER_LEN = 500
+
+/**
+ * What the browser gets: the score, without the answer key. Inside a mock the
+ * student goes straight on to the next section, so the key stays on the server
+ * until a results screen asks for it (/api/attempts/[id]/results).
+ */
+function publicResult({ attemptId, score, band, sections, replay }: GradeResult) {
+  return { attemptId, score, band, sections, ...(replay ? { replay } : {}) }
+}
 
 export async function POST(request: NextRequest) {
   const user = await getApiUser()
@@ -50,7 +59,7 @@ export async function POST(request: NextRequest) {
           answers: {},
           attemptId: body.attemptId,
         })
-        return NextResponse.json({ ...result, reaction: null })
+        return NextResponse.json({ ...publicResult(result), reaction: null })
       } catch (e) {
         console.error('[attempts/grade] replay', e)
         return err('Failed to load attempt result. Please try again.', 500)
@@ -96,7 +105,7 @@ export async function POST(request: NextRequest) {
     })
     // A replayed (already graded) attempt returns the saved result: don't meter
     // the free allowance again and don't emit a second coach reaction.
-    if (result.replay) return NextResponse.json({ ...result, reaction: null })
+    if (result.replay) return NextResponse.json({ ...publicResult(result), reaction: null })
 
     // Meter the free allowance (also harmless for subscribers, whose caps are ignored).
     await recordUsage(user.id, skill)
@@ -121,7 +130,7 @@ export async function POST(request: NextRequest) {
     } catch (e) {
       console.error('[attempts/grade] reaction failed', e)
     }
-    return NextResponse.json({ ...result, reaction })
+    return NextResponse.json({ ...publicResult(result), reaction })
   } catch (e) {
     console.error('[attempts/grade]', e)
     return err('Failed to grade attempt. Please try again.', 500)

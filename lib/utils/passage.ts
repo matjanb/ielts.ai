@@ -19,6 +19,17 @@ export function passageLines(text: string): PassageLine[] {
 
 export interface Mark { id: string; line: number; start: number; end: number; note?: string }
 
+/** Highlights for whole sentences quoted from the passage. */
+export function marksForQuotes(text: string, quotes: string[]): Mark[] {
+  const lines = passageLines(text)
+  return quotes.flatMap((quote, i) => {
+    const line = lines.findIndex(l => l.text.includes(quote))
+    if (line < 0) return []
+    const start = lines[line].text.indexOf(quote)
+    return [{ id: `quote-${i}`, line, start, end: start + quote.length }]
+  })
+}
+
 /** Cuts a line into pieces, each with the mark that covers it (the latest one wins). */
 export function splitByMarks(text: string, marks: Mark[]): { text: string; mark?: Mark }[] {
   const cuts = new Set([0, text.length])

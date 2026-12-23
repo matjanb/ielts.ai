@@ -1229,6 +1229,20 @@ export type Database = {
           },
         ]
       }
+      question_explanations: {
+        Row: { note: Json; question_id: string; quotes: string[] }
+        Insert: { note: Json; question_id: string; quotes?: string[] }
+        Update: { note?: Json; question_id?: string; quotes?: string[] }
+        Relationships: [
+          {
+            foreignKeyName: "question_explanations_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: true
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       writing_samples: {
         Row: { high: string; low: string; points: Json; question_id: string }
         Insert: { high: string; low: string; points: Json; question_id: string }

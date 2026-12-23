@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Supabase CLI local cache
 supabase/.temp/
+
+# Working files of content/explanations: old passages and keys, exported from the database
+content/explanations/reading-db.json

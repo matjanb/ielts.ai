@@ -3,15 +3,11 @@
 import { useSearchParams, useRouter, useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
-import type { Question, TestSection } from '@/lib/types/database'
-import { getSectionsByTestId, getTestQuestions } from '@/lib/services/tests'
-import { getAttemptWithAnswers } from '@/lib/services/attempts'
+import { loadAttemptReview, type AttemptReview } from '@/lib/services/review'
 import { groupQuestions } from '@/lib/utils/multiSelect'
 import { splitInstruction } from '@/lib/utils/readingInstruction'
+import { MistakeReview, MistakesFailed } from '@/components/test/MistakeReview'
 import { ReactionBanner } from '@/components/agent/ReactionBanner'
-
-type QuestionWithSection = Question & { sectionNumber: number; sectionTitle: string }
-type UserAnswer = { question_id: string; user_answer: string | null; is_correct: boolean | null }
 
 export default function ReadingResultsPage() {
   const { t } = useLanguage()
@@ -28,45 +24,21 @@ export default function ReadingResultsPage() {
     try { return JSON.parse(decodeURIComponent(searchParams.get('sections') ?? '{}')) } catch { return {} }
   })()
 
-  const [questions,   setQuestions]   = useState<QuestionWithSection[]>([])
-  const [userAnswers, setUserAnswers] = useState<Record<string, UserAnswer>>({})
-  const [correctAnswers, setCorrectAnswers] = useState<Record<string, string>>({})
-  const [sections,    setSections]    = useState<TestSection[]>([])
-  const [loading,     setLoading]     = useState(true)
+  const [review,  setReview]  = useState<AttemptReview | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [round,   setRound]   = useState(0)
   const [activePassage, setActivePassage] = useState(1)
 
   useEffect(() => {
-    async function load() {
-      try {
-        const secs = await getSectionsByTestId(testId)
-        setSections(secs)
-        const sectionIds = secs.map((s: TestSection) => s.id)
-        // Questions load WITHOUT correct answers; the correct answers come from
-        // the authorized results endpoint (owner + completed attempt only).
-        const rawQ = await getTestQuestions(sectionIds)
-        const sectionMap = new Map(secs.map((s: TestSection) => [s.id, s]))
-        const enriched: QuestionWithSection[] = rawQ.map((q: Question) => ({
-          ...q,
-          sectionNumber: sectionMap.get(q.section_id)?.section_number ?? 0,
-          sectionTitle:  sectionMap.get(q.section_id)?.title ?? '',
-        }))
-        setQuestions(enriched)
-        if (attemptId) {
-          const { answers } = await getAttemptWithAnswers(attemptId)
-          const map: Record<string, UserAnswer> = {}
-          for (const a of answers) map[a.question_id] = a
-          setUserAnswers(map)
-          try {
-            const res = await fetch(`/api/attempts/${attemptId}/results`)
-            if (res.ok) setCorrectAnswers((await res.json()).correctAnswers ?? {})
-          } catch { /* correct answers stay hidden if this fails */ }
-        }
-      } catch { /* silent */ }
-      finally { setLoading(false) }
-    }
-    load()
-  }, [testId, attemptId])
+    let alive = true
+    loadAttemptReview(testId, attemptId)
+      .then(r => { if (alive) setReview(r) })
+      .catch(() => { /* the page offers to try again */ })
+      .finally(() => { if (alive) setLoading(false) })
+    return () => { alive = false }
+  }, [testId, attemptId, round])
 
+  const { sections = [], questions = [], answers = {}, correctAnswers = {} } = review ?? {}
   const bandColor = band >= 7 ? 'var(--accent)' : band >= 5.5 ? 'var(--info)' : 'var(--warn)'
   const passageQuestions = questions.filter(q => q.sectionNumber === activePassage)
   // "Choose TWO" answers count in any order, so both keys are shown for either row.
@@ -167,6 +139,8 @@ export default function ReadingResultsPage() {
         </div>
       </div>
 
+      {review ? <MistakeReview review={review} skill="reading" /> : attemptId && <MistakesFailed onRetry={() => { setLoading(true); setRound(n => n + 1) }} />}
+
       {/* Passage tabs */}
       {sections.length > 0 && (
         <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
@@ -186,7 +160,7 @@ export default function ReadingResultsPage() {
       {/* Question breakdown */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {passageQuestions.map(q => {
-          const ua = userAnswers[q.id]
+          const ua = answers[q.id]
           const isCorrect = ua?.is_correct ?? false
           const userAns = ua?.user_answer ?? '—'
           const accentColor = isCorrect ? 'var(--accent)' : 'var(--danger)'

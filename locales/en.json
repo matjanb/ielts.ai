@@ -1475,5 +1475,22 @@
     "difference": "What makes the difference",
     "disclaimer": "These examples were written by ielts.camp. They are not official exam papers.",
     "failed": "The sample answers didn't load."
+  },
+  "mistakes": {
+    "button": "Work on your mistakes",
+    "sub": "{{n}} to go through, one at a time.",
+    "none": "Everything is correct, there is nothing to correct here. Well done!",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "counter": "{{n}} of {{total}}",
+    "yourAnswer": "Your answer",
+    "noAnswer": "No answer",
+    "correctAnswer": "Correct answer",
+    "why": "Why this is right",
+    "passage": "Passage",
+    "failed": "Could not load your mistakes.",
+    "question": "Question {{n}}"
   }
 }
