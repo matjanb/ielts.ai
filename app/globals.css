@@ -329,3 +329,6 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .dot-wipe { position: fixed; inset: -4px; z-index: 200; display: grid; pointer-events: none; overflow: hidden }
 .dot-wipe i { display: block; margin: -6px; border-radius: 50%; background: var(--yellow); transform: scale(0); animation: dotWipe .62s cubic-bezier(.6, 0, .3, 1) both }
 @keyframes dotWipe { 0% { transform: scale(0) } 45%, 55% { transform: scale(1.12) } 100% { transform: scale(0) } }
+
+/* Sidebar: the icon bubble bounces a little on hover */
+a:hover > .nav-tile { transform: scale(1.1) }
