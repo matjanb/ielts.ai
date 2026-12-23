@@ -4,11 +4,11 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { AiScoreNote } from '@/components/ui/AiScoreNote'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
-import { createClient } from '@/lib/supabase/client'
-import { blobToWavSegments, type SpeechSegment } from '@/lib/utils/wavEncode'
+import type { SpeechSegment } from '@/lib/utils/wavEncode'
 import { metricsFromSegments, type FluencyMetrics } from '@/lib/ielts/fluency'
 import { SpeakingFocus } from '@/components/speaking/SpeakingFocus'
-import { redirectToPaywallOn403 } from '@/lib/paywall'
+import { ExaminerOrb, type OrbMode } from '@/components/speaking/ExaminerOrb'
+import { useExaminerCall, type ExaminerEvent } from '@/lib/speaking/useExaminerCall'
 
 /* ── Types ─────────────────────────────────────────────────────────────────── */
 type Part = 1 | 2 | 3
@@ -226,8 +226,6 @@ function buildTurns(items: TranscriptItem[], turnSegments: SpeechSegment[][] = [
 }
 
 /* ── Live realtime exam (speech-to-speech, fully hands-free) ─────────────────── */
-type Status = 'connecting' | 'live' | 'ending'
-
 function RealtimeExam({ sessionId, grading, error, onComplete, onExit }: {
   sessionId: string; grading: boolean; error: string
   onComplete: (p: CompletePayload) => void
@@ -236,81 +234,31 @@ function RealtimeExam({ sessionId, grading, error, onComplete, onExit }: {
   const { t } = useLanguage()
   const isMobile = useIsMobile()
 
-  const [status, setStatus] = useState<Status>('connecting')
+  const [ending, setEnding] = useState(false)
   const [assistantSpeaking, setAssistantSpeaking] = useState(false)
   const [userSpeaking, setUserSpeaking] = useState(false)
   const [lastExaminer, setLastExaminer] = useState('')
   const [lastUser, setLastUser] = useState('')
   const [answered, setAnswered] = useState(0)
   const [elapsed, setElapsed] = useState(0)
-  const [connError, setConnError] = useState('')
   const [part, setPart] = useState<Part>(1)
   const [partBanner, setPartBanner] = useState<Part | null>(null)
 
-  const pcRef = useRef<RTCPeerConnection | null>(null)
-  const dcRef = useRef<RTCDataChannel | null>(null)
-  const micStreamRef = useRef<MediaStream | null>(null)
-  const remoteAudioRef = useRef<HTMLAudioElement | null>(null)
-  const recorderRef = useRef<MediaRecorder | null>(null)
-  const userChunksRef = useRef<Blob[]>([])
   const transcriptRef = useRef<TranscriptItem[]>([])
-  const userIdRef = useRef<string | null>(null)
-
-  const audioCtxRef = useRef<AudioContext | null>(null)
-  const localAnalyserRef = useRef<AnalyserNode | null>(null)
-  const remoteAnalyserRef = useRef<AnalyserNode | null>(null)
-  const orbReactiveRef = useRef<HTMLDivElement>(null)
-  const rafRef = useRef<number | null>(null)
-  const startedRef = useRef(false)
-  // Speech-segment capture: record only the candidate's speech so the acoustic
-  // grade isn't padded with silence from the examiner's turns.
-  const recStartRef = useRef(0)
-  const segmentsRef = useRef<SpeechSegment[]>([])
-  // Per-turn slices of segmentsRef: when an answer's transcript lands, the
-  // segments captured since the previous answer belong to it. Index aligns with
-  // the candidate answers buildTurns produces, so per-turn fluency lines up.
+  // Speech segments of each answer, in the order of the answers in buildTurns,
+  // so per-turn fluency lines up.
   const turnSegmentsRef = useRef<SpeechSegment[][]>([])
-  const assignedSegRef = useRef(0)
   // Heuristic part tracking (the realtime model isn't asked to announce parts).
   const partRef = useRef<Part>(1)
   const answeredRef = useRef(0)
   const p2AnswersRef = useRef(0)
 
-  const cleanup = useCallback(() => {
-    if (rafRef.current) { cancelAnimationFrame(rafRef.current); rafRef.current = null }
-    try { dcRef.current?.close() } catch {}
-    try { pcRef.current?.getSenders().forEach(s => s.track?.stop()) } catch {}
-    try { pcRef.current?.close() } catch {}
-    micStreamRef.current?.getTracks().forEach(tr => tr.stop())
-    audioCtxRef.current?.close().catch(() => {})
-    if (remoteAudioRef.current) remoteAudioRef.current.srcObject = null
-    pcRef.current = null; dcRef.current = null; micStreamRef.current = null
-    localAnalyserRef.current = null; remoteAnalyserRef.current = null; audioCtxRef.current = null
-  }, [])
+  const claimRef = useRef<() => SpeechSegment[]>(() => [])
 
-  const ensureCtx = useCallback(() => {
-    if (!audioCtxRef.current) {
-      const C = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-      if (C) audioCtxRef.current = new C()
-    }
-    return audioCtxRef.current
-  }, [])
-
-  const handleEvent = useCallback((raw: string) => {
-    let msg: { type?: string; transcript?: string; delta?: string }
-    try { msg = JSON.parse(raw) } catch { return }
-    const now = () => (recStartRef.current ? performance.now() - recStartRef.current : 0)
+  const handleEvent = useCallback((msg: ExaminerEvent) => {
     switch (msg.type) {
-      case 'input_audio_buffer.speech_started':
-        setUserSpeaking(true)
-        segmentsRef.current.push({ start: now(), end: -1 }) // open a speech segment
-        break
-      case 'input_audio_buffer.speech_stopped': {
-        setUserSpeaking(false)
-        const seg = segmentsRef.current[segmentsRef.current.length - 1]
-        if (seg && seg.end === -1) seg.end = now() // close it
-        break
-      }
+      case 'input_audio_buffer.speech_started': setUserSpeaking(true); break
+      case 'input_audio_buffer.speech_stopped': setUserSpeaking(false); break
       case 'response.created':
       case 'response.output_audio.delta':
       case 'response.audio.delta':
@@ -323,11 +271,7 @@ function RealtimeExam({ sessionId, grading, error, onComplete, onExit }: {
         if (msg.transcript?.trim()) {
           transcriptRef.current.push({ role: 'candidate', text: msg.transcript.trim() })
           setLastUser(msg.transcript.trim())
-          // Claim the closed speech segments captured since the last answer for
-          // this turn, so per-turn fluency is computed from the right speech.
-          const closed = segmentsRef.current.slice(assignedSegRef.current).filter(s => s.end > s.start)
-          turnSegmentsRef.current.push(closed)
-          assignedSegRef.current = segmentsRef.current.length
+          turnSegmentsRef.current.push(claimRef.current())
           answeredRef.current += 1
           setAnswered(answeredRef.current)
           // Part progression: long turn done -> discussion; safety bump if the
@@ -353,91 +297,14 @@ function RealtimeExam({ sessionId, grading, error, onComplete, onExit }: {
     }
   }, [])
 
-  // Connect once on mount.
-  useEffect(() => {
-    if (startedRef.current) return
-    startedRef.current = true
-    let cancelled = false
-
-    ;(async () => {
-      try {
-        const { data } = await createClient().auth.getUser()
-        userIdRef.current = data.user?.id ?? null
-      } catch { /* audio upload will simply be skipped */ }
-
-      try {
-        const mic = await navigator.mediaDevices.getUserMedia({ audio: true }).catch(() => null)
-        if (!mic) { if (!cancelled) setConnError(t('speak.errDenied')); return }
-        if (cancelled) { mic.getTracks().forEach(tr => tr.stop()); return }
-        micStreamRef.current = mic
-
-        // Record the candidate's mic for the final acoustic grade.
-        try {
-          const rec = new MediaRecorder(mic)
-          userChunksRef.current = []
-          segmentsRef.current = []
-          turnSegmentsRef.current = []
-          assignedSegRef.current = 0
-          rec.ondataavailable = e => { if (e.data.size > 0) userChunksRef.current.push(e.data) }
-          recStartRef.current = performance.now()
-          rec.start()
-          recorderRef.current = rec
-        } catch { /* grade falls back to transcript-only */ }
-
-        const ctx = ensureCtx()
-        if (ctx) {
-          if (ctx.state === 'suspended') await ctx.resume().catch(() => {})
-          const ls = ctx.createMediaStreamSource(mic)
-          const la = ctx.createAnalyser(); la.fftSize = 256; la.smoothingTimeConstant = 0.6
-          ls.connect(la); localAnalyserRef.current = la
-        }
-
-        const pc = new RTCPeerConnection()
-        pcRef.current = pc
-        pc.ontrack = e => {
-          if (remoteAudioRef.current) remoteAudioRef.current.srcObject = e.streams[0]
-          const c = ensureCtx()
-          if (c) {
-            try {
-              const rs = c.createMediaStreamSource(e.streams[0])
-              const ra = c.createAnalyser(); ra.fftSize = 256; ra.smoothingTimeConstant = 0.6
-              rs.connect(ra); remoteAnalyserRef.current = ra
-            } catch { /* analyser optional */ }
-          }
-        }
-        pc.addTrack(mic.getTracks()[0], mic)
-
-        const dc = pc.createDataChannel('oai-events')
-        dcRef.current = dc
-        dc.onmessage = ev => handleEvent(ev.data)
-        dc.onopen = () => { try { dc.send(JSON.stringify({ type: 'response.create' })) } catch {} } // examiner greets first
-
-        const offer = await pc.createOffer()
-        await pc.setLocalDescription(offer)
-
-        // Our server completes the SDP handshake with OpenAI (keeps the key off
-        // the client and avoids any browser cross-origin call to OpenAI).
-        const resp = await fetch('/api/ai/realtime/connect', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/sdp' },
-          body: offer.sdp ?? '',
-        })
-        if (redirectToPaywallOn403(resp)) { cleanup(); return }
-        if (!resp.ok) {
-          let m = t('speak.realtimeError')
-          try { const j = await resp.clone().json(); if (j?.error) m = j.error } catch {}
-          if (!cancelled) setConnError(m)
-          cleanup(); return
-        }
-        const answer = await resp.text()
-        await pc.setRemoteDescription({ type: 'answer', sdp: answer })
-        if (!cancelled) setStatus('live')
-      } catch { if (!cancelled) setConnError(t('speak.realtimeError')) }
-    })()
-
-    return () => { cancelled = true; cleanup() }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  const { connected, failure, audioRef, localAnalyserRef, remoteAnalyserRef, claimSegments, finish } = useExaminerCall({
+    url: '/api/ai/realtime/connect',
+    onEvent: handleEvent,
+    onOpen: send => send({ type: 'response.create' }), // examiner greets first
+  })
+  useEffect(() => { claimRef.current = claimSegments }, [claimSegments])
+  const status = ending ? 'ending' : connected ? 'live' : 'connecting'
+  const connError = !failure ? '' : failure.kind === 'mic' ? t('speak.errDenied') : failure.message ?? t('speak.realtimeError')
 
   // session timer
   useEffect(() => { const id = setInterval(() => setElapsed(s => s + 1), 1000); return () => clearInterval(id) }, [])
@@ -451,99 +318,18 @@ function RealtimeExam({ sessionId, grading, error, onComplete, onExit }: {
     return () => clearTimeout(id)
   }, [part])
 
-  // Orb reactivity: scale/brighten from whoever is talking (mic or examiner).
-  useEffect(() => {
-    if (status !== 'live') return
-    const orb = orbReactiveRef.current
-    if (!orb) return
-    let smooth = 0
-    const lbuf = new Uint8Array(256)
-    const rbuf = new Uint8Array(256)
-    const rms = (an: AnalyserNode | null, buf: Uint8Array<ArrayBuffer>) => {
-      if (!an) return 0
-      an.getByteTimeDomainData(buf)
-      let sum = 0
-      for (let i = 0; i < buf.length; i++) { const x = (buf[i] - 128) / 128; sum += x * x }
-      return Math.sqrt(sum / buf.length) * 3.4
-    }
-    const draw = () => {
-      const level = Math.min(1, Math.max(rms(localAnalyserRef.current, lbuf), rms(remoteAnalyserRef.current, rbuf)))
-      smooth += (level - smooth) * 0.25
-      orb.style.transform = `scale(${(1 + smooth * 0.4).toFixed(3)})`
-      orb.style.filter = `brightness(${(1 + smooth * 0.5).toFixed(2)})`
-      rafRef.current = requestAnimationFrame(draw)
-    }
-    rafRef.current = requestAnimationFrame(draw)
-    return () => { if (rafRef.current) { cancelAnimationFrame(rafRef.current); rafRef.current = null }; if (orb) { orb.style.transform = ''; orb.style.filter = '' } }
-  }, [status])
-
   async function endTest() {
-    if (status === 'ending') return
-    setStatus('ending')
-
-    // Close any speech segment still open at the moment we end.
-    const open = segmentsRef.current[segmentsRef.current.length - 1]
-    if (open && open.end === -1) open.end = recStartRef.current ? performance.now() - recStartRef.current : 0
-
-    const rec = recorderRef.current
-    const blob: Blob | null = await new Promise(resolve => {
-      if (!rec || rec.state === 'inactive') return resolve(null)
-      rec.onstop = () => resolve(new Blob(userChunksRef.current, { type: rec.mimeType || 'audio/webm' }))
-      try { rec.stop() } catch { resolve(null) }
-    })
-    const segments = segmentsRef.current.filter(s => s.end > s.start)
-    const turnSegments = turnSegmentsRef.current
-    cleanup()
-
-    let audioPath: string | undefined
-    let fluencyMetrics: FluencyMetrics | null = null
-    const uid = userIdRef.current
-    if (blob && blob.size > 0) {
-      // Two derivations from the same recording, in parallel — both use only the
-      // candidate's speech segments (16 kHz, last ~3 min), not the silence while
-      // the examiner talks:
-      //  • a padded clip uploaded for the audio model's pronunciation grade.
-      //  • a tightly-trimmed clip sent to Whisper for word-level fluency metrics.
-      //    The small padding keeps segment joins under the pause threshold so
-      //    they aren't miscounted as hesitations.
-      const [storeRes, metricsRes] = await Promise.allSettled([
-        uid
-          ? (async () => {
-              const wav = await blobToWavSegments(blob, segments, { targetSampleRate: 16000, padMs: 350, maxSeconds: 180 })
-              const path = `${uid}/${sessionId}/full.wav`
-              const { error: upErr } = await createClient().storage.from('speaking-audio').upload(path, wav, { contentType: 'audio/wav', upsert: true })
-              if (upErr) throw upErr
-              return path
-            })()
-          : Promise.resolve<string | undefined>(undefined),
-        (async () => {
-          const wav = await blobToWavSegments(blob, segments, { targetSampleRate: 16000, padMs: 150, maxSeconds: 180 })
-          const fd = new FormData()
-          fd.append('audio', new File([wav], 'speech.wav', { type: 'audio/wav' }))
-          const res = await fetch('/api/ai/transcribe', { method: 'POST', body: fd })
-          if (!res.ok) throw new Error('transcribe failed')
-          const d = await res.json()
-          return {
-            duration_ms: d.duration_ms ?? 0,
-            words: d.words ?? 0,
-            pause_count: d.pause_count ?? 0,
-            pause_total_ms: d.pause_total_ms ?? 0,
-            speech_rate_wpm: d.speech_rate_wpm ?? null,
-          } as FluencyMetrics
-        })(),
-      ])
-      if (storeRes.status === 'fulfilled' && storeRes.value) audioPath = storeRes.value
-      if (metricsRes.status === 'fulfilled') fluencyMetrics = metricsRes.value
-    }
-
-    onComplete({ turns: buildTurns(transcriptRef.current, turnSegments), sessionId, durationMinutes: Math.max(1, Math.round(elapsed / 60)), audioPath, fluencyMetrics })
+    if (ending) return
+    setEnding(true)
+    const { audioPath, fluencyMetrics } = await finish(sessionId)
+    onComplete({ turns: buildTurns(transcriptRef.current, turnSegmentsRef.current), sessionId, durationMinutes: Math.max(1, Math.round(elapsed / 60)), audioPath, fluencyMetrics })
   }
 
   const mm = String(Math.floor(elapsed / 60)).padStart(2, '0')
   const ss = String(elapsed % 60).padStart(2, '0')
   const orbSize = isMobile ? 168 : 212
 
-  const orbMode: 'think' | 'speak' | 'rec' | 'idle' =
+  const orbMode: OrbMode =
     grading || status === 'connecting' || status === 'ending' ? 'think'
     : assistantSpeaking ? 'speak'
     : userSpeaking ? 'rec'
@@ -556,10 +342,6 @@ function RealtimeExam({ sessionId, grading, error, onComplete, onExit }: {
     : assistantSpeaking ? t('speak.orbSpeaking')
     : userSpeaking ? t('speak.youSpeak')
     : t('speak.goAhead')
-
-  const ring = (delay: string) => (
-    <span style={{ position: 'absolute', inset: 0, borderRadius: '50%', background: 'color-mix(in srgb, var(--accent) 30%, transparent)', animation: 'pulse-ring 2.2s ease-out infinite', animationDelay: delay, pointerEvents: 'none' }}/>
-  )
 
   const partLabel = (p: Part) => t(p === 1 ? 'speak.partIntro' : p === 2 ? 'speak.partLong' : 'speak.partDisc')
   const partPct = part === 1 ? 33 : part === 2 ? 66 : 100
@@ -575,7 +357,7 @@ function RealtimeExam({ sessionId, grading, error, onComplete, onExit }: {
         </div>
       )}
 
-      <audio ref={remoteAudioRef} autoPlay hidden />
+      <audio ref={audioRef} autoPlay hidden />
 
       {/* Header */}
       <header style={{ padding: isMobile ? '12px 16px' : '14px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border)', flexShrink: 0 }}>
@@ -606,28 +388,7 @@ function RealtimeExam({ sessionId, grading, error, onComplete, onExit }: {
       {/* Body — the orb */}
       <div style={{ flex: 1, overflow: 'auto', padding: isMobile ? '20px 16px 24px' : '28px 24px 32px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ maxWidth: 560, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
-          <div style={{ position: 'relative', width: orbSize, height: orbSize, flexShrink: 0 }}>
-            {(orbMode === 'speak' || orbMode === 'rec') && <>{ring('0s')}{ring('1.1s')}</>}
-            <div
-              ref={orbReactiveRef}
-              className={orbMode === 'idle' ? 'orb-breathe' : ''}
-              style={{
-                position: 'absolute', inset: 0, borderRadius: '50%', overflow: 'hidden',
-                background: 'radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--accent) 80%, white) 0%, var(--accent) 46%, color-mix(in srgb, var(--accent) 55%, black) 100%)',
-                boxShadow: '0 24px 70px -14px color-mix(in srgb, var(--accent) 60%, transparent), inset 0 0 50px -10px color-mix(in srgb, white 45%, transparent)',
-                transition: 'filter .18s ease',
-              }}
-            >
-              <div className="orb-blob" style={{ position: 'absolute', width: '72%', height: '72%', top: '6%', left: '10%', borderRadius: '50%', background: 'radial-gradient(circle, color-mix(in srgb, white 55%, transparent), transparent 70%)', filter: 'blur(7px)' }}/>
-              <div className="orb-blob" style={{ position: 'absolute', width: '56%', height: '56%', bottom: '5%', right: '7%', borderRadius: '50%', background: 'radial-gradient(circle, color-mix(in srgb, var(--accent) 70%, black), transparent 70%)', filter: 'blur(9px)', animationDelay: '2.3s' }}/>
-              {orbMode === 'think' && (
-                <div className="orb-spin" style={{ position: 'absolute', inset: -1, borderRadius: '50%', background: 'conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, white 75%, transparent) 55deg, transparent 120deg)', WebkitMaskImage: 'radial-gradient(transparent 63%, black 65%)', maskImage: 'radial-gradient(transparent 63%, black 65%)' }}/>
-              )}
-              <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <MicIcon size={isMobile ? 34 : 40} color="color-mix(in srgb, white 92%, transparent)" />
-              </div>
-            </div>
-          </div>
+          <ExaminerOrb mode={orbMode} size={orbSize} live={status === 'live'} local={localAnalyserRef} remote={remoteAnalyserRef} />
 
           <div style={{ textAlign: 'center', minHeight: 22 }}>
             <span style={{ fontSize: 15, fontWeight: 500, color: orbMode === 'speak' ? 'var(--accent)' : 'var(--text-2)' }}>{caption}</span>
@@ -675,10 +436,9 @@ function newSessionId(): string {
   try { return crypto.randomUUID() } catch { return `${Date.now()}-${Math.random().toString(36).slice(2)}` }
 }
 
-// Embeddable Speaking exam. Standalone route renders it via the wrapper below;
-// the mock renders it with `embedded` + `onComplete(band)` so it reports its band
-// once graded (it still shows the feedback screen).
-export function SpeakingExam({ embedded = false, onComplete }: { embedded?: boolean; onComplete?: (band: number) => void }) {
+// Speaking practice. The mock has its own, stricter screen
+// (components/mock/MockSpeaking.tsx).
+function SpeakingExam() {
   const [phase, setPhase] = useState<Phase>('ready')
   const [sessionId, setSessionId] = useState('')
   const [grading, setGrading] = useState(false)
@@ -696,10 +456,7 @@ export function SpeakingExam({ embedded = false, onComplete }: { embedded?: bool
       })
       const data = await res.json()
       if (!res.ok) setError(data.error ?? 'Failed to score the test.')
-      else {
-        setResult(data); setPhase('feedback')
-        if (embedded) onComplete?.(Number(data.band_score))
-      }
+      else { setResult(data); setPhase('feedback') }
     } catch { setError('Network error. Please try again.') }
     finally { setGrading(false) }
   }

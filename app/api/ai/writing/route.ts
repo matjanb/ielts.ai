@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
-  let body: { content: string; task_type: '1' | '2'; prompt: string }
+  let body: { content: string; task_type: '1' | '2'; prompt: string; mock?: boolean }
   try {
     body = await request.json()
   } catch {
@@ -28,7 +28,9 @@ export async function POST(request: NextRequest) {
 
   if (task_type !== '1' && task_type !== '2') return err('Invalid task_type', 400)
   const wordCount = content.trim().split(/\s+/).filter(Boolean).length
-  if (wordCount < 50) {
+  // In a mock a short essay is still marked: the exam doesn't send it back. Twenty
+  // words or fewer is band 1 by the IELTS rules, so it never gets here.
+  if (wordCount < (body.mock === true ? 21 : 50)) {
     return err('Response is too short to evaluate', 400)
   }
 

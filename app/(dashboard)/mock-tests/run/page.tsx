@@ -1,17 +1,19 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { getUser } from '@/lib/services/auth'
 import { track } from '@/lib/analytics/track'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { AiScoreNote } from '@/components/ui/AiScoreNote'
 import { loadCurrentMock, saveCurrentMock, clearCurrentMock, getMockProgress, type CurrentMock, type MockSkill } from '@/lib/services/mock'
 import { ListeningExam } from '@/app/(dashboard)/listening/[testId]/page'
 import { ReadingExam } from '@/app/(dashboard)/reading/[testId]/page'
-import { WritingExam } from '@/app/(dashboard)/writing/[testId]/page'
-import { SpeakingExam } from '@/app/(dashboard)/dashboard/speaking/page'
+import { MockWriting } from '@/components/mock/MockWriting'
+import { MockSpeaking } from '@/components/mock/MockSpeaking'
+import { clearSections } from '@/lib/mock/section'
 
 // IELTS order. A mock always includes Speaking (AI flow); the other three are
 // included only when the composer picked a test for them.
@@ -29,11 +31,13 @@ function stepsOf(m: CurrentMock): MockSkill[] {
 export default function MockRunPage() {
   const { t } = useLanguage()
   const router = useRouter()
+  const isMobile = useIsMobile()
   const [mock, setMock] = useState<CurrentMock | null>(null)
   const [userId, setUserId] = useState<string | null>(null)
   const [loaded, setLoaded] = useState(false)
   const [stepIdx, setStepIdx] = useState(0)
   const [bands, setBands] = useState<Partial<Record<MockSkill, number>>>({})
+  const [leaving, setLeaving] = useState(false)
   const savedRef = useRef(false)
   const startedTracked = useRef(false)
 
@@ -112,7 +116,13 @@ export default function MockRunPage() {
     setStepIdx(i => i + 1)
   }
 
+  // Kept stable: the interview asks for its grade from an effect.
+  const completeRef = useRef(complete)
+  useEffect(() => { completeRef.current = complete })
+  const completeSpeaking = useCallback((band: number) => completeRef.current('speaking', band), [])
+
   function finish() {
+    if (mock) clearSections(mock.id)
     clearCurrentMock()
     router.push('/dashboard')
   }
@@ -143,12 +153,12 @@ export default function MockRunPage() {
           <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 'clamp(56px, 16vw, 84px)', lineHeight: 1, color: 'var(--accent)', fontWeight: 600, margin: '8px 0 4px' }}>
             {overall != null ? overall.toFixed(1) : '—'}
           </div>
-          <div style={{ fontSize: 12.5, color: 'var(--text-2)' }}>out of 9.0</div>
+          <div style={{ fontSize: 12.5, color: 'var(--text-2)' }}>/ 9.0</div>
           {(steps.includes('writing') || steps.includes('speaking')) && <AiScoreNote mock style={{ marginTop: 14 }} />}
         </div>
 
         {/* Per-skill tiles (label + band stacked — never collide) */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 12 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(4, 1fr)', gap: 12 }}>
           {steps.map(s => (
             <div key={s} className="card" style={{ padding: '16px 18px' }}>
               <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: 8 }}>
@@ -179,9 +189,11 @@ export default function MockRunPage() {
         flexShrink: 0, padding: '10px 20px', borderBottom: '1px solid var(--border)',
         background: 'var(--bg-elev)', display: 'flex', alignItems: 'center', gap: 12,
       }}>
-        <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-3)' }}>
-          {t('mock.yourMock')}
-        </span>
+        {!isMobile && (
+          <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-3)' }}>
+            {t('mock.yourMock')}
+          </span>
+        )}
         <div style={{ display: 'flex', gap: 5 }}>
           {steps.map((s, i) => (
             <span key={s} title={t('dashboard.' + s)} style={{
@@ -191,17 +203,43 @@ export default function MockRunPage() {
             }} />
           ))}
         </div>
-        <span style={{ marginLeft: 'auto', fontSize: 13, fontWeight: 600, color: 'var(--text-2)' }}>
+        <span style={{ marginLeft: 'auto', fontSize: 13, fontWeight: 600, color: 'var(--text-2)', whiteSpace: 'nowrap' }}>
           {t('dashboard.' + current)} · {stepIdx + 1}/{steps.length}
         </span>
+        <button type="button" onClick={() => setLeaving(true)} style={{
+          minHeight: 34, padding: '0 14px', borderRadius: 8, border: '1px solid var(--border-strong)', background: 'transparent',
+          color: 'var(--text)', fontSize: 13, fontWeight: 600, cursor: 'pointer',
+        }}>{t('mockExam.exit')}</button>
       </div>
+      {leaving && <ExitDialog onStay={() => setLeaving(false)} onLeave={() => router.push('/mock-tests')} />}
 
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
-        {current === 'listening' && <ListeningExam testId={mock.listeningTestId!} embedded onComplete={b => complete('listening', b)} />}
-        {current === 'reading'   && <ReadingExam   testId={mock.readingTestId!}   embedded onComplete={b => complete('reading', b)} />}
-        {current === 'writing'   && <WritingExam   testId={mock.writingTestId!}   embedded onComplete={b => complete('writing', b)} />}
-        {current === 'speaking'  && <SpeakingExam embedded onComplete={b => complete('speaking', b)} />}
+        {current === 'listening' && <ListeningExam testId={mock.listeningTestId!} mockId={mock.id} onComplete={b => complete('listening', b)} />}
+        {current === 'reading'   && <ReadingExam   testId={mock.readingTestId!}   mockId={mock.id} onComplete={b => complete('reading', b)} />}
+        {current === 'writing'   && <MockWriting   testId={mock.writingTestId!}   mockId={mock.id} onComplete={b => complete('writing', b)} />}
+        {current === 'speaking'  && <MockSpeaking mockId={mock.id} onComplete={completeSpeaking} />}
       </div>
     </div>
+  )
+}
+
+function ExitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: () => void }) {
+  const { t } = useLanguage()
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => { ref.current?.showModal() }, [])
+  const button = { flex: 1, minHeight: 44, borderRadius: 10, fontSize: 14, fontWeight: 700, cursor: 'pointer' } as const
+  return (
+    <dialog ref={ref} onClose={onStay} aria-labelledby="mock-exit-title" className="mock-exit" style={{
+      margin: 'auto', width: 'min(420px, calc(100vw - 32px))', padding: 24, border: '1px solid var(--border-strong)', borderRadius: 16,
+      background: 'var(--bg-elev)', color: 'var(--text)', boxShadow: 'var(--shadow-lg)',
+    }}>
+      <h2 id="mock-exit-title" style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 700 }}>{t('mockExam.exitTitle')}</h2>
+      <p style={{ margin: '0 0 20px', fontSize: 14.5, lineHeight: 1.6, color: 'var(--text-2)' }}>{t('mockExam.exitText')}</p>
+      <div style={{ display: 'flex', gap: 10 }}>
+        <button type="button" onClick={onLeave} style={{ ...button, border: '1px solid var(--border-strong)', background: 'transparent', color: 'var(--text)' }}>{t('mockExam.exit')}</button>
+        <button type="button" autoFocus onClick={onStay} style={{ ...button, border: 'none', background: 'var(--accent)', color: 'var(--accent-fg)' }}>{t('mockExam.stay')}</button>
+      </div>
+      <style>{`.mock-exit::backdrop { background: rgba(0, 0, 0, 0.55); }`}</style>
+    </dialog>
   )
 }

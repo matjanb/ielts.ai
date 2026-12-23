@@ -96,7 +96,9 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
 
   // Inside a full timed test (/reading/<id>, /listening/<id>, …) the page draws its
   // own bottom bar — hide the global mobile tab bar so they don't stack/overlap.
-  const isExam = /^\/(reading|listening|writing|speaking)\/[^/]+/.test(pathname)
+  // A running mock looks like the exam: no site menus around it.
+  const isMock = pathname.startsWith('/mock-tests/run')
+  const isExam = isMock || /^\/(reading|listening|writing|speaking)\/[^/]+/.test(pathname)
 
   // Sidebar hover state
   const [hover, setHover] = useState(false)
@@ -279,7 +281,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
     <div style={{ position: 'relative', minHeight: 'var(--full-h)', background: 'var(--bg)' }}>
 
       {/* Invisible left-edge hover zone (desktop only) */}
-      {!isMobile && (
+      {!isMobile && !isMock && (
         <div
           onMouseEnter={onEnter}
           onMouseLeave={onLeave}
@@ -300,7 +302,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
       )}
 
       {/* Sidebar */}
-      <aside
+      {!isMock && <aside
         onMouseEnter={isMobile ? undefined : onEnter}
         onMouseLeave={isMobile ? undefined : onLeave}
         style={{
@@ -468,16 +470,16 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
             </div>
           )}
         </div>
-      </aside>
+      </aside>}
 
       {/* Main content */}
       <main style={{
-        marginLeft: isMobile ? 0 : (pinned ? EXPANDED_W : RAIL_W),
+        marginLeft: isMobile || isMock ? 0 : (pinned ? EXPANDED_W : RAIL_W),
         transition: 'margin-left .25s cubic-bezier(.2,.7,.2,1)',
         minHeight: 'var(--full-h)', height: 'var(--full-h)', display: 'flex', flexDirection: 'column', overflow: 'hidden',
       }}>
         {/* Topbar */}
-        <header style={{
+        {!isMock && <header style={{
           borderBottom: '1px solid var(--border)',
           background: 'var(--bg)',
           padding: isMobile ? '0 14px' : '0 32px', height: 60,
@@ -575,7 +577,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
               <NavIcon name="settings" size={15} />
             </button>
           </div>
-        </header>
+        </header>}
 
         {/* Page content — scrolls for normal pages; exam pages use flex:1 to fill */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, overflowY: 'auto', paddingBottom: isMobile && !isExam ? 'calc(58px + env(safe-area-inset-bottom))' : 0 }}>
@@ -611,7 +613,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
       </main>
 
       {/* Global overlays */}
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <CommandPalette open={paletteOpen && !isMock} onClose={() => setPaletteOpen(false)} />
     </div>
   )
 }

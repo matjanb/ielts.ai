@@ -14,8 +14,19 @@ import { MultiSelectQuestion } from '@/components/practice/MultiSelectQuestion'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { useAbandonTracker } from '@/lib/agent/useAbandonTracker'
 import { REACTION_STORAGE_KEY } from '@/components/agent/ReactionBanner'
+import { PassageText } from '@/components/test/PassageText'
+import { AnnotatedPassage } from '@/components/mock/AnnotatedPassage'
+import { ExamClock } from '@/components/mock/ExamClock'
+import { ExamQuestionNav, useQuestionJump, type NavQuestion } from '@/components/mock/ExamQuestionNav'
+import { loadSection, saveSection } from '@/lib/mock/section'
+import { READING_SECONDS } from '@/lib/mock/timing'
+import { useDeadline } from '@/lib/mock/useDeadline'
+import type { Mark } from '@/lib/utils/passage'
 
 type QuestionWithSection = Question & { sectionNumber: number; sectionTitle: string; passageText: string }
+
+/** What the mock keeps in the browser, so a refresh loses nothing. */
+interface ReadingState { startedAt: number; attemptId: string | null; answers: Record<string, string>; flags: number[]; marks: Record<number, Mark[]> }
 
 // ── Timer ─────────────────────────────────────────────────────────────────────
 
@@ -181,50 +192,12 @@ function BlockInstruction({ question }: { question: Question }) {
   )
 }
 
-// ── Passage Renderer ──────────────────────────────────────────────────────────
-
-function PassageText({ text }: { text: string }) {
-  const normalized = text.replace(/\\n/g, '\n')
-  const hasParagraphs = /\n[A-H]\s{1,3}[A-Z]/.test(normalized) || /^[A-H]\s{1,3}[A-Z]/m.test(normalized)
-  const lines = normalized.split('\n').filter(Boolean)
-
-  return (
-    <div style={{ fontSize: 16, color: 'var(--text)', lineHeight: 1.7, display: 'flex', flexDirection: 'column', gap: 12 }}>
-      {lines.map((line, i) => {
-        const trimmed = line.trim()
-
-        // The title, and a one-line subtitle when there is one. A long second line is
-        // already the first paragraph: it must keep its letter and normal weight.
-        if (i === 0 || (i === 1 && trimmed.length < 160)) {
-          return <p key={i} style={{ fontWeight: 700, color: 'var(--text)', fontSize: 17, margin: 0 }}>{trimmed}</p>
-        }
-
-        if (hasParagraphs) {
-          const match = trimmed.match(/^([A-H])\s{1,3}(.+)/)
-          if (match) {
-            return (
-              <div key={i} style={{ display: 'flex', gap: 10 }}>
-                <span style={{ flexShrink: 0, width: 22, height: 22, borderRadius: 6, background: 'var(--accent-soft)', color: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, marginTop: 2 }}>
-                  {match[1]}
-                </span>
-                <p style={{ flex: 1, margin: 0 }}>{match[2].trim()}</p>
-              </div>
-            )
-          }
-        }
-
-        return <p key={i} style={{ color: 'var(--text)', margin: 0 }}>{trimmed}</p>
-      })}
-    </div>
-  )
-}
-
 // ── Start Screen ──────────────────────────────────────────────────────────────
 
-function StartScreen({ test, onStart }: { test: IeltsTest; onStart: () => void }) {
+function StartScreen({ test, centred, onStart }: { test: IeltsTest; centred: boolean; onStart: () => void }) {
   const { t } = useLanguage()
   return (
-    <div style={{ maxWidth: 480, margin: '0 auto' }}>
+    <div style={{ maxWidth: 480, margin: centred ? 'auto' : '0 auto' }}>
       <div className="card" style={{ padding: 40, textAlign: 'center', boxShadow: 'var(--shadow-lg)' }}>
         <div style={{ width: 56, height: 56, borderRadius: 16, background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
           <BookOpen size={24} strokeWidth={1.8} style={{ color: 'var(--accent)' }} />
@@ -251,9 +224,10 @@ function StartScreen({ test, onStart }: { test: IeltsTest; onStart: () => void }
 // ── Main Page ─────────────────────────────────────────────────────────────────
 
 // Embeddable Reading exam. Standalone route renders it via the wrapper below;
-// the mock flow renders it with `embedded` + `onComplete(band)` so it reports
-// its band and advances instead of navigating to its own results page.
-export function ReadingExam({ testId, embedded = false, onComplete }: { testId: string; embedded?: boolean; onComplete?: (band: number) => void }) {
+// the mock renders it with `mockId` + `onComplete(band)`: exam rules apply (one
+// clock that a refresh doesn't stop, question bar, highlights and notes), and it
+// reports its band instead of navigating to its own results page.
+export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mockId?: string; onComplete?: (band: number) => void }) {
   const { t } = useLanguage()
   const router = useRouter()
 
@@ -290,6 +264,9 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
 
   const containerRef = useRef<HTMLDivElement>(null)
   const startedAtRef = useRef<number | null>(null)
+  const [startedAt, setStartedAt] = useState<number | null>(null)
+  const [flags, setFlags] = useState<number[]>([])
+  const [marks, setMarks] = useState<Record<number, Mark[]>>({})
   const [leftWidth, setLeftWidth] = useState(50)
   const isResizing = useRef(false)
 
@@ -348,6 +325,17 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
         }))
         setQuestions(enriched)
         if (enriched.length > 0) setActiveQuestion(enriched[0].id)
+        // Mock: carry on from the saved moment instead of starting over.
+        const saved = mockId ? loadSection<ReadingState>(mockId, 'reading') : {}
+        if (saved.startedAt) {
+          setAnswers(saved.answers ?? {})
+          setFlags(saved.flags ?? [])
+          setMarks(saved.marks ?? {})
+          setAttemptId(saved.attemptId ?? null)
+          startedAtRef.current = saved.startedAt
+          setStartedAt(saved.startedAt)
+          setStarted(true)
+        }
       } catch {
         setError(t('reading.failedToLoad'))
       } finally {
@@ -359,15 +347,23 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
   }, [testId])
 
   async function handleStart() {
+    let id: string | null = null
     try {
       const { user } = await getUser()
       if (!user) { router.push('/login'); return }
-      const id = await createAttempt(user.id, testId)
+      id = await createAttempt(user.id, testId)
       if (id) setAttemptId(id)
     } catch { /* no-op */ }
-    startedAtRef.current = Date.now()
+    const now = Date.now()
+    startedAtRef.current = now
+    setStartedAt(now)
+    if (mockId) saveSection<ReadingState>(mockId, 'reading', { startedAt: now, attemptId: id })
     setStarted(true)
   }
+
+  useEffect(() => {
+    if (mockId && started) saveSection<ReadingState>(mockId, 'reading', { answers, flags, marks })
+  }, [mockId, started, answers, flags, marks])
 
   const saveAnswer = useCallback(async (questionId: string, value: string) => {
     if (!attemptId) return
@@ -388,6 +384,12 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
   const submitRef = useRef<() => void>(() => {})
   useEffect(() => { submitRef.current = handleSubmit })
   const handleTimeExpire = useCallback(() => { submitRef.current() }, [])
+  const examLeft = useDeadline(mockId ? startedAt : null, READING_SECONDS, handleTimeExpire)
+
+  const questionsRef = useRef<HTMLDivElement>(null)
+  const openPart = useCallback((part: number) => { setActivePassage(part); setMobileTab('questions') }, [])
+  const { current, jump, track } = useQuestionJump(questionsRef, openPart)
+  const navQuestions: NavQuestion[] = questions.map(q => ({ id: q.id, number: q.question_number, part: q.sectionNumber }))
 
   async function handleSubmit() {
     if (submitting) return
@@ -428,7 +430,7 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
       return
     }
 
-    if (embedded) { onComplete?.(band); return }
+    if (mockId) { onComplete?.(band); return }
     router.push(`/reading/${testId}/results?score=${score}&band=${band}&sections=${encodeURIComponent(JSON.stringify(sections))}&attempt=${finalAttempt ?? ''}`)
   }
 
@@ -445,12 +447,12 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
     </div>
   )
 
-  if (!started) return <StartScreen test={test} onStart={handleStart} />
+  if (!started) return <StartScreen centred={!!mockId} test={test} onStart={handleStart} />
 
   const passageQuestions = questions.filter(q => q.sectionNumber === activePassage)
   const currentPassage = sections.find(s => s.section_number === activePassage)
   const passageText = currentPassage?.instructions ?? ''
-  const answeredCount = Object.keys(answers).length
+  const answeredCount = Object.values(answers).filter(Boolean).length
   const totalQuestions = questions.length
 
   function groupQuestions(qs: QuestionWithSection[]) {
@@ -512,7 +514,7 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 10 : 14, flexShrink: 0 }}>
           {!isMobile && <span style={{ fontSize: 11, opacity: 0.7 }}>{answeredCount}/{totalQuestions} {t('reading.answered')}</span>}
-          <Timer totalSeconds={3600} onExpire={handleTimeExpire} />
+          {mockId ? <ExamClock seconds={examLeft} /> : <Timer totalSeconds={READING_SECONDS} onExpire={handleTimeExpire} />}
           <button onClick={() => requestSubmit(totalQuestions - answeredCount)} disabled={submitting}
             style={{ padding: '5px 14px', background: confirmBlank ? '#c0392b' : '#0066b3', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 2, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
             {submitting ? t('reading.submitting') : confirmBlank ? t('common.submitBlankConfirm', { n: String(totalQuestions - answeredCount) }) : t('reading.reviewSubmit')}
@@ -529,7 +531,7 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
               <button key={key} onClick={() => setMobileTab(key)} style={{
                 flex: 1, padding: '9px 0', fontSize: 13, fontWeight: 700, borderRadius: 8, cursor: 'pointer',
                 border: 'none', background: on ? 'var(--accent)' : 'var(--bg)',
-                color: on ? '#fff' : 'var(--text-2)',
+                color: on ? 'var(--accent-fg)' : 'var(--text-2)',
               }}>
                 {key === 'questions' ? `${label} (${answeredCount}/${totalQuestions})` : label}
               </button>
@@ -554,7 +556,9 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
             <h2 style={{ fontSize: 15, fontWeight: 700, margin: 0, color: 'var(--text)' }}>{currentPassage?.title}</h2>
           </div>
           <div style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '14px 16px 24px' : '16px 24px' }}>
-            <PassageText text={passageText} />
+            {mockId
+              ? <AnnotatedPassage key={activePassage} text={passageText} marks={marks[activePassage] ?? []} onChange={next => setMarks(prev => ({ ...prev, [activePassage]: next }))} />
+              : <PassageText text={passageText} />}
           </div>
         </div>
 
@@ -571,7 +575,7 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
           display: isMobile && mobileTab !== 'questions' ? 'none' : 'flex',
           flexDirection: 'column', minWidth: 0, background: 'var(--bg-elev)',
         }}>
-          <div style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '16px 16px 24px' : '20px 24px', display: 'flex', flexDirection: 'column', gap: 24 }}>
+          <div ref={questionsRef} onFocusCapture={track} onClickCapture={track} style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '16px 16px 24px' : '20px 24px', display: 'flex', flexDirection: 'column', gap: 24 }}>
             {questionGroups.map((group, gi) => (
               <div key={gi}>
                 <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 10, paddingBottom: 8, borderBottom: '1px solid var(--border)' }}>
@@ -582,18 +586,19 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
                   {groupMultiSelect(group.questions).map(item => {
                     if (item.kind === 'multi') {
                       return (
-                        <MultiSelectQuestion
-                          key={item.questions[0].id}
-                          questions={item.questions}
-                          answers={answers}
-                          onChange={setAnswer}
-                          revealed={false}
-                        />
+                        <div key={item.questions[0].id} data-q={item.questions.map(q => q.question_number).join(' ')}>
+                          <MultiSelectQuestion
+                            questions={item.questions}
+                            answers={answers}
+                            onChange={setAnswer}
+                            revealed={false}
+                          />
+                        </div>
                       )
                     }
                     const q = item.question
                     return (
-                      <div key={q.id}
+                      <div key={q.id} data-q={q.question_number}
                         onClick={() => setActiveQuestion(q.id)}
                         style={{
                           padding: '14px 16px', borderRadius: 10, border: `1px solid ${activeQuestion === q.id ? 'var(--accent)' : 'transparent'}`,
@@ -622,6 +627,11 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
       </div>
 
       {/* Passage navigation bottom bar — same style as listening */}
+      {mockId ? (
+        <ExamQuestionNav questions={navQuestions} answers={answers} flags={flags} current={current} activePart={activePassage}
+          partLabel={t('mockExam.part')} onJump={jump} onOpenPart={part => { const q = navQuestions.find(x => x.part === part); if (q) jump(q) }}
+          onToggleFlag={n => setFlags(f => f.includes(n) ? f.filter(x => x !== n) : [...f, n])} />
+      ) : (
       <div style={{
         flexShrink: 0,
         background: 'color-mix(in srgb, var(--bg-elev) 92%, transparent)',
@@ -654,6 +664,7 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
           })}
         </div>
       </div>
+      )}
     </div>
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 
 const SEEN_KEY = 'coach_seen_at'
@@ -17,6 +18,8 @@ type CoachMsg = { id: string; content: string; sent_at: string }
 export function CoachToaster() {
   const [msg, setMsg] = useState<CoachMsg | null>(null)
   const [visible, setVisible] = useState(false)
+  // Nothing pops up over a running mock; the message waits until it is over.
+  const inMock = usePathname().startsWith('/mock-tests/run')
 
   const dismiss = useCallback((sentAt: string) => {
     try { localStorage.setItem(SEEN_KEY, sentAt) } catch { /* private mode */ }
@@ -25,6 +28,7 @@ export function CoachToaster() {
   }, [])
 
   useEffect(() => {
+    if (inMock) return
     let alive = true
     let hideTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -59,9 +63,9 @@ export function CoachToaster() {
       clearInterval(interval)
       if (hideTimer) clearTimeout(hideTimer)
     }
-  }, [dismiss])
+  }, [dismiss, inMock])
 
-  if (!msg) return null
+  if (!msg || inMock) return null
   return (
     <div style={{
       position: 'fixed', right: 20, bottom: 20, zIndex: 60,

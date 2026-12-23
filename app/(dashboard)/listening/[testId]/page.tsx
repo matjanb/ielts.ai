@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { Play, Pause, Volume2, VolumeX, AlertCircle, Loader2 } from 'lucide-react'
 import Image from 'next/image'
@@ -13,8 +13,17 @@ import { getUser } from '@/lib/services/auth'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { useAbandonTracker } from '@/lib/agent/useAbandonTracker'
 import { REACTION_STORAGE_KEY } from '@/components/agent/ReactionBanner'
+import { ExamClock } from '@/components/mock/ExamClock'
+import { ExamQuestionNav, useQuestionJump, type NavQuestion } from '@/components/mock/ExamQuestionNav'
+import { MockAudio } from '@/components/mock/MockAudio'
+import { loadSection, saveSection } from '@/lib/mock/section'
+import { LISTENING_CHECK_SECONDS, type AudioPosition } from '@/lib/mock/timing'
+import { useDeadline } from '@/lib/mock/useDeadline'
 
 type QuestionWithSection = Question & { sectionNumber: number; sectionTitle: string }
+
+/** What the mock keeps in the browser, so a refresh loses nothing. */
+interface ListeningState { startedAt: number; attemptId: string | null; answers: Record<string, string>; flags: number[]; audio: AudioPosition; checkStartedAt: number }
 
 const SPEEDS = [0.75, 1, 1.25, 1.5]
 
@@ -452,7 +461,7 @@ function FormCard({
               {/* Value column */}
               <div className="flex-1 flex items-baseline flex-wrap gap-x-1 text-sm text-[var(--text)] leading-7">
                 {prefill && <span>{prefill}</span>}
-                <input
+                <input data-q={q.question_number}
                   type="text"
                   value={answers[q.id] ?? ''}
                   onChange={e => onAnswer(q.id, e.target.value)}
@@ -497,7 +506,7 @@ function PassageBlock({
                 <sup className="text-[9px] font-bold text-[var(--accent)] leading-none">
                   ({q.question_number})
                 </sup>
-                <input
+                <input data-q={q.question_number}
                   type="text"
                   value={answers[q.id] ?? ''}
                   onChange={e => onAnswer(q.id, e.target.value)}
@@ -542,7 +551,7 @@ function NotepadCard({
                 ({q.question_number})
               </span>
               {before && <span>{before}</span>}
-              <input
+              <input data-q={q.question_number}
                 type="text"
                 value={answers[q.id] ?? ''}
                 onChange={e => onAnswer(q.id, e.target.value)}
@@ -604,7 +613,7 @@ function StructuredBoxCard({
             ({q.question_number})
           </span>
           {before && <span>{before}</span>}
-          <input
+          <input data-q={q.question_number}
             type="text"
             value={answers[q.id] ?? ''}
             onChange={e => onAnswer(q.id, e.target.value)}
@@ -644,7 +653,7 @@ function StructuredBoxCard({
               <div key={q.id} className="flex items-baseline flex-wrap gap-x-1 text-sm text-[var(--text)] leading-7">
                 <span className="font-bold text-[var(--text-2)] shrink-0 mr-0.5">({q.question_number})</span>
                 {before && <span>{before}</span>}
-                <input type="text" value={answers[q.id] ?? ''} onChange={e => onAnswer(q.id, e.target.value)}
+                <input data-q={q.question_number} type="text" value={answers[q.id] ?? ''} onChange={e => onAnswer(q.id, e.target.value)}
                   className="inline-block w-32 px-1 pb-0.5 border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors"
                   placeholder="..." />
                 {after && <span>{after}</span>}
@@ -783,7 +792,7 @@ function TwoColFormCard({
                             {getOptionsObj(row.q)?.prefill as string}
                           </span>
                         )}
-                        <input
+                        <input data-q={row.q.question_number}
                           type="text"
                           value={answers[row.q.id] ?? ''}
                           onChange={e => onAnswer(row.q.id, e.target.value)}
@@ -832,7 +841,7 @@ function TwoColFormCard({
                 {prefill && (
                   <span className="text-sm font-semibold text-[var(--text)]">{prefill}</span>
                 )}
-                <input
+                <input data-q={q.question_number}
                   type="text"
                   value={answers[q.id] ?? ''}
                   onChange={e => onAnswer(q.id, e.target.value)}
@@ -893,7 +902,7 @@ function BoxCard({
                     ({q.question_number})
                   </span>
                   {before && <span>{before}</span>}
-                  <input
+                  <input data-q={q.question_number}
                     type="text"
                     value={answers[q.id] ?? ''}
                     onChange={e => onAnswer(q.id, e.target.value)}
@@ -960,7 +969,7 @@ function TableCard({
         <span className="inline-flex items-baseline flex-wrap gap-x-1">
           {prefix && <span>{prefix}</span>}
           <sup className="text-[10px] font-bold text-[var(--accent)]">({question.question_number})</sup>
-          <input
+          <input data-q={question.question_number}
             type="text"
             value={answers[question.id] ?? ''}
             onChange={e => onAnswer(question.id, e.target.value)}
@@ -1117,7 +1126,7 @@ function TableCard({
 
     function renderInput(q: QuestionWithSection) {
       return (
-        <input
+        <input data-q={q.question_number}
           type="text"
           value={answers[q.id] ?? ''}
           onChange={e => onAnswer(q.id, e.target.value)}
@@ -1261,7 +1270,7 @@ function TableCard({
           ({q.question_number})
         </sup>
         {prefix && <span>{prefix}</span>}
-        <input
+        <input data-q={q.question_number}
           type="text"
           value={answers[q.id] ?? ''}
           onChange={e => onAnswer(q.id, e.target.value)}
@@ -1325,7 +1334,7 @@ function ZoneQuestions({ qs, answers, onAnswer }: {
           <div key={q.id} className="space-y-1">
             <div className="text-[10px] font-bold text-[var(--accent)]">({q.question_number})</div>
             {before && <p className="text-xs text-[var(--text-2)] leading-snug">{before}</p>}
-            <input
+            <input data-q={q.question_number}
               type="text"
               value={answers[q.id] ?? ''}
               onChange={e => onAnswer(q.id, e.target.value)}
@@ -1545,7 +1554,7 @@ function DiagramLabelsCard({
                     ({q.question_number})
                   </span>
                   {before && <span className="font-semibold">{before}</span>}
-                  <input
+                  <input data-q={q.question_number}
                     type="text"
                     value={answers[q.id] ?? ''}
                     onChange={e => onAnswer(q.id, e.target.value)}
@@ -1589,7 +1598,7 @@ function DiagramBox({ q, answers, onAnswer }: {
   return (
     <div className="flex-1 border-2 border-[var(--border-strong)] rounded-lg p-3 text-center space-y-2">
       <div className="text-[10px] font-bold text-[var(--accent)]">({q.question_number})</div>
-      <input
+      <input data-q={q.question_number}
         type="text"
         value={answers[q.id] ?? ''}
         onChange={e => onAnswer(q.id, e.target.value)}
@@ -1788,7 +1797,7 @@ function MapMatchingCard({
               {q.question_number}
             </span>
             <span className="flex-1 text-sm text-[var(--text)]">{getLabel(q)}</span>
-            <input
+            <input data-q={q.question_number}
               type="text"
               value={answers[q.id] ?? ''}
               onChange={e => onAnswer(q.id, e.target.value.toUpperCase().slice(0, 1))}
@@ -1847,7 +1856,7 @@ function MatchingPoolCard({
               {q.question_number}
             </span>
             <span className="flex-1 text-sm text-[var(--text)]">{q.question_text}</span>
-            <input
+            <input data-q={q.question_number}
               type="text"
               value={answers[q.id] ?? ''}
               onChange={e => onAnswer(q.id, e.target.value.toUpperCase().slice(0, 1))}
@@ -1970,9 +1979,10 @@ function StartScreen({ test, sections, questionCount, starting, onStart, t }: {
 // ── Main Page ─────────────────────────────────────────────────────────────────
 
 // Embeddable Listening exam. Standalone route renders it via the wrapper below;
-// the mock renders it with `embedded` + `onComplete(band)` so it reports its band
-// and advances instead of navigating to its own results page.
-export function ListeningExam({ testId, embedded = false, onComplete }: { testId: string; embedded?: boolean; onComplete?: (band: number) => void }) {
+// the mock renders it with `mockId` + `onComplete(band)`: exam rules apply (the
+// recordings play once in a row, then two minutes to check, question bar), and it
+// reports its band instead of navigating to its own results page.
+export function ListeningExam({ testId, mockId, onComplete }: { testId: string; mockId?: string; onComplete?: (band: number) => void }) {
   const { t } = useLanguage()
   const router = useRouter()
   const isMobile = useIsMobile()
@@ -2007,6 +2017,11 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
   const [sectionToast, setSectionToast] = useState<string | null>(null)
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const startedAtRef = useRef<number | null>(null)
+  const [flags, setFlags] = useState<number[]>([])
+  const [savedAudio, setSavedAudio] = useState<AudioPosition | null>(null)
+  const [audioLeft, setAudioLeft] = useState<number | null>(null)
+  const [checkStartedAt, setCheckStartedAt] = useState<number | null>(null)
+  const audioUrls = useMemo(() => sections.map(s => s.audio_url).filter((u): u is string => !!u), [sections])
 
   useAbandonTracker({
     module: 'listening',
@@ -2059,6 +2074,17 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
           sectionTitle: (sectionMap.get(q.section_id) as TestSection | undefined)?.title ?? '',
         }))
         setQuestions(enriched)
+        // Mock: carry on from the saved moment instead of starting over.
+        const saved = mockId ? loadSection<ListeningState>(mockId, 'listening') : {}
+        if (saved.startedAt) {
+          setAnswers(saved.answers ?? {})
+          setFlags(saved.flags ?? [])
+          setSavedAudio(saved.audio ?? null)
+          setCheckStartedAt(saved.checkStartedAt ?? null)
+          setAttemptId(saved.attemptId ?? null)
+          startedAtRef.current = saved.startedAt
+          setStarted(true)
+        }
       } catch (e) {
         setLoadError(`Unexpected error: ${e instanceof Error ? e.message : String(e)}`)
       } finally {
@@ -2076,7 +2102,7 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
     main?.scrollTo({ top: 0, behavior: 'smooth' })
 
     const section = sections[currentSectionIdx]
-    if (section) {
+    if (section && !mockId) {
       setSectionToast(t('listening.audioStarting', { part: t('listening.part'), n: String(section.section_number) }))
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current)
       toastTimerRef.current = setTimeout(() => setSectionToast(null), 2000)
@@ -2086,14 +2112,16 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
   // Create attempt and start test
   async function handleStart() {
     setStarting(true)
+    let id: string | null = null
     try {
       const { user } = await getUser()
       if (user) {
-        const id = await createAttempt(user.id, testId)
+        id = await createAttempt(user.id, testId)
         if (id) setAttemptId(id)
       }
     } catch { /* attempt creation is optional */ }
     startedAtRef.current = Date.now()
+    if (mockId) saveSection<ListeningState>(mockId, 'listening', { startedAt: startedAtRef.current, attemptId: id })
     setStarting(false)
     setStarted(true)
   }
@@ -2118,6 +2146,23 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
   const submitRef = useRef<() => void>(() => {})
   useEffect(() => { submitRef.current = handleSubmit })
   const handleTimeExpire = useCallback(() => { submitRef.current() }, [])
+
+  // ── Mock: exam rules ──
+  useEffect(() => {
+    if (mockId && started) saveSection<ListeningState>(mockId, 'listening', { answers, flags })
+  }, [mockId, started, answers, flags])
+  // The section ends two minutes after the last recording, never in the middle of one.
+  const checkLeft = useDeadline(mockId ? checkStartedAt : null, LISTENING_CHECK_SECONDS, handleTimeExpire)
+  const startCheck = useCallback((at: number) => {
+    if (mockId) saveSection<ListeningState>(mockId, 'listening', { checkStartedAt: at })
+    setCheckStartedAt(at)
+  }, [mockId])
+  const contentRef = useRef<HTMLDivElement>(null)
+  const openPart = useCallback((part: number) => {
+    setCurrentSectionIdx(i => { const next = sections.findIndex(s => s.section_number === part); return next < 0 ? i : next })
+  }, [sections])
+  const { current, jump, track } = useQuestionJump(contentRef, openPart)
+  const navQuestions: NavQuestion[] = questions.map(q => ({ id: q.id, number: q.question_number, part: q.sectionNumber }))
 
   async function handleSubmit() {
     if (submitting) return
@@ -2158,7 +2203,7 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
       return
     }
 
-    if (embedded) { onComplete?.(band); return }
+    if (mockId) { onComplete?.(band); return }
     const sectionParam = encodeURIComponent(JSON.stringify(sections))
     router.push(
       `/listening/${testId}/results?score=${score}&band=${band}&sections=${sectionParam}&attempt=${finalAttempt ?? ''}`
@@ -2195,7 +2240,7 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
 
   if (!started) {
     return (
-      <div style={{ maxWidth: 480, margin: '0 auto' }}>
+      <div style={{ maxWidth: 480, margin: mockId ? 'auto' : '0 auto' }}>
         <div className="card" style={{ padding: 40, textAlign: 'center', boxShadow: 'var(--shadow-lg)' }}>
           <div style={{ width: 56, height: 56, borderRadius: 16, background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
             <svg width={26} height={26} viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -2206,7 +2251,7 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
             {t('dashboard.listening')}
           </span>
           <h1 style={{ fontSize: 20, fontWeight: 700, color: 'var(--text)', marginBottom: 8 }}>{test.title}</h1>
-          <p style={{ fontSize: 14, color: 'var(--text-2)', marginBottom: 28, lineHeight: 1.55 }}>{t('listening.startSubtitle')}</p>
+          <p style={{ fontSize: 14, color: 'var(--text-2)', marginBottom: 28, lineHeight: 1.55 }}>{t(mockId ? 'mockExam.audioRule' : 'listening.startSubtitle')}</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginBottom: 28 }}>
             {[
               { value: String(questions.length), label: t('listening.questions') },
@@ -2288,7 +2333,9 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 10 : 12, flexShrink: 0 }}>
           {!isMobile && <span style={{ fontSize: 11, opacity: 0.7 }}>{answeredCount}/{questions.length} {t('listening.answered')}</span>}
-          <TestTimer totalSeconds={1800} onExpire={handleTimeExpire} />
+          {!mockId ? <TestTimer totalSeconds={1800} onExpire={handleTimeExpire} />
+            : checkStartedAt != null ? <ExamClock seconds={checkLeft} warnAt={30} label={isMobile ? undefined : t('mockExam.check')} />
+            : audioLeft != null && <ExamClock seconds={audioLeft + LISTENING_CHECK_SECONDS} />}
           <button onClick={() => requestSubmit(questions.length - answeredCount)} disabled={submitting}
             style={{ padding: '5px 14px', background: confirmBlank ? '#c0392b' : '#0066b3', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 2, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
             {submitting ? t('listening.submitting') : confirmBlank ? t('common.submitBlankConfirm', { n: String(questions.length - answeredCount) }) : t('listening.submitTest')}
@@ -2297,14 +2344,24 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
       </div>
 
       {/* ── IELTS gray audio strip ── */}
-      <AudioPlayer
-        audioUrl={currentSection?.audio_url ?? null}
-        autoPlay={started}
-        sectionLabel={`${t('listening.section')} ${currentSection?.section_number ?? 1} ${t('listening.of')} ${sections.length || 4}`}
-      />
+      {!mockId ? (
+        <AudioPlayer
+          audioUrl={currentSection?.audio_url ?? null}
+          autoPlay={started}
+          sectionLabel={`${t('listening.section')} ${currentSection?.section_number ?? 1} ${t('listening.of')} ${sections.length || 4}`}
+        />
+      ) : checkStartedAt == null ? (
+        <MockAudio urls={audioUrls} initial={savedAudio} onEnded={startCheck}
+          onProgress={(position, left) => { saveSection<ListeningState>(mockId, 'listening', { audio: position }); setAudioLeft(left) }} />
+      ) : (
+        <p role="status" style={{ flexShrink: 0, margin: 0, padding: '10px 16px', background: '#dcdcdc', color: '#222', borderBottom: '1px solid #aaa', fontSize: 13, fontWeight: 600 }}>
+          {t('mockExam.checkHint')}
+        </p>
+      )}
 
       {/* ── Main scrollable content ── */}
-      <div style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '20px 16px 120px' : '32px 48px 120px' }}>
+      <div ref={contentRef} onFocusCapture={track} onClickCapture={track}
+        style={{ flex: 1, overflowY: 'auto', padding: mockId ? (isMobile ? '20px 16px 32px' : '32px 48px') : isMobile ? '20px 16px 120px' : '32px 48px 120px' }}>
         <div style={{ maxWidth: 800, margin: '0 auto' }}>
 
         {/* Section header */}
@@ -2338,11 +2395,15 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
                     {group.items
                       .filter(q => getOptionsObj(q)?.format !== 'multi_ref')
                       .map(q => (
-                        <RadioQuestion key={q.id} question={q} answer={answers[q.id] ?? ''} onChange={v => setAnswer(q.id, v)} />
+                        <div key={q.id} data-q={q.question_number}>
+                          <RadioQuestion question={q} answer={answers[q.id] ?? ''} onChange={v => setAnswer(q.id, v)} />
+                        </div>
                       ))}
                   </div>
                 ) : group.kind === 'multiselect' ? (
-                  <MultiSelectBlock questions={group.items} answers={answers} onAnswer={setAnswer} />
+                  <div data-q={group.items.map(q => q.question_number).join(' ')}>
+                    <MultiSelectBlock questions={group.items} answers={answers} onAnswer={setAnswer} />
+                  </div>
                 ) : group.kind === 'form' ? (
                   <FormCard questions={group.items} answers={answers} onAnswer={setAnswer} />
                 ) : group.kind === 'passage' ? (
@@ -2354,7 +2415,9 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
                 ) : group.kind === 'box' ? (
                   <BoxCard questions={group.items} answers={answers} onAnswer={setAnswer} />
                 ) : group.kind === 'multiBox' ? (
-                  <MultiBoxCard questions={group.items} answers={answers} onAnswer={setAnswer} />
+                  <div data-q={group.items.map(q => q.question_number).join(' ')}>
+                    <MultiBoxCard questions={group.items} answers={answers} onAnswer={setAnswer} />
+                  </div>
                 ) : group.kind === 'diagram' ? (
                   <DiagramCard questions={group.items} answers={answers} onAnswer={setAnswer} />
                 ) : group.kind === 'table' ? (
@@ -2378,6 +2441,11 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
       </div>
 
       {/* ── Fixed bottom section nav ── */}
+      {mockId ? (
+        <ExamQuestionNav questions={navQuestions} answers={answers} flags={flags} current={current} activePart={currentSection?.section_number ?? 1}
+          partLabel={t('mockExam.part')} onJump={jump} onOpenPart={part => { const q = navQuestions.find(x => x.part === part); if (q) jump(q) }}
+          onToggleFlag={n => setFlags(f => f.includes(n) ? f.filter(x => x !== n) : [...f, n])} />
+      ) : (
       <div style={{
         position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 40,
         background: 'color-mix(in srgb, var(--bg-elev) 92%, transparent)',
@@ -2410,6 +2478,7 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
           })}
         </div>
       </div>
+      )}
     </div>
   )
 }

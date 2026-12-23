@@ -3,6 +3,8 @@ import openai from '@/lib/openai/client'
 import { MODELS } from '@/lib/openai/models'
 import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
+import { CUE_CARDS } from '@/lib/ielts/cueCards'
+import { PRACTICE_EXAMINER, mockExaminer } from '@/lib/ielts/examiner.server'
 
 // Establishes the browser's Realtime WebRTC connection to the examiner. The
 // client sends us its SDP offer; we mint a short-lived session (with the
@@ -11,29 +13,18 @@ import { reportError } from '@/lib/monitoring/report.server'
 // key off the client AND avoids the browser ever calling api.openai.com
 // directly (no cross-origin/preflight failures).
 
-const EXAMINER_INSTRUCTIONS = `You are Sarah, a warm but professional IELTS Speaking examiner running a live, spoken mock test. Speak naturally and conversationally, at a calm, clear pace.
-
-Rules:
-- English only. If the candidate speaks another language, gently remind them the test is in English.
-- Ask ONE question at a time, then stop and listen. Never answer for them.
-- Candidates pause to think, hesitate ("um", "well...") and search for words. Never cut in on an unfinished thought. If their last words sound incomplete, say only "Go on." or "Take your time." and wait, instead of asking a new question.
-- React briefly and naturally to what they said ("Mm, interesting.", "I see.") before the next question — but never coach, correct, or comment on their English, and never reveal a score.
-- Keep your own turns short. The candidate should do most of the talking.
-- Say each turn once, in one go. Never announce what you are about to say or do (no "Let me ask you a question about that"): just ask.
-
-Run the test in three phases, moving through them naturally without announcing them rigidly:
-1. Introduction & interview: a few short questions about familiar topics (home, work/study, hobbies, daily life).
-2. Long turn: give the candidate a single topic to talk about for 1–2 minutes (a "I'd like you to talk about..." prompt). Tell them they can take a moment to think first. Let them speak at length and do not interrupt, even when they pause. If they stop early, invite them once to say more before moving on.
-3. Discussion: a few more abstract, two-way discussion questions linked to the long-turn topic.
-
-After roughly 12–14 candidate responses across the phases, bring the test to a natural close: thank them and say the test is complete. Begin the conversation yourself by greeting the candidate and asking the first question.`
-
 export async function POST(request: NextRequest) {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
   const offerSdp = await request.text()
   if (!offerSdp || !offerSdp.includes('v=')) return err('Missing SDP offer', 400)
+
+  // ?card=N: the mock interview with that task card. There the page keeps the
+  // exam time and decides when the examiner speaks (create_response: false).
+  const cardParam = request.nextUrl.searchParams.get('card')
+  const card = cardParam === null ? null : Number(cardParam)
+  if (card !== null && !(Number.isInteger(card) && CUE_CARDS[card])) return err('Unknown task card', 400)
 
   const gate = await reserveAiUsage(user.id, 'speaking_realtime')
   if (gate.error) return gate.error
@@ -45,7 +36,7 @@ export async function POST(request: NextRequest) {
         type: 'realtime',
         model: MODELS.realtime,
         reasoning: { effort: 'low' },
-        instructions: EXAMINER_INSTRUCTIONS,
+        instructions: card === null ? PRACTICE_EXAMINER : mockExaminer(card),
         output_modalities: ['audio'],
         audio: {
           input: {
@@ -66,6 +57,7 @@ export async function POST(request: NextRequest) {
               type: 'semantic_vad',
               eagerness: 'low',
               interrupt_response: false,
+              create_response: card === null,
             },
           },
           output: { voice: 'sage' },
