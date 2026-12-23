@@ -1,4 +1,4 @@
--- 047_least_privilege_grants.sql
+-- 048_least_privilege_grants.sql
 -- Found by testing the dev site as an ordinary user: the public key still had
 -- table-level write rights on tables that only the server writes, and on old
 -- tables the site no longer uses (test_results, test_sessions, test_answers),
