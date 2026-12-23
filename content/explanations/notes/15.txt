@@ -1,0 +1,240 @@
+1 4
+en: "The vast majority" are "on the chalk downlands of the country's southern counties", so in one area.
+ru: "The vast majority" находится "on the chalk downlands of the country's southern counties", то есть на юге страны.
+kz: "The vast majority" бөлігі "on the chalk downlands of the country's southern counties", яғни елдің оңтүстігінде.
+uz: "The vast majority" qismi "on the chalk downlands of the country's southern counties", ya'ni mamlakat janubida.
+kg: "The vast majority" бөлүгү "on the chalk downlands of the country's southern counties", башкача айтканда, өлкөнүн түштүгүндө.
+2 -
+en: The passage lists giants, horses, crosses and badges. It does not say which kind is the most common.
+ru: Перечислены великаны, лошади, кресты и эмблемы. Каких фигур больше всего, не сообщается.
+kz: Алыптар, жылқылар, кресттер мен белгілер аталған. Қайсысы ең көп екені айтылмаған.
+uz: Devlar, otlar, xochlar va nishonlar sanalgan. Qaysi biri eng ko'p ekani aytilmagan.
+kg: Дөөлөр, жылкылар, кресттер жана белгилер саналган. Кайсынысы эң көп экени айтылган эмес.
+3 8
+en: It was "shown to be even older than its previously assigned" date, so the earlier date was wrong.
+ru: О фигуре сказано: "shown to be even older than its previously assigned", то есть прежний возраст был неверным.
+kz: Ол "shown to be even older than its previously assigned" болып шықты, яғни бұрынғы жасы қате болған.
+uz: U "shown to be even older than its previously assigned" bo'lib chiqdi, ya'ni oldingi yoshi noto'g'ri bo'lgan.
+kg: Ал "shown to be even older than its previously assigned" болуп чыкты, башкача айтканда, мурунку жашы ката болгон.
+4 9,10
+en: Some "are convinced the figure is prehistoric", others "believe that it was the work of an artistic monk", so there is no agreement.
+ru: Одни "are convinced the figure is prehistoric", другие "believe that it was the work of an artistic monk": согласия нет.
+kz: Біреулері "are convinced the figure is prehistoric", басқалары "believe that it was the work of an artistic monk": келісім жоқ.
+uz: Birovlari "are convinced the figure is prehistoric", boshqalari "believe that it was the work of an artistic monk": kelishuv yo'q.
+kg: Бирөөлөрү "are convinced the figure is prehistoric", башкалары "believe that it was the work of an artistic monk": макулдук жок.
+5 11
+en: The method was "to remove the overlying grass to reveal the gleaming white chalk below", so no chalk was added.
+ru: Способ был таким: "to remove the overlying grass to reveal the gleaming white chalk below", мел никто не приносил.
+kz: Әдіс мынадай болған: "to remove the overlying grass to reveal the gleaming white chalk below", борды ешкім әкелмеген.
+uz: Usul shunday edi: "to remove the overlying grass to reveal the gleaming white chalk below", bo'rni hech kim keltirmagan.
+kg: Ыкма мындай болгон: "to remove the overlying grass to reveal the gleaming white chalk below", борду эч ким алып келген эмес.
+6 13
+en: "The vast majority of hill figures have disappeared", because people stopped clearing the grass.
+ru: "The vast majority of hill figures have disappeared", потому что люди перестали убирать траву.
+kz: "The vast majority of hill figures have disappeared", өйткені адамдар шөпті тазалауды қойған.
+uz: "The vast majority of hill figures have disappeared", chunki odamlar o'tni tozalashni to'xtatgan.
+kg: "The vast majority of hill figures have disappeared", анткени адамдар чөптү тазалаганды токтотушкан.
+7 14
+en: "Over hundreds of years the outlines would sometimes change", so the shape became different.
+ru: "Over hundreds of years the outlines would sometimes change", то есть форма становилась другой.
+kz: "Over hundreds of years the outlines would sometimes change", яғни пішіні өзгеріп отырған.
+uz: "Over hundreds of years the outlines would sometimes change", ya'ni shakli o'zgarib borgan.
+kg: "Over hundreds of years the outlines would sometimes change", башкача айтканда, формасы өзгөрүп турган.
+8 -
+en: The passage calls it the most famous figure, but it does not say that its size is the reason.
+ru: Она названа самой известной фигурой, но что дело в размере, не сказано.
+kz: Ол ең атақты фигура деп аталған, бірақ себебі көлемінде екені айтылмаған.
+uz: U eng mashhur shakl deb atalgan, lekin sababi kattaligida ekani aytilmagan.
+kg: Ал эң атактуу фигура деп аталган, бирок себеби көлөмүндө экени айтылган эмес.
+9 18
+en: The horse lies "below the Ridgeway, a long-distance Neolithic track"; a very old track is an ancient road.
+ru: Лошадь находится "below the Ridgeway, a long-distance Neolithic track", а неолитическая тропа это древняя дорога.
+kz: Жылқы "below the Ridgeway, a long-distance Neolithic track" орналасқан, ал неолит жолы ежелгі жол.
+uz: Ot "below the Ridgeway, a long-distance Neolithic track" joylashgan, neolit yo'li esa qadimgi yo'l.
+kg: Жылкы "below the Ridgeway, a long-distance Neolithic track" жайгашкан, ал эми неолит жолу байыркы жол.
+10 24
+en: 'White Horse Hill' "is mentioned in documents from the nearby Abbey of Abingdon", from the 1070s.
+ru: Холм "is mentioned in documents from the nearby Abbey of Abingdon", и это 1070-е годы.
+kz: Бұл төбе 1070-жылдары "is mentioned in documents from the nearby Abbey of Abingdon".
+uz: Bu tepalik 1070-yillarda "is mentioned in documents from the nearby Abbey of Abingdon".
+kg: Бул дөбө 1070-жылдары "is mentioned in documents from the nearby Abbey of Abingdon".
+11 27,28
+en: The tests were done "on soil from two of the lower layers of the horse's body".
+ru: Проверку провели "on soil from two of the lower layers of the horse's body", то есть изучали почву.
+kz: Сынақ "on soil from two of the lower layers of the horse's body" жүргізілген, яғни топырақты зерттеген.
+uz: Sinov "on soil from two of the lower layers of the horse's body" o'tkazilgan, ya'ni tuproq o'rganilgan.
+kg: Сыноо "on soil from two of the lower layers of the horse's body" жүргүзүлгөн, башкача айтканда, топурак изилденген.
+12 31
+en: People worshipped Epona "as a protector of horses, and for her associations with fertility".
+ru: Эпону почитали "as a protector of horses, and for her associations with fertility", то есть и за плодородие.
+kz: Эпонаға "as a protector of horses, and for her associations with fertility" деп табынған, яғни құнарлылық үшін де.
+uz: Eponaga "as a protector of horses, and for her associations with fertility" deb sig'inishgan, ya'ni unumdorlik uchun ham.
+kg: Эпонага "as a protector of horses, and for her associations with fertility" деп сыйынышкан, башкача айтканда, түшүмдүүлүк үчүн да.
+13 35
+en: It may be "a goddess in native mythology, such as Rhiannon, described in later Welsh mythology".
+ru: Это может быть "a goddess in native mythology, such as Rhiannon, described in later Welsh mythology".
+kz: Бұл құдай ана болуы мүмкін: "a goddess in native mythology, such as Rhiannon, described in later Welsh mythology".
+uz: Bu ma'buda bo'lishi mumkin: "a goddess in native mythology, such as Rhiannon, described in later Welsh mythology".
+kg: Бул кудай аял болушу мүмкүн: "a goddess in native mythology, such as Rhiannon, described in later Welsh mythology".
+14 4
+en: Microbes lived here before animals "and they will outlive us"; "outlive" means live longer than.
+ru: Микробы были здесь до животных, "and they will outlive us"; "outlive" значит пережить.
+kz: Микробтар жануарлардан бұрын болған, "and they will outlive us"; "outlive" бізден ұзақ өмір сүреді дегенді білдіреді.
+uz: Mikroblar hayvonlardan oldin bo'lgan, "and they will outlive us"; "outlive" bizdan uzoq yashaydi degani.
+kg: Микробдор жаныбарлардан мурда болгон, "and they will outlive us"; "outlive" бизден узак жашайт дегенди билдирет.
+15 9
+en: "What is amazing is that" we have about 30 trillion human cells, but "the number of microbial ones is higher".
+ru: "What is amazing is that" наших клеток около 30 триллионов, а "the number of microbial ones is higher".
+kz: "What is amazing is that" адам жасушасы 30 триллиондай, ал "the number of microbial ones is higher".
+uz: "What is amazing is that" odam hujayralari 30 trillioncha, "the number of microbial ones is higher".
+kg: "What is amazing is that" адам клеткалары 30 триллиондой, ал эми "the number of microbial ones is higher".
+16 25,26
+en: Van Leeuwenhoek "examined a drop of water from a nearby lake and found it teeming with tiny creatures".
+ru: Левенгук "examined a drop of water from a nearby lake and found it teeming with tiny creatures": так и сделали открытие.
+kz: Левенгук "examined a drop of water from a nearby lake and found it teeming with tiny creatures": жаңалық осылай ашылған.
+uz: Levenguk "examined a drop of water from a nearby lake and found it teeming with tiny creatures": kashfiyot shunday qilingan.
+kg: Левенгук "examined a drop of water from a nearby lake and found it teeming with tiny creatures": ачылыш ушундай жасалган.
+17 29
+en: "Fewer than one hundred species of bacteria bring disease"; "disease" matches "illness".
+ru: "Fewer than one hundred species of bacteria bring disease"; "disease" соответствует "illness".
+kz: "Fewer than one hundred species of bacteria bring disease"; "disease" сөзі "illness" дегенге сәйкес.
+uz: "Fewer than one hundred species of bacteria bring disease"; "disease" so'zi "illness" so'ziga mos.
+kg: "Fewer than one hundred species of bacteria bring disease"; "disease" сөзү "illness" дегенге туура келет.
+18 33
+en: "We have a symbiotic relationship"; symbiotic means that two sides live together and depend on each other.
+ru: "We have a symbiotic relationship"; симбиоз значит, что две стороны живут вместе и зависят друг от друга.
+kz: "We have a symbiotic relationship"; симбиоз екі жақтың бірге тіршілік етіп, бір-біріне тәуелді болуын білдіреді.
+uz: "We have a symbiotic relationship"; simbioz ikki tomon birga yashab, bir-biriga bog'liq bo'lishini bildiradi.
+kg: "We have a symbiotic relationship"; симбиоз эки тараптын чогуу жашап, бири-бирине көз каранды болушун билдирет.
+19 39
+en: The text names "our unhealthy, low-fibre diets"; "unhealthy" matches "poor" and diet is about nutrition.
+ru: Названы "our unhealthy, low-fibre diets"; "unhealthy" соответствует "poor", а "diets" это питание.
+kz: Мәтінде "our unhealthy, low-fibre diets" аталған; "unhealthy" сөзі "poor" дегенге сәйкес, ал "diets" тамақтану.
+uz: Matnda "our unhealthy, low-fibre diets" aytilgan; "unhealthy" so'zi "poor" so'ziga mos, "diets" esa ovqatlanish.
+kg: Текстте "our unhealthy, low-fibre diets" аталган; "unhealthy" сөзү "poor" дегенге туура келет, ал эми "diets" тамактануу.
+20 39
+en: "Our obsession with hygiene" is one cause; "obsession" matches "excessive focus" and "hygiene" means cleanliness.
+ru: Одна из причин "Our obsession with hygiene"; "obsession" соответствует "excessive focus", а "hygiene" это чистота.
+kz: Себептің бірі "Our obsession with hygiene"; "obsession" сөзі "excessive focus" дегенге сәйкес, ал "hygiene" тазалық.
+uz: Sabablardan biri "Our obsession with hygiene"; "obsession" so'zi "excessive focus" iborasiga mos, "hygiene" esa tozalik.
+kg: Себептердин бири "Our obsession with hygiene"; "obsession" сөзү "excessive focus" дегенге туура келет, ал эми "hygiene" тазалык.
+21 41
+en: Such products destroy "the microbes that normally keep the more dangerous germs at bay", so they may do harm instead.
+ru: Такие средства убивают "the microbes that normally keep the more dangerous germs at bay", то есть могут навредить.
+kz: Мұндай құралдар "the microbes that normally keep the more dangerous germs at bay" жояды, яғни зияны тиюі мүмкін.
+uz: Bunday vositalar "the microbes that normally keep the more dangerous germs at bay"ni yo'q qiladi, ya'ni zarar berishi mumkin.
+kg: Мындай каражаттар "the microbes that normally keep the more dangerous germs at bay" жок кылат, башкача айтканда, зыян келтириши мүмкүн.
+22 42
+en: Contact with a dog gives "early exposure to a diverse range of bacteria" and may "help protect them against allergies later", so it is good.
+ru: "early exposure to a diverse range of bacteria" может "help protect them against allergies later", то есть контакт полезен.
+kz: "early exposure to a diverse range of bacteria" балаларға "help protect them against allergies later" мүмкін, яғни пайдалы.
+uz: "early exposure to a diverse range of bacteria" bolalarga "help protect them against allergies later" mumkin, ya'ni foydali.
+kg: "early exposure to a diverse range of bacteria" балдарга "help protect them against allergies later" мүмкүн, башкача айтканда, пайдалуу.
+23 -
+en: The writer mentions some case studies that are not pleasant, but does not say that there are too many of them.
+ru: Автор упоминает неприятные примеры из книги, но не говорит, что их слишком много.
+kz: Автор кітаптағы жағымсыз мысалдарды атайды, бірақ олар тым көп деп айтпайды.
+uz: Muallif kitobdagi yoqimsiz misollarni tilga oladi, lekin ular juda ko'p demaydi.
+kg: Автор китептеги жагымсыз мисалдарды атайт, бирок алар өтө көп дебейт.
+24 44,45
+en: The squid study is listed "Among the less appealing case studies", so some readers will not like it.
+ru: Пример с кальмарами назван "Among the less appealing case studies", то есть понравится он не всем.
+kz: Кальмар туралы мысал "Among the less appealing case studies" қатарында аталған, яғни бәріне ұнамайды.
+uz: Kalmar haqidagi misol "Among the less appealing case studies" qatorida aytilgan, ya'ni hammaga yoqmaydi.
+kg: Кальмар жөнүндөгү мисал "Among the less appealing case studies" катарында аталган, башкача айтканда, баарына жакпайт.
+25 -
+en: The passage says that mosquitoes are being given a bacterium to block the disease. The results of this are not mentioned.
+ru: Сказано, что комаров заражают бактерией, чтобы остановить болезнь. О результатах ничего нет.
+kz: Ауруды тоқтату үшін масаларға бактерия жұқтыратыны айтылған. Нәтижесі туралы ештеңе жоқ.
+uz: Kasallikni to'xtatish uchun chivinlarga bakteriya yuqtirilishi aytilgan. Natijasi haqida hech narsa yo'q.
+kg: Ооруну токтотуу үчүн чиркейлерге бактерия жугузулары айтылган. Жыйынтыгы тууралуу эч нерсе жок.
+26 49,50
+en: This is only "In the future", and the writer asks us to "Just imagine" such a ward, so it does not exist yet.
+ru: Это лишь "In the future", и автор предлагает "Just imagine" такую палату, то есть её пока нет.
+kz: Бұл тек "In the future" болады, автор мұндай палатаны "Just imagine" дейді, яғни ол әлі жоқ.
+uz: Bu faqat "In the future" bo'ladi, muallif bunday palatani "Just imagine" deydi, ya'ni u hali yo'q.
+kg: Бул "In the future" гана болот, автор мындай палатаны "Just imagine" дейт, башкача айтканда, ал азырынча жок.
+27 4
+en: Wisdom "isn't an exceptional trait possessed by a small handful of bearded philosophers", so the usual idea is wrong.
+ru: Мудрость "isn't an exceptional trait possessed by a small handful of bearded philosophers", то есть привычное мнение неверно.
+kz: Даналық "isn't an exceptional trait possessed by a small handful of bearded philosophers", яғни үйреншікті пікір қате.
+uz: Donolik "isn't an exceptional trait possessed by a small handful of bearded philosophers", ya'ni odatiy fikr noto'g'ri.
+kg: Акылмандык "isn't an exceptional trait possessed by a small handful of bearded philosophers", башкача айтканда, көнүмүш пикир туура эмес.
+28 5
+en: These factors "are even more powerful in shaping wisdom than previously imagined", so people thought too little of them.
+ru: Эти факторы "are even more powerful in shaping wisdom than previously imagined", то есть раньше их недооценивали.
+kz: Бұл факторлар "are even more powerful in shaping wisdom than previously imagined", яғни бұрын оларды төмен бағалаған.
+uz: Bu omillar "are even more powerful in shaping wisdom than previously imagined", ya'ni ilgari ularga kam baho berilgan.
+kg: Бул факторлор "are even more powerful in shaping wisdom than previously imagined", башкача айтканда, мурда аларга аз баа беришкен.
+29 10,11
+en: Grossmann says: "Some situations are more likely to promote wisdom than others".
+ru: Гроссман говорит: "Some situations are more likely to promote wisdom than others", то есть всё зависит от обстоятельств.
+kz: Гроссманның сөзі: "Some situations are more likely to promote wisdom than others", яғни бәрі жағдайға байланысты.
+uz: Grossman aytadi: "Some situations are more likely to promote wisdom than others", ya'ni hammasi vaziyatga bog'liq.
+kg: Гроссмандын сөзү: "Some situations are more likely to promote wisdom than others", башкача айтканда, баары кырдаалга жараша.
+30 15
+en: A reliable way is "to look at scenarios from a third-party perspective, as though giving advice to a friend".
+ru: Надёжный способ: "to look at scenarios from a third-party perspective, as though giving advice to a friend".
+kz: Сенімді тәсіл: "to look at scenarios from a third-party perspective, as though giving advice to a friend".
+uz: Ishonchli usul: "to look at scenarios from a third-party perspective, as though giving advice to a friend".
+kg: Ишенимдүү ыкма: "to look at scenarios from a third-party perspective, as though giving advice to a friend".
+31 13
+en: One quality is "intellectual humility or recognition of the limits of our own knowledge"; "humility" matches "modesty".
+ru: Одно из качеств "intellectual humility or recognition of the limits of our own knowledge"; "humility" соответствует "modesty".
+kz: Бір қасиет "intellectual humility or recognition of the limits of our own knowledge"; "humility" сөзі "modesty" дегенге сәйкес.
+uz: Bir xislat "intellectual humility or recognition of the limits of our own knowledge"; "humility" so'zi "modesty" so'ziga mos.
+kg: Бир сапат "intellectual humility or recognition of the limits of our own knowledge"; "humility" сөзү "modesty" дегенге туура келет.
+32 14
+en: Another is "compromise or integration of different attitudes and beliefs", which means other people's opinions.
+ru: Ещё нужны "compromise or integration of different attitudes and beliefs", то есть учёт чужих мнений.
+kz: Тағы бірі "compromise or integration of different attitudes and beliefs", яғни басқалардың пікірін ескеру.
+uz: Yana biri "compromise or integration of different attitudes and beliefs", ya'ni boshqalarning fikrini hisobga olish.
+kg: Дагы бири "compromise or integration of different attitudes and beliefs", башкача айтканда, башкалардын пикирин эске алуу.
+33 13
+en: It also takes "appreciation of perspectives wider than the issue at hand", which means a broad view.
+ru: Нужно и "appreciation of perspectives wider than the issue at hand", то есть широкий взгляд на дело.
+kz: Сондай-ақ "appreciation of perspectives wider than the issue at hand" керек, яғни мәселеге кең қарау.
+uz: Shuningdek "appreciation of perspectives wider than the issue at hand" kerak, ya'ni masalaga keng qarash.
+kg: Ошондой эле "appreciation of perspectives wider than the issue at hand" керек, башкача айтканда, маселеге кеңири кароо.
+34 15
+en: We should see things "from a third-party perspective", so without personal feelings, and this is objectivity.
+ru: Смотреть надо "from a third-party perspective", то есть со стороны и без личных чувств, а это объективность.
+kz: Мәселеге "from a third-party perspective" қарау керек, яғни сырттан, жеке сезімсіз, бұл объективтілік.
+uz: Masalaga "from a third-party perspective" qarash kerak, ya'ni chetdan, shaxsiy hislarsiz, bu xolislik.
+kg: Маселеге "from a third-party perspective" кароо керек, башкача айтканда, четтен, жеке сезимсиз, бул калыстык.
+35 16
+en: As observers we think of "moral ideals such as justice and impartiality"; "justice" matches "fairness".
+ru: Как наблюдатели мы думаем о "moral ideals such as justice and impartiality"; "justice" соответствует "fairness".
+kz: Бақылаушы ретінде біз "moral ideals such as justice and impartiality" туралы ойлаймыз; "justice" сөзі "fairness" дегенге сәйкес.
+uz: Kuzatuvchi sifatida biz "moral ideals such as justice and impartiality" haqida o'ylaymiz; "justice" so'zi "fairness" so'ziga mos.
+kg: Байкоочу катары биз "moral ideals such as justice and impartiality" жөнүндө ойлойбуз; "justice" сөзү "fairness" дегенге туура келет.
+36 21,22
+en: "The students were instructed to imagine their career" in one of two ways, so they did not choose.
+ru: "The students were instructed to imagine their career" одним из двух способов, то есть выбора у них не было.
+kz: "The students were instructed to imagine their career": екі тәсілдің бірі берілген, яғни өздері таңдамаған.
+uz: "The students were instructed to imagine their career": ikki usuldan biri berilgan, ya'ni o'zlari tanlamagan.
+kg: "The students were instructed to imagine their career": эки ыкманын бири берилген, башкача айтканда, өздөрү тандашкан эмес.
+37 -
+en: The passage tells what the couples did. It does not say whether they knew what the study was about.
+ru: Рассказано, что делали пары. Знали ли они, чему посвящено исследование, не сообщается.
+kz: Жұптардың не істегені айтылған. Олар зерттеудің не туралы екенін білді ме, айтылмаған.
+uz: Juftliklar nima qilgani aytilgan. Ular tadqiqot nima haqida ekanini bilganmi, aytilmagan.
+kg: Түгөйлөр эмне кылганы айтылган. Алар изилдөө эмне жөнүндө экенин билишкенби, айтылган эмес.
+38 -
+en: The passage says that the relationships were long-term. It does not compare couples by how long they had been together.
+ru: Сказано, что отношения были долгими. По их продолжительности пары не сравнивают.
+kz: Қарым-қатынас ұзақ болғаны айтылған. Жұптар бірге болған уақыты бойынша салыстырылмаған.
+uz: Munosabatlar uzoq bo'lgani aytilgan. Juftliklar birga bo'lgan vaqti bo'yicha solishtirilmagan.
+kg: Мамиле узак болгону айтылган. Түгөйлөр чогуу болгон убактысы боюнча салыштырылган эмес.
+39 22,25
+en: The 'distant observer' group "displayed more wisdom-related reasoning", and so did the couples who used "other's eyes".
+ru: Наблюдатели "displayed more wisdom-related reasoning", и у пар с чужим взглядом, "other's eyes", вышло так же.
+kz: Сырттан қарағандар "displayed more wisdom-related reasoning", "other's eyes" жұптарында да солай болған.
+uz: Chetdan qaraganlar "displayed more wisdom-related reasoning", "other's eyes" juftliklarida ham shunday bo'lgan.
+kg: Четтен карагандар "displayed more wisdom-related reasoning", "other's eyes" түгөйлөрүндө да ошондой болгон.
+40 27
+en: Research shows "only a small positive relationship between wise thinking and crystallized intelligence".
+ru: Исследования показывают "only a small positive relationship between wise thinking and crystallized intelligence".
+kz: Зерттеулер бұл байланыс әлсіз екенін көрсетеді: "only a small positive relationship between wise thinking and crystallized intelligence".
+uz: Tadqiqotlar bu bog'liqlik kuchsizligini ko'rsatadi: "only a small positive relationship between wise thinking and crystallized intelligence".
+kg: Изилдөөлөр бул байланыш алсыз экенин көрсөтөт: "only a small positive relationship between wise thinking and crystallized intelligence".

@@ -1,0 +1,240 @@
+1 5,6
+en: People with so much fat would fall ill, but "the polar bear experiences no such consequences".
+ru: Человек с таким слоем жира заболел бы, но "the polar bear experiences no such consequences".
+kz: Мұндай майы бар адам ауырар еді, бірақ "the polar bear experiences no such consequences".
+uz: Shuncha yog'i bor odam kasal bo'lardi, lekin "the polar bear experiences no such consequences".
+kg: Мынчалык майы бар адам ооруп калмак, бирок "the polar bear experiences no such consequences".
+2 8
+en: They compared polar bears with "their closest relatives from a warmer climate, the brown bears", so with another species.
+ru: Белых медведей сравнили с "their closest relatives from a warmer climate, the brown bears", то есть с другим видом.
+kz: Ақ аюларды "their closest relatives from a warmer climate, the brown bears", яғни басқа түрмен салыстырған.
+uz: Oq ayiqlar "their closest relatives from a warmer climate, the brown bears", ya'ni boshqa tur bilan solishtirilgan.
+kg: Ак аюуларды "their closest relatives from a warmer climate, the brown bears", башкача айтканда, башка түр менен салыштырышкан.
+3 -
+en: The passage describes this study from 2014. It does not say whether anyone had made such a comparison earlier.
+ru: Описано исследование 2014 года. Сравнивал ли кто-то этих медведей раньше, не сообщается.
+kz: 2014 жылғы зерттеу сипатталған. Бұған дейін біреу мұндай салыстыру жасады ма, айтылмаған.
+uz: 2014 yilgi tadqiqot tasvirlangan. Undan oldin kimdir bunday solishtirganmi, aytilmagan.
+kg: 2014-жылкы изилдөө сүрөттөлгөн. Ага чейин бирөө мындай салыштырганбы, айтылган эмес.
+4 10
+en: They have "a gene known as APoB, which reduces levels of low-density lipoproteins", and this is 'bad' cholesterol.
+ru: У них есть "a gene known as APoB, which reduces levels of low-density lipoproteins", а это и есть «плохой» холестерин.
+kz: Оларда "a gene known as APoB, which reduces levels of low-density lipoproteins" бар, бұл «жаман» холестерин.
+uz: Ularda "a gene known as APoB, which reduces levels of low-density lipoproteins" bor, bu «yomon» xolesterin.
+kg: Аларда "a gene known as APoB, which reduces levels of low-density lipoproteins" бар, бул «жаман» холестерин.
+5 17,18
+en: Life in the den "results in about six months of fasting"; "fasting" means not eating.
+ru: Жизнь в берлоге "results in about six months of fasting"; "fasting" значит голодание.
+kz: Апандағы өмір "results in about six months of fasting"; "fasting" ашығу дегенді білдіреді.
+uz: Uyadagi hayot "results in about six months of fasting"; "fasting" och yurish degani.
+kg: Үңкүрдөгү жашоо "results in about six months of fasting"; "fasting" ачка жүрүү дегенди билдирет.
+6 22
+en: When they came out, "there was no evidence of significant loss of bone density", so the bones were still strong.
+ru: Когда они вышли, "there was no evidence of significant loss of bone density", то есть кости остались крепкими.
+kz: Олар шыққанда, "there was no evidence of significant loss of bone density", яғни сүйектері мықты қалған.
+uz: Ular chiqqanda, "there was no evidence of significant loss of bone density", ya'ni suyaklari mustahkam qolgan.
+kg: Алар чыкканда, "there was no evidence of significant loss of bone density", башкача айтканда, сөөктөрү бекем калган.
+7 24
+en: If people understand it, "many bedridden humans, and even astronauts, could potentially benefit".
+ru: Если понять этот механизм, "many bedridden humans, and even astronauts, could potentially benefit".
+kz: Бұл тетікті түсінсе, "many bedridden humans, and even astronauts, could potentially benefit".
+uz: Bu mexanizm tushunilsa, "many bedridden humans, and even astronauts, could potentially benefit".
+kg: Бул механизмди түшүнсө, "many bedridden humans, and even astronauts, could potentially benefit".
+8 27
+en: Bears "seem to be perceived as stupid and in many cases violent"; "stupid" matches "unintelligent".
+ru: Медведи "seem to be perceived as stupid and in many cases violent"; "stupid" соответствует "unintelligent".
+kz: Аюлар "seem to be perceived as stupid and in many cases violent"; "stupid" сөзі "unintelligent" дегенге сәйкес.
+uz: Ayiqlar "seem to be perceived as stupid and in many cases violent"; "stupid" so'zi "unintelligent" so'ziga mos.
+kg: Аюулар "seem to be perceived as stupid and in many cases violent"; "stupid" сөзү "unintelligent" дегенге туура келет.
+9 29,30
+en: The bear was seen "making use of a tool to manipulate his environment", and the tool was a tree branch.
+ru: Медведя видели, "making use of a tool to manipulate his environment", и этим орудием была ветка.
+kz: Аюдың "making use of a tool to manipulate his environment" әрекетін көрген, құралы ағаш бұтағы болған.
+uz: Ayiqning "making use of a tool to manipulate his environment" harakati ko'rilgan, quroli daraxt shoxi bo'lgan.
+kg: Аюунун "making use of a tool to manipulate his environment" аракетин көрүшкөн, куралы дарактын бутагы болгон.
+10 30
+en: He used the branch "to dislodge a piece of meat hung out of his reach"; "dislodge" matches "knock down".
+ru: Веткой он сумел "to dislodge a piece of meat hung out of his reach"; "dislodge" соответствует "knock down".
+kz: Ол бұтақпен "to dislodge a piece of meat hung out of his reach" алған; "dislodge" сөзі "knock down" дегенге сәйкес.
+uz: U shox bilan "to dislodge a piece of meat hung out of his reach" olgan; "dislodge" so'zi "knock down" iborasiga mos.
+kg: Ал бутак менен "to dislodge a piece of meat hung out of his reach" алган; "dislodge" сөзү "knock down" дегенге туура келет.
+11 32
+en: He jumped onto barrels "to get to a photographer standing on a platform four metres high".
+ru: Он прыгал на бочки, "to get to a photographer standing on a platform four metres high".
+kz: Ол бөшкелерге секірген, "to get to a photographer standing on a platform four metres high".
+uz: U bochkalarga sakragan, "to get to a photographer standing on a platform four metres high".
+kg: Ал бочкаларга секирген, "to get to a photographer standing on a platform four metres high".
+12 34
+en: Bears put objects in piles and knocked them over "in what appeared to be a game".
+ru: Медведи складывали предметы в кучи и сбивали их, "in what appeared to be a game", то есть будто играли.
+kz: Аюлар заттарды үйіп, қайта құлатқан, "in what appeared to be a game", яғни ойнағандай болған.
+uz: Ayiqlar narsalarni uyib, keyin qulatgan, "in what appeared to be a game", ya'ni go'yo o'ynagan.
+kg: Аюулар буюмдарды үйүп, кайра кулатышкан, "in what appeared to be a game", башкача айтканда, ойногондой болушкан.
+13 37
+en: They hit the ice, "seemingly out of frustration", when they "have just missed out on a kill".
+ru: Они бьют по льду "seemingly out of frustration", когда "have just missed out on a kill", то есть упустили добычу.
+kz: Олар аңын жіберіп алғанда, "have just missed out on a kill", мұзды ұрады, "seemingly out of frustration".
+uz: Ular o'ljani qo'ldan chiqarganda, "have just missed out on a kill", muzni uradi, "seemingly out of frustration".
+kg: Алар олжосун колдон чыгарганда, "have just missed out on a kill", музду урушат, "seemingly out of frustration".
+14 5,6
+en: Much has been "argued about for centuries", but "there is no question" where it began in Egypt.
+ru: О многом "argued about for centuries", но в одном "there is no question": с чего всё началось в Египте.
+kz: Көп нәрсе "argued about for centuries", бірақ Мысырда неден басталғанына "there is no question", яғни күмән жоқ.
+uz: Ko'p narsa "argued about for centuries", lekin Misrda nimadan boshlangani haqida "there is no question", ya'ni shubha yo'q.
+kg: Көп нерсе "argued about for centuries", бирок Египетте эмнеден башталганына "there is no question", башкача айтканда, шек жок.
+15 9
+en: Imhotep "conceived of building a taller, more impressive tomb for his king"; to conceive of something is to have the idea.
+ru: Имхотеп "conceived of building a taller, more impressive tomb for his king", то есть придумал новый вид гробницы.
+kz: Имхотеп "conceived of building a taller, more impressive tomb for his king", яғни қабірдің жаңа түрін ойлап тапқан.
+uz: Imxotep "conceived of building a taller, more impressive tomb for his king", ya'ni maqbaraning yangi turini o'ylab topgan.
+kg: Имхотеп "conceived of building a taller, more impressive tomb for his king", башкача айтканда, күмбөздүн жаңы түрүн ойлоп тапкан.
+16 13
+en: "The weight of the enormous mass was a challenge for the builders"; "challenge" matches "difficult task".
+ru: "The weight of the enormous mass was a challenge for the builders"; "challenge" соответствует "difficult task".
+kz: "The weight of the enormous mass was a challenge for the builders"; "challenge" сөзі "difficult task" дегенге сәйкес.
+uz: "The weight of the enormous mass was a challenge for the builders"; "challenge" so'zi "difficult task" iborasiga mos.
+kg: "The weight of the enormous mass was a challenge for the builders"; "challenge" сөзү "difficult task" дегенге туура келет.
+17 15
+en: It describes what stood around the pyramid: "a temple, courtyards, shrines, and living quarters for the priests".
+ru: Описано, что стояло вокруг пирамиды: "a temple, courtyards, shrines, and living quarters for the priests".
+kz: Пирамиданың айналасында не тұрғаны сипатталған: "a temple, courtyards, shrines, and living quarters for the priests".
+uz: Piramida atrofida nima turgani tasvirlangan: "a temple, courtyards, shrines, and living quarters for the priests".
+kg: Пирамиданын айланасында эмне турганы сүрөттөлгөн: "a temple, courtyards, shrines, and living quarters for the priests".
+18 21,22
+en: The paragraph is about "The burial chamber of the tomb" and "a large number of stone vessels" found inside.
+ru: Речь о внутренней части: "The burial chamber of the tomb" и "a large number of stone vessels", найденные внутри.
+kz: Бөлім ішкі жағы туралы: "The burial chamber of the tomb" және іштен табылған "a large number of stone vessels".
+uz: Xatboshi ichki qismi haqida: "The burial chamber of the tomb" va ichidan topilgan "a large number of stone vessels".
+kg: Абзац ички бөлүгү жөнүндө: "The burial chamber of the tomb" жана ичинен табылган "a large number of stone vessels".
+19 29,30
+en: Little was left, but there was enough "to astonish and amaze the archaeologists who excavated it".
+ru: Осталось немного, но этого хватило, "to astonish and amaze the archaeologists who excavated it".
+kz: Аз нәрсе қалған, бірақ ол жеткілікті болған, "to astonish and amaze the archaeologists who excavated it".
+uz: Oz narsa qolgan, lekin u yetarli bo'lgan, "to astonish and amaze the archaeologists who excavated it".
+kg: Аз нерсе калган, бирок ал жетиштүү болгон, "to astonish and amaze the archaeologists who excavated it".
+20 32
+en: It "became the archetype which all the other great pyramid builders of Egypt would follow"; "follow" matches "copied".
+ru: Она "became the archetype which all the other great pyramid builders of Egypt would follow"; "follow" соответствует "copied".
+kz: Ол "became the archetype which all the other great pyramid builders of Egypt would follow"; "follow" сөзі "copied" дегенге сәйкес.
+uz: U "became the archetype which all the other great pyramid builders of Egypt would follow"; "follow" so'zi "copied" so'ziga mos.
+kg: Ал "became the archetype which all the other great pyramid builders of Egypt would follow"; "follow" сөзү "copied" дегенге туура келет.
+21 15
+en: The complex "was the size of a city in ancient Egypt", so it was just as big.
+ru: Комплекс "was the size of a city in ancient Egypt", то есть был размером с древний город.
+kz: Кешен "was the size of a city in ancient Egypt", яғни көлемі ежелгі қаладай болған.
+uz: Majmua "was the size of a city in ancient Egypt", ya'ni kattaligi qadimgi shahardek bo'lgan.
+kg: Комплекс "was the size of a city in ancient Egypt", башкача айтканда, көлөмү байыркы шаардай болгон.
+22 15
+en: There were "living quarters for the priests"; "living quarters" matches "accommodation".
+ru: Там были "living quarters for the priests"; "living quarters" соответствует "accommodation".
+kz: Онда "living quarters for the priests" болған; "living quarters" тіркесі "accommodation" дегенге сәйкес.
+uz: U yerda "living quarters for the priests" bo'lgan; "living quarters" iborasi "accommodation" so'ziga mos.
+kg: Ал жерде "living quarters for the priests" болгон; "living quarters" деген "accommodation" дегенге туура келет.
+23 17
+en: "The entire wall was then ringed by a trench 750 meters long and 40 meters wide"; "ringed" matches "encircled".
+ru: "The entire wall was then ringed by a trench 750 meters long and 40 meters wide"; "ringed" соответствует "encircled".
+kz: "The entire wall was then ringed by a trench 750 meters long and 40 meters wide"; "ringed" сөзі "encircled" дегенге сәйкес.
+uz: "The entire wall was then ringed by a trench 750 meters long and 40 meters wide"; "ringed" so'zi "encircled" so'ziga mos.
+kg: "The entire wall was then ringed by a trench 750 meters long and 40 meters wide"; "ringed" сөзү "encircled" дегенге туура келет.
+24 19
+en: A visitor had to know "how to find the location of the true opening in the wall"; "true opening" matches "real entrance".
+ru: Надо было знать, "how to find the location of the true opening in the wall"; "true opening" соответствует "real entrance".
+kz: Келуші "how to find the location of the true opening in the wall" білуі керек болған; "true opening" тіркесі "real entrance" дегенге сәйкес.
+uz: Kiruvchi "how to find the location of the true opening in the wall"ni bilishi kerak edi; "true opening" iborasi "real entrance" iborasiga mos.
+kg: Кирүүчү "how to find the location of the true opening in the wall" билиши керек болгон; "true opening" деген "real entrance" дегенге туура келет.
+25 10
+en: He is thought to have ruled for 19 years, but some scholars "attribute a much longer time for his rule".
+ru: Считается, что он правил 19 лет, но некоторые учёные "attribute a much longer time for his rule".
+kz: Ол 19 жыл билеген деп саналады, бірақ кейбір ғалымдар "attribute a much longer time for his rule".
+uz: U 19 yil hukmronlik qilgan deb hisoblanadi, lekin ba'zi olimlar "attribute a much longer time for his rule".
+kg: Ал 19 жыл бийлик кылган деп эсептелет, бирок кээ бир окумуштуулар "attribute a much longer time for his rule".
+26 29
+en: Archaeologists found "a small number of his valuables overlooked by the thieves"; "a small number" matches "a few".
+ru: Археологи нашли "a small number of his valuables overlooked by the thieves"; "a small number" соответствует "a few".
+kz: Археологтар "a small number of his valuables overlooked by the thieves" тапқан; "a small number" тіркесі "a few" дегенге сәйкес.
+uz: Arxeologlar "a small number of his valuables overlooked by the thieves" topgan; "a small number" iborasi "a few" iborasiga mos.
+kg: Археологдор "a small number of his valuables overlooked by the thieves" табышкан; "a small number" деген "a few" дегенге туура келет.
+27 3
+en: Some people will change jobs, and "all workers will need to adapt as their occupations evolve", so AI changes work for everyone.
+ru: Кто-то сменит работу, но "all workers will need to adapt as their occupations evolve", то есть изменится труд у всех.
+kz: Біреулер жұмысын ауыстырады, бірақ "all workers will need to adapt as their occupations evolve", яғни бәрінің еңбегі өзгереді.
+uz: Kimdir ishini almashtiradi, lekin "all workers will need to adapt as their occupations evolve", ya'ni hammaning mehnati o'zgaradi.
+kg: Бирөөлөр жумушун алмаштырат, бирок "all workers will need to adapt as their occupations evolve", башкача айтканда, баарынын эмгеги өзгөрөт.
+28 6
+en: She believes that "some of the most fundamental changes are happening" in jobs that depend on data.
+ru: Она считает, что "some of the most fundamental changes are happening" именно в работе с данными.
+kz: Оның ойынша, "some of the most fundamental changes are happening" дәл деректермен жұмыс істейтін салада.
+uz: Uning fikricha, "some of the most fundamental changes are happening" aynan ma'lumotlar bilan ishlaydigan sohada.
+kg: Анын оюнча, "some of the most fundamental changes are happening" дал маалымат менен иштеген тармакта.
+29 21,22
+en: "Workers feed the algorithm with false data to reach their targets", so they make it give the results they want.
+ru: "Workers feed the algorithm with false data to reach their targets", то есть добиваются от неё нужного результата.
+kz: "Workers feed the algorithm with false data to reach their targets", яғни одан өздеріне керек нәтиже алады.
+uz: "Workers feed the algorithm with false data to reach their targets", ya'ni undan o'zlariga kerakli natijani oladi.
+kg: "Workers feed the algorithm with false data to reach their targets", башкача айтканда, андан өздөрүнө керектүү жыйынтык алышат.
+30 34,35
+en: Changes can cost jobs, "But social policies can tackle this through retraining and redeployment".
+ru: Перемены могут лишить работы, "But social policies can tackle this through retraining and redeployment".
+kz: Өзгеріс жұмыстан айыруы мүмкін, "But social policies can tackle this through retraining and redeployment".
+uz: O'zgarish ishdan mahrum qilishi mumkin, "But social policies can tackle this through retraining and redeployment".
+kg: Өзгөрүү жумуштан ажыратышы мүмкүн, "But social policies can tackle this through retraining and redeployment".
+31 6
+en: These are "jobs that are dependent on data rather than on production"; "data" matches "information".
+ru: Это "jobs that are dependent on data rather than on production"; "data" соответствует "information".
+kz: Бұл "jobs that are dependent on data rather than on production"; "data" сөзі "information" дегенге сәйкес.
+uz: Bu "jobs that are dependent on data rather than on production"; "data" so'zi "information" so'ziga mos.
+kg: Бул "jobs that are dependent on data rather than on production"; "data" сөзү "information" дегенге туура келет.
+32 19
+en: Workers "become dependent on its instructions"; to be dependent on something is to rely on it.
+ru: Работники "become dependent on its instructions", то есть всё больше полагаются на подсказки программы.
+kz: Жұмысшылар "become dependent on its instructions", яғни бағдарламаның нұсқауына көбірек сүйенеді.
+uz: Ishchilar "become dependent on its instructions", ya'ni dastur ko'rsatmalariga tobora ko'proq suyanadi.
+kg: Жумушчулар "become dependent on its instructions", башкача айтканда, программанын көрсөтмөсүнө көбүрөөк таянышат.
+33 20
+en: Work "where experimentation and human instinct lead to progress" is "discouraged"; "instinct" matches "intuition".
+ru: Поиск, "where experimentation and human instinct lead to progress", теперь "discouraged"; "instinct" соответствует "intuition".
+kz: "where experimentation and human instinct lead to progress" деген ізденіс "discouraged"; "instinct" сөзі "intuition" дегенге сәйкес.
+uz: "where experimentation and human instinct lead to progress" degan izlanish "discouraged"; "instinct" so'zi "intuition" so'ziga mos.
+kg: "where experimentation and human instinct lead to progress" деген изденүү "discouraged"; "instinct" сөзү "intuition" дегенге туура келет.
+34 24
+en: Their aim is "to make AI technologies more trustworthy and transparent"; more trust means more confidence.
+ru: Их цель "to make AI technologies more trustworthy and transparent", то есть чтобы люди больше доверяли технологии.
+kz: Олардың мақсаты "to make AI technologies more trustworthy and transparent", яғни адамдар технологияға көбірек сенуі керек.
+uz: Ularning maqsadi "to make AI technologies more trustworthy and transparent", ya'ni odamlar texnologiyaga ko'proq ishonishi kerak.
+kg: Алардын максаты "to make AI technologies more trustworthy and transparent", башкача айтканда, адамдар технологияга көбүрөөк ишениши керек.
+35 28,30
+en: Low says that even with robots "The number of jobs will increase".
+ru: Лоу говорит, что даже с роботами "The number of jobs will increase", то есть рабочих мест станет больше.
+kz: Лоу роботтар болса да, "The number of jobs will increase" дейді, яғни жұмыс орны көбейеді.
+uz: Lou robotlar bo'lsa ham, "The number of jobs will increase" deydi, ya'ni ish o'rinlari ko'payadi.
+kg: Лоу роботтор болсо да, "The number of jobs will increase" дейт, башкача айтканда, жумуш орду көбөйөт.
+36 9
+en: Pachidi names the reasons: 'perfect information' for choices, and the wish "to reduce costs and enhance productivity".
+ru: Пачиди называет причины: полная информация для решений и желание "to reduce costs and enhance productivity".
+kz: Пачиди себептерін атайды: шешімге керек толық ақпарат және "to reduce costs and enhance productivity" ниеті.
+uz: Pachidi sabablarni aytadi: qaror uchun to'liq ma'lumot va "to reduce costs and enhance productivity" istagi.
+kg: Пачиди себептерин атайт: чечим үчүн толук маалымат жана "to reduce costs and enhance productivity" каалоосу.
+37 40,41
+en: McGaughey compares it with the past: "Just as the industrial revolution brought people past subsistence agriculture".
+ru: Макгоги сравнивает это с прошлым: "Just as the industrial revolution brought people past subsistence agriculture".
+kz: Макгоги мұны өткенмен салыстырады: "Just as the industrial revolution brought people past subsistence agriculture".
+uz: Makgogi buni o'tmish bilan solishtiradi: "Just as the industrial revolution brought people past subsistence agriculture".
+kg: Макгоги муну өткөн менен салыштырат: "Just as the industrial revolution brought people past subsistence agriculture".
+38 25
+en: Pachidi says: "We need to make sure we fully understand the dilemmas that this new world raises".
+ru: Пачиди говорит: "We need to make sure we fully understand the dilemmas that this new world raises".
+kz: Пачидидің сөзі: "We need to make sure we fully understand the dilemmas that this new world raises".
+uz: Pachidi aytadi: "We need to make sure we fully understand the dilemmas that this new world raises".
+kg: Пачидинин сөзү: "We need to make sure we fully understand the dilemmas that this new world raises".
+39 26,27
+en: Low says that the old path from study to work to pension "is a thing of the past".
+ru: Лоу говорит, что привычный путь от учёбы к работе и пенсии "is a thing of the past".
+kz: Лоу оқу, жұмыс, зейнет деген үйреншікті жол "is a thing of the past" дейді, яғни ол өткен шақта қалды.
+uz: Lou o'qish, ish, pensiya degan odatiy yo'l "is a thing of the past" deydi, ya'ni u o'tmishda qoldi.
+kg: Лоу окуу, жумуш, пенсия деген көнүмүш жол "is a thing of the past" дейт, башкача айтканда, ал өткөндө калды.
+40 38
+en: McGaughey asks leaders for "policies that guarantee full employment, fair incomes"; fair incomes mean adequate pay.
+ru: Макгоги ждёт от властей "policies that guarantee full employment, fair incomes", то есть работы и достойной оплаты для всех.
+kz: Макгоги биліктен "policies that guarantee full employment, fair incomes" күтеді, яғни бәріне жұмыс пен лайықты ақы.
+uz: Makgogi hokimiyatdan "policies that guarantee full employment, fair incomes" kutadi, ya'ni hammaga ish va munosib haq.
+kg: Макгоги бийликтен "policies that guarantee full employment, fair incomes" күтөт, башкача айтканда, баарына жумуш жана татыктуу акы.
