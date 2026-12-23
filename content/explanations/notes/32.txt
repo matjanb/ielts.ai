@@ -1,0 +1,240 @@
+1 8
+en: He "was working on a machine for numbering the pages of books" when a friend gave him the idea.
+ru: Он "was working on a machine for numbering the pages of books", когда друг подсказал ему идею.
+kz: Досы идея айтқанда, ол "was working on a machine for numbering the pages of books".
+uz: Do'sti unga g'oya berganda, u "was working on a machine for numbering the pages of books".
+kg: Досу идея айтканда, ал "was working on a machine for numbering the pages of books".
+2 11
+en: The words were not visible at once: "The typist could not see what had been written until several lines later".
+ru: Напечатанное было видно не сразу: "The typist could not see what had been written until several lines later".
+kz: Басылған мәтін бірден көрінбеген: "The typist could not see what had been written until several lines later".
+uz: Yozilgan matn darrov ko'rinmagan: "The typist could not see what had been written until several lines later".
+kg: Басылган текст дароо көрүнгөн эмес: "The typist could not see what had been written until several lines later".
+3 15,16
+en: This is only "a popular story", and "there is no evidence for this".
+ru: Это лишь "a popular story", и "there is no evidence for this", то есть доказательств нет.
+kz: Бұл тек "a popular story", әрі "there is no evidence for this", яғни дәлел жоқ.
+uz: Bu faqat "a popular story", va "there is no evidence for this", ya'ni dalil yo'q.
+kg: Бул жөн гана "a popular story", жана "there is no evidence for this", башкача айтканда, далил жок.
+4 18,19
+en: Some changes "make sense only as a response to complaints from these operators".
+ru: Некоторые изменения "make sense only as a response to complaints from these operators", то есть телеграфистов.
+kz: Кейбір өзгерістер "make sense only as a response to complaints from these operators", яғни телеграфшылардың.
+uz: Ba'zi o'zgarishlar "make sense only as a response to complaints from these operators", ya'ni telegrafchilarning.
+kg: Кээ бир өзгөрүүлөр "make sense only as a response to complaints from these operators", башкача айтканда, телеграфчылардын.
+5 -
+en: The passage says that Twain bought a machine and later gave it away. It says nothing about money from Remington.
+ru: Сказано, что Твен купил машинку, а потом отдал её. О деньгах от Remington ничего нет.
+kz: Твен машинканы сатып алып, кейін біреуге бергені айтылған. Remington төлеген ақша туралы ештеңе жоқ.
+uz: Tven mashinkani sotib olgani va keyin birovga bergani aytilgan. Remington to'lagan pul haqida hech narsa yo'q.
+kg: Твен машинканы сатып алып, кийин бирөөгө бергени айтылган. Remington төлөгөн акча тууралуу эч нерсе жок.
+6 -
+en: The passage describes how McGurrin won the contest, but it does not say why he used his machine or what it cost.
+ru: Описано, как Макгуррин выиграл состязание, но почему он выбрал свою машинку и сколько она стоила, не сказано.
+kz: Макгурриннің жарыста қалай жеңгені сипатталған, бірақ машинканы неге таңдағаны және оның бағасы айтылмаған.
+uz: Makgurrin musobaqada qanday yutgani tasvirlangan, lekin mashinkani nega tanlagani va uning narxi aytilmagan.
+kg: Макгуррин мелдеште кантип жеңгени сүрөттөлгөн, бирок машинканы эмнеге тандаганы жана анын баасы айтылган эмес.
+7 20
+en: Remington "had made guns during the Civil War"; "had made" matches "previously produced".
+ru: Remington "had made guns during the Civil War"; "had made" соответствует "previously produced".
+kz: Remington "had made guns during the Civil War"; "had made" тіркесі "previously produced" дегенге сәйкес.
+uz: Remington "had made guns during the Civil War"; "had made" iborasi "previously produced" iborasiga mos.
+kg: Remington "had made guns during the Civil War"; "had made" деген "previously produced" дегенге туура келет.
+8 21
+en: The first machines "were decorated with painted flowers" because they came from the sewing machine department.
+ru: Первые машинки "were decorated with painted flowers", потому что их делали в цехе швейных машин.
+kz: Алғашқы машинкалар "were decorated with painted flowers", өйткені оларды тігін машиналары цехында жасаған.
+uz: Birinchi mashinkalar "were decorated with painted flowers", chunki ular tikuv mashinalari sexida yasalgan.
+kg: Алгачкы машинкалар "were decorated with painted flowers", анткени аларды тигүүчү машиналар цехинде жасашкан.
+9 25
+en: The second model "had a shift key and could therefore print small letters as well".
+ru: Вторая модель "had a shift key and could therefore print small letters as well".
+kz: Екінші модель "had a shift key and could therefore print small letters as well", яғни кіші әріптерді де басқан.
+uz: Ikkinchi model "had a shift key and could therefore print small letters as well", ya'ni kichik harflarni ham bosgan.
+kg: Экинчи модель "had a shift key and could therefore print small letters as well", башкача айтканда, кичине тамгаларды да баскан.
+10 27
+en: "Private colleges began to offer courses in typing", and Remington supplied them with machines.
+ru: "Private colleges began to offer courses in typing", и Remington снабжала их машинками.
+kz: "Private colleges began to offer courses in typing", ал Remington оларды машинкалармен қамтамасыз еткен.
+uz: "Private colleges began to offer courses in typing", Remington esa ularni mashinkalar bilan ta'minlagan.
+kg: "Private colleges began to offer courses in typing", ал эми Remington аларды машинкалар менен камсыз кылган.
+11 34
+en: The work "was cleaner and safer than a factory".
+ru: Эта работа "was cleaner and safer than a factory", то есть чище и безопаснее, чем на фабрике.
+kz: Бұл жұмыс "was cleaner and safer than a factory", яғни фабрикадан таза әрі қауіпсіз болған.
+uz: Bu ish "was cleaner and safer than a factory", ya'ni fabrikadan toza va xavfsizroq bo'lgan.
+kg: Бул иш "was cleaner and safer than a factory", башкача айтканда, фабрикадан таза жана коопсуз болгон.
+12 36
+en: Dvorak "placed the vowels and the commonest consonants on the middle row".
+ru: Дворак "placed the vowels and the commonest consonants on the middle row", то есть гласные и частые согласные.
+kz: Дворак "placed the vowels and the commonest consonants on the middle row", яғни дауысты және жиі дауыссыз дыбыстарды.
+uz: Dvorak "placed the vowels and the commonest consonants on the middle row", ya'ni unlilar va ko'p uchraydigan undoshlarni.
+kg: Дворак "placed the vowels and the commonest consonants on the middle row", башкача айтканда, үндүүлөрдү жана көп кездешкен үнсүздөрдү.
+13 37
+en: The first tests were made by the navy: "Tests by the American navy in the 1940s".
+ru: Первые проверки провёл военный флот: "Tests by the American navy in the 1940s".
+kz: Алғашқы сынақтарды әскери-теңіз флоты жүргізген: "Tests by the American navy in the 1940s".
+uz: Dastlabki sinovlarni harbiy-dengiz floti o'tkazgan: "Tests by the American navy in the 1940s".
+kg: Алгачкы сыноолорду аскердик-деңиз флоту жүргүзгөн: "Tests by the American navy in the 1940s".
+14 7,8
+en: "Anecdotes are not science", but there are so many "that science has been obliged to take an interest".
+ru: "Anecdotes are not science", но историй так много, "that science has been obliged to take an interest".
+kz: "Anecdotes are not science", бірақ әңгімелер сондай көп, "that science has been obliged to take an interest".
+uz: "Anecdotes are not science", lekin hikoyalar shunchalik ko'pki, "that science has been obliged to take an interest".
+kg: "Anecdotes are not science", бирок окуялар ушунчалык көп болгондуктан, "that science has been obliged to take an interest".
+15 12
+en: To find a common ancestor "it is necessary to go back some six hundred million years", so the octopus is a distant relative.
+ru: Чтобы найти общего предка, "it is necessary to go back some six hundred million years", то есть родство очень дальнее.
+kz: Ортақ арғы тегімізді табу үшін "it is necessary to go back some six hundred million years", яғни туыстық өте алыс.
+uz: Umumiy ajdodni topish uchun "it is necessary to go back some six hundred million years", ya'ni qarindoshlik juda uzoq.
+kg: Жалпы түпкү атаны табуу үчүн "it is necessary to go back some six hundred million years", башкача айтканда, туугандык өтө алыс.
+16 17,18
+en: Most nerve cells "are distributed among the arms", and each arm can "take decisions to some extent on its own".
+ru: Большинство нервных клеток "are distributed among the arms", и каждая рука может "take decisions to some extent on its own".
+kz: Жүйке жасушаларының көбі "are distributed among the arms", әр қол "take decisions to some extent on its own" алады.
+uz: Asab hujayralarining ko'pi "are distributed among the arms", har bir qo'l "take decisions to some extent on its own" oladi.
+kg: Нерв клеткаларынын көбү "are distributed among the arms", ар бир кол "take decisions to some extent on its own" алат.
+17 25,26,27
+en: The ancestors gave up their shells, their home, and an animal without one "has to survive by its wits".
+ru: Предки осьминога отказались от раковины, то есть от дома, и такое животное "has to survive by its wits", то есть выживает умом.
+kz: Сегізаяқтың ата-тегі қабыршағынан, яғни үйінен айырылған, мұндай жануар "has to survive by its wits".
+uz: Sakkizoyoqning ajdodlari chig'anog'idan, ya'ni uyidan voz kechgan, bunday hayvon "has to survive by its wits".
+kg: Сегиз буттун ата-теги кабыгынан, башкача айтканда, үйүнөн баш тарткан, мындай жаныбар "has to survive by its wits".
+18 32,33
+en: Large brains were thought to evolve "in animals that live in groups", but "the octopus is a hermit", which means that it lives alone.
+ru: Считалось, что большой мозг развивается "in animals that live in groups", но "the octopus is a hermit", то есть одиночка.
+kz: Үлкен ми "in animals that live in groups" дамиды деп саналған, бірақ "the octopus is a hermit", яғни жалғыз тіршілік етеді.
+uz: Katta miya "in animals that live in groups" rivojlanadi deb hisoblangan, lekin "the octopus is a hermit", ya'ni yolg'iz yashaydi.
+kg: Чоң мээ "in animals that live in groups" өнүгөт деп эсептелген, бирок "the octopus is a hermit", башкача айтканда, жалгыз жашайт.
+19 39,40,41
+en: "The hermit may be more sociable than was supposed": octopuses were found living side by side, wrestling and chasing each other.
+ru: "The hermit may be more sociable than was supposed": нашли осьминогов, которые живут рядом, борются и гоняют друг друга.
+kz: "The hermit may be more sociable than was supposed": қатар тұратын, күресетін, бірін-бірі қуатын сегізаяқтар табылған.
+uz: "The hermit may be more sociable than was supposed": yonma-yon yashaydigan, kurashadigan sakkizoyoqlar topilgan.
+kg: "The hermit may be more sociable than was supposed": жанаша жашаган, күрөшкөн, бири-бирин кууган сегиз буттар табылган.
+20 45,46
+en: The octopus "is now protected by the laws", but companies "have been working on ways to breed it for food".
+ru: Осьминог "is now protected by the laws", но компании "have been working on ways to breed it for food".
+kz: Сегізаяқ "is now protected by the laws", бірақ компаниялар "have been working on ways to breed it for food".
+uz: Sakkizoyoq "is now protected by the laws", lekin kompaniyalar "have been working on ways to breed it for food".
+kg: Сегиз бут "is now protected by the laws", бирок компаниялар "have been working on ways to breed it for food".
+21 4
+en: It had learned "that a jet of water aimed at the lamp above its tank would produce darkness".
+ru: Он выучил, "that a jet of water aimed at the lamp above its tank would produce darkness".
+kz: Ол "that a jet of water aimed at the lamp above its tank would produce darkness" екенін үйренген.
+uz: U "that a jet of water aimed at the lamp above its tank would produce darkness" ekanini o'rganib olgan.
+kg: Ал "that a jet of water aimed at the lamp above its tank would produce darkness" экенин үйрөнүп алган.
+22 20
+en: Marchetti "compares the arrangement to a jazz band", in which the brain only announces the tune.
+ru: Маркетти сравнивает такое устройство с джаз-оркестром: "compares the arrangement to a jazz band".
+kz: Маркетти бұл құрылысты джаз тобымен салыстырады: "compares the arrangement to a jazz band".
+uz: Marketti bu tuzilishni jaz guruhi bilan solishtiradi: "compares the arrangement to a jazz band".
+kg: Маркетти бул түзүлүштү джаз тобу менен салыштырат: "compares the arrangement to a jazz band".
+23 29
+en: The bags of colour "can be opened and closed by muscles".
+ru: Мешочки с краской "can be opened and closed by muscles", то есть ими управляют мышцы.
+kz: Бояу қапшықтары "can be opened and closed by muscles", яғни оларды бұлшықеттер басқарады.
+uz: Bo'yoq xaltachalari "can be opened and closed by muscles", ya'ni ularni mushaklar boshqaradi.
+kg: Боёк баштыкчалары "can be opened and closed by muscles", башкача айтканда, аларды булчуңдар башкарат.
+24 19
+en: A separated arm "will go on reaching and grasping for up to an hour".
+ru: Отделённая рука "will go on reaching and grasping for up to an hour", то есть двигается ещё до часа.
+kz: Кесілген қол "will go on reaching and grasping for up to an hour", яғни бір сағатқа дейін қозғалады.
+uz: Kesilgan qo'l "will go on reaching and grasping for up to an hour", ya'ni bir soatgacha harakatlanadi.
+kg: Кесилген кол "will go on reaching and grasping for up to an hour", башкача айтканда, бир саатка чейин кыймылдайт.
+25 45
+en: This legal protection is "a privilege that it shares with hardly any other creature without a backbone".
+ru: Такая защита закона это "a privilege that it shares with hardly any other creature without a backbone".
+kz: Заңның мұндай қорғауы "a privilege that it shares with hardly any other creature without a backbone", яғни омыртқасыздарда сирек.
+uz: Qonunning bunday himoyasi "a privilege that it shares with hardly any other creature without a backbone", ya'ni umurtqasizlarda kam uchraydi.
+kg: Мыйзамдын мындай коргоосу "a privilege that it shares with hardly any other creature without a backbone", башкача айтканда, омурткасыздарда сейрек.
+26 38
+en: She suggests that an animal without a shell "is unlikely to live long in any case", because life is dangerous for it.
+ru: По её мысли, животное без раковины "is unlikely to live long in any case": вокруг слишком много опасностей.
+kz: Оның ойынша, қабыршақсыз жануар "is unlikely to live long in any case": айналасында қауіп тым көп.
+uz: Uning fikricha, chig'anoqsiz hayvon "is unlikely to live long in any case": atrofida xavf juda ko'p.
+kg: Анын оюнча, кабыгы жок жаныбар "is unlikely to live long in any case": айланасында коркунуч өтө көп.
+27 5
+en: He warned that the welfare of a nation could "scarcely be inferred" from it; "scarcely" means hardly at all.
+ru: Он предупреждал, что благополучие страны можно "scarcely be inferred" из этого числа; "scarcely" значит едва ли.
+kz: Ол ел әл-ауқатын бұл саннан "scarcely be inferred" деп ескерткен; "scarcely" әрең, екіталай дегенді білдіреді.
+uz: U mamlakat farovonligini bu raqamdan "scarcely be inferred" deb ogohlantirgan; "scarcely" deyarli mumkin emas degani.
+kg: Ал өлкөнүн бакубаттыгын бул сандан "scarcely be inferred" деп эскерткен; "scarcely" дээрлик мүмкүн эмес дегенди билдирет.
+28 12
+en: "The answers are more reliable than one might fear", and happy answers match better sleep and health.
+ru: "The answers are more reliable than one might fear": такие ответы совпадают со сном и здоровьем людей.
+kz: "The answers are more reliable than one might fear": жауаптар адамдардың ұйқысы мен денсаулығына сәйкес келеді.
+uz: "The answers are more reliable than one might fear": javoblar odamlarning uyqusi va sog'lig'iga mos keladi.
+kg: "The answers are more reliable than one might fear": жооптор адамдардын уйкусу жана ден соолугу менен дал келет.
+29 -
+en: Finland is mentioned only as the usual leader of the list. The comparison with the 1950s is about Americans.
+ru: Финляндия упомянута лишь как обычный лидер списка. С 1950-ми сравнивают американцев, а не финнов.
+kz: Финляндия тек тізімнің әдеттегі көшбасшысы ретінде аталған. 1950 жылдармен финдер емес, америкалықтар салыстырылған.
+uz: Finlyandiya faqat ro'yxatning odatiy yetakchisi sifatida aytilgan. 1950-yillar bilan finlar emas, amerikaliklar solishtirilgan.
+kg: Финляндия тизменин адаттагы лидери катары гана айтылган. 1950-жылдар менен финдер эмес, америкалыктар салыштырылган.
+30 21
+en: "Losing a job hurts far more than the loss of the wages can explain", so money is not the only reason.
+ru: "Losing a job hurts far more than the loss of the wages can explain", значит, дело не только в деньгах.
+kz: "Losing a job hurts far more than the loss of the wages can explain", демек мәселе тек ақшада емес.
+uz: "Losing a job hurts far more than the loss of the wages can explain", demak gap faqat pulda emas.
+kg: "Losing a job hurts far more than the loss of the wages can explain", демек кеп акчада гана эмес.
+31 25,26
+en: After describing New Zealand's budget the writer says "I am in favour of such experiments".
+ru: Рассказав о бюджете Новой Зеландии, автор пишет: "I am in favour of such experiments".
+kz: Жаңа Зеландия бюджетін айтқан соң автор "I am in favour of such experiments" дейді.
+uz: Yangi Zelandiya byudjetini aytgach, muallif "I am in favour of such experiments" deydi.
+kg: Жаңы Зеландиянын бюджетин айткандан кийин автор "I am in favour of such experiments" дейт.
+32 7
+en: "GDP goes up when there is an oil spill", although a spill is bad for everyone.
+ru: "GDP goes up when there is an oil spill", хотя разлив нефти вредит всем.
+kz: "GDP goes up when there is an oil spill", ал мұнайдың төгілуі бәріне зиян.
+uz: "GDP goes up when there is an oil spill", holbuki neft to'kilishi hammaga zarar.
+kg: "GDP goes up when there is an oil spill", ал эми мунайдын төгүлүшү баарына зыян.
+33 19
+en: We do not value our income for itself but "compare it with that of the neighbours".
+ru: Мы ценим доход не сам по себе, а "compare it with that of the neighbours", то есть сравниваем с соседями.
+kz: Біз табысты өзін емес, "compare it with that of the neighbours", яғни көршілермен салыстырып бағалаймыз.
+uz: Biz daromadni o'zicha emas, "compare it with that of the neighbours", ya'ni qo'shnilar bilan solishtirib baholaymiz.
+kg: Биз кирешени өзүн эмес, "compare it with that of the neighbours", башкача айтканда, кошуналар менен салыштырып баалайбыз.
+34 31
+en: It would allow a government "to leave the poor without water on the grounds that they had not complained".
+ru: Это позволило бы властям "to leave the poor without water on the grounds that they had not complained".
+kz: Бұл билікке "to leave the poor without water on the grounds that they had not complained" мүмкіндік берер еді.
+uz: Bu hukumatga "to leave the poor without water on the grounds that they had not complained" imkonini berardi.
+kg: Бул бийликке "to leave the poor without water on the grounds that they had not complained" мүмкүндүк бермек.
+35 34,35,36
+en: "Any measure which becomes a target ceases to be a good measure": patients are kept in ambulances and weak pupils at home.
+ru: "Any measure which becomes a target ceases to be a good measure": больных держат в машинах, а слабых учеников дома.
+kz: "Any measure which becomes a target ceases to be a good measure": науқастар көлікте, әлсіз оқушылар үйде қалдырылады.
+uz: "Any measure which becomes a target ceases to be a good measure": bemorlar mashinada, kuchsiz o'quvchilar uyda qoldiriladi.
+kg: "Any measure which becomes a target ceases to be a good measure": бейтаптар унаада, алсыз окуучулар үйдө калтырылат.
+36 9
+en: GDP "takes no notice of the grandmother who looks after three children for nothing"; "for nothing" means without payment.
+ru: ВВП "takes no notice of the grandmother who looks after three children for nothing"; "for nothing" значит бесплатно.
+kz: ЖІӨ "takes no notice of the grandmother who looks after three children for nothing"; "for nothing" тегін дегенді білдіреді.
+uz: YaIM "takes no notice of the grandmother who looks after three children for nothing"; "for nothing" bepul degani.
+kg: ИДП "takes no notice of the grandmother who looks after three children for nothing"; "for nothing" акысыз дегенди билдирет.
+37 13
+en: People high on the ladder "are described as happy by their friends", and friends are people who know them.
+ru: Те, кто высоко на лестнице, "are described as happy by their friends", а друзья хорошо их знают.
+kz: Баспалдақтың жоғарысындағылар "are described as happy by their friends", ал достары оларды жақсы біледі.
+uz: Zinapoyaning yuqorisidagilar "are described as happy by their friends", do'stlari esa ularni yaxshi biladi.
+kg: Тепкичтин жогорусундагылар "are described as happy by their friends", ал эми достору аларды жакшы билет.
+38 39
+en: The surveys are honest "largely because so little depends on them", which means that they have little influence.
+ru: Опросы честны, "largely because so little depends on them", то есть потому, что от них мало что зависит.
+kz: Сауалнамалар "largely because so little depends on them" адал, яғни оларға аз нәрсе байланысты болғандықтан.
+uz: So'rovlar "largely because so little depends on them" halol, ya'ni ularga kam narsa bog'liq bo'lgani uchun.
+kg: Сурамжылоолор "largely because so little depends on them" чынчыл, башкача айтканда, аларга аз нерсе көз каранды болгондуктан.
+39 43,44
+en: Those who nurse the dying do it "because it seems to them worth doing", not because it is pleasant.
+ru: Те, кто ухаживает за умирающими, делают это, "because it seems to them worth doing", а не ради удовольствия.
+kz: Өлім аузындағыларға күтім жасайтындар мұны "because it seems to them worth doing" жасайды, рақат үшін емес.
+uz: O'layotganlarga qaraydiganlar buni "because it seems to them worth doing" qiladi, rohat uchun emas.
+kg: Өлүм алдындагыларды караган адамдар муну "because it seems to them worth doing" кылышат, жыргал үчүн эмес.
+40 47,48
+en: The figure should be printed "together with others for health, education, leisure", as a pilot uses several instruments.
+ru: Это число нужно печатать "together with others for health, education, leisure": пилот тоже смотрит на несколько приборов.
+kz: Бұл санды "together with others for health, education, leisure" жариялау керек: ұшқыш та бірнеше құралға қарайды.
+uz: Bu raqamni "together with others for health, education, leisure" chop etish kerak: uchuvchi ham bir nechta asbobga qaraydi.
+kg: Бул санды "together with others for health, education, leisure" жарыялоо керек: учкуч да бир нече приборго карайт.

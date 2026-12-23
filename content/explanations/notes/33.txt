@@ -1,0 +1,240 @@
+1 7
+en: The device "was intended to help Members of Parliament to cross the road"; Members of Parliament are politicians.
+ru: Устройство "was intended to help Members of Parliament to cross the road", а члены парламента это политики.
+kz: Құрылғы "was intended to help Members of Parliament to cross the road", ал парламент мүшелері саясаткерлер.
+uz: Qurilma "was intended to help Members of Parliament to cross the road", parlament a'zolari esa siyosatchilardir.
+kg: Түзүлүш "was intended to help Members of Parliament to cross the road", ал эми парламент мүчөлөрү саясатчылар.
+2 10
+en: Only the lamp was taken away at first: "The arms remained in use for a few years without the lamp".
+ru: Сначала убрали только лампу: "The arms remained in use for a few years without the lamp".
+kz: Алдымен тек шам алынған: "The arms remained in use for a few years without the lamp".
+uz: Avval faqat chiroq olib tashlangan: "The arms remained in use for a few years without the lamp".
+kg: Адегенде чырак гана алынган: "The arms remained in use for a few years without the lamp".
+3 16
+en: The lights did not change by themselves; they were "worked by an officer at the side of the road".
+ru: Огни не переключались сами: ими управлял полицейский, "worked by an officer at the side of the road".
+kz: Шамдар өздігінен ауыспаған, оларды полицей басқарған: "worked by an officer at the side of the road".
+uz: Chiroqlar o'zi almashmagan, ularni politsiyachi boshqargan: "worked by an officer at the side of the road".
+kg: Чырактар өзү алмашкан эмес, аларды полиция кызматкери башкарган: "worked by an officer at the side of the road".
+4 18,19
+en: All the lights could be switched to red at once "in order to let a fire engine through".
+ru: Все огни можно было сразу сделать красными, "in order to let a fire engine through", то есть пропустить пожарных.
+kz: Барлық шамды бірден қызылға ауыстыруға болған, "in order to let a fire engine through", яғни өрт сөндірушілерді өткізу үшін.
+uz: Hamma chiroqni birdan qizilga o'tkazish mumkin edi, "in order to let a fire engine through", ya'ni o't o'chiruvchilarni o'tkazish uchun.
+kg: Бардык чыракты дароо кызылга которууга болгон, "in order to let a fire engine through", башкача айтканда, өрт өчүргүчтөрдү өткөрүү үчүн.
+5 28
+en: Potts did not get the rights: he "was unable to patent it because he was an employee of the city".
+ru: Поттс не получил прав: он "was unable to patent it because he was an employee of the city".
+kz: Поттс құқық ала алмаған: ол "was unable to patent it because he was an employee of the city".
+uz: Potts huquq ololmagan: u "was unable to patent it because he was an employee of the city".
+kg: Поттс укук ала алган эмес: ал "was unable to patent it because he was an employee of the city".
+6 -
+en: Both cities are mentioned, Salt Lake City for linked lights and Toronto for the first computer, but their results are not compared.
+ru: Названы оба города: в Солт-Лейк-Сити связали светофоры, а в Торонто появился первый компьютер. Их результаты не сравниваются.
+kz: Екі қала да аталған: Солт-Лейк-Ситиде бағдаршамдар байланыстырылған, Торонтода алғашқы компьютер қолданылған. Нәтижелері салыстырылмаған.
+uz: Ikkala shahar ham aytilgan: Solt-Leyk-Sitida svetoforlar bog'langan, Torontoda birinchi kompyuter ishlatilgan. Natijalari solishtirilmagan.
+kg: Эки шаар тең айтылган: Солт-Лейк-Ситиде светофорлор байланыштырылган, Торонтодо биринчи компьютер колдонулган. Жыйынтыктары салыштырылган эмес.
+7 24
+en: "If a red glass fell out of its frame, the lamp behind it appeared white"; "appeared" matches "looked".
+ru: "If a red glass fell out of its frame, the lamp behind it appeared white"; "appeared" соответствует "looked".
+kz: "If a red glass fell out of its frame, the lamp behind it appeared white"; "appeared" сөзі "looked" дегенге сәйкес.
+uz: "If a red glass fell out of its frame, the lamp behind it appeared white"; "appeared" so'zi "looked" so'ziga mos.
+kg: "If a red glass fell out of its frame, the lamp behind it appeared white"; "appeared" сөзү "looked" дегенге туура келет.
+8 24
+en: "At least one serious collision was attributed to this cause"; "attributed to" means believed to come from.
+ru: "At least one serious collision was attributed to this cause"; "attributed to" значит, что причиной считали именно это.
+kz: "At least one serious collision was attributed to this cause"; "attributed to" себебі осы деп саналды дегенді білдіреді.
+uz: "At least one serious collision was attributed to this cause"; "attributed to" sababi shu deb hisoblangan degani.
+kg: "At least one serious collision was attributed to this cause"; "attributed to" себеби ушул деп эсептелген дегенди билдирет.
+9 27
+en: The third light "did what the bell in Cleveland had done, but more quietly".
+ru: Третий огонь "did what the bell in Cleveland had done, but more quietly", то есть заменил звонок.
+kz: Үшінші шам "did what the bell in Cleveland had done, but more quietly", яғни қоңыраудың орнын басқан.
+uz: Uchinchi chiroq "did what the bell in Cleveland had done, but more quietly", ya'ni qo'ng'iroq o'rnini bosgan.
+kg: Үчүнчү чырак "did what the bell in Cleveland had done, but more quietly", башкача айтканда, коңгуроонун ордун баскан.
+10 37
+en: "The traditional word for blue once covered both colours", which are blue and green.
+ru: "The traditional word for blue once covered both colours", то есть и синий, и зелёный.
+kz: "The traditional word for blue once covered both colours", яғни көк пен жасылды да білдірген.
+uz: "The traditional word for blue once covered both colours", ya'ni ko'kni ham, yashilni ham bildirgan.
+kg: "The traditional word for blue once covered both colours", башкача айтканда, көктү да, жашылды да билдирген.
+11 39
+en: The children of Irish immigrants "threw stones at the lamp until the authorities gave way".
+ru: Дети ирландских переселенцев "threw stones at the lamp until the authorities gave way".
+kz: Ирландиялық қоныс аударушылардың балалары "threw stones at the lamp until the authorities gave way".
+uz: Irlandiyalik ko'chmanchilarning bolalari "threw stones at the lamp until the authorities gave way".
+kg: Ирландиялык көчмөндөрдүн балдары "threw stones at the lamp until the authorities gave way".
+12 42
+en: There were fewer crashes: "the number of accidents fell from about eight a year to fewer than two".
+ru: Аварий стало меньше: "the number of accidents fell from about eight a year to fewer than two".
+kz: Апаттар азайған: "the number of accidents fell from about eight a year to fewer than two".
+uz: Avariyalar kamaygan: "the number of accidents fell from about eight a year to fewer than two".
+kg: Кырсыктар азайган: "the number of accidents fell from about eight a year to fewer than two".
+13 43
+en: The protests came from "groups representing blind people", who need kerbs and signals to find their way.
+ru: Против выступили объединения незрячих людей: "groups representing blind people".
+kz: Зағип адамдардың ұйымдары қарсы шыққан: "groups representing blind people".
+uz: Ko'zi ojizlar tashkilotlari qarshi chiqqan: "groups representing blind people".
+kg: Көзү азиз адамдардын уюмдары каршы чыккан: "groups representing blind people".
+14 16
+en: "Someone with a pen cannot keep up, and is therefore forced to select, to summarise and to rephrase", and so to understand.
+ru: "Someone with a pen cannot keep up, and is therefore forced to select, to summarise and to rephrase", то есть думать.
+kz: "Someone with a pen cannot keep up, and is therefore forced to select, to summarise and to rephrase", яғни ойлануға мәжбүр.
+uz: "Someone with a pen cannot keep up, and is therefore forced to select, to summarise and to rephrase", ya'ni o'ylashga majbur.
+kg: "Someone with a pen cannot keep up, and is therefore forced to select, to summarise and to rephrase", башкача айтканда, ойлонууга аргасыз.
+15 41,42
+en: For children who have serious difficulty in forming letters "the arrival of the keyboard was not a loss but a rescue".
+ru: Для детей, которым трудно писать буквы, "the arrival of the keyboard was not a loss but a rescue".
+kz: Әріп жазуы қиын балалар үшін "the arrival of the keyboard was not a loss but a rescue".
+uz: Harf yozishi qiyin bolalar uchun "the arrival of the keyboard was not a loss but a rescue".
+kg: Тамга жазуусу кыйын балдар үчүн "the arrival of the keyboard was not a loss but a rescue".
+16 44,45
+en: Some American states "had dropped joined writing from their programmes in 2010" and "have since restored it".
+ru: Некоторые штаты США "had dropped joined writing from their programmes in 2010", а потом "have since restored it".
+kz: АҚШ-тың кейбір штаттары "had dropped joined writing from their programmes in 2010", кейін "have since restored it".
+uz: AQShning ba'zi shtatlari "had dropped joined writing from their programmes in 2010", keyin "have since restored it".
+kg: АКШнын кээ бир штаттары "had dropped joined writing from their programmes in 2010", кийин "have since restored it".
+17 30,31
+en: "The untidiness of the children's efforts was the secret": from different wobbly letters the brain learned what they had in common.
+ru: "The untidiness of the children's efforts was the secret": по разным кривым буквам мозг понял, что у них общего.
+kz: "The untidiness of the children's efforts was the secret": әртүрлі қисық әріптерден ми ортақ белгіні үйренген.
+uz: "The untidiness of the children's efforts was the secret": har xil qiyshiq harflardan miya umumiy belgini o'rgangan.
+kg: "The untidiness of the children's efforts was the secret": ар кандай кыйшык тамгалардан мээ жалпы белгини үйрөнгөн.
+18 33,34
+en: In the applications "sold to parents" one thing is missing: "the opportunity to go wrong".
+ru: В приложениях, "sold to parents", не хватает одного: "the opportunity to go wrong", то есть возможности ошибиться.
+kz: "sold to parents" қосымшаларда бір нәрсе жетіспейді: "the opportunity to go wrong", яғни қателесу мүмкіндігі.
+uz: "sold to parents" ilovalarda bir narsa yetishmaydi: "the opportunity to go wrong", ya'ni xato qilish imkoni.
+kg: "sold to parents" тиркемелерде бир нерсе жетишпейт: "the opportunity to go wrong", башкача айтканда, ката кетирүү мүмкүнчүлүгү.
+19 5,6
+en: The news "caused little excitement at home", but abroad it was reported "as though the Finns had abolished bread".
+ru: Новость "caused little excitement at home", а за границей о ней писали так, "as though the Finns had abolished bread".
+kz: Жаңалық "caused little excitement at home", ал шетелде "as though the Finns had abolished bread" деп жазылған.
+uz: Yangilik "caused little excitement at home", chet elda esa "as though the Finns had abolished bread" deb yozilgan.
+kg: Жаңылык "caused little excitement at home", ал эми чет өлкөдө "as though the Finns had abolished bread" деп жазылган.
+20 18
+en: "A number of professors banned laptops from their classrooms"; "banned" matches "no longer allowed".
+ru: "A number of professors banned laptops from their classrooms"; "banned" соответствует "no longer allowed".
+kz: "A number of professors banned laptops from their classrooms"; "banned" сөзі "no longer allowed" дегенге сәйкес.
+uz: "A number of professors banned laptops from their classrooms"; "banned" so'zi "no longer allowed" iborasiga mos.
+kg: "A number of professors banned laptops from their classrooms"; "banned" сөзү "no longer allowed" дегенге туура келет.
+21 36
+en: The pen is hard to control on glass "because the surface offers so little resistance".
+ru: Ручкой по стеклу писать трудно, "because the surface offers so little resistance".
+kz: Шыныға қаламмен жазу қиын, "because the surface offers so little resistance".
+uz: Shishaga ruchka bilan yozish qiyin, "because the surface offers so little resistance".
+kg: Айнекке калем менен жазуу кыйын, "because the surface offers so little resistance".
+22 37
+en: A cover on the screen helped: "A sheet of plastic film that made the screen feel rougher".
+ru: Помогла плёнка на экране: "A sheet of plastic film that made the screen feel rougher".
+kz: Экрандағы пленка көмектескен: "A sheet of plastic film that made the screen feel rougher". Ол бетті кедір-бұдыр еткен.
+uz: Ekrandagi plyonka yordam bergan: "A sheet of plastic film that made the screen feel rougher".
+kg: Экрандагы пленка жардам берген: "A sheet of plastic film that made the screen feel rougher".
+23 39
+en: The fastest writers "had invented a mixture of their own, joining some letters and not others".
+ru: Быстрее всех писали те, кто "had invented a mixture of their own, joining some letters and not others".
+kz: Ең жылдам жазғандар "had invented a mixture of their own, joining some letters and not others".
+uz: Eng tez yozganlar "had invented a mixture of their own, joining some letters and not others".
+kg: Эң тез жазгандар "had invented a mixture of their own, joining some letters and not others".
+24 22
+en: In her view "the tool matters less than what is done with it", so the way of making notes is more important.
+ru: По её мнению, "the tool matters less than what is done with it", то есть важнее, как делают записи.
+kz: Оның ойынша, "the tool matters less than what is done with it", яғни жазбаны қалай жасау маңыздырақ.
+uz: Uning fikricha, "the tool matters less than what is done with it", ya'ni qanday yozish muhimroq.
+kg: Анын оюнча, "the tool matters less than what is done with it", башкача айтканда, кантип жазуу маанилүүрөөк.
+25 28
+en: In those who had drawn the letters "a network of areas that adults use for reading became active".
+ru: У тех, кто рисовал буквы, "a network of areas that adults use for reading became active".
+kz: Әріптерді салған балаларда "a network of areas that adults use for reading became active".
+uz: Harflarni chizgan bolalarda "a network of areas that adults use for reading became active".
+kg: Тамгаларды тарткан балдарда "a network of areas that adults use for reading became active".
+26 46
+en: Hoffmann thinks that decisions have been "pushed by politics rather than research"; research is the evidence.
+ru: Хоффман считает, что решения были "pushed by politics rather than research", то есть политикой, а не исследованиями.
+kz: Хоффманның ойынша, шешімдер "pushed by politics rather than research", яғни зерттеумен емес, саясатпен қабылданған.
+uz: Xoffmanning fikricha, qarorlar "pushed by politics rather than research", ya'ni tadqiqot emas, siyosat ta'sirida qabul qilingan.
+kg: Хоффмандын оюнча, чечимдер "pushed by politics rather than research", башкача айтканда, изилдөө эмес, саясат таасири менен кабыл алынган.
+27 5,6
+en: "The spire that had fallen was not medieval at all": it was added in the nineteenth century.
+ru: "The spire that had fallen was not medieval at all": его добавили в XIX веке.
+kz: "The spire that had fallen was not medieval at all": ол XIX ғасырда қосылған.
+uz: "The spire that had fallen was not medieval at all": u XIX asrda qo'shilgan.
+kg: "The spire that had fallen was not medieval at all": ал XIX кылымда кошулган.
+28 13
+en: At Carcassonne he gave the towers roofs "of a kind that belonged to another region altogether", so he invented them.
+ru: В Каркасоне он сделал башням крыши "of a kind that belonged to another region altogether", то есть придумал их сам.
+kz: Каркасонда ол мұнараларға "of a kind that belonged to another region altogether" төбе жасаған, яғни оны өзі ойлап тапқан.
+uz: Karkasonda u minoralarga "of a kind that belonged to another region altogether" tom qilgan, ya'ni uni o'zi o'ylab topgan.
+kg: Каркасондо ал мунараларга "of a kind that belonged to another region altogether" чатыр жасаган, башкача айтканда, аны өзү ойлоп тапкан.
+29 21,22,23
+en: "An old building is at least two things at once": a document for scholars and a place that people use.
+ru: "An old building is at least two things at once": документ для учёных и место, которым пользуются люди.
+kz: "An old building is at least two things at once": ғалымдарға құжат, ал адамдарға пайдаланатын орын.
+uz: "An old building is at least two things at once": olimlar uchun hujjat va odamlar foydalanadigan joy.
+kg: "An old building is at least two things at once": окумуштууларга документ жана адамдар пайдаланган жай.
+30 46,47
+en: No wall there is old, yet "I have never felt that I was being deceived there".
+ru: Старых стен там нет, но автор пишет: "I have never felt that I was being deceived there".
+kz: Онда ескі қабырға жоқ, бірақ автор "I have never felt that I was being deceived there" дейді.
+uz: U yerda eski devor yo'q, lekin muallif "I have never felt that I was being deceived there" deydi.
+kg: Ал жерде эски дубал жок, бирок автор "I have never felt that I was being deceived there" дейт.
+31 26
+en: The conflict "cannot be removed by a definition", and charters end with a sentence "that both sides can quote".
+ru: Спор "cannot be removed by a definition", а в хартиях остаётся фраза, "that both sides can quote".
+kz: Дау "cannot be removed by a definition", ал хартияларда "that both sides can quote" деген сөйлем ғана қалады.
+uz: Bahs "cannot be removed by a definition", xartiyalarda esa "that both sides can quote" degan gap qoladi.
+kg: Талаш "cannot be removed by a definition", ал эми хартияларда "that both sides can quote" деген сүйлөм гана калат.
+32 30,31,32
+en: She complains that a glass box attached to a monastery is called honesty, and says "Honesty does not have to shout".
+ru: Ей не нравится, что стеклянную пристройку к монастырю называют честностью: "Honesty does not have to shout".
+kz: Монастырьға жапсырылған шыны қорапты адалдық деп атау оған ұнамайды: "Honesty does not have to shout".
+uz: Monastirga ulangan shisha qutini halollik deb atash unga yoqmaydi: "Honesty does not have to shout".
+kg: Монастырга жабыштырылган айнек кутуну чынчылдык деп аташ ага жакпайт: "Honesty does not have to shout".
+33 41
+en: The decision was sensible "and long overdue"; "overdue" means later than it should have been.
+ru: Решение разумное "and long overdue"; "overdue" значит запоздалое.
+kz: Шешім орынды "and long overdue"; "overdue" кешіккен дегенді білдіреді.
+uz: Qaror oqilona "and long overdue"; "overdue" kechikkan degani.
+kg: Чечим акылдуу "and long overdue"; "overdue" кечиккен дегенди билдирет.
+34 -
+en: The passage gives Ruskin's opinion of restoration, but it says nothing about readers of his books in France.
+ru: В тексте изложено мнение Рёскина о реставрации, но о том, читали ли его во Франции, ничего нет.
+kz: Мәтінде Рёскиннің қалпына келтіру туралы пікірі айтылған, бірақ оны Францияда оқыған ба, ештеңе жоқ.
+uz: Matnda Ryoskinning restavratsiya haqidagi fikri aytilgan, lekin uni Fransiyada o'qishganmi, hech narsa yo'q.
+kg: Текстте Рёскиндин калыбына келтирүү тууралуу пикири айтылган, бирок аны Францияда окушканбы, эч нерсе жок.
+35 52
+en: If the aim is "that visitors will spend more", the writer would not restore it: "I should leave the ruin alone".
+ru: Если цель в том, "that visitors will spend more", автор советует не трогать руины: "I should leave the ruin alone".
+kz: Мақсат "that visitors will spend more" болса, автор қирандыға тимес еді: "I should leave the ruin alone".
+uz: Maqsad "that visitors will spend more" bo'lsa, muallif xarobaga tegmagan bo'lardi: "I should leave the ruin alone".
+kg: Максат "that visitors will spend more" болсо, автор урандыга тийбейт эле: "I should leave the ruin alone".
+36 35
+en: The charters were written by Europeans, "who live among buildings of stone".
+ru: Хартии писали европейцы, "who live among buildings of stone", то есть среди каменных зданий.
+kz: Хартияларды еуропалықтар жазған, "who live among buildings of stone", яғни тас ғимараттар арасында тұратындар.
+uz: Xartiyalarni yevropaliklar yozgan, "who live among buildings of stone", ya'ni tosh binolar orasida yashaydiganlar.
+kg: Хартияларды европалыктар жазган, "who live among buildings of stone", башкача айтканда, таш имараттардын арасында жашагандар.
+37 37
+en: The mosque "is plastered with fresh mud every year"; "fresh" matches "new".
+ru: Мечеть "is plastered with fresh mud every year"; "fresh" соответствует "new".
+kz: Мешіт "is plastered with fresh mud every year"; "fresh" сөзі "new" дегенге сәйкес.
+uz: Masjid "is plastered with fresh mud every year"; "fresh" so'zi "new" so'ziga mos.
+kg: Мечит "is plastered with fresh mud every year"; "fresh" сөзү "new" дегенге туура келет.
+38 37
+en: The work is done by the entire population "in a festival that takes a single day".
+ru: Это делают все жители, "in a festival that takes a single day", то есть во время праздника.
+kz: Мұны бүкіл тұрғындар "in a festival that takes a single day", яғни мереке кезінде жасайды.
+uz: Buni butun aholi "in a festival that takes a single day", ya'ni bayram paytida qiladi.
+kg: Муну бүт эл "in a festival that takes a single day", башкача айтканда, майрам учурунда жасайт.
+39 39
+en: "What is handed down there is not an object but a skill"; "handed down" matches "passed".
+ru: "What is handed down there is not an object but a skill"; "handed down" соответствует "passed".
+kz: "What is handed down there is not an object but a skill"; "handed down" тіркесі "passed" дегенге сәйкес.
+uz: "What is handed down there is not an object but a skill"; "handed down" iborasi "passed" so'ziga mos.
+kg: "What is handed down there is not an object but a skill"; "handed down" деген "passed" дегенге туура келет.
+40 40
+en: Authenticity may lie "in such things as use, tradition and spirit as well as in substance".
+ru: Подлинность может быть "in such things as use, tradition and spirit as well as in substance".
+kz: Түпнұсқалық "in such things as use, tradition and spirit as well as in substance" болуы мүмкін.
+uz: Haqiqiylik "in such things as use, tradition and spirit as well as in substance" bo'lishi mumkin.
+kg: Аныктык "in such things as use, tradition and spirit as well as in substance" болушу мүмкүн.
