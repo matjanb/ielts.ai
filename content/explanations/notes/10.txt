@@ -1,0 +1,235 @@
+1 3
+en: "London's population grew at an astonishing rate" in the first half of the 1800s, which is 1800 to 1850.
+ru: "London's population grew at an astonishing rate" в первой половине 19 века, то есть с 1800 по 1850 год.
+kz: "London's population grew at an astonishing rate": бұл 19-ғасырдың бірінші жартысы, яғни 1800–1850 жылдар.
+uz: "London's population grew at an astonishing rate": bu 19-asrning birinchi yarmi, ya'ni 1800–1850 yillar.
+kg: "London's population grew at an astonishing rate": бул 19-кылымдын биринчи жарымы, башкача айтканда, 1800–1850-жылдар.
+2 13
+en: Pearson wanted to move poor workers from the slums "to newly constructed suburbs".
+ru: Пирсон хотел переселить бедных рабочих из трущоб "to newly constructed suburbs", то есть в новые пригороды.
+kz: Пирсон кедей жұмысшыларды "to newly constructed suburbs", яғни жаңа қала маңына көшіргісі келген.
+uz: Pirson kambag'al ishchilarni "to newly constructed suburbs", ya'ni yangi shahar chetiga ko'chirmoqchi bo'lgan.
+kg: Пирсон жакыр жумушчуларды "to newly constructed suburbs", башкача айтканда, жаңы шаар четине көчүргүсү келген.
+3 14
+en: His ideas "gained support amongst some businessmen"; to support an idea is to agree with it.
+ru: Его идеи "gained support amongst some businessmen", то есть часть предпринимателей с ним согласилась.
+kz: Оның идеялары "gained support amongst some businessmen", яғни кейбір кәсіпкерлер онымен келіскен.
+uz: Uning g'oyalari "gained support amongst some businessmen", ya'ni ba'zi tadbirkorlar unga qo'shilgan.
+kg: Анын идеялары "gained support amongst some businessmen", башкача айтканда, кээ бир ишкерлер аны менен макул болгон.
+4 18
+en: The company "had difficulty in raising the funding"; "difficulty" matches "problems" and "raising" matches "getting".
+ru: Компания "had difficulty in raising the funding"; "difficulty" соответствует "problems", а "raising" это "getting".
+kz: Компания "had difficulty in raising the funding"; "difficulty" сөзі "problems", ал "raising" сөзі "getting" дегенге сәйкес.
+uz: Kompaniya "had difficulty in raising the funding"; "difficulty" so'zi "problems", "raising" esa "getting" so'ziga mos.
+kg: Компания "had difficulty in raising the funding"; "difficulty" сөзү "problems", ал эми "raising" сөзү "getting" дегенге туура келет.
+5 18
+en: One reason was "the critical articles printed by the press"; "critical" matches "negative".
+ru: Одна из причин это "the critical articles printed by the press"; "critical" соответствует "negative".
+kz: Себептердің бірі "the critical articles printed by the press"; "critical" сөзі "negative" дегенге сәйкес.
+uz: Sabablardan biri "the critical articles printed by the press"; "critical" so'zi "negative" so'ziga mos.
+kg: Себептердин бири "the critical articles printed by the press"; "critical" сөзү "negative" дегенге туура келет.
+6 27,28
+en: After the arch, "A two-metre-deep layer of soil was laid on top of the tunnel".
+ru: Когда арка была готова, "A two-metre-deep layer of soil was laid on top of the tunnel".
+kz: Арка біткен соң, "A two-metre-deep layer of soil was laid on top of the tunnel", яғни үстіне топырақ салынған.
+uz: Arka bitgach, "A two-metre-deep layer of soil was laid on top of the tunnel", ya'ni ustiga tuproq solingan.
+kg: Арка бүткөндөн кийин, "A two-metre-deep layer of soil was laid on top of the tunnel", үстүнө топурак салынган.
+7 29
+en: The Metropolitan line "was the world's first underground railway", so no other country had one before.
+ru: Линия Метрополитен "was the world's first underground railway", то есть раньше метро не было нигде.
+kz: Метрополитен желісі "was the world's first underground railway", яғни бұрын ешбір елде метро болмаған.
+uz: Metropolitan liniyasi "was the world's first underground railway", ya'ni oldin hech bir mamlakatda metro bo'lmagan.
+kg: Метрополитен линиясы "was the world's first underground railway", башкача айтканда, мурда эч бир өлкөдө метро болгон эмес.
+8 -
+en: The passage gives the number of passengers on the first day, but not the number that was expected.
+ru: Сказано, сколько пассажиров было в первый день. Сколько ожидали, не сообщается.
+kz: Алғашқы күнгі жолаушылар саны айтылған. Қанша адам күтілгені айтылмаған.
+uz: Birinchi kundagi yo'lovchilar soni aytilgan. Qancha odam kutilgani aytilmagan.
+kg: Биринчи күнкү жүргүнчүлөрдүн саны айтылган. Канча адам күтүлгөнү айтылган эмес.
+9 35
+en: The shafts did not help: "smoke and fumes remained a problem, even though ventilation shafts were added".
+ru: Шахты не помогли: "smoke and fumes remained a problem, even though ventilation shafts were added".
+kz: Желдеткіш шахталар көмектеспеген: "smoke and fumes remained a problem, even though ventilation shafts were added".
+uz: Shamollatish shaxtalari yordam bermagan: "smoke and fumes remained a problem, even though ventilation shafts were added".
+kg: Желдетүүчү шахталар жардам берген эмес: "smoke and fumes remained a problem, even though ventilation shafts were added".
+10 38,39
+en: In the centre 'cut and cover' "was not an option", and the "only alternative was to tunnel deep underground".
+ru: В центре этот способ "was not an option", и "only alternative was to tunnel deep underground".
+kz: Орталықта бұл әдіс "was not an option", "only alternative was to tunnel deep underground", яғни терең қазу керек болған.
+uz: Markazda bu usul "was not an option", "only alternative was to tunnel deep underground", ya'ni chuqur qazish kerak edi.
+kg: Борбордо бул ыкма "was not an option", "only alternative was to tunnel deep underground", башкача айтканда, терең казуу керек болгон.
+11 44
+en: The carriages "had tiny windows just below the roof", so passengers could not see out of them easily.
+ru: Окна в вагонах были под самой крышей: "had tiny windows just below the roof", то есть не на уровне глаз.
+kz: Вагондарда терезе төбеге жақын болған: "had tiny windows just below the roof", яғни көз деңгейінде емес.
+uz: Vagonlarda deraza shiftga yaqin bo'lgan: "had tiny windows just below the roof", ya'ni ko'z balandligida emas.
+kg: Вагондордо терезе чатырга жакын болгон: "had tiny windows just below the roof", башкача айтканда, көз деңгээлинде эмес.
+12 46
+en: The railway was a technical achievement, but "it did not make a profit", so it failed financially.
+ru: Дорога стала техническим достижением, но "it did not make a profit", то есть денег не принесла.
+kz: Бұл техникалық жетістік болған, бірақ "it did not make a profit", яғни пайда түсірмеген.
+uz: Bu texnik yutuq bo'lgan, lekin "it did not make a profit", ya'ni foyda keltirmagan.
+kg: Бул техникалык жетишкендик болгон, бирок "it did not make a profit", башкача айтканда, пайда түшүргөн эмес.
+13 -
+en: The passage says that this line was very popular. It does not say whether its trains ran on time.
+ru: Сказано, что эта линия была очень популярной. Ходили ли поезда вовремя, не сообщается.
+kz: Бұл желі өте танымал болғаны айтылған. Пойыздар уақытында жүрген бе, айтылмаған.
+uz: Bu liniya juda mashhur bo'lgani aytilgan. Poyezdlar vaqtida yurganmi, aytilmagan.
+kg: Бул линия абдан популярдуу болгону айтылган. Поезддер убагында жүргөнбү, айтылган эмес.
+14 4,5
+en: Today "stadiums are regarded with growing scepticism", and "Construction costs can soar above £1 billion".
+ru: Сегодня "stadiums are regarded with growing scepticism", а "Construction costs can soar above £1 billion".
+kz: Бүгінде "stadiums are regarded with growing scepticism", ал "Construction costs can soar above £1 billion".
+uz: Bugun "stadiums are regarded with growing scepticism", "Construction costs can soar above £1 billion".
+kg: Бүгүнкү күндө "stadiums are regarded with growing scepticism", ал эми "Construction costs can soar above £1 billion".
+15 31,32
+en: The Kaohsiung Stadium "reduces the annual output of carbon dioxide by 660 tons".
+ru: Стадион в Гаосюне "reduces the annual output of carbon dioxide by 660 tons": это и есть цифры о пользе для природы.
+kz: Гаосюн стадионы "reduces the annual output of carbon dioxide by 660 tons": табиғатқа пайдасы осы сандар.
+uz: Gaosyun stadioni "reduces the annual output of carbon dioxide by 660 tons": tabiatga foydasi haqidagi raqamlar shu.
+kg: Гаосюн стадиону "reduces the annual output of carbon dioxide by 660 tons": табиятка пайдасы тууралуу сандар ушул.
+16 24
+en: The list includes "hotels, retail outlets, conference centres, restaurants and bars, children's playgrounds and green space".
+ru: Перечислены "hotels, retail outlets, conference centres, restaurants and bars, children's playgrounds and green space".
+kz: Тізімде "hotels, retail outlets, conference centres, restaurants and bars, children's playgrounds and green space" аталған, яғни түрі көп.
+uz: Ro'yxatda "hotels, retail outlets, conference centres, restaurants and bars, children's playgrounds and green space" aytilgan.
+kg: Тизмеде "hotels, retail outlets, conference centres, restaurants and bars, children's playgrounds and green space" аталган, түрү көп.
+17 19,21
+en: The era is "the beginning of the 20th century", and such stadiums "require more energy to run and contribute to urban heat".
+ru: Эпоха это "the beginning of the 20th century", и такие стадионы "require more energy to run and contribute to urban heat".
+kz: Кезең "the beginning of the 20th century", мұндай стадиондар "require more energy to run and contribute to urban heat".
+uz: Davr "the beginning of the 20th century", bunday stadionlar "require more energy to run and contribute to urban heat".
+kg: Доор "the beginning of the 20th century", мындай стадиондор "require more energy to run and contribute to urban heat".
+18 10
+en: The Arles amphitheatre "became a fortress with four towers after the fifth century", before it was a village.
+ru: Амфитеатр в Арле "became a fortress with four towers after the fifth century", а деревней стал уже потом.
+kz: Арль амфитеатры "became a fortress with four towers after the fifth century", ал ауылға кейін айналған.
+uz: Arl amfiteatri "became a fortress with four towers after the fifth century", qishloqqa esa keyin aylangan.
+kg: Арль амфитеатры "became a fortress with four towers after the fifth century", ал эми айылга кийин айланган.
+19 12,13
+en: Verona's arena is "one of the world's prime sites for opera, thanks to its outstanding acoustics".
+ru: Арена в Вероне это "one of the world's prime sites for opera, thanks to its outstanding acoustics".
+kz: Верона аренасы туралы: "one of the world's prime sites for opera, thanks to its outstanding acoustics", дыбысы өте жақсы.
+uz: Verona arenasi haqida: "one of the world's prime sites for opera, thanks to its outstanding acoustics".
+kg: Верона аренасы жөнүндө: "one of the world's prime sites for opera, thanks to its outstanding acoustics", үнү өтө жакшы.
+20 15
+en: The buildings in Lucca were used "as houses, a salt depot and a prison"; a depot is a place for storage.
+ru: Здания в Лукке служили "as houses, a salt depot and a prison", то есть там хранили соль.
+kz: Луккадағы ғимараттар "as houses, a salt depot and a prison" болған, яғни онда тұз сақтаған.
+uz: Lukkadagi binolar "as houses, a salt depot and a prison" bo'lgan, ya'ni u yerda tuz saqlashgan.
+kg: Луккадагы имараттар "as houses, a salt depot and a prison" болгон, башкача айтканда, ал жерде туз сакташкан.
+21 17
+en: The ruins are "embedded in the various shops and residences surrounding the public square"; residences are homes.
+ru: Руины "embedded in the various shops and residences surrounding the public square", то есть в магазинах и жилых домах.
+kz: Қирандылар "embedded in the various shops and residences surrounding the public square", яғни дүкендер мен үйлердің ішінде.
+uz: Xarobalar "embedded in the various shops and residences surrounding the public square", ya'ni do'kon va uylar ichida.
+kg: Урандылар "embedded in the various shops and residences surrounding the public square", башкача айтканда, дүкөндөр менен үйлөрдүн ичинде.
+22 skip
+23 20,21
+en: Many are "situated in suburban areas", so "they may not be as accessible to the general public".
+ru: Многие "situated in suburban areas", поэтому "they may not be as accessible to the general public".
+kz: Көбі "situated in suburban areas", сондықтан "they may not be as accessible to the general public", яғни жету қиын.
+uz: Ko'pi "situated in suburban areas", shuning uchun "they may not be as accessible to the general public".
+kg: Көбү "situated in suburban areas", ошондуктан "they may not be as accessible to the general public", жетүү кыйын.
+24 19,20
+en: "Some of the flexibility was lost", and many stadiums were "designed for sporting use only".
+ru: "Some of the flexibility was lost", и многие стадионы "designed for sporting use only", то есть годятся лишь для спорта.
+kz: "Some of the flexibility was lost", көп стадион "designed for sporting use only", яғни тек спортқа арналған.
+uz: "Some of the flexibility was lost", ko'p stadion "designed for sporting use only", ya'ni faqat sport uchun.
+kg: "Some of the flexibility was lost", көп стадион "designed for sporting use only", башкача айтканда, спорт үчүн гана.
+25 25,26
+en: Such projects help "to regenerate urban spaces" and open them "to families and a wider cross-section of society".
+ru: Такие проекты помогают "to regenerate urban spaces" и открывают их "to families and a wider cross-section of society".
+kz: Мұндай жобалар "to regenerate urban spaces" көмектеседі және оларды "to families and a wider cross-section of society" ашады.
+uz: Bunday loyihalar "to regenerate urban spaces" uchun yordam beradi va ularni "to families and a wider cross-section of society" ochadi.
+kg: Мындай долбоорлор "to regenerate urban spaces" үчүн жардам берет жана аларды "to families and a wider cross-section of society" ачат.
+26 29
+en: Their roofs have "a large surface area for fitting photovoltaic panels", and they are high enough for wind turbines.
+ru: У их крыш "a large surface area for fitting photovoltaic panels", а высоты хватает для ветряков.
+kz: Олардың төбесінде "a large surface area for fitting photovoltaic panels" бар, ал биіктігі жел турбинасына жетеді.
+uz: Ularning tomida "a large surface area for fitting photovoltaic panels" bor, balandligi esa shamol turbinasiga yetadi.
+kg: Алардын чатырында "a large surface area for fitting photovoltaic panels" бар, ал эми бийиктиги шамал турбинасына жетет.
+27 6
+en: Charles "did a deal with the Scots", which is an alliance made for a purpose.
+ru: Карл "did a deal with the Scots", то есть заключил с шотландцами союз ради своей цели.
+kz: Карл "did a deal with the Scots", яғни шотландтармен мақсат үшін одақ құрған.
+uz: Karl "did a deal with the Scots", ya'ni shotlandlar bilan maqsad yo'lida ittifoq tuzgan.
+kg: Карл "did a deal with the Scots", башкача айтканда, шотланддар менен максат үчүн союз түзгөн.
+28 6
+en: He "sacrificed one of the very principles his father had died for", and it was about the "national religion".
+ru: Он "sacrificed one of the very principles his father had died for", и речь шла о вере, "national religion".
+kz: Ол "sacrificed one of the very principles his father had died for", бұл дінге қатысты болған, "national religion".
+uz: U "sacrificed one of the very principles his father had died for", bu dinga oid edi, "national religion".
+kg: Ал "sacrificed one of the very principles his father had died for", бул динге байланыштуу болгон, "national religion".
+29 10
+en: The king was "comprehensively defeated on the meadows outside the city by the Parliamentarian army".
+ru: Король был "comprehensively defeated on the meadows outside the city by the Parliamentarian army", то есть разбит полностью.
+kz: Король "comprehensively defeated on the meadows outside the city by the Parliamentarian army", яғни толық жеңілген.
+uz: Qirol "comprehensively defeated on the meadows outside the city by the Parliamentarian army", ya'ni butunlay yengilgan.
+kg: Король "comprehensively defeated on the meadows outside the city by the Parliamentarian army", башкача айтканда, толук жеңилген.
+30 10
+en: There was "a huge sum offered for his capture"; "huge" matches "large" and the sum is the reward.
+ru: За него давали "a huge sum offered for his capture"; "huge" соответствует "large", а сумма и есть награда.
+kz: Оны ұстағанға "a huge sum offered for his capture"; "huge" сөзі "large" дегенге сәйкес, ал ақша сыйақы болған.
+uz: Uni tutganga "a huge sum offered for his capture"; "huge" so'zi "large" so'ziga mos, pul esa mukofot bo'lgan.
+kg: Аны кармаганга "a huge sum offered for his capture"; "huge" сөзү "large" дегенге туура келет, ал эми акча сыйлык болгон.
+31 11
+en: He managed "to evade the Parliamentarians before seeking refuge in France"; refuge means safety.
+ru: Он сумел "to evade the Parliamentarians before seeking refuge in France", то есть нашёл во Франции убежище.
+kz: Ол "to evade the Parliamentarians before seeking refuge in France" алған, яғни Франциядан пана тапқан.
+uz: U "to evade the Parliamentarians before seeking refuge in France" olgan, ya'ni Fransiyadan boshpana topgan.
+kg: Ал "to evade the Parliamentarians before seeking refuge in France" алган, башкача айтканда, Франциядан баш калкалоочу жай тапкан.
+32 -
+en: The passage says why the king wanted the story written down. It does not say why he chose Pepys for the task.
+ru: Сказано, зачем король хотел записать историю. Почему он выбрал именно Пипса, не сообщается.
+kz: Корольдің оқиғаны не үшін жазғызғысы келгені айтылған. Неге дәл Пипсті таңдағаны айтылмаған.
+uz: Qirol voqeani nega yozdirmoqchi bo'lgani aytilgan. Nega aynan Pipsni tanlagani aytilmagan.
+kg: Король окуяны эмне үчүн жаздыргысы келгени айтылган. Эмнеге дал Пипсти тандаганы айтылган эмес.
+33 15
+en: The king told his memories "in great detail", so there was no lack of it.
+ru: Король рассказывал "in great detail", то есть подробностей хватало.
+kz: Король "in great detail" айтып берген, яғни егжей-тегжейі жеткілікті болған.
+uz: Qirol "in great detail" aytib bergan, ya'ni tafsilotlar yetarli bo'lgan.
+kg: Король "in great detail" айтып берген, башкача айтканда, майда-чүйдөсүнө чейин жетиштүү болгон.
+34 16
+en: He began to think of escape only "After the battle was so absolutely lost", so there was no plan before it.
+ru: О побеге он задумался лишь "After the battle was so absolutely lost", то есть заранее плана не было.
+kz: Ол қашуды тек "After the battle was so absolutely lost" ойлай бастаған, яғни алдын ала жоспар болмаған.
+uz: U qochishni faqat "After the battle was so absolutely lost" o'ylay boshlagan, ya'ni oldindan reja bo'lmagan.
+kg: Ал качууну "After the battle was so absolutely lost" гана ойлой баштаган, башкача айтканда, алдын ала план болгон эмес.
+35 17
+en: "One of the joys of Spencer's book" comes from "its use of Charles II's own narrative".
+ru: "One of the joys of Spencer's book" связана с тем, что в ней есть рассказ самого короля: "its use of Charles II's own narrative".
+kz: "One of the joys of Spencer's book" корольдің өз әңгімесіне байланысты: "its use of Charles II's own narrative".
+uz: "One of the joys of Spencer's book" qirolning o'z hikoyasi bilan bog'liq: "its use of Charles II's own narrative".
+kg: "One of the joys of Spencer's book" королдун өз баянына байланыштуу: "its use of Charles II's own narrative".
+36 6,10,11
+en: The paragraph tells what led to the battle, and after it the king "found himself the subject of a national manhunt".
+ru: Рассказано, что привело к битве, после которой король "found himself the subject of a national manhunt".
+kz: Шайқасқа не әкелгені баяндалған, одан кейін король "found himself the subject of a national manhunt".
+uz: Jangga nima olib kelgani aytilgan, undan keyin qirol "found himself the subject of a national manhunt".
+kg: Салгылашууга эмне алып келгени баяндалган, андан кийин король "found himself the subject of a national manhunt".
+37 17,18
+en: The writer praises "just how close the reader gets to the action" and gives "delicious details" as examples.
+ru: Автор хвалит, "just how close the reader gets to the action", и приводит примеры: "delicious details".
+kz: Автор "just how close the reader gets to the action" дегенді мақтап, мысал келтіреді: "delicious details".
+uz: Muallif "just how close the reader gets to the action" deb maqtaydi va misol keltiradi: "delicious details".
+kg: Автор "just how close the reader gets to the action" деп мактап, мисал келтирет: "delicious details".
+38 23,27
+en: It is hard to imagine other kings "marking the lowest point in their life so enthusiastically".
+ru: Трудно представить других королей, "marking the lowest point in their life so enthusiastically", то есть он праздновал поражение.
+kz: Басқа корольдерді "marking the lowest point in their life so enthusiastically" деп елестету қиын, яғни ол жеңілісін тойлаған.
+uz: Boshqa qirollarni "marking the lowest point in their life so enthusiastically" deb tasavvur qilish qiyin, ya'ni u mag'lubiyatini nishonlagan.
+kg: Башка королдорду "marking the lowest point in their life so enthusiastically" деп элестетүү кыйын, башкача айтканда, ал жеңилүүсүн майрамдаган.
+39 30
+en: "He has even-handed sympathy for both the fugitive king and the fierce republican regime", so he takes no side.
+ru: "He has even-handed sympathy for both the fugitive king and the fierce republican regime", то есть не встаёт ни на чью сторону.
+kz: "He has even-handed sympathy for both the fugitive king and the fierce republican regime", яғни ешкімнің жағына шықпайды.
+uz: "He has even-handed sympathy for both the fugitive king and the fierce republican regime", ya'ni hech kimning tarafini olmaydi.
+kg: "He has even-handed sympathy for both the fugitive king and the fierce republican regime", башкача айтканда, эч кимдин тарабын албайт.
+40 33,34,36
+en: The open question is "Would Charles II have been a different king had these six weeks never happened?"
+ru: Без ответа остался вопрос: "Would Charles II have been a different king had these six weeks never happened?"
+kz: Жауапсыз қалған сұрақ: "Would Charles II have been a different king had these six weeks never happened?"
+uz: Javobsiz qolgan savol: "Would Charles II have been a different king had these six weeks never happened?"
+kg: Жоопсуз калган суроо: "Would Charles II have been a different king had these six weeks never happened?"

@@ -1,0 +1,240 @@
+1 4
+en: One shepherd "tossed a rock into an opening" and heard "a shattering sound"; "tossed" matches "threw".
+ru: Пастух "tossed a rock into an opening" и услышал "a shattering sound"; "tossed" соответствует "threw".
+kz: Бақташы "tossed a rock into an opening" және "a shattering sound" естіген; "tossed" сөзі "threw" дегенге сәйкес.
+uz: Cho'pon "tossed a rock into an opening" va "a shattering sound" eshitgan; "tossed" so'zi "threw" so'ziga mos.
+kg: Койчу "tossed a rock into an opening" жана "a shattering sound" уккан; "tossed" сөзү "threw" дегенге туура келет.
+2 5
+en: The teenagers "entered the cave and stumbled across a collection of large clay jars"; jars are containers.
+ru: Подростки "entered the cave and stumbled across a collection of large clay jars", то есть нашли в пещере сосуды.
+kz: Жасөспірімдер "entered the cave and stumbled across a collection of large clay jars", яғни үңгірден ыдыстар тапқан.
+uz: O'smirlar "entered the cave and stumbled across a collection of large clay jars", ya'ni g'ordan idishlar topgan.
+kg: Өспүрүмдөр "entered the cave and stumbled across a collection of large clay jars", башкача айтканда, үңкүрдөн идиштерди табышкан.
+3 5
+en: They found "a collection of large clay jars, seven of which contained scrolls"; the jars were made of clay.
+ru: Они нашли "a collection of large clay jars, seven of which contained scrolls", то есть сосуды из глины.
+kz: Олар "a collection of large clay jars, seven of which contained scrolls" тапқан, яғни балшықтан жасалған ыдыстар.
+uz: Ular "a collection of large clay jars, seven of which contained scrolls" topgan, ya'ni loydan yasalgan idishlar.
+kg: Алар "a collection of large clay jars, seven of which contained scrolls" табышкан, башкача айтканда, чоподон жасалган идиштер.
+4 10,11
+en: The people who wrote them "are thought to have belonged to a group called the Essenes".
+ru: Считается, что авторы свитков "are thought to have belonged to a group called the Essenes".
+kz: Шиыршықтарды жазғандар "are thought to have belonged to a group called the Essenes", яғни осы топтан болған.
+uz: O'ramlarni yozganlar "are thought to have belonged to a group called the Essenes", ya'ni shu guruhdan bo'lgan.
+kg: Түрмөктөрдү жазгандар "are thought to have belonged to a group called the Essenes", башкача айтканда, ушул топтон болгон.
+5 12
+en: "The majority of the texts on the Dead Sea Scrolls are in Hebrew"; "the majority" matches "mainly".
+ru: "The majority of the texts on the Dead Sea Scrolls are in Hebrew"; "the majority" соответствует "mainly".
+kz: "The majority of the texts on the Dead Sea Scrolls are in Hebrew"; "the majority" тіркесі "mainly" дегенге сәйкес.
+uz: "The majority of the texts on the Dead Sea Scrolls are in Hebrew"; "the majority" iborasi "mainly" so'ziga mos.
+kg: "The majority of the texts on the Dead Sea Scrolls are in Hebrew"; "the majority" деген "mainly" дегенге туура келет.
+6 -
+en: The passage says that the scrolls were sold for a small sum. It does not say how the teenagers felt about it.
+ru: Сказано, что свитки продали за небольшую сумму. Что при этом чувствовали подростки, не сообщается.
+kz: Шиыршықтар аз ақшаға сатылғаны айтылған. Жасөспірімдердің қандай сезімде болғаны айтылмаған.
+uz: O'ramlar oz pulga sotilgani aytilgan. O'smirlar nimani his qilgani aytilmagan.
+kg: Түрмөктөр аз акчага сатылганы айтылган. Өспүрүмдөр эмнени сезгени айтылган эмес.
+7 9
+en: The origin "is still the subject of scholarly debate even today", so experts do not agree.
+ru: Происхождение свитков "is still the subject of scholarly debate even today", то есть согласия у учёных нет.
+kz: Шиыршықтардың шығу тегі "is still the subject of scholarly debate even today", яғни ғалымдар әлі келіспеген.
+uz: O'ramlarning kelib chiqishi "is still the subject of scholarly debate even today", ya'ni olimlar hali kelishmagan.
+kg: Түрмөктөрдүн келип чыгышы "is still the subject of scholarly debate even today", башкача айтканда, окумуштуулар али макулдаша элек.
+8 16,17
+en: "The only entire book of the Hebrew Bible preserved among the manuscripts from Qumran is Isaiah", so the others are only parts.
+ru: "The only entire book of the Hebrew Bible preserved among the manuscripts from Qumran is Isaiah", остальные дошли частями.
+kz: "The only entire book of the Hebrew Bible preserved among the manuscripts from Qumran is Isaiah", қалғандары толық емес.
+uz: "The only entire book of the Hebrew Bible preserved among the manuscripts from Qumran is Isaiah", qolganlari to'liq emas.
+kg: "The only entire book of the Hebrew Bible preserved among the manuscripts from Qumran is Isaiah", калгандары толук эмес.
+9 21,23
+en: The text uses "an unconventional vocabulary and odd spelling"; "unconventional" and "odd" match "unusual".
+ru: В нём "an unconventional vocabulary and odd spelling"; "unconventional" и "odd" соответствуют "unusual".
+kz: Онда "an unconventional vocabulary and odd spelling" бар; "unconventional" және "odd" сөздері "unusual" дегенге сәйкес.
+uz: Unda "an unconventional vocabulary and odd spelling" bor; "unconventional" va "odd" so'zlari "unusual" so'ziga mos.
+kg: Анда "an unconventional vocabulary and odd spelling" бар; "unconventional" жана "odd" сөздөрү "unusual" дегенге туура келет.
+10 27
+en: He got them from a dealer, "paying less than $100 for them", so he bought them.
+ru: Он получил их у торговца, "paying less than $100 for them", то есть купил, а не получил в подарок.
+kz: Ол оларды саудагерден алған, "paying less than $100 for them", яғни сыйға емес, сатып алған.
+uz: U ularni savdogardan olgan, "paying less than $100 for them", ya'ni sovg'a emas, sotib olgan.
+kg: Ал аларды соодагерден алган, "paying less than $100 for them", башкача айтканда, белекке эмес, сатып алган.
+11 28
+en: He "unsuccessfully offered them to a number of universities, including Yale", so they did not want to buy.
+ru: Он "unsuccessfully offered them to a number of universities, including Yale", то есть покупать они не хотели.
+kz: Ол "unsuccessfully offered them to a number of universities, including Yale", яғни олар сатып алғысы келмеген.
+uz: U "unsuccessfully offered them to a number of universities, including Yale", ya'ni ular sotib olishni istamagan.
+kg: Ал "unsuccessfully offered them to a number of universities, including Yale", башкача айтканда, алар сатып алгысы келген эмес.
+12 33,35
+en: This scroll "details two yearly religious events", and "yearly" matches "annual".
+ru: Этот свиток "details two yearly religious events", и "yearly" соответствует "annual".
+kz: Бұл шиыршық "details two yearly religious events", ал "yearly" сөзі "annual" дегенге сәйкес.
+uz: Bu o'ram "details two yearly religious events", "yearly" so'zi esa "annual" so'ziga mos.
+kg: Бул түрмөк "details two yearly religious events", ал эми "yearly" сөзү "annual" дегенге туура келет.
+13 -
+en: The passage says that one more scroll is still untranslated. It does not say who is working on it.
+ru: Сказано, что ещё один свиток не переведён. Работает ли кто-то над ним сейчас, не сообщается.
+kz: Тағы бір шиыршық аударылмағаны айтылған. Онымен қазір біреу жұмыс істеп жүр ме, айтылмаған.
+uz: Yana bitta o'ram tarjima qilinmagani aytilgan. Hozir u ustida kimdir ishlayaptimi, aytilmagan.
+kg: Дагы бир түрмөк которула элек экени айтылган. Азыр анын үстүндө бирөө иштеп жатабы, айтылган эмес.
+14 29
+en: The Chinese team created "a strain resistant to a common disease called bacterial spot race, which can devastate yields".
+ru: Команда из Китая создала "a strain resistant to a common disease called bacterial spot race, which can devastate yields".
+kz: Қытай тобы жаңа түр шығарған: "a strain resistant to a common disease called bacterial spot race, which can devastate yields".
+uz: Xitoy jamoasi yangi nav yaratgan: "a strain resistant to a common disease called bacterial spot race, which can devastate yields".
+kg: Кытай тобу жаңы түр чыгарган: "a strain resistant to a common disease called bacterial spot race, which can devastate yields".
+15 16,17
+en: When one plant is chosen for breeding, "much genetic diversity is lost", and it may bring "less desirable traits".
+ru: Когда берут одно растение, "much genetic diversity is lost", и могут появиться "less desirable traits".
+kz: Бір ғана өсімдік алынғанда, "much genetic diversity is lost", әрі "less desirable traits" пайда болуы мүмкін.
+uz: Bitta o'simlik olinganda, "much genetic diversity is lost", va "less desirable traits" paydo bo'lishi mumkin.
+kg: Бир гана өсүмдүк алынганда, "much genetic diversity is lost", жана "less desirable traits" пайда болушу мүмкүн.
+16 39
+en: Other plants could be "catapulted into the mainstream", "including foxtail, oat-grass and cowpea".
+ru: Названы растения, которые могут быть "catapulted into the mainstream", "including foxtail, oat-grass and cowpea".
+kz: Кең таралуы мүмкін өсімдіктер аталған: "catapulted into the mainstream", "including foxtail, oat-grass and cowpea".
+uz: Keng tarqalishi mumkin bo'lgan o'simliklar aytilgan: "catapulted into the mainstream", "including foxtail, oat-grass and cowpea".
+kg: Кеңири тарашы мүмкүн болгон өсүмдүктөр аталган: "catapulted into the mainstream", "including foxtail, oat-grass and cowpea".
+17 3,4
+en: It first took "at least 3,000 years", but now two teams "have done it all over again in less than three years".
+ru: Раньше ушло "at least 3,000 years", а теперь две команды "have done it all over again in less than three years".
+kz: Бұрын "at least 3,000 years" кеткен, ал енді екі топ "have done it all over again in less than three years".
+uz: Ilgari "at least 3,000 years" ketgan, endi esa ikki jamoa "have done it all over again in less than three years".
+kg: Мурда "at least 3,000 years" кеткен, ал эми азыр эки топ "have done it all over again in less than three years".
+18 25,26,27
+en: Kudla gives his own opinion of the taste: "They are quite tasty".
+ru: Кудла сам говорит о вкусе: "They are quite tasty", то есть делится личным впечатлением.
+kz: Кудла дәмі туралы өз пікірін айтады: "They are quite tasty".
+uz: Kudla ta'mi haqida o'z fikrini aytadi: "They are quite tasty".
+kg: Кудла даамы тууралуу өз пикирин айтат: "They are quite tasty".
+19 40
+en: Gao says that "we could create crops that will thrive even as the planet warms", which is a future challenge.
+ru: Гао говорит: "we could create crops that will thrive even as the planet warms", то есть при потеплении.
+kz: Гао былай дейді: "we could create crops that will thrive even as the planet warms", яғни климат жылынса да өседі.
+uz: Gao shunday deydi: "we could create crops that will thrive even as the planet warms", ya'ni iqlim isisa ham o'sadi.
+kg: Гао мындай дейт: "we could create crops that will thrive even as the planet warms", башкача айтканда, климат жылыса да өсөт.
+20 38
+en: Jones thinks that "it will be hard for new foods to grow so popular with farmers and consumers".
+ru: Джонс считает, что "it will be hard for new foods to grow so popular with farmers and consumers".
+kz: Джонстың ойынша, "it will be hard for new foods to grow so popular with farmers and consumers".
+uz: Jons fikricha, "it will be hard for new foods to grow so popular with farmers and consumers".
+kg: Жонстун оюнча, "it will be hard for new foods to grow so popular with farmers and consumers".
+21 41
+en: "Kudla didn't want to reveal which species were in his team's sights", so he keeps his plans secret.
+ru: "Kudla didn't want to reveal which species were in his team's sights", то есть планы он держит в тайне.
+kz: "Kudla didn't want to reveal which species were in his team's sights", яғни ол жоспарын құпия ұстайды.
+uz: "Kudla didn't want to reveal which species were in his team's sights", ya'ni u rejasini sir tutadi.
+kg: "Kudla didn't want to reveal which species were in his team's sights", башкача айтканда, ал планын жашыруун кармайт.
+22 36
+en: Van Eck says "that taking the work further would be expensive", because of the licence and approval.
+ru: Ван Эк говорит, "that taking the work further would be expensive": нужны лицензия и разрешения.
+kz: Ван Эк "that taking the work further would be expensive" дейді: лицензия мен рұқсат керек.
+uz: Van Ek "that taking the work further would be expensive" deydi: litsenziya va ruxsat kerak.
+kg: Ван Эк "that taking the work further would be expensive" дейт: лицензия жана уруксат керек.
+23 11
+en: Kudla says: "There are 50,000 edible plants in the world, but 90 percent of our energy comes from just 15 crops".
+ru: Кудла говорит: "There are 50,000 edible plants in the world, but 90 percent of our energy comes from just 15 crops".
+kz: Кудланың сөзі: "There are 50,000 edible plants in the world, but 90 percent of our energy comes from just 15 crops", яғни өте аз.
+uz: Kudla aytadi: "There are 50,000 edible plants in the world, but 90 percent of our energy comes from just 15 crops".
+kg: Кудланын сөзү: "There are 50,000 edible plants in the world, but 90 percent of our energy comes from just 15 crops", өтө аз.
+24 17,18
+en: Mutations can bring bad traits: supermarket tomatoes "have lost much of their flavour".
+ru: Мутации дают и плохие свойства: помидоры из супермаркета "have lost much of their flavour".
+kz: Мутация жаман қасиет те әкеледі: дүкендегі қызанақтар "have lost much of their flavour".
+uz: Mutatsiya yomon xususiyat ham keltiradi: do'kondagi pomidorlar "have lost much of their flavour".
+kg: Мутация жаман сапат да алып келет: дүкөндөгү помидорлор "have lost much of their flavour".
+25 22
+en: They "tripled the size of fruit by editing a gene called FRUIT WEIGHT"; "tripled" means made three times bigger.
+ru: Они "tripled the size of fruit by editing a gene called FRUIT WEIGHT"; "tripled" значит увеличили втрое.
+kz: Олар "tripled the size of fruit by editing a gene called FRUIT WEIGHT"; "tripled" үш есе үлкейтті дегенді білдіреді.
+uz: Ular "tripled the size of fruit by editing a gene called FRUIT WEIGHT"; "tripled" uch baravar kattalashtirdi degani.
+kg: Алар "tripled the size of fruit by editing a gene called FRUIT WEIGHT"; "tripled" үч эсе чоңойтту дегенди билдирет.
+26 30
+en: They made a strain which "is more salt tolerant", so salt does not harm it much, and it has more vitamin C.
+ru: Вывели сорт, который "is more salt tolerant", то есть лучше переносит соль, и в нём больше витамина C.
+kz: Олар "is more salt tolerant" түрін шығарған, яғни ол тұзға төзімді, әрі C дәрумені көп.
+uz: Ular "is more salt tolerant" navini yaratgan, ya'ni u tuzga chidamli va C vitamini ko'p.
+kg: Алар "is more salt tolerant" түрүн чыгарышкан, башкача айтканда, ал тузга чыдамдуу жана C витамини көп.
+27 4
+en: "Scientific discovery is popularly believed to result from the sheer genius" of a few stars; this is a common assumption.
+ru: "Scientific discovery is popularly believed to result from the sheer genius" отдельных людей: это распространённое мнение.
+kz: "Scientific discovery is popularly believed to result from the sheer genius": бұл кең тараған пікір.
+uz: "Scientific discovery is popularly believed to result from the sheer genius": bu keng tarqalgan fikr.
+kg: "Scientific discovery is popularly believed to result from the sheer genius": бул кеңири тараган пикир.
+28 6,8
+en: The writers say that this view "largely misrepresents the real nature of scientific discovery", which is criticism.
+ru: Авторы пишут, что такой взгляд "largely misrepresents the real nature of scientific discovery", то есть критикуют его.
+kz: Авторлар бұл көзқарас "largely misrepresents the real nature of scientific discovery" дейді, яғни оны сынайды.
+uz: Mualliflar bu qarash "largely misrepresents the real nature of scientific discovery" deydi, ya'ni uni tanqid qiladi.
+kg: Авторлор бул көз караш "largely misrepresents the real nature of scientific discovery" дешет, башкача айтканда, аны сындашат.
+29 9
+en: The words "Setting aside such greats as Darwin and Einstein" show that the rule does not apply to them.
+ru: Слова "Setting aside such greats as Darwin and Einstein" показывают, что к ним общее правило не относится.
+kz: "Setting aside such greats as Darwin and Einstein" деген сөз жалпы ереже оларға қатысты емес екенін көрсетеді.
+uz: "Setting aside such greats as Darwin and Einstein" so'zlari umumiy qoida ularga tegishli emasligini ko'rsatadi.
+kg: "Setting aside such greats as Darwin and Einstein" деген сөз жалпы эреже аларга тиешелүү эмес экенин көрсөтөт.
+30 14,15
+en: Bohr "jumped off from this interesting idea to conceive his now-famous model of the atom".
+ru: Бор "jumped off from this interesting idea to conceive his now-famous model of the atom", то есть развил мысль Николсона.
+kz: Бор "jumped off from this interesting idea to conceive his now-famous model of the atom", яғни Николсонның ойын дамытқан.
+uz: Bor "jumped off from this interesting idea to conceive his now-famous model of the atom", ya'ni Nikolson fikrini rivojlantirgan.
+kg: Бор "jumped off from this interesting idea to conceive his now-famous model of the atom", башкача айтканда, Николсондун оюн өнүктүргөн.
+31 29,30
+en: The rider simply had "a leg injury, which left him unable to fully bend his left knee"; there was no clever plan.
+ru: У жокея была "a leg injury, which left him unable to fully bend his left knee", вот и вся причина.
+kz: Шабандозда "a leg injury, which left him unable to fully bend his left knee" болған, бар себебі осы.
+uz: Chavandozda "a leg injury, which left him unable to fully bend his left knee" bo'lgan, butun sabab shu.
+kg: Чабандесте "a leg injury, which left him unable to fully bend his left knee" болгон, болгон себеби ушул.
+32 37,38
+en: "These notions merely label rather than explain the evolution of human innovations", so calling someone a genius does not help.
+ru: "These notions merely label rather than explain the evolution of human innovations", то есть слово «гений» ничего не объясняет.
+kz: "These notions merely label rather than explain the evolution of human innovations", яғни данышпан деген сөз ештеңені түсіндірмейді.
+uz: "These notions merely label rather than explain the evolution of human innovations", ya'ni daho degan so'z hech narsani tushuntirmaydi.
+kg: "These notions merely label rather than explain the evolution of human innovations", башкача айтканда, гений деген сөз эч нерсени түшүндүрбөйт.
+33 -
+en: The passage says who proposed the law and when. What other psychologists were looking for at that time is not mentioned.
+ru: Сказано, кто и когда предложил этот закон. Что искали в то время другие психологи, не сообщается.
+kz: Бұл заңды кім, қашан ұсынғаны айтылған. Сол кезде басқа психологтар не іздегені айтылмаған.
+uz: Bu qonunni kim va qachon taklif qilgani aytilgan. O'sha paytda boshqa psixologlar nima izlagani aytilmagan.
+kg: Бул мыйзамды ким, качан сунуштаганы айтылган. Ошол кезде башка психологдор эмне издегени айтылган эмес.
+34 41,42
+en: It is "an entirely mechanical process of variation and selection, without any end objective in sight", so there is no plan.
+ru: Это "an entirely mechanical process of variation and selection, without any end objective in sight", то есть без плана.
+kz: Бұл "an entirely mechanical process of variation and selection, without any end objective in sight", яғни жоспарсыз.
+uz: Bu "an entirely mechanical process of variation and selection, without any end objective in sight", ya'ni rejasiz.
+kg: Бул "an entirely mechanical process of variation and selection, without any end objective in sight", башкача айтканда, плансыз.
+35 44
+en: Where new ideas come from "is not as clearly known as that of the genetic mutations", so the law does not explain it.
+ru: Откуда берутся новые идеи, "is not as clearly known as that of the genetic mutations", то есть закон этого не объясняет.
+kz: Жаңа ойлардың қайдан шығатыны "is not as clearly known as that of the genetic mutations", яғни заң оны түсіндірмейді.
+uz: Yangi g'oyalar qayerdan kelishi "is not as clearly known as that of the genetic mutations", ya'ni qonun buni tushuntirmaydi.
+kg: Жаңы ойлор кайдан чыгары "is not as clearly known as that of the genetic mutations", башкача айтканда, мыйзам аны түшүндүрбөйт.
+36 -
+en: The writers call for people to give up these notions. They do not say that many scientists are already doing so.
+ru: Авторы призывают отказаться от этих понятий. О том, что многие учёные уже так делают, ничего нет.
+kz: Авторлар бұл ұғымдардан бас тартуға шақырады. Көп ғалым қазірдің өзінде солай істеп жүргені туралы ештеңе жоқ.
+uz: Mualliflar bu tushunchalardan voz kechishga chaqiradi. Ko'p olimlar allaqachon shunday qilayotgani haqida hech narsa yo'q.
+kg: Авторлор бул түшүнүктөрдөн баш тартууга чакырышат. Көп окумуштуулар азыр эле ошондой кылып жатканы тууралуу эч нерсе жок.
+37 6
+en: People think that "ideas spontaneously pop into someone's head", and this is sudden inspiration.
+ru: Принято думать, что "ideas spontaneously pop into someone's head", а это и есть внезапное вдохновение.
+kz: Адамдар "ideas spontaneously pop into someone's head" деп ойлайды, бұл кенет келген шабыт.
+uz: Odamlar "ideas spontaneously pop into someone's head" deb o'ylaydi, bu to'satdan kelgan ilhom.
+kg: Адамдар "ideas spontaneously pop into someone's head" деп ойлошот, бул күтүүсүз келген шыктануу.
+38 13
+en: "Nicholson was wrong about the presence of proto-elements", so his theory was a mistake.
+ru: "Nicholson was wrong about the presence of proto-elements", то есть его теория была ошибкой.
+kz: "Nicholson was wrong about the presence of proto-elements", яғни оның теориясы қате болған.
+uz: "Nicholson was wrong about the presence of proto-elements", ya'ni uning nazariyasi xato bo'lgan.
+kg: "Nicholson was wrong about the presence of proto-elements", башкача айтканда, анын теориясы ката болгон.
+39 32,33,34
+en: New things can come from "pure serendipity", which means a happy accident, and the Post-It note is the example.
+ru: Новое рождается и из "pure serendipity", то есть счастливой случайности, и пример этому листки Post-It.
+kz: Жаңалық "pure serendipity", яғни сәтті кездейсоқтықтан да туады, мысалы Post-It қағаздары.
+uz: Yangilik "pure serendipity", ya'ni baxtli tasodifdan ham tug'iladi, masalan Post-It qog'ozlari.
+kg: Жаңылык "pure serendipity", башкача айтканда, бактылуу кокустуктан да жаралат, мисалы Post-It баракчалары.
+40 42
+en: Both laws work "without any end objective in sight"; "objective" matches "goals".
+ru: Оба закона действуют "without any end objective in sight"; "objective" соответствует "goals".
+kz: Екі заң да "without any end objective in sight" жұмыс істейді; "objective" сөзі "goals" дегенге сәйкес.
+uz: Ikkala qonun ham "without any end objective in sight" ishlaydi; "objective" so'zi "goals" so'ziga mos.
+kg: Эки мыйзам тең "without any end objective in sight" иштейт; "objective" сөзү "goals" дегенге туура келет.
