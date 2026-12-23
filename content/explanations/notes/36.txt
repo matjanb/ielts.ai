@@ -1,0 +1,240 @@
+1 3
+en: It was usually "the person who received a letter who had to pay for it", not the sender.
+ru: Обычно платил получатель: "the person who received a letter who had to pay for it".
+kz: Әдетте хатты алушы төлеген: "the person who received a letter who had to pay for it".
+uz: Odatda xatni oluvchi to'lagan: "the person who received a letter who had to pay for it".
+kg: Адатта катты алуучу төлөгөн: "the person who received a letter who had to pay for it".
+2 7
+en: Secret marks on the outside showed "that all was well", and then the person could "refuse to pay".
+ru: Тайные знаки снаружи сообщали, "that all was well", и можно было "refuse to pay", то есть не платить.
+kz: Сыртындағы құпия белгілер "that all was well" екенін білдірген, сосын адам "refuse to pay" алған, яғни төлемеген.
+uz: Tashqaridagi maxfiy belgilar "that all was well" ekanini bildirgan, keyin odam "refuse to pay" qila olgan, ya'ni to'lamagan.
+kg: Сыртындагы жашыруун белгилер "that all was well" экенин билдирген, анан адам "refuse to pay" кыла алган, башкача айтканда, төлөгөн эмес.
+3 -
+en: The passage says only that Hill was a former schoolmaster. It does not say whether he had ever worked for the Post Office.
+ru: Сказано только, что Хилл раньше был школьным учителем. Работал ли он на почте, не сообщается.
+kz: Хиллдің бұрын мектеп мұғалімі болғаны ғана айтылған. Поштада жұмыс істеген-істемегені айтылмаған.
+uz: Hillning ilgari maktab o'qituvchisi bo'lgani aytilgan, xolos. Pochtada ishlagan-ishlamagani aytilmagan.
+kg: Хиллдин мурда мектеп мугалими болгону гана айтылган. Почтада иштеген-иштебегени айтылган эмес.
+4 17
+en: The portrait came from a medal "made when she was a girl of fifteen", so it was older than 1840.
+ru: Портрет взяли с медали, "made when she was a girl of fifteen", то есть он старше 1840 года.
+kz: Портрет "made when she was a girl of fifteen" медальдан алынған, яғни 1840 жылғы бейнесі емес.
+uz: Portret "made when she was a girl of fifteen" medaldan olingan, ya'ni 1840-yildagi ko'rinishi emas.
+kg: Портрет "made when she was a girl of fifteen" медалдан алынган, башкача айтканда, 1840-жылдагы көрүнүшү эмес.
+5 23,24
+en: Hill expected the envelope "to be the more successful of the two", that is, more successful than the stamp.
+ru: Хилл ждал от конверта большего: "to be the more successful of the two", то есть успешнее марки.
+kz: Хилл конверт "to be the more successful of the two", яғни маркадан табысты болады деп күткен.
+uz: Hill konvert "to be the more successful of the two", ya'ni markadan muvaffaqiyatliroq bo'ladi deb kutgan.
+kg: Хилл конверт "to be the more successful of the two", башкача айтканда, маркадан ийгиликтүү болот деп күткөн.
+6 27
+en: "It took more than thirty years" for the income of the Post Office "to return to its former level".
+ru: "It took more than thirty years", чтобы доход почты смог "to return to its former level".
+kz: Пошта табысы "to return to its former level" үшін көп уақыт кеткен: "It took more than thirty years".
+uz: Pochta daromadi "to return to its former level" uchun ko'p vaqt ketgan: "It took more than thirty years".
+kg: Почтанын кирешеси "to return to its former level" үчүн көп убакыт кеткен: "It took more than thirty years".
+7 10,11
+en: Transport was very cheap: "the cost of actually carrying a letter from London to Edinburgh was a tiny fraction of a penny".
+ru: Сама перевозка почти ничего не стоила: "the cost of actually carrying a letter from London to Edinburgh was a tiny fraction of a penny".
+kz: Тасымалдаудың өзі өте арзан болған: "the cost of actually carrying a letter from London to Edinburgh was a tiny fraction of a penny".
+uz: Tashishning o'zi juda arzon bo'lgan: "the cost of actually carrying a letter from London to Edinburgh was a tiny fraction of a penny".
+kg: Ташуунун өзү абдан арзан болгон: "the cost of actually carrying a letter from London to Edinburgh was a tiny fraction of a penny".
+8 20,21
+en: Red ink "could hardly be seen" on black, so "Within a year the colour of the stamp had been changed to red".
+ru: Красные чернила на чёрном "could hardly be seen", и "Within a year the colour of the stamp had been changed to red".
+kz: Қызыл сия қара түсте "could hardly be seen", сондықтан "Within a year the colour of the stamp had been changed to red".
+uz: Qizil siyoh qora rangda "could hardly be seen", shuning uchun "Within a year the colour of the stamp had been changed to red".
+kg: Кызыл сыя кара түстө "could hardly be seen", ошондуктан "Within a year the colour of the stamp had been changed to red".
+9 22
+en: Until the 1850s the stamps "had to be cut from the sheet with scissors".
+ru: До 1850-х марки "had to be cut from the sheet with scissors", то есть вырезали ножницами.
+kz: 1850 жылдарға дейін маркалар "had to be cut from the sheet with scissors", яғни қайшымен қиылған.
+uz: 1850-yillargacha markalar "had to be cut from the sheet with scissors", ya'ni qaychi bilan qirqilgan.
+kg: 1850-жылдарга чейин маркалар "had to be cut from the sheet with scissors", башкача айтканда, кайчы менен кесилген.
+10 31
+en: Cheap post "was also an encouragement to learn to read and write".
+ru: Дешёвая почта "was also an encouragement to learn to read and write", то есть побуждала учиться грамоте.
+kz: Арзан пошта "was also an encouragement to learn to read and write", яғни сауат ашуға ынталандырған.
+uz: Arzon pochta "was also an encouragement to learn to read and write", ya'ni savod chiqarishga undagan.
+kg: Арзан почта "was also an encouragement to learn to read and write", башкача айтканда, сабат ачууга түрткү берген.
+11 37
+en: Each country kept its own money "on the assumption that every letter would receive an answer".
+ru: Каждая страна оставляла деньги себе, "on the assumption that every letter would receive an answer".
+kz: Әр ел ақшаны өзіне қалдырған, "on the assumption that every letter would receive an answer".
+uz: Har bir davlat pulni o'zida qoldirgan, "on the assumption that every letter would receive an answer".
+kg: Ар бир өлкө акчаны өзүнө калтырган, "on the assumption that every letter would receive an answer".
+12 41
+en: "A stamp sold to a collector is almost pure profit", because no letter has to be delivered.
+ru: "A stamp sold to a collector is almost pure profit": письмо ведь доставлять не нужно.
+kz: "A stamp sold to a collector is almost pure profit": хат жеткізудің қажеті жоқ.
+uz: "A stamp sold to a collector is almost pure profit": xat yetkazish kerak emas.
+kg: "A stamp sold to a collector is almost pure profit": кат жеткирүүнүн кереги жок.
+13 42
+en: The stamp was printed in British Guiana "when a shipment from London was late".
+ru: Марку напечатали на месте, "when a shipment from London was late", то есть когда груз из Лондона задержался.
+kz: Марка жергілікті жерде басылған, "when a shipment from London was late", яғни Лондоннан жүк кешіккенде.
+uz: Marka joyida bosilgan, "when a shipment from London was late", ya'ni Londondan yuk kechikkanda.
+kg: Марка жергиликтүү жерде басылган, "when a shipment from London was late", башкача айтканда, Лондондон жүк кечиккенде.
+14 17,18
+en: The story "came at the right moment", because the public had long been told "that nature was nothing but competition".
+ru: История "came at the right moment": людям долго говорили, "that nature was nothing but competition".
+kz: Бұл әңгіме "came at the right moment": жұртқа ұзақ уақыт "that nature was nothing but competition" делінген.
+uz: Bu hikoya "came at the right moment": odamlarga uzoq vaqt "that nature was nothing but competition" deyilgan.
+kg: Бул окуя "came at the right moment": элге узак убакыт "that nature was nothing but competition" деп айтылган.
+15 31,32
+en: They studied how papers "had been cited": careful statements "had lost their 'may' and their 'might'".
+ru: Они проверили, как статьи "had been cited": осторожные фразы "had lost their 'may' and their 'might'".
+kz: Олар мақалалардың қалай "had been cited" екенін тексерген: сақ айтылған сөйлемдер "had lost their 'may' and their 'might'".
+uz: Ular maqolalar qanday "had been cited" ekanini tekshirgan: ehtiyotkor gaplar "had lost their 'may' and their 'might'".
+kg: Алар макалалар кантип "had been cited" экенин текшеришкен: этият айтылган сүйлөмдөр "had lost their 'may' and their 'might'".
+16 47,48
+en: We think that fungi serve trees, but it is just as reasonable "to regard the trees as the fungus's sugar farm".
+ru: Мы думаем, что грибы служат деревьям, но можно и наоборот: "to regard the trees as the fungus's sugar farm".
+kz: Біз саңырауқұлақ ағашқа қызмет етеді деп ойлаймыз, бірақ керісінше де болады: "to regard the trees as the fungus's sugar farm".
+uz: Biz zamburug' daraxtga xizmat qiladi deb o'ylaymiz, lekin aksincha ham mumkin: "to regard the trees as the fungus's sugar farm".
+kg: Биз козу карын даракка кызмат кылат деп ойлойбуз, бирок тескерисинче да болот: "to regard the trees as the fungus's sugar farm".
+17 10
+en: She "injected carbon dioxide marked with different isotopes, so that she could find out where the carbon went".
+ru: Она "injected carbon dioxide marked with different isotopes, so that she could find out where the carbon went".
+kz: Ол көміртектің қайда барғанын білу үшін "injected carbon dioxide marked with different isotopes, so that she could find out where the carbon went".
+uz: U uglerod qayerga ketganini bilish uchun "injected carbon dioxide marked with different isotopes, so that she could find out where the carbon went".
+kg: Ал көмүртектин кайда кеткенин билүү үчүн "injected carbon dioxide marked with different isotopes, so that she could find out where the carbon went".
+18 41
+en: Foresters who believe the theory "may leave seedlings in places where they are in fact deprived of light and water".
+ru: Лесники, поверив теории, "may leave seedlings in places where they are in fact deprived of light and water".
+kz: Теорияға сенген орманшылар "may leave seedlings in places where they are in fact deprived of light and water".
+uz: Nazariyaga ishongan o'rmonchilar "may leave seedlings in places where they are in fact deprived of light and water".
+kg: Теорияга ишенген токойчулар "may leave seedlings in places where they are in fact deprived of light and water".
+19 8
+en: It is believed that without fungi plants could not have managed "to move from water to land".
+ru: Считается, что без грибов растения не смогли бы "to move from water to land", то есть выйти на сушу.
+kz: Саңырауқұлақсыз өсімдіктер "to move from water to land", яғни құрлыққа шыға алмас еді деп саналады.
+uz: Zamburug'larsiz o'simliklar "to move from water to land", ya'ni quruqlikka chiqa olmasdi deb hisoblanadi.
+kg: Козу карынсыз өсүмдүктөр "to move from water to land", башкача айтканда, кургактыкка чыга алмак эмес деп эсептелет.
+20 27
+en: To prove the link "it is necessary to examine the genes of the fungus at both ends".
+ru: Чтобы доказать связь, "it is necessary to examine the genes of the fungus at both ends".
+kz: Байланысты дәлелдеу үшін "it is necessary to examine the genes of the fungus at both ends".
+uz: Bog'lanishni isbotlash uchun "it is necessary to examine the genes of the fungus at both ends".
+kg: Байланышты далилдөө үчүн "it is necessary to examine the genes of the fungus at both ends".
+21 28
+en: In most field experiments "the carbon could equally well have travelled through the soil", not through the fungus.
+ru: В большинстве опытов "the carbon could equally well have travelled through the soil", а не через гриб.
+kz: Тәжірибелердің көбінде "the carbon could equally well have travelled through the soil", саңырауқұлақ арқылы емес.
+uz: Tajribalarning ko'pida "the carbon could equally well have travelled through the soil", zamburug' orqali emas.
+kg: Тажрыйбалардын көбүндө "the carbon could equally well have travelled through the soil", козу карын аркылуу эмес.
+22 28
+en: The carbon could have "travelled through the soil"; "travelled" matches "passed".
+ru: Углерод мог "travelled through the soil"; "travelled" соответствует "passed".
+kz: Көміртек "travelled through the soil" болуы мүмкін; "travelled" сөзі "passed" дегенге сәйкес.
+uz: Uglerod "travelled through the soil" bo'lishi mumkin; "travelled" so'zi "passed" so'ziga mos.
+kg: Көмүртек "travelled through the soil" болушу мүмкүн; "travelled" сөзү "passed" дегенге туура келет.
+23 25,29
+en: On relatives, they could not find one published study "that had been carried out in a forest".
+ru: О помощи родственникам не нашли ни одной работы, "that had been carried out in a forest".
+kz: Туыстарға көмек туралы "that had been carried out in a forest" бірде-бір зерттеу табылмаған.
+uz: Qarindoshlarga yordam haqida "that had been carried out in a forest" birorta ham tadqiqot topilmagan.
+kg: Туугандарга жардам тууралуу "that had been carried out in a forest" бир да изилдөө табылган эмес.
+24 34
+en: "The authors included their own earlier work among the offenders", so they had made the same mistake.
+ru: "The authors included their own earlier work among the offenders", то есть сами грешили тем же.
+kz: "The authors included their own earlier work among the offenders", яғни өздері де сол қатені жіберген.
+uz: "The authors included their own earlier work among the offenders", ya'ni o'zlari ham shu xatoni qilgan.
+kg: "The authors included their own earlier work among the offenders", башкача айтканда, өздөрү да ошол катаны кетиришкен.
+25 38
+en: They say that critics want proof "that is all but impossible to obtain in a real forest"; "all but" means almost.
+ru: По их словам, критики требуют доказательств, "that is all but impossible to obtain in a real forest"; "all but" значит почти.
+kz: Олардың айтуынша, сыншылар "that is all but impossible to obtain in a real forest" дәлел сұрайды; "all but" дерлік дегенді білдіреді.
+uz: Ularning aytishicha, tanqidchilar "that is all but impossible to obtain in a real forest" dalil so'raydi; "all but" deyarli degani.
+kg: Алардын айтымында, сынчылар "that is all but impossible to obtain in a real forest" далил сурашат; "all but" дээрлик дегенди билдирет.
+26 45
+en: The map is needed because "we know less about their distribution than about the surface of Mars".
+ru: Карта нужна, потому что "we know less about their distribution than about the surface of Mars".
+kz: Карта қажет, өйткені "we know less about their distribution than about the surface of Mars".
+uz: Xarita kerak, chunki "we know less about their distribution than about the surface of Mars".
+kg: Карта керек, анткени "we know less about their distribution than about the surface of Mars".
+27 5,6
+en: People went by car instead of flying and died "because they had tried to avoid danger".
+ru: Люди поехали на машинах вместо самолёта и погибли, "because they had tried to avoid danger".
+kz: Адамдар ұшақтың орнына көлікпен жүріп, қаза тапқан, "because they had tried to avoid danger".
+uz: Odamlar samolyot o'rniga mashinada yurib, halok bo'lgan, "because they had tried to avoid danger".
+kg: Адамдар учактын ордуна унаа менен жүрүп, каза болушкан, "because they had tried to avoid danger".
+28 16
+en: The examples in our minds come from people "whose business it is to choose the most frightening event".
+ru: Примеры в нашей памяти оставили те, "whose business it is to choose the most frightening event".
+kz: Жадымыздағы мысалдарды "whose business it is to choose the most frightening event" адамдар салған.
+uz: Xotiramizdagi misollarni "whose business it is to choose the most frightening event" odamlar joylagan.
+kg: Эсибиздеги мисалдарды "whose business it is to choose the most frightening event" адамдар салган.
+29 27,29
+en: The deaths "count for the same" in statistics, but one man chose the danger, while for the other "there was no other work".
+ru: В статистике эти смерти "count for the same", но один сам выбрал опасность, а у другого "there was no other work".
+kz: Статистикада бұл өлімдер "count for the same", бірақ бірі қауіпті өзі таңдаған, ал екіншісінде "there was no other work".
+uz: Statistikada bu o'limlar "count for the same", lekin biri xavfni o'zi tanlagan, ikkinchisida esa "there was no other work".
+kg: Статистикада бул өлүмдөр "count for the same", бирок бири коркунучту өзү тандаган, экинчисинде болсо "there was no other work".
+30 41,42
+en: "The risk had indeed doubled", but in simple numbers the warning would have been "just as true and much less harmful".
+ru: "The risk had indeed doubled", но в простых числах предупреждение было бы "just as true and much less harmful".
+kz: "The risk had indeed doubled", бірақ қарапайым санмен айтылса, ескерту "just as true and much less harmful" болар еді.
+uz: "The risk had indeed doubled", lekin oddiy sonlarda aytilsa, ogohlantirish "just as true and much less harmful" bo'lardi.
+kg: "The risk had indeed doubled", бирок жөнөкөй сан менен айтылса, эскертүү "just as true and much less harmful" болмок.
+31 18,19,20
+en: About the idea that the public is simply emotional the writer says "I used to believe it", and "I have been persuaded otherwise".
+ru: О том, что публика просто поддаётся эмоциям, автор пишет: "I used to believe it", но "I have been persuaded otherwise".
+kz: Жұрт тек сезімге беріледі деген ой туралы автор: "I used to believe it", бірақ "I have been persuaded otherwise" дейді.
+uz: Odamlar faqat hissiyotga beriladi degan fikr haqida muallif: "I used to believe it", lekin "I have been persuaded otherwise" deydi.
+kg: Эл сезимге гана алдырат деген ой тууралуу автор: "I used to believe it", бирок "I have been persuaded otherwise" дейт.
+32 21
+en: When people estimate the number of deaths, "their answers are not at all bad".
+ru: Когда людей просят оценить число смертей, "their answers are not at all bad", то есть они отвечают неплохо.
+kz: Адамдар өлім санын бағалағанда "their answers are not at all bad", яғни жауаптары жаман емес.
+uz: Odamlar o'limlar sonini baholaganda "their answers are not at all bad", ya'ni javoblari yomon emas.
+kg: Адамдар өлүмдөрдүн санын баалаганда "their answers are not at all bad", башкача айтканда, жооптору жаман эмес.
+33 -
+en: The writer says that sharks kill few people and that there are no films about stairs, but does not suggest banning any programmes.
+ru: Автор пишет, что акулы убивают мало людей, а о лестницах фильмов нет. Запрещать передачи не предлагается.
+kz: Автор акулалар аз адам өлтіретінін, ал баспалдақ туралы фильм жоғын айтады. Бағдарламаларға тыйым салу ұсынылмайды.
+uz: Muallif akulalar kam odam o'ldirishini, zina haqida esa film yo'qligini aytadi. Dasturlarni taqiqlash taklif qilinmaydi.
+kg: Автор акулалар аз адам өлтүрөрүн, тепкич тууралуу тасма жок экенин айтат. Берүүлөргө тыюу салуу сунушталбайт.
+34 34
+en: The false report cost lives, "and no respect for people's feelings should prevent us from saying so".
+ru: Ложное сообщение стоило жизней, "and no respect for people's feelings should prevent us from saying so".
+kz: Жалған хабар адам өміріне шығын әкелген, "and no respect for people's feelings should prevent us from saying so".
+uz: Yolg'on xabar odamlar hayotiga zomin bo'lgan, "and no respect for people's feelings should prevent us from saying so".
+kg: Жалган билдирүү адамдардын өмүрүн алган, "and no respect for people's feelings should prevent us from saying so".
+35 46
+en: Doctors do not always understand them: "doctors themselves are regularly confused by the figures that they pass on".
+ru: Врачи и сами путаются: "doctors themselves are regularly confused by the figures that they pass on".
+kz: Дәрігерлердің өзі де шатасады: "doctors themselves are regularly confused by the figures that they pass on".
+uz: Shifokorlarning o'zi ham adashadi: "doctors themselves are regularly confused by the figures that they pass on".
+kg: Дарыгерлердин өздөрү да чаташат: "doctors themselves are regularly confused by the figures that they pass on".
+36 10
+en: "We underestimate what is ordinary, gradual and apparently in our own hands"; "gradual" means slow.
+ru: "We underestimate what is ordinary, gradual and apparently in our own hands"; "gradual" значит постепенное, медленное.
+kz: "We underestimate what is ordinary, gradual and apparently in our own hands"; "gradual" біртіндеп, баяу дегенді білдіреді.
+uz: "We underestimate what is ordinary, gradual and apparently in our own hands"; "gradual" asta-sekin degani.
+kg: "We underestimate what is ordinary, gradual and apparently in our own hands"; "gradual" акырындык менен дегенди билдирет.
+37 31
+en: Residents who object to a plant "may have understood the engineers perfectly well"; they have other reasons.
+ru: Жители, которые против завода, "may have understood the engineers perfectly well": причины у них другие.
+kz: Зауытқа қарсы тұрғындар "may have understood the engineers perfectly well": олардың себебі басқа.
+uz: Zavodga qarshi aholi "may have understood the engineers perfectly well": ularning sababi boshqa.
+kg: Заводго каршы тургундар "may have understood the engineers perfectly well": алардын себеби башка.
+38 36
+en: "A parent who distrusts a vaccine is often a parent who distrusts a government", so the real worry is about those in power.
+ru: "A parent who distrusts a vaccine is often a parent who distrusts a government": дело в недоверии к власти.
+kz: "A parent who distrusts a vaccine is often a parent who distrusts a government": мәселе билікке сенбеуде.
+uz: "A parent who distrusts a vaccine is often a parent who distrusts a government": gap hokimiyatga ishonmaslikda.
+kg: "A parent who distrusts a vaccine is often a parent who distrusts a government": кеп бийликке ишенбөөдө.
+39 46
+en: The confusion disappears "when percentages are replaced by simple numbers of people".
+ru: Путаница исчезает, "when percentages are replaced by simple numbers of people", то есть с числом людей вместо процентов.
+kz: Шатасу "when percentages are replaced by simple numbers of people" жоғалады, яғни пайыздың орнына адам саны берілгенде.
+uz: Chalkashlik "when percentages are replaced by simple numbers of people" yo'qoladi, ya'ni foiz o'rniga odamlar soni berilganda.
+kg: Чаташуу "when percentages are replaced by simple numbers of people" жоголот, башкача айтканда, пайыздын ордуна адам саны берилгенде.
+40 49,50,51
+en: We should treat fears like a dog barking at night: neither shoot nor ignore it, but "put on the light and look".
+ru: Со страхами надо как с собакой, лающей ночью: не стрелять и не отмахиваться, а "put on the light and look".
+kz: Қорқынышқа түнде үрген итке қарағандай қарау керек: атпай, елемей де қоймай, "put on the light and look".
+uz: Qo'rquvga tunda hurgan itga qaragandek qarash kerak: otmasdan, e'tiborsiz ham qoldirmasdan, "put on the light and look".
+kg: Коркууга түнкүсүн үргөн итке карагандай мамиле кылуу керек: атпай, көңүл буруусуз да калтырбай, "put on the light and look".

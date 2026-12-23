@@ -155,7 +155,7 @@ kz: Шамды өшірген бойда зияны тоқтайды: "the damag
 uz: Chiroq o'chirilishi bilan zarar to'xtaydi: "the damage it was doing to the sky is over".
 kg: Чырак өчкөндө эле зыяны токтойт: "the damage it was doing to the sky is over".
 27 5,6
-en: The writer asks a "what if" question of the sort that teachers "have generally discouraged", and this introduces the topic.
+en: The writer imagines a different past, a question of the sort that teachers "have generally discouraged", and this introduces the topic.
 ru: Автор задаёт вопрос «а что если», из тех, что преподаватели "have generally discouraged", и так вводит тему.
 kz: Автор «егер де» деген сұрақ қояды, оқытушылар мұндайды "have generally discouraged", тақырып осылай басталады.
 uz: Muallif «agar shunday bo'lsa-chi» degan savol beradi, o'qituvchilar bundaylarni "have generally discouraged", mavzu shunday boshlanadi.
