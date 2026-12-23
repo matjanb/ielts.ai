@@ -1,43 +1,87 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 
 // Top of the overview: your band now and your goal, drawn as live dot boards
 // (the same answer-sheet bubbles as the logo), and one "Start here" button.
-const COLS = 25, ROWS = 13
+// A hand-drawn 5×7 dot font, like a stadium scoreboard, so every digit is
+// even and sharp at any size (sampling a real font at this size looks ragged).
+const GLYPHS: Record<string, string[]> = {
+  '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
+  '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+  '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
+  '3': ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
+  '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
+  '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
+  '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'],
+  '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+  '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+  '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
+  '.': ['0', '0', '0', '0', '0', '0', '1'],
+  '–': ['000', '000', '000', '111', '000', '000', '000'],
+}
+const ROWS = 11, PAD_X = 2
 
-function sample(text: string): boolean[] {
-  const c = document.createElement('canvas'); c.width = COLS; c.height = ROWS
-  const x = c.getContext('2d')
-  if (!x) return Array(COLS * ROWS).fill(false)
-  const family = getComputedStyle(document.body).fontFamily
-  x.fillStyle = '#000'; x.fillRect(0, 0, COLS, ROWS); x.fillStyle = '#fff'
-  let fs = ROWS * 1.12
-  x.font = `800 ${fs}px ${family}`
-  const w = x.measureText(text).width
-  if (w > COLS * 0.94) { fs *= (COLS * 0.94) / w; x.font = `800 ${fs}px ${family}` }
-  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, COLS / 2, ROWS / 2 + fs * 0.05)
-  const d = x.getImageData(0, 0, COLS, ROWS).data
-  return Array.from({ length: COLS * ROWS }, (_, i) => d[i * 4] > 118)
+function layout(text: string) {
+  const glyphs = [...text].map(ch => GLYPHS[ch] ?? GLYPHS['–'])
+  const inner = glyphs.reduce((w, g) => w + g[0].length, 0) + Math.max(0, glyphs.length - 1)
+  const cols = Math.max(inner + PAD_X * 2, 17)
+  const on = new Set<number>()
+  let cx = Math.floor((cols - inner) / 2)
+  const top = Math.floor((ROWS - 7) / 2)
+  for (const g of glyphs) {
+    g.forEach((row, y) => [...row].forEach((c, x) => { if (c === '1') on.add((top + y) * cols + cx + x) }))
+    cx += g[0].length + 1
+  }
+  return { cols, on }
 }
 
 export function Board({ text, label, dim }: { text: string; label: string; dim?: boolean }) {
-  const [mask, setMask] = useState<boolean[] | null>(null)
-  useEffect(() => {
-    let live = true
-    const run = () => { if (live) setMask(sample(text)) }
-    if (document.fonts?.ready) document.fonts.ready.then(run); else run()
-    return () => { live = false }
-  }, [text])
+  const { cols, on } = layout(text)
+  const svg = useRef<SVGSVGElement>(null)
+  const frame = useRef(0)
+  const gid = useId().replace(/:/g, '')
+
+  // Hover: the bubbles under the cursor swell, like a ripple through the board.
+  const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const el = svg.current; if (!el) return
+    const r = el.getBoundingClientRect()
+    const px = ((e.clientX - r.left) / r.width) * cols, py = ((e.clientY - r.top) / r.height) * ROWS
+    cancelAnimationFrame(frame.current)
+    frame.current = requestAnimationFrame(() => {
+      el.querySelectorAll<SVGCircleElement>('circle').forEach((c, i) => {
+        const d = Math.hypot((i % cols) + 0.5 - px, ((i / cols) | 0) + 0.5 - py)
+        const k = Math.max(0, 1 - d / 3.2)
+        c.style.setProperty('--h', (1 + k * (c.classList.contains('on') ? 0.32 : 0.22)).toFixed(3))
+        c.style.setProperty('--lift', (-k * 2.2).toFixed(2) + 'px')
+      })
+    })
+  }
+  const onLeave = () => {
+    cancelAnimationFrame(frame.current)
+    svg.current?.querySelectorAll<SVGCircleElement>('circle').forEach(c => { c.style.removeProperty('--h'); c.style.removeProperty('--lift') })
+  }
+  useEffect(() => () => cancelAnimationFrame(frame.current), [])
+
   return (
-    <figure style={{ margin: 0, flex: '1 1 0', minWidth: 0, maxWidth: 330 }}>
-      <svg className="sb" viewBox={`0 0 ${COLS * 10} ${ROWS * 10}`} role="img" aria-label={label ? `${label} ${text}` : text} style={{ width: '100%', height: 'auto', maxHeight: 170, display: 'block' }}>
-        {Array.from({ length: COLS * ROWS }, (_, i) => {
-          const on = !!mask?.[i], x = i % COLS, y = (i / COLS) | 0
-          return <circle key={i} className={on ? 'on' : undefined} cx={x * 10 + 5} cy={y * 10 + 5} r={4.2}
-            fill={on ? (dim ? '#8a7400' : 'var(--yellow)') : 'var(--bg-soft)'}
+    <figure style={{ margin: 0, flex: '1 1 0', minWidth: 0, maxWidth: 340 }}>
+      <svg ref={svg} className={'sb' + (dim ? ' dim' : '')} viewBox={`0 0 ${cols * 10} ${ROWS * 10}`} role="img" aria-label={label ? `${label} ${text}` : text}
+        onPointerMove={onMove} onPointerLeave={onLeave}
+        style={{ width: '100%', height: 'auto', maxHeight: 180, display: 'block', overflow: 'visible', cursor: 'default' }}>
+        <defs>
+          <radialGradient id={gid + "l"} cx="35%" cy="30%" r="75%">
+            <stop offset="0" stopColor="#fff4a8" /><stop offset=".35" stopColor="#ffd400" /><stop offset="1" stopColor="#d9ad00" />
+          </radialGradient>
+          <radialGradient id={gid + "d"} cx="35%" cy="30%" r="75%">
+            <stop offset="0" stopColor="#c9a92a" /><stop offset=".45" stopColor="#9c8000" /><stop offset="1" stopColor="#6e5a00" />
+          </radialGradient>
+        </defs>
+        {Array.from({ length: cols * ROWS }, (_, i) => {
+          const lit = on.has(i), x = i % cols, y = (i / cols) | 0
+          return <circle key={i} className={lit ? 'on' : undefined} cx={x * 10 + 5} cy={y * 10 + 5} r={4.1}
+            fill={lit ? `url(#${gid}${dim ? 'd' : 'l'})` : 'var(--bg-soft)'}
             style={{ ['--x' as string]: x, ['--r' as string]: (x * 7 + y * 13) % 17 }} />
         })}
       </svg>
