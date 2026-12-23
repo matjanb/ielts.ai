@@ -36,7 +36,7 @@ export function FreeTierBanner() {
       <div
         className="card"
         style={{
-          padding: 18, display: 'flex', alignItems: 'center', gap: 16,
+          padding: 18, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16,
           borderColor: accent,
           background: `color-mix(in srgb, ${accent} 7%, var(--bg-elev))`,
         }}
@@ -52,7 +52,7 @@ export function FreeTierBanner() {
               : <><path d="M5 3l14 9-14 9z"/></>}
           </svg>
         </div>
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
           <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)', marginBottom: 2 }}>
             {t(`freeTier.${key}Title`)}
           </div>
@@ -61,7 +61,7 @@ export function FreeTierBanner() {
           </div>
         </div>
         <span style={{
-          flexShrink: 0, padding: '9px 16px', borderRadius: 10, fontSize: 13, fontWeight: 600,
+          flexShrink: 0, padding: '10px 18px', borderRadius: 999, fontSize: 13, fontWeight: 700,
           background: accent, color: used ? 'white' : 'var(--accent-fg)',
           display: 'inline-flex', alignItems: 'center', gap: 6,
         }}>

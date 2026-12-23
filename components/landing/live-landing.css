@@ -29,6 +29,7 @@ html.lenis, html.lenis body { height: auto }
 .ll-btn::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--w); transform: translateY(101%); transition: transform .35s cubic-bezier(.7, 0, .2, 1); z-index: -1 }
 .ll-btn:hover::before { transform: none }
 .ll-btn:active { transform: scale(.96) }
+.ll button.ll-btn { background: var(--y); padding: 0 30px; text-align: center }
 .ll-btn.ll-d { background: var(--k); color: var(--w) !important }
 .ll-btn.ll-d::before { background: #333 }
 .ll-btn.ll-o { background: none; color: inherit !important; box-shadow: inset 0 0 0 2px currentColor }
