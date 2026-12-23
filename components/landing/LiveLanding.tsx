@@ -10,6 +10,7 @@ import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { PLANS } from '@/lib/pricing'
+import { createClient } from '@/lib/supabase/client'
 import './live-landing.css'
 
 const M9 = ['111', '101', '111', '001', '111']
@@ -62,10 +63,16 @@ const SECTIONS = [['ll-hz', 'land.nav.tasks'], ['ll-prices', 'nav.pricing'], ['l
 // split in, so a language switch remounts the page and rebuilds the scenes.
 export function LiveLanding({ fontFamily }: { fontFamily: string }) {
   const { language } = useLanguage()
-  return <Landing key={language} fontFamily={fontFamily} />
+  // Signed-in visitors (e.g. after clicking the logo in their dashboard) stay
+  // signed in here; their menu shows a way back to the dashboard instead of "Sign in".
+  const [signedIn, setSignedIn] = useState(false)
+  useEffect(() => {
+    createClient().auth.getSession().then(({ data }) => setSignedIn(!!data.session)).catch(() => {})
+  }, [])
+  return <Landing key={language} fontFamily={fontFamily} signedIn={signedIn} />
 }
 
-function Landing({ fontFamily }: { fontFamily: string }) {
+function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boolean }) {
   const { t } = useLanguage()
   const [part, setPart] = useState(0)
   const [active, setActive] = useState('')
@@ -314,8 +321,10 @@ function Landing({ fontFamily }: { fontFamily: string }) {
             {SECTIONS.map(([id, k]) => <a key={id} href={'#' + id}>{t(k)}</a>)}
           </nav>
           <div className="ll-lang"><LanguageSwitcher /></div>
-          <Link className="ll-tl" href="/login">{t('nav.login')}</Link>
-          <Link className="ll-btn ll-topbtn" href="/signup">{t('land.cta')}</Link>
+          {signedIn
+            ? <Link className="ll-btn ll-topbtn" href="/dashboard">{t('nav.dashboard')} →</Link>
+            : <><Link className="ll-tl" href="/login">{t('nav.login')}</Link>
+              <Link className="ll-btn ll-topbtn" href="/signup">{t('land.cta')}</Link></>}
         </div>
         <div className="ll-in ll-hh">
           <h1>{t('land.hero.title')}</h1>
@@ -437,9 +446,9 @@ function Landing({ fontFamily }: { fontFamily: string }) {
       <nav className={'ll-cap-nav ll-fnav' + (floatNav ? ' show' : '')} aria-label={t('land.nav.label')} aria-hidden={!floatNav} inert={!floatNav}>
         <a href="#ll-hero" className="ll-fnav-logo" aria-label="ielts.camp"><Logo h={22} /></a>
         {SECTIONS.map(([id, k]) => <a key={id} href={'#' + id} className={active === id ? 'on' : undefined}>{t(k)}</a>)}
-        <Link href="/login">{t('nav.login')}</Link>
+        <Link href={signedIn ? '/dashboard' : '/login'}>{t(signedIn ? 'nav.dashboard' : 'nav.login')}</Link>
       </nav>
-      <Link className="ll-btn ll-fab" href="/signup">{t('land.cta')}</Link>
+      <Link className="ll-btn ll-fab" href={signedIn ? "/dashboard" : "/signup"}>{signedIn ? t("nav.dashboard") : t("land.cta")}</Link>
     </div>
   )
 }
