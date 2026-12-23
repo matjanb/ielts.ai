@@ -144,7 +144,7 @@ function Interview({ mockId, onDone, onFail }: { mockId: string; onDone: (payloa
   const cardIndex = saved.card ?? 0
   const card = CUE_CARDS[cardIndex]
 
-  const [view, setView] = useState({ stage: saved.stage ?? 'part1' as SpeakingStage, left: 0, speaking: false, busy: false })
+  const [view, setView] = useState({ stage: saved.stage ?? 'part1' as SpeakingStage, left: 0, speaking: false, busy: true })
   const [notes, setNotes] = useState(saved.notes ?? '')
   const [finishing, setFinishing] = useState(false)
 
@@ -187,7 +187,10 @@ function Interview({ mockId, onDone, onFail }: { mockId: string; onDone: (payloa
       case 'response.output_audio_transcript.done':
         if (event.transcript?.trim()) r.lines.push({ role: 'examiner', part: partOf(r.stage), text: event.transcript.trim() })
         break
-      case 'output_audio_buffer.stopped': free(); break
+      case 'output_audio_buffer.started': r.busy = r.responding = true; r.busySince = now; break
+      // "cleared" comes instead of "stopped" when the candidate talks over the examiner.
+      case 'output_audio_buffer.stopped':
+      case 'output_audio_buffer.cleared': free(); break
       case 'response.done':
         if (event.response?.status && event.response.status !== 'completed') free()
         break

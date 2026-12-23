@@ -98,7 +98,7 @@ export function direction(name: keyof typeof DIRECTIONS): string {
 export function resumeDirection(stage: SpeakingStage, transcript: string): string {
   const where = stage === 'talk'
     ? 'The candidate is in the middle of the long turn of Part 2. Say: "Sorry about that. Please go on with your topic."'
-    : `The test is in Part ${partOf(stage)}. Say: "Sorry, we were cut off. Let's go on.", then ask your next question.`
+    : `The test is in Part ${partOf(stage)}. Say once: "Sorry, we were cut off. Let's go on.", then ask your next question.`
   return `DIRECTION: The connection dropped and is back. Don't greet the candidate again and don't repeat questions. Said so far:\n${transcript.slice(-3000)}\n\n${where}`
 }
 
