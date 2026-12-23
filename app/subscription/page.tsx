@@ -12,6 +12,7 @@ import { getProfile } from '@/lib/services/user'
 import { isSubscriptionActive } from '@/lib/subscription'
 import { track } from '@/lib/analytics/track'
 import { PLANS } from '@/lib/pricing'
+import { DotMark } from '@/components/brand/DotMark'
 
 // Open the Paddle overlay checkout for the chosen plan, applying a promo
 // discount when one has been validated.
@@ -32,14 +33,7 @@ interface AppliedPromo {
   percentOff: number | null
 }
 
-const FEATURES = [
-  'Diagnostic & placement test',
-  'Unlimited mock exams',
-  'AI Writing examiner (Task 1 + 2)',
-  'AI Speaking examiner (live)',
-  'Adaptive daily study plan',
-  'Full progress analytics',
-]
+const FEATURES = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'].map(k => `subscription.${k}`)
 
 
 function CheckIcon() {
@@ -75,10 +69,10 @@ function SubscriptionContent() {
         body: JSON.stringify({ code }),
       })
       const data = await res.json()
-      if (!res.ok) { setPromo(null); setPromoError(data.error ?? 'Invalid promo code'); return }
+      if (!res.ok) { setPromo(null); setPromoError(data.error ?? t('subscription.promoInvalid')); return }
       setPromo({ code: data.code, discountId: data.discountId, percentOff: data.percentOff ?? null })
     } catch {
-      setPromoError('Network error. Please try again.')
+      setPromoError(t('subscription.errNetwork'))
     } finally {
       setCheckingPromo(false)
     }
@@ -135,8 +129,8 @@ function SubscriptionContent() {
     return (
       <div style={{ minHeight: 'var(--full-h)', background: 'var(--bg)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, textAlign: 'center' }}>
         <div style={{ width: 36, height: 36, border: '3px solid var(--border)', borderTopColor: 'var(--accent)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
-        <div style={{ fontSize: 18, fontWeight: 600, color: 'var(--text)' }}>Activating your subscription…</div>
-        <div style={{ fontSize: 14, color: 'var(--text-2)' }}>This only takes a few seconds.</div>
+        <div style={{ fontSize: 18, fontWeight: 600, color: 'var(--text)' }}>{t('subscription.activating')}</div>
+        <div style={{ fontSize: 14, color: 'var(--text-2)' }}>{t('subscription.activatingSub')}</div>
         <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
       </div>
     )
@@ -159,11 +153,8 @@ function SubscriptionContent() {
           </Link>
         ) : (
           <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, letterSpacing: '-0.02em', fontSize: 16, color: 'var(--text)', textDecoration: 'none' }}>
-            <svg width={20} height={20} viewBox="0 0 24 24" fill="none">
-              <path d="M4 19L10 5l3 7 2.5-4L20 19" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              <circle cx="20" cy="6" r="2" fill="var(--accent)"/>
-            </svg>
-            <span>ielts<span style={{ color: 'var(--accent)' }}>.</span>camp</span>
+            <DotMark size={22} />
+            <span>ielts.camp</span>
           </Link>
         )}
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -282,7 +273,7 @@ function SubscriptionContent() {
                   {FEATURES.map((f, i) => (
                     <li key={i} style={{ display: 'flex', gap: 10, fontSize: 14, alignItems: 'flex-start', color: 'var(--text)' }}>
                       <CheckIcon />
-                      <span>{f}</span>
+                      <span>{t(f)}</span>
                     </li>
                   ))}
                 </ul>

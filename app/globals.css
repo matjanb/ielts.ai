@@ -5,53 +5,65 @@
 
 /* ── Design tokens ──────────────────────────────────────── */
 :root {
-  --bg: #fafaf7;
+  /* Light theme: white pages, black text and buttons, yellow highlights */
+  --bg: #ffffff;
   --bg-elev: #ffffff;
-  --bg-soft: #f3f2ed;
-  --border: #e7e5dc;
-  --border-strong: #d9d6cb;
-  --text: #1a1c1d;
-  --text-2: #5a5d5f;
-  --text-3: #8a8d8f;
-  --accent: #1f6b4a;
-  --accent-hover: #185c3f;
-  --accent-soft: #e6f1ec;
+  --bg-soft: #f4f4f2;
+  --border: #e8e8e4;
+  --border-strong: #d6d6d0;
+  --text: #111111;
+  --text-2: #4d4d4d;
+  --text-3: #7d7d7d;
+  --accent: #111111;
+  --accent-hover: #2d2d2d;
+  --accent-soft: #fff3b3;
   --accent-fg: #ffffff;
-  --warn: #c47a1a;
-  --danger: #b04a3a;
-  --info: #3a6db0;
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
-  --shadow-sm: 0 1px 2px rgba(20,22,24,0.04), 0 0 0 1px rgba(20,22,24,0.04);
-  --shadow: 0 1px 2px rgba(20,22,24,0.04), 0 8px 24px -8px rgba(20,22,24,0.08);
-  --shadow-lg: 0 1px 2px rgba(20,22,24,0.04), 0 24px 48px -16px rgba(20,22,24,0.12);
-  /* Font stacks — Next.js injects --font-sans / --font-display / --font-mono via
-     the variable="" prop in layout.tsx. These fallbacks fire only if those vars
-     aren't injected (e.g. SSR before hydration). */
-  --font-sans-stack: "Manrope", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-display-stack: "Newsreader", "Georgia", serif;
+  --yellow: #ffd400;
+  --warn: #b7791f;
+  --danger: #c2412d;
+  --info: #2f6fd0;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.05);
+  --shadow: 0 1px 2px rgba(0,0,0,0.05), 0 10px 28px -10px rgba(0,0,0,0.12);
+  --shadow-lg: 0 1px 2px rgba(0,0,0,0.05), 0 28px 56px -18px rgba(0,0,0,0.18);
+  --font-sans-stack: "Onest", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display-stack: "Onest", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono-stack: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --font-display: var(--font-sans);
 }
 
+/* Dark theme (default): the black, yellow and white of the home page */
 .dark {
-  --bg: #0e0f10;
-  --bg-elev: #161718;
-  --bg-soft: #1c1d1e;
-  --border: #26272a;
-  --border-strong: #34363a;
-  --text: #f2f2f0;
-  --text-2: #cccdc9;
-  --text-3: #9a9b99;
-  --accent: #3aa278;
-  --accent-hover: #45b889;
-  --accent-soft: #1a2a23;
-  --accent-fg: #0b0c0d;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04);
-  --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -8px rgba(0,0,0,0.4);
-  --shadow-lg: 0 1px 2px rgba(0,0,0,0.4), 0 24px 48px -16px rgba(0,0,0,0.6);
+  --bg: #111111;
+  --bg-elev: #1a1a1a;
+  --bg-soft: #222222;
+  --border: #2a2a2a;
+  --border-strong: #3a3a3a;
+  --text: #ffffff;
+  --text-2: #c9c9c9;
+  --text-3: #8f8f8f;
+  --accent: #ffd400;
+  --accent-hover: #ffe14d;
+  --accent-soft: rgba(255, 212, 0, 0.12);
+  --accent-fg: #111111;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+  --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 10px 28px -10px rgba(0,0,0,0.6);
+  --shadow-lg: 0 1px 2px rgba(0,0,0,0.5), 0 28px 56px -18px rgba(0,0,0,0.75);
 }
+
+/* The ielts.camp mark: dots jump in a wave on hover */
+.dm circle { transform-box: fill-box; transform-origin: center; transition: stroke .3s }
+a:hover .dm circle.on, .dm-host:hover .dm circle.on, a:hover .dm circle.off, .dm-host:hover .dm circle.off { animation: dmJump .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) * 45ms) both }
+a:hover .dm circle.off, .dm-host:hover .dm circle.off { stroke: #ffd400 }
+@keyframes dmJump { 0% { transform: none } 35% { transform: translateY(-5px) scale(1.25) } 100% { transform: none } }
+
+/* Each page of the signed-in area slides in when you open it */
+@keyframes pageIn { from { opacity: 0; transform: translateY(14px) scale(.995); filter: blur(3px) } to { opacity: 1; transform: none; filter: none } }
+.page-in { animation: pageIn .45s cubic-bezier(.2, .8, .2, 1) both }
+@media (prefers-reduced-motion: reduce) { .page-in, .dm circle { animation: none !important } }
 
 /* ── Base ────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -157,9 +169,9 @@ input, textarea, select { font: inherit; color: inherit; }
 /* ── Serif / mono helpers ────────────────────────────────── */
 .font-serif {
   font-family: var(--font-display, var(--font-display-stack));
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 .font-mono-custom {
   font-family: var(--font-mono, var(--font-mono-stack));
@@ -310,3 +322,5 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .hub-page { padding: 20px 16px 72px; }
   .hub-card { padding: 18px; }
 }
+
+@keyframes dotBlink { 0%, 100% { opacity: .25; transform: scale(.8) } 50% { opacity: 1; transform: none } }

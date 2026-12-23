@@ -10,7 +10,7 @@ import type { ReactNode } from 'react'
 function ThemeColorMeta() {
   const { resolvedTheme } = useTheme()
   useEffect(() => {
-    const color = resolvedTheme === 'dark' ? '#0e0f10' : '#fafaf7'
+    const color = resolvedTheme === 'dark' ? '#111111' : '#ffffff'
     let meta = document.querySelector('meta[name="theme-color"]') as HTMLMetaElement | null
     if (!meta) {
       meta = document.createElement('meta')

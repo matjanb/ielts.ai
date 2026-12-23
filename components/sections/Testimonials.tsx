@@ -41,7 +41,7 @@ function BandBadge({ value }: { value: string }) {
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
       fontWeight: 700, fontSize: 18,
       fontFamily: 'var(--font-display)',
-      fontStyle: 'italic',
+      fontStyle: 'normal',
       border: '1px solid var(--accent)',
       letterSpacing: '-0.02em',
     }}>
@@ -76,7 +76,7 @@ export function Testimonials() {
                 {[1,2,3,4,5].map(s => <StarIcon key={s} />)}
               </div>
             </div>
-            <p style={{ fontSize: 15, lineHeight: 1.55, margin: '0 0 14px' }}>"{tm.quote}"</p>
+            <p style={{ fontSize: 15, lineHeight: 1.55, margin: '0 0 14px' }}>“{tm.quote}”</p>
             <div style={{ fontSize: 13 }}>
               <div style={{ fontWeight: 600 }}>{tm.name}</div>
               <div style={{ color: 'var(--text-3)' }}>{tm.from}</div>

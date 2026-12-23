@@ -100,7 +100,7 @@ export default function PrivacyPage() {
               <br />
               We do not store complete payment card information on our servers.
               Payment information is collected and processed directly by Paddle
-              in accordance with Paddle's privacy and security practices.
+              in accordance with Paddle’s privacy and security practices.
             </>
           ),
         },
@@ -222,7 +222,7 @@ export default function PrivacyPage() {
             <>
               We may update this Privacy Policy periodically to reflect
               operational, legal, or regulatory changes. Updated versions
-              will be posted on this page with a revised "Last Updated"
+              will be posted on this page with a revised “Last Updated”
               date. Continued use of the services after changes become
               effective constitutes acceptance of the revised policy.
             </>

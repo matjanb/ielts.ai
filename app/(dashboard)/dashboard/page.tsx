@@ -165,7 +165,7 @@ function SkillTile({ skill, score, delta, spark }: { skill: string; score: numbe
             </span>
           )}
         </div>
-        <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 40, lineHeight: 1, color: 'var(--text)', fontWeight: 500, marginBottom: 8 }}>
+        <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 40, lineHeight: 1, color: 'var(--text)', fontWeight: 500, marginBottom: 8 }}>
           {score > 0 ? score.toFixed(1) : '—'}
         </div>
         {spark.length >= 2 ? <Sparkline data={spark} height={24} /> : <div style={{ height: 24 }} />}
@@ -558,7 +558,7 @@ export default function DashboardPage() {
       <div style={{ marginBottom: isMobile ? 20 : 28 }}>
         <h1 style={{ fontSize: isMobile ? 25 : 32, letterSpacing: '-0.025em', margin: 0, fontWeight: 700, color: 'var(--text)' }}>
           {greetingTime},{' '}
-          <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--accent)' }}>{name}.</span>
+          <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', color: 'var(--accent)' }}>{name}.</span>
         </h1>
         <p style={{ margin: '6px 0 0', fontSize: 15, color: 'var(--text-2)' }}>
           {t('dash.targetBand')}{' '}

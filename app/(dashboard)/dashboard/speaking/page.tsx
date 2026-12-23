@@ -103,7 +103,7 @@ function BandRing({ band }: { band: number }) {
         <circle cx={74} cy={74} r={r} fill="none" stroke="var(--accent)" strokeWidth={9} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={off} transform="rotate(-90 74 74)" style={{ transition: 'stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1)' }} />
       </svg>
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 52, lineHeight: 1, color: 'var(--accent)', fontWeight: 500 }}>{band.toFixed(1)}</div>
+        <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 52, lineHeight: 1, color: 'var(--accent)', fontWeight: 500 }}>{band.toFixed(1)}</div>
         <div style={{ fontSize: 10, letterSpacing: '0.12em', color: 'var(--text-3)', marginTop: 2 }}>{t('speak.band')}</div>
       </div>
     </div>
@@ -153,7 +153,7 @@ function FeedbackScreen({ result, onBack }: { result: FeedbackResult; onBack: ()
                       {result.pronunciation_from_audio ? t('speak.pronFromAudio') : t('speak.pronFromText')}
                     </p>
                     {result.pronunciation_notes && (
-                      <p style={{ fontSize: 12, color: 'var(--text-3)', margin: '4px 0 0', lineHeight: 1.5, fontStyle: 'italic' }}>{result.pronunciation_notes}</p>
+                      <p style={{ fontSize: 12, color: 'var(--text-3)', margin: '4px 0 0', lineHeight: 1.5, fontStyle: 'normal' }}>{result.pronunciation_notes}</p>
                     )}
                   </>
                 )}

@@ -224,7 +224,7 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
           <div>
             <div style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-3)' }}>{t('progress.trajectory')}</div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginTop: 6 }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 52, lineHeight: 1, color: 'var(--text-3)', fontWeight: 500 }}>—</span>
+              <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 52, lineHeight: 1, color: 'var(--text-3)', fontWeight: 500 }}>—</span>
             </div>
           </div>
           <div style={{ textAlign: 'right' }}>
@@ -260,7 +260,7 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
         <div>
           <div style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-3)' }}>{t('progress.trajectory')}</div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginTop: 6 }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 52, lineHeight: 1, color: 'var(--accent)', fontWeight: 500 }}>{displayBand}</span>
+            <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 52, lineHeight: 1, color: 'var(--accent)', fontWeight: 500 }}>{displayBand}</span>
             {delta > 0 && (
               <span className="chip chip-accent" style={{ fontSize: 11 }}>+{delta.toFixed(1)} {t('progress.fromStart')}</span>
             )}

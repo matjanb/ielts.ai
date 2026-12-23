@@ -1,20 +1,13 @@
 import type { Metadata, Viewport } from 'next'
-import { Manrope, Newsreader, JetBrains_Mono } from 'next/font/google'
+import { Onest, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { LanguageProvider } from '@/lib/i18n/LanguageContext'
 
-const manrope = Manrope({
+const onest = Onest({
   variable: '--font-sans',
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
   weight: ['400', '500', '600', '700', '800'],
-})
-
-const newsreader = Newsreader({
-  variable: '--font-display',
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
 })
 
 const jetbrainsMono = JetBrains_Mono({
@@ -28,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 // defaults to dark (theme is class-toggled, not OS-driven), so we ship the dark
 // bg here; ThemeProvider updates it live when the user toggles to light.
 export const viewport: Viewport = {
-  themeColor: '#0e0f10',
+  themeColor: '#111111',
 }
 
 export const metadata: Metadata = {
@@ -44,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${onest.variable} ${jetbrainsMono.variable}`}>
       {/* min-height comes from globals.css (var(--full-h)) — min-h-screen would
           overshoot under the large-monitor body zoom */}
       <body className="antialiased">

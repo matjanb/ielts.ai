@@ -13,8 +13,8 @@ export default function TermsPage() {
           heading: 'Acceptance of Terms',
           body: (
             <>
-              By accessing or using IELTS Camp ("IELTS Camp", "we", "our", or
-              "us"), you agree to comply with these Terms of Service and all
+              By accessing or using IELTS Camp (“IELTS Camp”, “we”, “our”, or
+              “us”), you agree to comply with these Terms of Service and all
               applicable laws and regulations. If you do not agree with these
               Terms, you must not access or use the platform.
             </>
@@ -195,7 +195,7 @@ export default function TermsPage() {
           heading: 'Disclaimer of Warranties',
           body: (
             <>
-              The Services are provided on an "as is" and "as available" basis.
+              The Services are provided on an “as is” and “as available” basis.
               To the maximum extent permitted by law, IELTS Camp disclaims all
               warranties, whether express or implied, including warranties of
               merchantability, fitness for a particular purpose, accuracy,

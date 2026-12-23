@@ -338,7 +338,17 @@
     "proCol1": "Unlimited mock tests & practice",
     "proCol2": "Unlimited AI Writing & Speaking grading",
     "proCol3": "Your personal strategy coach",
-    "proCol4": "Adaptive study plan & full analytics"
+    "proCol4": "Adaptive study plan & full analytics",
+    "activating": "Activating your subscription…",
+    "activatingSub": "This takes just a few seconds.",
+    "promoInvalid": "This promo code does not work",
+    "errNetwork": "No connection. Please try again.",
+    "f1": "Diagnostic and placement test",
+    "f2": "Unlimited mock exams",
+    "f3": "AI Writing examiner (Task 1 + 2)",
+    "f4": "AI Speaking examiner (live)",
+    "f5": "Daily study plan that adapts to you",
+    "f6": "Full progress analytics"
   },
   "mockTest": {
     "startTest": "Start Test",
@@ -1348,5 +1358,49 @@
       "logo": "ielts.camp logo: a nine made of answer-sheet bubbles"
     },
     "foot": "ielts.camp is an independent preparation service. It is not affiliated with the owners of the IELTS exam."
+  },
+  "checker": {
+    "badge": "Free · No login",
+    "title": "Check your IELTS essay and get your band in seconds",
+    "sub": "Paste your Writing Task 1 or Task 2 answer. The AI examiner scores it on the four official criteria and shows where you lose marks.",
+    "task1Hint": "Task 1: a report or a letter, aim for 150+ words.",
+    "task2Hint": "Task 2: an opinion or discussion essay, aim for 250+ words.",
+    "topic": "Your topic",
+    "phMini": "Write 3–4 sentences in English here…",
+    "phEssay": "Paste your IELTS essay here…",
+    "words": "{{n}} words",
+    "need": "· need {{n}}+",
+    "max": "· only the first {{n}} are graded",
+    "toEssay": "I have a full essay, paste it",
+    "toMini": "No essay? Write a few sentences",
+    "analysing": "Checking…",
+    "addMore": "Add {{n}} more words",
+    "submit": "Check my band score",
+    "limitT": "You have used your free checks for today",
+    "limitS": "Sign up free to keep checking your essays and see the full breakdown.",
+    "band": "Estimated overall band",
+    "cTask": "Task",
+    "cCoherence": "Coherence",
+    "cLexical": "Vocabulary",
+    "cGrammar": "Grammar",
+    "issues": "A few issues we found",
+    "fullT": "Full examiner feedback",
+    "fullS": "Evidence for each criterion, your {{n}} corrections with exact fixes, a model rewrite of your opening paragraph and the one change that takes you to the next half band…",
+    "gateT": "Fix every mistake and get the full breakdown",
+    "gateS": "{{n}} corrections and feedback on each criterion are ready.",
+    "again": "Check another essay",
+    "signup": "Sign up free →",
+    "errGeneric": "Something went wrong. Please try again.",
+    "errNetwork": "No connection. Please try again."
+  },
+  "oops": {
+    "errTitle": "Something went wrong",
+    "errSub": "This page did not load. Your progress is saved, try again in a moment.",
+    "retry": "Try again",
+    "home": "Go to home page",
+    "dash": "Back to my dashboard",
+    "nfTitle": "This page does not exist",
+    "nfSub": "The link may be old or have a typo.",
+    "loading": "Loading…"
   }
 }

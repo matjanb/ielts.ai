@@ -93,7 +93,7 @@ export default function ListeningResultsPage() {
           border: `2px solid ${bandColor}`,
           display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
         }}>
-          <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 56, lineHeight: 1, fontWeight: 500, color: bandColor }}>
+          <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 56, lineHeight: 1, fontWeight: 500, color: bandColor }}>
             {band.toFixed(1)}
           </span>
           <span style={{ fontSize: 11, fontWeight: 600, color: bandColor, opacity: 0.7, letterSpacing: '0.06em' }}>{t('speak.band')}</span>

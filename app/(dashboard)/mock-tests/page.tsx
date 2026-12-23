@@ -113,7 +113,7 @@ export default function MockTestsPage() {
           <div style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: 8 }}>{t('mock.eyebrow')}</div>
           <h1 style={{ fontSize: 34, fontWeight: 700, letterSpacing: '-0.025em', margin: '0 0 6px', color: 'var(--text)' }}>
             {t('mock.duration')}{' '}
-            <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--accent)' }}>{t('mock.tagline')}</span>
+            <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', color: 'var(--accent)' }}>{t('mock.tagline')}</span>
           </h1>
           <p style={{ fontSize: 15, color: 'var(--text-2)', margin: 0, maxWidth: 600 }}>
             {t('mock.intro')}
@@ -207,7 +207,7 @@ export default function MockTestsPage() {
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border)' }}>
                     <div style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)', width: 56 }}>{m.date}</div>
                     <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', flex: 1 }}>{t('mock.testAttempt')}</div>
-                    <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--accent-soft)', color: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 16, fontWeight: 700 }}>
+                    <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--accent-soft)', color: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 16, fontWeight: 700 }}>
                       {m.band.toFixed(1)}
                     </div>
                   </div>
@@ -225,7 +225,7 @@ export default function MockTestsPage() {
             </svg>
             <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--warn)' }}>{t('mock.readiness')}</span>
           </div>
-          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 60, lineHeight: 0.9, color: 'var(--accent)', fontWeight: 500 }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 60, lineHeight: 0.9, color: 'var(--accent)', fontWeight: 500 }}>
             {readiness != null ? `${readiness}%` : '—'}
           </div>
           <div style={{ fontSize: 13, color: 'var(--text-2)', marginTop: 8 }}>

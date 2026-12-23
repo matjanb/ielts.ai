@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { Eye, EyeOff } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { signIn, signInWithGoogle, resendConfirmation } from '@/lib/services/auth'
+import { DotMark } from '@/components/brand/DotMark'
 
 export default function LoginClient() {
   const { t } = useLanguage()
@@ -73,11 +74,8 @@ export default function LoginClient() {
       {/* Logo */}
       <div style={{ textAlign: 'center', marginBottom: 28 }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, letterSpacing: '-0.02em', fontSize: 18, marginBottom: 20 }}>
-          <svg width={24} height={24} viewBox="0 0 24 24" fill="none">
-            <path d="M4 19L10 5l3 7 2.5-4L20 19" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <circle cx="20" cy="6" r="2" fill="var(--accent)"/>
-          </svg>
-          <span>ielts<span style={{ color: 'var(--accent)' }}>.</span>camp</span>
+          <DotMark size={28} />
+          <span>ielts.camp</span>
         </div>
       </div>
 

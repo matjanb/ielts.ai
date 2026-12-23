@@ -110,7 +110,7 @@ export default function ReadingResultsPage() {
               border: `2px solid ${bandColor}`,
               display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
             }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 52, lineHeight: 1, fontWeight: 500, color: bandColor }}>
+              <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 52, lineHeight: 1, fontWeight: 500, color: bandColor }}>
                 {band.toFixed(1)}
               </span>
               <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.08em', color: bandColor, opacity: 0.7, marginTop: 2 }}>BAND</span>

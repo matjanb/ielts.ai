@@ -17,6 +17,7 @@ import { getNotifications, type NotifItem } from '@/lib/services/notifications'
 import { getEntitlement, type Entitlement } from '@/lib/services/entitlement'
 import { loadCurrentMock } from '@/lib/services/mock'
 import type { ReactNode } from 'react'
+import { DotMark } from '@/components/brand/DotMark'
 
 const RAIL_W = 56
 const EXPANDED_W = 240
@@ -316,13 +317,10 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
           gap: 8, flexShrink: 0,
         }}>
           <Link href="/dashboard" style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 0, fontWeight: 700, letterSpacing: '-0.02em', fontSize: 15 }}>
-            <svg width={22} height={22} viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
-              <path d="M4 19L10 5l3 7 2.5-4L20 19" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              <circle cx="20" cy="6" r="2" fill="var(--accent)"/>
-            </svg>
+            <DotMark size={24} />
             {expanded && (
               <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', color: 'var(--text)' }}>
-                <span>ielts<span style={{ color: 'var(--accent)' }}>.</span>camp</span>
+                <span>ielts.camp</span>
               </span>
             )}
           </Link>
@@ -571,7 +569,9 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
 
         {/* Page content — scrolls for normal pages; exam pages use flex:1 to fill */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, overflowY: 'auto', paddingBottom: isMobile && !isExam ? 'calc(58px + env(safe-area-inset-bottom))' : 0 }}>
-          {children}
+          <div key={pathname} className={isExam ? undefined : 'page-in'} style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+            {children}
+          </div>
         </div>
 
         {/* Mobile bottom tab bar — primary destinations one thumb-tap away. */}

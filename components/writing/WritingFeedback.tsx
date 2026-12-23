@@ -36,7 +36,7 @@ export function WritingFeedback({ result, taskType, style }: { result: FeedbackR
 
       <div style={{ textAlign: 'center', padding: '16px 0 20px' }}>
         <div style={{ fontSize: 10, letterSpacing: '0.1em', opacity: 0.5, marginBottom: 6 }}>{t('wtest.overallBand')}</div>
-        <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 72, lineHeight: 1, color: '#3aa278', fontWeight: 500 }}>
+        <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 72, lineHeight: 1, color: '#3aa278', fontWeight: 500 }}>
           {result.band_score.toFixed(1)}
         </div>
       </div>
@@ -119,7 +119,7 @@ export function WritingFeedback({ result, taskType, style }: { result: FeedbackR
       {fb.rewritten_paragraph && (
         <div style={{ marginTop: 10, padding: 14, background: '#16191b', borderRadius: 10 }}>
           <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', color: '#3aa278', marginBottom: 8 }}>{t('wtest.band8')}</div>
-          <p style={{ fontSize: 12, lineHeight: 1.6, margin: 0, fontStyle: 'italic', opacity: 0.75 }}>{fb.rewritten_paragraph}</p>
+          <p style={{ fontSize: 12, lineHeight: 1.6, margin: 0, fontStyle: 'normal', opacity: 0.75 }}>{fb.rewritten_paragraph}</p>
         </div>
       )}
 

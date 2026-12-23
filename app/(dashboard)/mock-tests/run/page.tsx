@@ -139,7 +139,7 @@ export default function MockRunPage() {
           <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)' }}>
             {t('mock.overallBand')}
           </div>
-          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 'clamp(56px, 16vw, 84px)', lineHeight: 1, color: 'var(--accent)', fontWeight: 600, margin: '8px 0 4px' }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 'clamp(56px, 16vw, 84px)', lineHeight: 1, color: 'var(--accent)', fontWeight: 600, margin: '8px 0 4px' }}>
             {overall != null ? overall.toFixed(1) : '—'}
           </div>
           <div style={{ fontSize: 12.5, color: 'var(--text-2)' }}>out of 9.0</div>
@@ -152,7 +152,7 @@ export default function MockRunPage() {
               <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: 8 }}>
                 {t('dashboard.' + s)}
               </div>
-              <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 32, fontWeight: 700, lineHeight: 1, color: 'var(--accent)' }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 32, fontWeight: 700, lineHeight: 1, color: 'var(--accent)' }}>
                 {bands[s] != null ? bands[s]!.toFixed(1) : '—'}
               </div>
             </div>

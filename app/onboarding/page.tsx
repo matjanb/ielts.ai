@@ -11,6 +11,7 @@ import { createClient } from '@/lib/supabase/client'
 import { saveOnboardingData, completeOnboarding } from '@/lib/services/user'
 import { track } from '@/lib/analytics/track'
 import type { CurrentLevel, Timeline } from '@/lib/types/database'
+import { DotMark } from '@/components/brand/DotMark'
 
 const TOTAL_STEPS = 3
 const BAND_MIN = 4
@@ -185,11 +186,8 @@ function OnboardingContent() {
         padding: '14px 20px', borderBottom: '1px solid var(--border)', background: 'var(--bg-elev)',
       }}>
         <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, letterSpacing: '-0.02em', fontSize: 16, color: 'var(--text)', textDecoration: 'none' }}>
-          <svg width={20} height={20} viewBox="0 0 24 24" fill="none">
-            <path d="M4 19L10 5l3 7 2.5-4L20 19" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <circle cx="20" cy="6" r="2" fill="var(--accent)"/>
-          </svg>
-          <span>ielts<span style={{ color: 'var(--accent)' }}>.</span>camp</span>
+          <DotMark size={22} />
+          <span>ielts.camp</span>
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <LanguageSwitcher />
@@ -290,7 +288,7 @@ function OnboardingContent() {
                 <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-3)' }}>
                   {t('onboarding.resultEyebrow')}
                 </div>
-                <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 'clamp(64px, 20vw, 84px)', lineHeight: 1, color: 'var(--accent)', fontWeight: 600, margin: '8px 0 16px' }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 'clamp(64px, 20vw, 84px)', lineHeight: 1, color: 'var(--accent)', fontWeight: 600, margin: '8px 0 16px' }}>
                   {result.band.toFixed(1)}
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: 8 }}>
@@ -319,7 +317,7 @@ function OnboardingContent() {
                   <div style={{ display: 'grid', gap: 12 }}>
                     {result.teaserIssues.map((iss, i) => (
                       <div key={i} style={{ fontSize: 13.5, lineHeight: 1.55 }}>
-                        <span style={{ color: 'var(--danger)', fontStyle: 'italic' }}>“{iss.quote}”</span>{' — '}
+                        <span style={{ color: 'var(--danger)', fontStyle: 'normal' }}>“{iss.quote}”</span>{' — '}
                         <span style={{ color: 'var(--text-2)' }}>{iss.issue}</span>
                         {iss.fix && (
                           <div style={{ marginTop: 3, color: 'var(--text)' }}>
@@ -370,7 +368,7 @@ function OnboardingContent() {
                     title={result ? t('onboarding.surveyBandLead', { band: result.band.toFixed(1) }) : t('onboarding.q2Title')}
                   >
                     <div style={{ textAlign: 'center', marginTop: 8 }}>
-                      <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 88, lineHeight: 1, color: 'var(--accent)', fontWeight: 600 }}>
+                      <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 88, lineHeight: 1, color: 'var(--accent)', fontWeight: 600 }}>
                         {answers.targetBand.toFixed(1)}
                       </div>
                       <input

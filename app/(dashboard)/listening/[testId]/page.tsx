@@ -2327,7 +2327,7 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
             return (
               <div key={gi}>
                 <div style={{ marginBottom: 12 }}>
-                  <p style={{ fontSize: 16, fontWeight: 700, fontStyle: 'italic', color: 'var(--text)', margin: '0 0 8px' }}>{rangeLabel}</p>
+                  <p style={{ fontSize: 16, fontWeight: 700, fontStyle: 'normal', color: 'var(--text)', margin: '0 0 8px' }}>{rangeLabel}</p>
                   <div style={{ height: 1, background: 'var(--border)' }}/>
                 </div>
 

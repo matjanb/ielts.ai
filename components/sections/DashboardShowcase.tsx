@@ -38,7 +38,7 @@ function PreviewOverview() {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: 10 }}>
         <div className="card" style={{ padding: 14 }}>
-          <div style={{ fontSize: 10, color: 'var(--text-3)', letterSpacing: '0.08em', marginBottom: 8 }}>TODAY'S PLAN</div>
+          <div style={{ fontSize: 10, color: 'var(--text-3)', letterSpacing: '0.08em', marginBottom: 8 }}>TODAY’S PLAN</div>
           {[
             { c: 'var(--accent)', t: 'Listening · Section 4', time: '30m', done: true },
             { c: 'var(--warn)', t: 'Writing · Task 1 — Pie chart', time: '25m', current: true },
@@ -161,8 +161,8 @@ function PreviewWriting() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
         <div className="card" style={{ padding: 14 }}>
           <div style={{ fontSize: 10, color: 'var(--text-3)', letterSpacing: '0.08em', marginBottom: 6 }}>268 / 250 WORDS</div>
-          <div style={{ fontSize: 11, color: 'var(--text-2)', lineHeight: 1.55, fontStyle: 'italic', padding: 8, background: 'var(--bg-soft)', borderRadius: 6 }}>
-            "Universities have long debated whether their primary role is to impart academic knowledge or <u style={{ textDecorationStyle: 'wavy', textDecorationColor: 'var(--warn)' }}>preparing</u> students for the workforce..."
+          <div style={{ fontSize: 11, color: 'var(--text-2)', lineHeight: 1.55, fontStyle: 'normal', padding: 8, background: 'var(--bg-soft)', borderRadius: 6 }}>
+            “Universities have long debated whether their primary role is to impart academic knowledge or <u style={{ textDecorationStyle: 'wavy', textDecorationColor: 'var(--warn)' }}>preparing</u> students for the workforce...”
           </div>
         </div>
         <div style={{ background: '#0e1011', color: '#fff', padding: 14, borderRadius: 12 }}>
@@ -264,7 +264,7 @@ function PreviewVocab() {
             <div key={i} style={{ padding: '7px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontWeight: 700, fontSize: 12 }}>{v.w}</span>
-                <span className="chip" style={{ fontSize: 9, fontStyle: 'italic' }}>{v.pos}</span>
+                <span className="chip" style={{ fontSize: 9, fontStyle: 'normal' }}>{v.pos}</span>
               </div>
               <div style={{ display: 'flex', gap: 2, marginTop: 4 }}>
                 {[1,2,3,4,5].map(n => <span key={n} style={{ flex: 1, height: 2, borderRadius: 2, background: n <= v.got ? 'var(--accent)' : 'var(--border)' }}/>)}

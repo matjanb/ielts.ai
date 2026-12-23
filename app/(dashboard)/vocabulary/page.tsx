@@ -120,10 +120,10 @@ function FlashcardSession({
           {!flipped ? (
             <div className="card" style={{ padding: isMobile ? 28 : 64, textAlign: 'center', minHeight: isMobile ? 280 : 360, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, marginBottom: 24 }}>
-                <span className="chip" style={{ fontStyle: 'italic' }}>{card.part_of_speech}</span>
+                <span className="chip" style={{ fontStyle: 'normal' }}>{card.part_of_speech}</span>
                 <span className="chip chip-accent">{t('vocab.band')} {card.band_level}</span>
               </div>
-              <h1 style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: isMobile ? 40 : 56, fontWeight: 500, margin: '0 0 8px', letterSpacing: '-0.02em', color: 'var(--text)', wordBreak: 'break-word' }}>
+              <h1 style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: isMobile ? 40 : 56, fontWeight: 500, margin: '0 0 8px', letterSpacing: '-0.02em', color: 'var(--text)', wordBreak: 'break-word' }}>
                 {card.word}
               </h1>
               {card.ipa && <div style={{ fontSize: 14, color: 'var(--text-3)', fontFamily: 'var(--font-mono)', marginBottom: 20 }}>{card.ipa}</div>}
@@ -137,13 +137,13 @@ function FlashcardSession({
           ) : (
             <div className="card animate-fade-in" style={{ padding: isMobile ? 22 : 36, minHeight: 360 }}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 18, flexWrap: 'wrap' }}>
-                <h2 style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 30, fontWeight: 500, margin: 0, color: 'var(--accent)' }}>{card.word}</h2>
-                <span className="chip" style={{ fontStyle: 'italic' }}>{card.part_of_speech}</span>
+                <h2 style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 30, fontWeight: 500, margin: 0, color: 'var(--accent)' }}>{card.word}</h2>
+                <span className="chip" style={{ fontStyle: 'normal' }}>{card.part_of_speech}</span>
                 {card.ipa && <span style={{ fontSize: 12, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{card.ipa}</span>}
               </div>
               <p style={{ fontSize: 17, lineHeight: 1.5, marginTop: 0, marginBottom: 16, fontWeight: 500, color: 'var(--text)' }}>{card.definition}</p>
               {card.example && (
-                <div style={{ padding: 14, background: 'var(--bg-soft)', borderRadius: 10, fontStyle: 'italic', fontSize: 14, lineHeight: 1.55, marginBottom: 20, color: 'var(--text-2)' }}>
+                <div style={{ padding: 14, background: 'var(--bg-soft)', borderRadius: 10, fontStyle: 'normal', fontSize: 14, lineHeight: 1.55, marginBottom: 20, color: 'var(--text-2)' }}>
                   &ldquo;{card.example}&rdquo;
                 </div>
               )}
@@ -338,7 +338,7 @@ export default function VocabularyPage() {
               <div key={v.id} style={{ padding: 14, background: 'var(--bg-soft)', borderRadius: 10 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 6 }}>
                   <span style={{ fontWeight: 700, fontSize: 14, color: 'var(--text)' }}>{v.word}</span>
-                  <span className="chip" style={{ fontSize: 9, fontStyle: 'italic' }}>{v.part_of_speech}</span>
+                  <span className="chip" style={{ fontSize: 9, fontStyle: 'normal' }}>{v.part_of_speech}</span>
                 </div>
                 <div style={{ fontSize: 12, color: 'var(--text-2)', marginTop: 6, lineHeight: 1.4 }}>{v.definition}</div>
                 <div style={{ display: 'flex', gap: 2, marginTop: 10 }}>
