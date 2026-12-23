@@ -1,13 +1,8 @@
-// Derives objective Fluency & Coherence signals from Whisper word timestamps.
-// These are the real acoustic cues a transcript alone throws away — pauses,
-// speech rate, hesitation — and they ground the examiner's F&C band instead of
-// it being guessed from cleaned-up text.
+// Objective Fluency & Coherence signals: pauses, speech rate, hesitation. These
+// are the acoustic cues a transcript throws away, and they ground the examiner's
+// F&C band instead of it being guessed from cleaned-up text.
 
-export interface WhisperWord {
-  word: string
-  start: number // seconds
-  end: number   // seconds
-}
+import type { SpeechTiming } from '@/lib/audio/wavSpeech'
 
 export interface FluencyMetrics {
   duration_ms: number
@@ -23,51 +18,15 @@ export interface FluencyMetrics {
 // is long enough to ignore natural inter-word micro-gaps but catch real stalls.
 const PAUSE_THRESHOLD_S = 0.6
 
-/**
- * Compute fluency metrics from Whisper word timestamps. Falls back gracefully
- * when timestamps are missing (e.g. an old response_format): returns a word
- * count from `fallbackText` and leaves timing fields at 0/null.
- */
-export function computeFluencyMetrics(
-  wordsArr: WhisperWord[] | undefined,
-  totalDurationS: number | undefined,
-  fallbackText = '',
-): FluencyMetrics {
-  const valid = (wordsArr ?? []).filter(w => Number.isFinite(w.start) && Number.isFinite(w.end))
-
-  if (valid.length === 0) {
-    const count = fallbackText.trim() ? fallbackText.trim().split(/\s+/).length : 0
-    return {
-      duration_ms: Math.round((totalDurationS ?? 0) * 1000),
-      words: count,
-      pause_count: 0,
-      pause_total_ms: 0,
-      speech_rate_wpm: null,
-    }
-  }
-
-  let pauseCount = 0
-  let pauseTotalS = 0
-  for (let i = 1; i < valid.length; i++) {
-    const gap = valid[i].start - valid[i - 1].end
-    if (gap > PAUSE_THRESHOLD_S) {
-      pauseCount++
-      pauseTotalS += gap
-    }
-  }
-
-  const firstStart = valid[0].start
-  const lastEnd = valid[valid.length - 1].end
-  const spanS = Math.max(0, lastEnd - firstStart)
-  const speakingS = Math.max(0, spanS - pauseTotalS)
-  const wpm = speakingS > 0 ? (valid.length / speakingS) * 60 : null
-
+/** Session metrics: word count from the transcript, timing from the recording (null = unknown). */
+export function fluencyFromRecording(timing: SpeechTiming | null, words: number): FluencyMetrics {
+  const speakingMs = timing ? timing.span_ms - timing.pause_total_ms : 0
   return {
-    duration_ms: Math.round((totalDurationS ?? spanS) * 1000),
-    words: valid.length,
-    pause_count: pauseCount,
-    pause_total_ms: Math.round(pauseTotalS * 1000),
-    speech_rate_wpm: wpm === null ? null : Math.round(wpm * 10) / 10,
+    duration_ms: timing?.duration_ms ?? 0,
+    words,
+    pause_count: timing?.pause_count ?? 0,
+    pause_total_ms: timing?.pause_total_ms ?? 0,
+    speech_rate_wpm: words > 0 && speakingMs > 0 ? Math.round((words / speakingMs) * 60_000 * 10) / 10 : null,
   }
 }
 
@@ -87,8 +46,8 @@ interface MsSegment { start: number; end: number } // milliseconds
  * but no word timestamps, so this is the client-side half of the hybrid: it
  * yields speaking time (the gaps where the examiner talked are excluded by
  * construction) and the word count, which together ground per-turn speech rate.
- * `words` comes from the turn's transcript. Whisper supplies the finer
- * word-level pause detection for the session aggregate (see the transcribe API).
+ * `words` comes from the turn's transcript. The session aggregate is measured
+ * from the recording itself (see the transcribe API).
  */
 export function metricsFromSegments(segments: MsSegment[], words: number): FluencyMetrics {
   const segs = segments.filter(s => Number.isFinite(s.start) && Number.isFinite(s.end) && s.end > s.start)

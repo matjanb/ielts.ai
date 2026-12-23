@@ -2035,6 +2035,8 @@ export function ListeningExam({ testId, embedded = false, onComplete }: { testId
         setTest(testData)
 
         const secs = await getSectionsByTestId(testId)
+        // A paid test opened by a free account comes back without its sections.
+        if (secs.length === 0 && !testData.is_free) { router.replace('/subscription'); return }
         setSections(secs)
 
         if (secs.length === 0) {

@@ -1,5 +1,6 @@
 import 'server-only'
 import openai from '@/lib/openai/client'
+import { carefulText } from '@/lib/openai/models'
 import { WRITING_TASK1_RUBRIC, WRITING_TASK2_RUBRIC, EXAMINER_PERSONA } from '@/lib/ielts/rubrics'
 import { clampBand, overallBand } from '@/lib/ielts/band'
 
@@ -124,13 +125,12 @@ export async function gradeWriting(params: {
   content: string
   taskType: '1' | '2'
   prompt: string
-  model?: string
   lean?: boolean
   // Short diagnostic sample (onboarding mini-task): estimate bands from the
   // language shown, without the full-essay length/structure penalties.
   diagnostic?: boolean
 }): Promise<{ scored: WritingScore; feedback: WritingFeedbackPayload }> {
-  const { content, taskType, prompt, model = 'gpt-4o', lean = false, diagnostic = false } = params
+  const { content, taskType, prompt, lean = false, diagnostic = false } = params
   const rubric = taskType === '1' ? WRITING_TASK1_RUBRIC : WRITING_TASK2_RUBRIC
   const taskCriterionName = taskType === '1' ? 'Task Achievement' : 'Task Response'
   const minWords = diagnostic ? 30 : taskType === '1' ? 150 : 250
@@ -149,9 +149,7 @@ export async function gradeWriting(params: {
 - Logical paragraphing, one central idea per paragraph.`
 
   const completion = await openai.chat.completions.create({
-    model,
-    temperature: 0.2,
-    max_tokens: lean ? 900 : 2600,
+    ...carefulText(lean ? 1200 : 3400),
     response_format: {
       type: 'json_schema',
       json_schema: lean
@@ -174,7 +172,7 @@ CRITERIA: For each of the four criteria (criteria.task = ${taskCriterionName}, c
 TASK CHECKS: Evaluate each of these task-specific requirements and return them in task_checks (label, passed, short note):
 ${TASK_CHECKS}
 
-CORRECTIONS: Return 3–8 of the highest-impact errors in 'corrections'. Each MUST copy the exact wording from the response into 'quote', name the problem in 'issue', and give the corrected/upgraded version in 'fix'. Never invent text that isn't there.
+CORRECTIONS: Return 3–8 of the highest-impact errors in 'corrections'. Each MUST copy the exact wording from the response into 'quote', name the problem in 'issue', and give the corrected/upgraded version in 'fix'. Cover grammar, vocabulary/collocation, spelling and cohesion errors actually present. Never invent text that isn't there.
 
 OFF-TOPIC / MEMORISED: Set off_topic.flag = true if the response does not answer THIS prompt or pads with memorised template sentences; explain in note. If flagged, ${taskCriterionName} MUST be 4 or lower regardless of language quality.
 

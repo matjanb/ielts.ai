@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database, SkillType } from '@/lib/types/database'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { withinDailyLimit } from '@/lib/services/checkerQuota.server'
 import { hasActiveSubscription } from '@/lib/api/helpers'
 import { sendTelegramMessage, answerCallbackQuery } from '@/lib/telegram/api'
 import { tgTexts, TG_ADMIN, type TgTexts } from '@/lib/telegram/texts'
@@ -81,6 +82,11 @@ async function handleMessage(db: Db, message: any): Promise<void> {
 
   if (!existing) {
     if (/^[A-Z2-9]{8}$/.test(candidate)) {
+      // Link codes are short-lived, but a chat must not be able to guess them.
+      if (!(await withinDailyLimit(db, 'tg-link', String(chatId), 10))) {
+        await sendTelegramMessage(chatId, tgTexts(null).badCode)
+        return
+      }
       const { data: match } = await db
         .from('telegram_links')
         .select('user_id, link_code_expires_at')

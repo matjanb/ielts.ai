@@ -22,6 +22,9 @@ function isPaywalledPath(p: string): boolean {
 function blockFreeUser(p: string, freeMockUsed: boolean): boolean {
   if (p.startsWith('/mock-tests/run')) return false // the one free mock (and resume)
   if (p.startsWith('/mock-tests')) return freeMockUsed // composer: closed once used
+  // Reading and Listening lists and tests open; the database serves only the
+  // free tests' content to a free account. Their practice drills stay paid.
+  if ((p.startsWith('/reading') || p.startsWith('/listening')) && !p.includes('/practice')) return false
   return true // standalone skills, practice, vocabulary, study plan, AI coach
 }
 
