@@ -35,6 +35,7 @@ function Attention({ title, hint, list, when, status }: { title: string; hint: s
 export function OverviewClient() {
   const { students, error } = useStudents()
   const [stats, setStats] = useState<Stats | null>(null)
+  const [now] = useState(() => Date.now())
   useEffect(() => {
     fetch('/api/admin/stats').then(r => r.json()).then(d => setStats(d.stats ?? null)).catch(() => {})
   }, [])
@@ -43,15 +44,15 @@ export function OverviewClient() {
   const count = (st: CrmStatus) => list.filter(s => s.status === st).length
   const total = list.length
   const paying = count('paying')
-  const new7 = list.filter(s => Date.now() - new Date(s.created_at).getTime() < 7 * DAY).length
-  const active = count('active') + list.filter(s => s.status === 'paying' && s.last_activity_at && Date.now() - new Date(s.last_activity_at).getTime() < 7 * DAY).length
+  const new7 = list.filter(s => now - new Date(s.created_at).getTime() < 7 * DAY).length
+  const active = count('active') + list.filter(s => s.status === 'paying' && s.last_activity_at && now - new Date(s.last_activity_at).getTime() < 7 * DAY).length
   const pct = (n: number) => (total ? Math.round((n / total) * 100) : 0)
 
   const byRecent = (a: CrmStudent, b: CrmStudent) => (a.created_at < b.created_at ? 1 : -1)
   const idle = list.filter(s => s.status === 'idle').sort(byRecent).slice(0, 5)
   const cooling = list.filter(s => s.status === 'cooling').sort((a, b) => ((a.last_activity_at ?? '') < (b.last_activity_at ?? '') ? 1 : -1)).slice(0, 5)
   const expiring = list
-    .filter(s => s.status === 'paying' && !s.lifetime_access && s.subscription_expires_at && new Date(s.subscription_expires_at).getTime() - Date.now() < 10 * DAY)
+    .filter(s => s.status === 'paying' && !s.lifetime_access && s.subscription_expires_at && new Date(s.subscription_expires_at).getTime() - now < 10 * DAY)
     .sort((a, b) => ((a.subscription_expires_at ?? '') > (b.subscription_expires_at ?? '') ? 1 : -1)).slice(0, 5)
 
   return (
