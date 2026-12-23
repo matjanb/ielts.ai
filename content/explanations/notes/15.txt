@@ -85,7 +85,7 @@ kg: Микробдор жаныбарлардан мурда болгон, "and 
 15 9
 en: "What is amazing is that" we have about 30 trillion human cells, but "the number of microbial ones is higher".
 ru: "What is amazing is that" наших клеток около 30 триллионов, а "the number of microbial ones is higher".
-kz: "What is amazing is that" адам жасушасы 30 триллиондай, ал "the number of microbial ones is higher".
+kz: "What is amazing is that" адам жасушасының саны 30 триллиондай, ал "the number of microbial ones is higher".
 uz: "What is amazing is that" odam hujayralari 30 trillioncha, "the number of microbial ones is higher".
 kg: "What is amazing is that" адам клеткалары 30 триллиондой, ал эми "the number of microbial ones is higher".
 16 25,26
@@ -107,7 +107,7 @@ kz: "We have a symbiotic relationship"; симбиоз екі жақтың бі�
 uz: "We have a symbiotic relationship"; simbioz ikki tomon birga yashab, bir-biriga bog'liq bo'lishini bildiradi.
 kg: "We have a symbiotic relationship"; симбиоз эки тараптын чогуу жашап, бири-бирине көз каранды болушун билдирет.
 19 39
-en: The text names "our unhealthy, low-fibre diets"; "unhealthy" matches "poor" and diet is about nutrition.
+en: The text names "our unhealthy, low-fibre diets"; "unhealthy" matches "poor", and "diets" means nutrition.
 ru: Названы "our unhealthy, low-fibre diets"; "unhealthy" соответствует "poor", а "diets" это питание.
 kz: Мәтінде "our unhealthy, low-fibre diets" аталған; "unhealthy" сөзі "poor" дегенге сәйкес, ал "diets" тамақтану.
 uz: Matnda "our unhealthy, low-fibre diets" aytilgan; "unhealthy" so'zi "poor" so'ziga mos, "diets" esa ovqatlanish.

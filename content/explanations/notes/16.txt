@@ -1,0 +1,240 @@
+1 6
+en: They began by "placing posts over a hill in a straight line, to ensure that the tunnel kept to its route".
+ru: Сначала ставили столбы: "placing posts over a hill in a straight line, to ensure that the tunnel kept to its route".
+kz: Алдымен бағаналар қойған: "placing posts over a hill in a straight line, to ensure that the tunnel kept to its route".
+uz: Avval ustunlar qo'yishgan: "placing posts over a hill in a straight line, to ensure that the tunnel kept to its route".
+kg: Адегенде мамылар коюшкан: "placing posts over a hill in a straight line, to ensure that the tunnel kept to its route".
+2 9
+en: Water flowed "down towards a canal, which supplied water for human use", so local people used it.
+ru: Вода текла "down towards a canal, which supplied water for human use", то есть ею пользовались люди.
+kz: Су "down towards a canal, which supplied water for human use" аққан, яғни оны адамдар пайдаланған.
+uz: Suv "down towards a canal, which supplied water for human use" oqqan, ya'ni undan odamlar foydalangan.
+kg: Суу "down towards a canal, which supplied water for human use" аккан, башкача айтканда, аны адамдар пайдаланышкан.
+3 8
+en: Soil was taken up through the shafts, "which also provided ventilation during the work".
+ru: Через шахты поднимали землю, и они же давали воздух: "which also provided ventilation during the work".
+kz: Шахталар арқылы топырақ шығарылған, олар ауа да берген: "which also provided ventilation during the work".
+uz: Shaxtalar orqali tuproq chiqarilgan, ular havo ham bergan: "which also provided ventilation during the work".
+kg: Шахталар аркылуу топурак чыгарылган, алар аба да берген: "which also provided ventilation during the work".
+4 13
+en: The shafts "were covered with a wooden or stone lid", which means made of wood or stone.
+ru: Шахты "were covered with a wooden or stone lid", то есть закрывались крышкой из дерева или камня.
+kz: Шахталар "were covered with a wooden or stone lid", яғни ағаш не тас қақпақпен жабылған.
+uz: Shaxtalar "were covered with a wooden or stone lid", ya'ni yog'och yoki tosh qopqoq bilan yopilgan.
+kg: Шахталар "were covered with a wooden or stone lid", башкача айтканда, жыгач же таш капкак менен жабылган.
+5 14
+en: Builders checked that "the weight at the end of it hung in the center of the shaft"; "it" is the plumb line.
+ru: Строители следили, чтобы "the weight at the end of it hung in the center of the shaft"; "it" это отвес.
+kz: Құрылысшылар "the weight at the end of it hung in the center of the shaft" болуын қадағалаған; "it" деген тіктеуіш жіп.
+uz: Quruvchilar "the weight at the end of it hung in the center of the shaft" bo'lishini kuzatgan; "it" bu shoqul ipi.
+kg: Куруучулар "the weight at the end of it hung in the center of the shaft" болушун көзөмөлдөшкөн; "it" деген тик өлчөгүч жип.
+6 13
+en: Handholds and footholds were there "to help those climbing in and out of them", so workers could go up and down.
+ru: Выемки для рук и ног нужны были, "to help those climbing in and out of them", то есть чтобы спускаться и подниматься.
+kz: Қол мен аяққа арналған ойықтар "to help those climbing in and out of them" үшін керек болған, яғни түсіп-шығуға.
+uz: Qo'l va oyoq uchun o'yiqlar "to help those climbing in and out of them" uchun kerak bo'lgan, ya'ni tushib-chiqishga.
+kg: Кол менен бутка арналган оюктар "to help those climbing in and out of them" үчүн керек болгон, башкача айтканда, түшүп-чыгууга.
+7 17,18
+en: It was "a second method", used "when the qanat method was not a practical alternative", so both existed.
+ru: Это был "a second method", его брали, "when the qanat method was not a practical alternative", то есть были оба способа.
+kz: Бұл "a second method" болған, оны "when the qanat method was not a practical alternative" кезінде қолданған, яғни екеуі де болған.
+uz: Bu "a second method" bo'lgan, uni "when the qanat method was not a practical alternative" paytida qo'llashgan, ya'ni ikkalasi ham bo'lgan.
+kg: Бул "a second method" болгон, аны "when the qanat method was not a practical alternative" учурунда колдонушкан, башкача айтканда, экөө тең болгон.
+8 -
+en: The passage says that the method needed planning and advanced knowledge. It does not say who was hired for the work.
+ru: Сказано, что способ требовал планирования и глубоких знаний. Кого брали на работу, не сообщается.
+kz: Бұл әдіс жоспарлау мен терең білімді қажет еткені айтылған. Жұмысқа кімді алғаны айтылмаған.
+uz: Bu usul rejalashtirish va chuqur bilim talab qilgani aytilgan. Ishga kimni olishgani aytilmagan.
+kg: Бул ыкма пландоону жана терең билимди талап кылганы айтылган. Жумушка кимди алышканы айтылган эмес.
+9 23
+en: It was found in "An inscription written on the side of a 428-meter tunnel", not in a book.
+ru: О проблеме рассказала "An inscription written on the side of a 428-meter tunnel", то есть надпись на стене, а не книга.
+kz: Бұл туралы "An inscription written on the side of a 428-meter tunnel" айтады, яғни кітап емес, қабырғадағы жазу.
+uz: Bu haqda "An inscription written on the side of a 428-meter tunnel" aytadi, ya'ni kitob emas, devordagi yozuv.
+kg: Бул тууралуу "An inscription written on the side of a 428-meter tunnel" айтат, башкача айтканда, китеп эмес, дубалдагы жазуу.
+10 23
+en: "The two teams of builders missed each other in the mountain", so their tunnels did not join.
+ru: "The two teams of builders missed each other in the mountain", то есть две части туннеля не сошлись.
+kz: "The two teams of builders missed each other in the mountain", яғни туннельдің екі бөлігі түйіспеген.
+uz: "The two teams of builders missed each other in the mountain", ya'ni tunnelning ikki qismi tutashmagan.
+kg: "The two teams of builders missed each other in the mountain", башкача айтканда, туннелдин эки бөлүгү кошулган эмес.
+11 29
+en: The text names the metal: "tunnels used to mine gold can still be found at the Dolaucothi mines".
+ru: Там добывали золото: "tunnels used to mine gold can still be found at the Dolaucothi mines".
+kz: Онда алтын өндірген: "tunnels used to mine gold can still be found at the Dolaucothi mines".
+uz: U yerda oltin qazib olingan: "tunnels used to mine gold can still be found at the Dolaucothi mines".
+kg: Ал жерде алтын казышкан: "tunnels used to mine gold can still be found at the Dolaucothi mines".
+12 40
+en: Inscriptions showed the patrons "and sometimes the name of the architect", so this is the second person.
+ru: В надписях были имена заказчиков "and sometimes the name of the architect", то есть иногда и архитектора.
+kz: Жазуларда тапсырыс берушілер, "and sometimes the name of the architect", яғни кейде сәулетшінің де аты болған.
+uz: Yozuvlarda buyurtmachilar, "and sometimes the name of the architect", ya'ni ba'zan me'morning ham ismi bo'lgan.
+kg: Жазууларда буйрутмачылар, "and sometimes the name of the architect", башкача айтканда, кээде архитектордун да аты болгон.
+13 41
+en: It was built "to divert the floodwater threatening the harbor of the ancient city", so to protect that place.
+ru: Его построили, "to divert the floodwater threatening the harbor of the ancient city", то есть чтобы защитить гавань.
+kz: Оны "to divert the floodwater threatening the harbor of the ancient city" үшін салған, яғни айлақты қорғауға.
+uz: Uni "to divert the floodwater threatening the harbor of the ancient city" uchun qurishgan, ya'ni bandargohni himoya qilishga.
+kg: Аны "to divert the floodwater threatening the harbor of the ancient city" үчүн курушкан, башкача айтканда, портту коргоого.
+14 9
+en: The change is "Unbeknown to most of us" and "invisible"; that is what "hidden effect" means.
+ru: Перемена происходит "Unbeknown to most of us" и она "invisible", а это и есть "hidden effect".
+kz: Өзгеріс "Unbeknown to most of us" және "invisible", яғни біз оны байқамаймыз; "hidden effect" деген осы.
+uz: O'zgarish "Unbeknown to most of us" va "invisible", ya'ni biz uni sezmaymiz; "hidden effect" degani shu.
+kg: Өзгөрүү "Unbeknown to most of us" жана "invisible", башкача айтканда, биз аны байкабайбыз; "hidden effect" деген ушул.
+15 15
+en: The mistake is not to innovate but to "ignore what we disrupt or diminish while innovating".
+ru: Ошибка не в самих новшествах, а в том, что мы "ignore what we disrupt or diminish while innovating".
+kz: Қате жаңалық енгізуде емес, біз "ignore what we disrupt or diminish while innovating" дегенде, яғни жоғалтқанды ескермеуде.
+uz: Xato yangilik kiritishda emas, balki biz "ignore what we disrupt or diminish while innovating" qilishimizda.
+kg: Ката жаңылык киргизүүдө эмес, биз "ignore what we disrupt or diminish while innovating" кылганыбызда.
+16 18
+en: The reading circuit "will adapt to that environment's requirements"; "adapt" matches "adjust".
+ru: Система чтения в мозге "will adapt to that environment's requirements"; "adapt" соответствует "adjust".
+kz: Мидағы оқу жүйесі "will adapt to that environment's requirements"; "adapt" сөзі "adjust" дегенге сәйкес.
+uz: Miyadagi o'qish tizimi "will adapt to that environment's requirements"; "adapt" so'zi "adjust" so'ziga mos.
+kg: Мээдеги окуу системасы "will adapt to that environment's requirements"; "adapt" сөзү "adjust" дегенге туура келет.
+17 22
+en: Students "actively avoid the classic literature" and choose "something simpler", so their attitude affects what they read.
+ru: Студенты "actively avoid the classic literature" и берут "something simpler", то есть настрой влияет на выбор книг.
+kz: Студенттер "actively avoid the classic literature" және "something simpler" таңдайды, яғни көзқарасы кітап таңдауға әсер етеді.
+uz: Talabalar "actively avoid the classic literature" va "something simpler" tanlaydi, ya'ni munosabati kitob tanlashga ta'sir qiladi.
+kg: Студенттер "actively avoid the classic literature" жана "something simpler" тандашат, башкача айтканда, мамилеси китеп тандоого таасир этет.
+18 24
+en: Screen use may cause "a variety of troubling downstream effects"; "troubling" matches "worrying".
+ru: Экраны могут вызывать "a variety of troubling downstream effects"; "troubling" соответствует "worrying".
+kz: Экран "a variety of troubling downstream effects" тудыруы мүмкін; "troubling" сөзі "worrying" дегенге сәйкес.
+uz: Ekran "a variety of troubling downstream effects" keltirib chiqarishi mumkin; "troubling" so'zi "worrying" so'ziga mos.
+kg: Экран "a variety of troubling downstream effects" жаратышы мүмкүн; "troubling" сөзү "worrying" дегенге туура келет.
+19 26,27
+en: The group "asked subjects questions about a short story" and compared comprehension, so they checked how fully it was understood.
+ru: Группа "asked subjects questions about a short story" и сравнила понимание, то есть проверила, насколько полно его поняли.
+kz: Топ "asked subjects questions about a short story" және түсінуді салыстырған, яғни қаншалықты толық түсінгенін тексерген.
+uz: Guruh "asked subjects questions about a short story" va tushunishni solishtirgan, ya'ni qanchalik to'liq tushunilganini tekshirgan.
+kg: Топ "asked subjects questions about a short story" жана түшүнүүнү салыштырган, башкача айтканда, канчалык толук түшүнгөнүн текшерген.
+20 27
+en: Print readers were better at putting "the plot in chronological order", so for screen readers this was harder.
+ru: Читатели бумаги лучше восстанавливали "the plot in chronological order", значит, с экрана это давалось труднее.
+kz: Қағаздан оқығандар "the plot in chronological order" жақсырақ қалпына келтірген, яғни экраннан оқығандарға қиын болған.
+uz: Qog'ozdan o'qiganlar "the plot in chronological order"ni yaxshiroq tiklagan, ya'ni ekrandan o'qiganlarga qiyin bo'lgan.
+kg: Кагаздан окугандар "the plot in chronological order" жакшыраак калыбына келтиришкен, башкача айтканда, экрандан окугандарга кыйын болгон.
+21 28,29
+en: Readers look at the first line "and then word-spot through the rest of the text", so they pick out separate words.
+ru: Люди читают первую строку "and then word-spot through the rest of the text", то есть выхватывают отдельные слова.
+kz: Адамдар бірінші жолды оқып, "and then word-spot through the rest of the text", яғни жеке сөздерді ғана көреді.
+uz: Odamlar birinchi qatorni o'qib, "and then word-spot through the rest of the text", ya'ni faqat alohida so'zlarni ko'radi.
+kg: Адамдар биринчи сапты окуп, "and then word-spot through the rest of the text", башкача айтканда, өзүнчө сөздөрдү гана көрүшөт.
+22 31
+en: We have no time "to understand another's feelings"; feelings are the emotional side of a text.
+ru: У нас нет времени "to understand another's feelings", а чувства это эмоциональная сторона текста.
+kz: Бізде "to understand another's feelings" үшін уақыт жоқ, ал сезім мәтіннің эмоциялық жағы.
+uz: Bizda "to understand another's feelings" uchun vaqt yo'q, his-tuyg'u esa matnning hissiy tomoni.
+kg: Бизде "to understand another's feelings" үчүн убакыт жок, ал эми сезим тексттин эмоциялык жагы.
+23 33
+en: Reading on various mediums "changes not only what we read, but also the purposes for which we read".
+ru: Чтение на разных носителях "changes not only what we read, but also the purposes for which we read".
+kz: Әртүрлі құралдан оқу "changes not only what we read, but also the purposes for which we read", яғни таңдауымыз да өзгереді.
+uz: Turli vositalarda o'qish "changes not only what we read, but also the purposes for which we read", ya'ni tanlovimiz ham o'zgaradi.
+kg: Ар түрдүү каражаттан окуу "changes not only what we read, but also the purposes for which we read", башкача айтканда, тандообуз да өзгөрөт.
+24 34,35
+en: The loss "affects us all equally", so no age group is in more danger than another.
+ru: Эта потеря "affects us all equally", то есть все возрасты рискуют одинаково.
+kz: Бұл жоғалту "affects us all equally", яғни барлық жасқа қауіп бірдей.
+uz: Bu yo'qotish "affects us all equally", ya'ni barcha yoshdagilar uchun xavf bir xil.
+kg: Бул жоготуу "affects us all equally", башкача айтканда, бардык курактагыларга коркунуч бирдей.
+25 -
+en: The writer says that we can more easily believe false information. Whether there is more of it now is not mentioned.
+ru: Автор говорит, что мы легче верим ложной информации. Стало ли её больше, не сказано.
+kz: Автор жалған ақпаратқа оңай сенетінімізді айтады. Оның көбейген-көбеймегені айтылмаған.
+uz: Muallif yolg'on ma'lumotga osonroq ishonishimizni aytadi. U ko'payganmi, aytilmagan.
+kg: Автор жалган маалыматка оңой ишенерибизди айтат. Ал көбөйдүбү, айтылган эмес.
+26 41
+en: We can "identify and redress the changes in how we read before they become entrenched"; "redress" matches "rectify".
+ru: Мы можем "identify and redress the changes in how we read before they become entrenched"; "redress" соответствует "rectify".
+kz: Біз "identify and redress the changes in how we read before they become entrenched" аламыз; "redress" сөзі "rectify" дегенге сәйкес.
+uz: Biz "identify and redress the changes in how we read before they become entrenched" olamiz; "redress" so'zi "rectify" so'ziga mos.
+kg: Биз "identify and redress the changes in how we read before they become entrenched" алабыз; "redress" сөзү "rectify" дегенге туура келет.
+27 8
+en: "AI is almost always better at forecasting than we are"; "forecasting" matches "projections".
+ru: "AI is almost always better at forecasting than we are"; "forecasting" соответствует "projections".
+kz: "AI is almost always better at forecasting than we are"; "forecasting" сөзі "projections" дегенге сәйкес.
+uz: "AI is almost always better at forecasting than we are"; "forecasting" so'zi "projections" so'ziga mos.
+kg: "AI is almost always better at forecasting than we are"; "forecasting" сөзү "projections" дегенге туура келет.
+28 14,21
+en: Watson caused "even more suspicion and disbelief", and many doctors ignored its advice.
+ru: Программа Watson вызвала "even more suspicion and disbelief", и многие врачи не слушали её советов.
+kz: Watson бағдарламасы "even more suspicion and disbelief" тудырған, көп дәрігер оның кеңесін елемеген.
+uz: Watson dasturi "even more suspicion and disbelief" keltirib chiqargan, ko'p shifokor uning maslahatiga quloq solmagan.
+kg: Watson программасы "even more suspicion and disbelief" жараткан, көп дарыгер анын кеңешин уккан эмес.
+29 23,25
+en: We trust people because of "our understanding of how others think", while AI is "still fairly new and unfamiliar".
+ru: Людям мы верим благодаря "our understanding of how others think", а ИИ "still fairly new and unfamiliar".
+kz: Адамдарға "our understanding of how others think" арқылы сенеміз, ал ЖИ "still fairly new and unfamiliar".
+uz: Odamlarga "our understanding of how others think" tufayli ishonamiz, SI esa "still fairly new and unfamiliar".
+kg: Адамдарга "our understanding of how others think" аркылуу ишенебиз, ал эми ЖИ "still fairly new and unfamiliar".
+30 34,35
+en: The films "polarised the participants' attitudes"; to polarise is to push two sides further apart.
+ru: Фильмы "polarised the participants' attitudes", то есть мнения сторонников и противников разошлись ещё дальше.
+kz: Фильмдер "polarised the participants' attitudes", яғни жақтаушылар мен қарсылардың пікірі одан әрі алшақтаған.
+uz: Filmlar "polarised the participants' attitudes", ya'ni tarafdorlar va qarshilarning fikri yanada uzoqlashgan.
+kg: Тасмалар "polarised the participants' attitudes", башкача айтканда, жактоочулар менен каршылардын пикири ого бетер алыстаган.
+31 42,44
+en: One solution is "to reveal more about the algorithms which AI uses"; to reveal more is to be open.
+ru: Одно из решений "to reveal more about the algorithms which AI uses", то есть быть более открытыми.
+kz: Бір шешім "to reveal more about the algorithms which AI uses", яғни ашығырақ болу.
+uz: Bir yechim "to reveal more about the algorithms which AI uses", ya'ni ochiqroq bo'lish.
+kg: Бир чечим "to reveal more about the algorithms which AI uses", башкача айтканда, ачыгыраак болуу.
+32 45
+en: "Allowing people some control over AI decision-making could also improve trust", so taking part has benefits.
+ru: "Allowing people some control over AI decision-making could also improve trust", то есть участие людей полезно.
+kz: "Allowing people some control over AI decision-making could also improve trust", яғни адамдардың қатысуы пайдалы.
+uz: "Allowing people some control over AI decision-making could also improve trust", ya'ni odamlarning ishtiroki foydali.
+kg: "Allowing people some control over AI decision-making could also improve trust", башкача айтканда, адамдардын катышуусу пайдалуу.
+33 9,11
+en: The writer points to a problem: "we still seem to deeply lack confidence in AI predictions".
+ru: Автор указывает на проблему: "we still seem to deeply lack confidence in AI predictions".
+kz: Автор мәселені көрсетеді: "we still seem to deeply lack confidence in AI predictions".
+uz: Muallif muammoni ko'rsatadi: "we still seem to deeply lack confidence in AI predictions".
+kg: Автор көйгөйдү көрсөтөт: "we still seem to deeply lack confidence in AI predictions".
+34 26,27
+en: A thing we don't understand can "give us a sense that we're losing control", so we feel weaker than the machine.
+ru: Непонятное может "give us a sense that we're losing control", то есть человек чувствует себя слабее машины.
+kz: Түсініксіз нәрсе "give us a sense that we're losing control" мүмкін, яғни адам өзін машинадан әлсіз сезінеді.
+uz: Tushunarsiz narsa "give us a sense that we're losing control" mumkin, ya'ni odam o'zini mashinadan kuchsiz his qiladi.
+kg: Түшүнүксүз нерсе "give us a sense that we're losing control" мүмкүн, башкача айтканда, адам өзүн машинадан алсыз сезет.
+35 30
+en: Reports of AI failures keep "emphasising the message that we cannot rely on technology".
+ru: Новости о провалах ИИ внушают недоверие, "emphasising the message that we cannot rely on technology".
+kz: ЖИ қателері туралы жаңалықтар сенімді азайтады, "emphasising the message that we cannot rely on technology".
+uz: SI xatolari haqidagi xabarlar ishonchni kamaytiradi, "emphasising the message that we cannot rely on technology".
+kg: ЖИ каталары жөнүндөгү кабарлар ишенимди азайтат, "emphasising the message that we cannot rely on technology".
+36 35,36
+en: People used the films "to support their existing attitudes", so their opinions became stronger but did not change.
+ru: Люди использовали фильмы, "to support their existing attitudes", то есть мнения усилились, но не поменялись.
+kz: Адамдар фильмдерді "to support their existing attitudes" үшін пайдаланған, яғни пікірі күшейген, бірақ өзгермеген.
+uz: Odamlar filmlardan "to support their existing attitudes" uchun foydalangan, ya'ni fikri kuchaygan, lekin o'zgarmagan.
+kg: Адамдар тасмаларды "to support their existing attitudes" үчүн колдонушкан, башкача айтканда, пикири күчөгөн, бирок өзгөргөн эмес.
+37 -
+en: The passage says that AI appears in media more and more. Whether it will be shown in a better light is not mentioned.
+ru: Сказано, что ИИ всё чаще показывают в медиа. Станет ли его образ лучше, не сообщается.
+kz: ЖИ медиада жиірек көрсетілетіні айтылған. Оның бейнесі жақсара ма, айтылмаған.
+uz: SI mediada tobora ko'proq ko'rsatilishi aytilgan. Uning obrazi yaxshilanadimi, aytilmagan.
+kg: ЖИ медиада көбүрөөк көрсөтүлөрү айтылган. Анын образы жакшырабы, айтылган эмес.
+38 38
+en: Refusing AI "could place a large group of people at a serious disadvantage", so many people would lose out.
+ru: Отказ от ИИ "could place a large group of people at a serious disadvantage", то есть многие от этого проиграют.
+kz: ЖИ-ден бас тарту "could place a large group of people at a serious disadvantage", яғни көп адам ұтылады.
+uz: SIdan voz kechish "could place a large group of people at a serious disadvantage", ya'ni ko'p odam yutqazadi.
+kg: ЖИден баш тартуу "could place a large group of people at a serious disadvantage", башкача айтканда, көп адам уттурат.
+39 40
+en: Experience with AI "can significantly improve people's opinions about the technology", so the impact is large.
+ru: Опыт с ИИ "can significantly improve people's opinions about the technology", то есть влияние большое.
+kz: ЖИ-мен тәжірибе "can significantly improve people's opinions about the technology", яғни әсері үлкен.
+uz: SI bilan tajriba "can significantly improve people's opinions about the technology", ya'ni ta'siri katta.
+kg: ЖИ менен тажрыйба "can significantly improve people's opinions about the technology", башкача айтканда, таасири чоң.
+40 46
+en: People who could "slightly modify an algorithm" "felt more satisfied with its decisions" and would use it again.
+ru: Те, кто мог "slightly modify an algorithm", "felt more satisfied with its decisions" и охотнее пользовались бы им снова.
+kz: "slightly modify an algorithm" мүмкіндігі болғандар "felt more satisfied with its decisions" және оны қайта қолдануға дайын болған.
+uz: "slightly modify an algorithm" imkoni bo'lganlar "felt more satisfied with its decisions" va undan yana foydalanishga tayyor bo'lgan.
+kg: "slightly modify an algorithm" мүмкүнчүлүгү болгондор "felt more satisfied with its decisions" жана аны кайра колдонууга даяр болушкан.

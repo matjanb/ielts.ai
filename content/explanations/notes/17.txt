@@ -1,0 +1,215 @@
+1 skip
+2 6,7
+en: "The fruit is encased in a fleshy husk", and "this husk splits into two halves" when the fruit is ripe.
+ru: "The fruit is encased in a fleshy husk", а у спелого плода "this husk splits into two halves", то есть раскрывается.
+kz: "The fruit is encased in a fleshy husk", жеміс піскенде "this husk splits into two halves", яғни ашылады.
+uz: "The fruit is encased in a fleshy husk", meva pishganda "this husk splits into two halves", ya'ni ochiladi.
+kg: "The fruit is encased in a fleshy husk", мөмө бышканда "this husk splits into two halves", башкача айтканда, ачылат.
+3 9
+en: Nutmeg is "the former", and it is "produced from the dried seed"; mace comes from the aril.
+ru: Мускатный орех здесь "the former", его "produced from the dried seed", а мацис делают из ариллуса.
+kz: Мускат жаңғағы мұнда "the former", ол "produced from the dried seed", ал мацис арилден алынады.
+uz: Muskat yong'og'i bu yerda "the former", u "produced from the dried seed", matsis esa arildan olinadi.
+kg: Мускат жаңгагы бул жерде "the former", ал "produced from the dried seed", ал эми мацис арилден алынат.
+4 9
+en: The two spices are "nutmeg and mace", and "the latter" is made "from the aril"; "the latter" means the second one.
+ru: Две пряности это "nutmeg and mace", и "the latter" делают "from the aril"; "the latter" значит вторая из двух.
+kz: Екі дәмдеуіш "nutmeg and mace", "the latter" дегені "from the aril" алынады; "the latter" екіншісі деген сөз.
+uz: Ikki ziravor "nutmeg and mace", "the latter" esa "from the aril" olinadi; "the latter" ikkinchisi degani.
+kg: Эки татымал "nutmeg and mace", "the latter" болсо "from the aril" алынат; "the latter" экинчиси дегенди билдирет.
+5 skip
+6 -
+en: The passage says that the VOC was the richest company in the world. Whether it was the first one is not mentioned.
+ru: Сказано, что VOC была самой богатой компанией мира. Была ли она первой, не сообщается.
+kz: VOC әлемдегі ең бай компания болғаны айтылған. Оның бірінші болған-болмағаны айтылмаған.
+uz: VOC dunyodagi eng boy kompaniya bo'lgani aytilgan. U birinchi bo'lganmi, aytilmagan.
+kg: VOC дүйнөдөгү эң бай компания болгону айтылган. Ал биринчи болгонбу, айтылган эмес.
+7 19,22,23
+en: The Dutch already "took over the Banda Islands"; only Run "was under the control of the British", and they got it in the trade.
+ru: Голландцы уже "took over the Banda Islands"; только Ран "was under the control of the British", и его они получили в обмен.
+kz: Голландтар "took over the Banda Islands"; тек Ран ғана "was under the control of the British", оны айырбаспен алған.
+uz: Gollandlar "took over the Banda Islands"; faqat Ran "was under the control of the British", uni ayirboshlab olishgan.
+kg: Голландиялыктар "took over the Banda Islands"; Ран гана "was under the control of the British", аны алмашып алышкан.
+8 11
+en: "The Arabs were the exclusive importers of the spice to Europe"; to import is to bring in goods.
+ru: "The Arabs were the exclusive importers of the spice to Europe", то есть только они её и привозили.
+kz: "The Arabs were the exclusive importers of the spice to Europe", яғни оны тек солар әкелген.
+uz: "The Arabs were the exclusive importers of the spice to Europe", ya'ni uni faqat ular olib kelgan.
+kg: "The Arabs were the exclusive importers of the spice to Europe", башкача айтканда, аны ошолор гана алып келишкен.
+9 16,17
+en: People "were dying of the plague", and "Doctors decided nutmeg held the cure".
+ru: Люди "were dying of the plague", и "Doctors decided nutmeg held the cure", то есть орех сочли лекарством.
+kz: Адамдар "were dying of the plague", ал "Doctors decided nutmeg held the cure", яғни оны ем деп санаған.
+uz: Odamlar "were dying of the plague", "Doctors decided nutmeg held the cure", ya'ni uni davo deb bilishgan.
+kg: Адамдар "were dying of the plague", ал эми "Doctors decided nutmeg held the cure", башкача айтканда, аны дары деп эсептешкен.
+10 21
+en: The nutmeg for export was "covered with lime to make sure no fertile seed could be grown elsewhere".
+ru: Орехи покрывали известью: "covered with lime to make sure no fertile seed could be grown elsewhere".
+kz: Жаңғақты әкпен қаптаған: "covered with lime to make sure no fertile seed could be grown elsewhere".
+uz: Yong'oqni ohak bilan qoplashgan: "covered with lime to make sure no fertile seed could be grown elsewhere".
+kg: Жаңгакты акиташ менен капташкан: "covered with lime to make sure no fertile seed could be grown elsewhere".
+11 22,23,24
+en: The Dutch offered to swap "the island of Run for a distant island in North America", and the British agreed.
+ru: Голландцы предложили обмен: "the island of Run for a distant island in North America", и британцы согласились.
+kz: Голландтар айырбас ұсынған: "the island of Run for a distant island in North America", британдықтар келіскен.
+uz: Gollandlar ayirboshlashni taklif qilgan: "the island of Run for a distant island in North America", inglizlar rozi bo'lgan.
+kg: Голландиялыктар алмашууну сунушташкан: "the island of Run for a distant island in North America", британдар макул болушкан.
+12 26
+en: Poivre "successfully smuggled nutmeg plants to safety in Mauritius"; "smuggled" matches "secretly taken".
+ru: Пуавр "successfully smuggled nutmeg plants to safety in Mauritius"; "smuggled" соответствует "secretly taken".
+kz: Пуавр "successfully smuggled nutmeg plants to safety in Mauritius"; "smuggled" сөзі "secretly taken" дегенге сәйкес.
+uz: Puavr "successfully smuggled nutmeg plants to safety in Mauritius"; "smuggled" so'zi "secretly taken" iborasiga mos.
+kg: Пуавр "successfully smuggled nutmeg plants to safety in Mauritius"; "smuggled" сөзү "secretly taken" дегенге туура келет.
+13 27
+en: An eruption "caused a tsunami that wiped out half the nutmeg groves"; "wiped out" matches "destroyed".
+ru: Извержение "caused a tsunami that wiped out half the nutmeg groves"; "wiped out" соответствует "destroyed".
+kz: Атқылау "caused a tsunami that wiped out half the nutmeg groves"; "wiped out" тіркесі "destroyed" дегенге сәйкес.
+uz: Otilish "caused a tsunami that wiped out half the nutmeg groves"; "wiped out" iborasi "destroyed" so'ziga mos.
+kg: Атылуу "caused a tsunami that wiped out half the nutmeg groves"; "wiped out" деген "destroyed" дегенге туура келет.
+14 15
+en: "The average car spends more than 90 percent of its life parked", so this is how long it is not in use.
+ru: "The average car spends more than 90 percent of its life parked", то есть почти всё время она стоит.
+kz: "The average car spends more than 90 percent of its life parked", яғни уақытының көбінде тұрады.
+uz: "The average car spends more than 90 percent of its life parked", ya'ni vaqtining ko'pida turadi.
+kg: "The average car spends more than 90 percent of its life parked", башкача айтканда, убактысынын көбүндө турат.
+15 11,12,13
+en: The section names safety, the wish "to free the time people spend driving", and "greater travel autonomy".
+ru: Названы безопасность, желание "to free the time people spend driving" и "greater travel autonomy".
+kz: Қауіпсіздік, "to free the time people spend driving" және "greater travel autonomy" аталған.
+uz: Xavfsizlik, "to free the time people spend driving" va "greater travel autonomy" sanab o'tilgan.
+kg: Коопсуздук, "to free the time people spend driving" жана "greater travel autonomy" аталган.
+16 21
+en: Drivers can "select one that best suits their needs for a particular journey"; "best suits" matches "most appropriate".
+ru: Водители смогут "select one that best suits their needs for a particular journey"; "best suits" соответствует "most appropriate".
+kz: Жүргізушілер "select one that best suits their needs for a particular journey" алады; "best suits" тіркесі "most appropriate" дегенге сәйкес.
+uz: Haydovchilar "select one that best suits their needs for a particular journey" oladi; "best suits" iborasi "most appropriate" iborasiga mos.
+kg: Айдоочулар "select one that best suits their needs for a particular journey" алышат; "best suits" деген "most appropriate" дегенге туура келет.
+17 25
+en: The challenges "can most probably be conquered within the next 10 years", and this is the estimate.
+ru: Трудности "can most probably be conquered within the next 10 years", это и есть оценка срока.
+kz: Қиындықтар "can most probably be conquered within the next 10 years", мерзімнің болжамы осы.
+uz: Qiyinchiliklar "can most probably be conquered within the next 10 years", muddat bahosi shu.
+kg: Кыйынчылыктар "can most probably be conquered within the next 10 years", мөөнөттүн болжолу ушул.
+18 19
+en: People may own fewer cars, but "average annual mileage would double", so each car may wear out and be replaced sooner.
+ru: Машин в собственности станет меньше, но "average annual mileage would double", значит, менять их, вероятно, придётся чаще.
+kz: Меншіктегі көлік азаяды, бірақ "average annual mileage would double", сондықтан оларды жиірек ауыстыру керек болуы мүмкін.
+uz: Shaxsiy mashinalar kamayadi, lekin "average annual mileage would double", shuning uchun ularni tez-tez almashtirish kerak bo'lishi mumkin.
+kg: Менчик унаалар азаят, бирок "average annual mileage would double", ошондуктан аларды тез-тез алмаштыруу керек болушу мүмкүн.
+19 11
+en: "More than 90 percent of road collisions involve human error as a contributory factor"; "collisions" matches "accidents".
+ru: "More than 90 percent of road collisions involve human error as a contributory factor"; "collisions" соответствует "accidents".
+kz: "More than 90 percent of road collisions involve human error as a contributory factor"; "collisions" сөзі "accidents" дегенге сәйкес.
+uz: "More than 90 percent of road collisions involve human error as a contributory factor"; "collisions" so'zi "accidents" so'ziga mos.
+kg: "More than 90 percent of road collisions involve human error as a contributory factor"; "collisions" сөзү "accidents" дегенге туура келет.
+20 16
+en: "Initiatives for car-sharing become much more viable, particularly in urban areas"; "viable" matches "workable".
+ru: "Initiatives for car-sharing become much more viable, particularly in urban areas"; "viable" соответствует "workable".
+kz: "Initiatives for car-sharing become much more viable, particularly in urban areas"; "viable" сөзі "workable" дегенге сәйкес.
+uz: "Initiatives for car-sharing become much more viable, particularly in urban areas"; "viable" so'zi "workable" so'ziga mos.
+kg: "Initiatives for car-sharing become much more viable, particularly in urban areas"; "viable" сөзү "workable" дегенге туура келет.
+21 19
+en: Automated vehicles "might reduce vehicle ownership by 43 percent"; "reduce" matches "drop".
+ru: Такие машины "might reduce vehicle ownership by 43 percent"; "reduce" соответствует "drop".
+kz: Мұндай көліктер "might reduce vehicle ownership by 43 percent"; "reduce" сөзі "drop" дегенге сәйкес.
+uz: Bunday mashinalar "might reduce vehicle ownership by 43 percent"; "reduce" so'zi "drop" so'ziga mos.
+kg: Мындай унаалар "might reduce vehicle ownership by 43 percent"; "reduce" сөзү "drop" дегенге туура келет.
+22 19
+en: Their "average annual mileage would double"; "annual" matches "yearly" and "double" means twice as high.
+ru: Их "average annual mileage would double"; "annual" соответствует "yearly", а "double" значит вдвое больше.
+kz: Олардың "average annual mileage would double"; "annual" сөзі "yearly" дегенге сәйкес, ал "double" екі есе артық деген сөз.
+uz: Ularning "average annual mileage would double"; "annual" so'zi "yearly" so'ziga mos, "double" esa ikki baravar ko'p degani.
+kg: Алардын "average annual mileage would double"; "annual" сөзү "yearly" дегенге туура келет, ал эми "double" эки эсе көп дегенди билдирет.
+23 12
+en: One aim is "to free the time people spend driving for other purposes", so they can do something else.
+ru: Одна из целей "to free the time people spend driving for other purposes", то есть в дороге можно заняться другим.
+kz: Бір мақсат "to free the time people spend driving for other purposes", яғни жолда басқа іспен айналысуға болады.
+uz: Bir maqsad "to free the time people spend driving for other purposes", ya'ni yo'lda boshqa ish qilish mumkin.
+kg: Бир максат "to free the time people spend driving for other purposes", башкача айтканда, жолдо башка иш менен алектенүүгө болот.
+24 13
+en: People for whom driving is hard could enjoy "significantly greater travel autonomy"; "autonomy" means independence.
+ru: Те, кому трудно водить, получат "significantly greater travel autonomy"; "autonomy" значит самостоятельность.
+kz: Көлік жүргізу қиын адамдар "significantly greater travel autonomy" алады; "autonomy" дербестік деген сөз.
+uz: Mashina haydash qiyin bo'lganlar "significantly greater travel autonomy" oladi; "autonomy" mustaqillik degani.
+kg: Унаа айдоо кыйын болгондор "significantly greater travel autonomy" алышат; "autonomy" өз алдынчалык дегенди билдирет.
+25 24
+en: Changes may be needed "for communities to trust and accept automated vehicles"; "trust" matches "confidence".
+ru: Нужны перемены, "for communities to trust and accept automated vehicles"; "trust" соответствует "confidence".
+kz: Өзгеріс қажет, "for communities to trust and accept automated vehicles"; "trust" сөзі "confidence" дегенге сәйкес.
+uz: O'zgarish kerak, "for communities to trust and accept automated vehicles"; "trust" so'zi "confidence" so'ziga mos.
+kg: Өзгөрүү керек, "for communities to trust and accept automated vehicles"; "trust" сөзү "confidence" дегенге туура келет.
+26 24
+en: The vehicle must work well "in the infinite range of traffic, weather and road situations it might encounter".
+ru: Машина должна надёжно работать "in the infinite range of traffic, weather and road situations it might encounter".
+kz: Көлік сенімді жұмыс істеуі керек: "in the infinite range of traffic, weather and road situations it might encounter".
+uz: Mashina ishonchli ishlashi kerak: "in the infinite range of traffic, weather and road situations it might encounter".
+kg: Унаа ишенимдүү иштеши керек: "in the infinite range of traffic, weather and road situations it might encounter".
+27 4,6
+en: The desire to discover "is part of what makes us human"; New York is one everyday example of it.
+ru: Желание открывать новое "is part of what makes us human", а Нью-Йорк это бытовой пример.
+kz: Жаңаны ашу ниеті "is part of what makes us human", ал Нью-Йорк соның күнделікті мысалы.
+uz: Yangilik ochish istagi "is part of what makes us human", Nyu-York esa buning kundalik misoli.
+kg: Жаңыны ачуу каалоосу "is part of what makes us human", ал эми Нью-Йорк мунун күнүмдүк мисалы.
+28 8
+en: The writer says that "we all have this enquiring instinct"; an instinct is a natural urge.
+ru: Автор говорит, что "we all have this enquiring instinct", то есть эта тяга есть у каждого.
+kz: Автор "we all have this enquiring instinct" дейді, яғни бұл құштарлық әркімде бар.
+uz: Muallif "we all have this enquiring instinct" deydi, ya'ni bu intilish hammada bor.
+kg: Автор "we all have this enquiring instinct" дейт, башкача айтканда, бул умтулуу ар кимде бар.
+29 9
+en: Hardy used the landscape "to suggest the desires and fears of his characters", so he wrote about emotions.
+ru: Гарди описал пейзаж, "to suggest the desires and fears of his characters", то есть писал о чувствах людей.
+kz: Гарди табиғатты "to suggest the desires and fears of his characters" үшін қолданған, яғни сезімдер туралы жазған.
+uz: Gardi manzaradan "to suggest the desires and fears of his characters" uchun foydalangan, ya'ni his-tuyg'ular haqida yozgan.
+kg: Гарди пейзажды "to suggest the desires and fears of his characters" үчүн колдонгон, башкача айтканда, сезимдер жөнүндө жазган.
+30 13,14,15
+en: We think that "exploration peaked somehow in the 19th century", but most species and the ocean floors are still unknown.
+ru: Нам кажется, что "exploration peaked somehow in the 19th century", но большинство видов и дно океана ещё не изучены.
+kz: Бізге "exploration peaked somehow in the 19th century" болып көрінеді, бірақ көп түр мен мұхит түбі әлі зерттелмеген.
+uz: Bizga "exploration peaked somehow in the 19th century" bo'lib tuyuladi, lekin ko'p turlar va okean tubi hali o'rganilmagan.
+kg: Бизге "exploration peaked somehow in the 19th century" болуп көрүнөт, бирок көп түр жана океан түбү али изилдене элек.
+31 22
+en: Each definition "tends to reflect the field of endeavour of each pioneer"; a field of endeavour is an area of work.
+ru: Каждое определение "tends to reflect the field of endeavour of each pioneer", то есть зависит от его занятия.
+kz: Әр анықтама "tends to reflect the field of endeavour of each pioneer", яғни оның кәсібіне байланысты.
+uz: Har bir ta'rif "tends to reflect the field of endeavour of each pioneer", ya'ni uning kasbiga bog'liq.
+kg: Ар бир аныктама "tends to reflect the field of endeavour of each pioneer", башкача айтканда, анын кесибине жараша.
+32 33
+en: He is interested in "how a fresh interpretation, even of a well-travelled route, can give its readers new insights".
+ru: Ему интересно, "how a fresh interpretation, even of a well-travelled route, can give its readers new insights".
+kz: Оны мынау қызықтырады: "how a fresh interpretation, even of a well-travelled route, can give its readers new insights".
+uz: Uni shu qiziqtiradi: "how a fresh interpretation, even of a well-travelled route, can give its readers new insights".
+kg: Аны мына бул кызыктырат: "how a fresh interpretation, even of a well-travelled route, can give its readers new insights".
+33 20
+en: Thesiger compares two kinds of transport: "If I'd gone across by camel when I could have gone by car".
+ru: Тесиджер сравнивает два вида транспорта: "If I'd gone across by camel when I could have gone by car".
+kz: Тесиджер екі көлік түрін салыстырады: "If I'd gone across by camel when I could have gone by car".
+uz: Tesijer ikki transport turini solishtiradi: "If I'd gone across by camel when I could have gone by car".
+kg: Тесижер эки унаа түрүн салыштырат: "If I'd gone across by camel when I could have gone by car".
+34 10
+en: Fleming talks of the moment "when the explorer returns to the existence he has left behind with his loved ones".
+ru: Флеминг говорит о миге, "when the explorer returns to the existence he has left behind with his loved ones".
+kz: Флеминг мына сәт туралы айтады: "when the explorer returns to the existence he has left behind with his loved ones".
+uz: Fleming shu lahza haqida gapiradi: "when the explorer returns to the existence he has left behind with his loved ones".
+kg: Флеминг мына бул учур жөнүндө айтат: "when the explorer returns to the existence he has left behind with his loved ones".
+35 skip
+36 21
+en: For Thesiger, information mattered "regardless of any great self-discovery", so learning about oneself was not essential.
+ru: Для Тесиджера важны сведения, "regardless of any great self-discovery", то есть познавать себя не обязательно.
+kz: Тесиджер үшін мәлімет маңызды, "regardless of any great self-discovery", яғни өзін тану міндетті емес.
+uz: Tesijer uchun ma'lumot muhim, "regardless of any great self-discovery", ya'ni o'zini anglash shart emas.
+kg: Тесижер үчүн маалымат маанилүү, "regardless of any great self-discovery", башкача айтканда, өзүн таануу милдеттүү эмес.
+37 17
+en: Fiennes means a thing "that no human has done before" and that is also "scientifically useful".
+ru: Файнс говорит о том, "that no human has done before" и что при этом "scientifically useful".
+kz: Файнс "that no human has done before" әрі "scientifically useful" істі айтады, яғни бірегей және пайдалы.
+uz: Fayns "that no human has done before" va "scientifically useful" ishni aytadi, ya'ni noyob va foydali.
+kg: Файнс "that no human has done before" жана "scientifically useful" ишти айтат, башкача айтканда, кайталангыс жана пайдалуу.
+38 26
+en: The writer says: "I've done a great many expeditions and each one was unique"; "a great many" matches "a large number".
+ru: Автор говорит: "I've done a great many expeditions and each one was unique"; "a great many" соответствует "a large number".
+kz: Автордың сөзі: "I've done a great many expeditions and each one was unique"; "a great many" тіркесі "a large number" дегенге сәйкес.
+uz: Muallif aytadi: "I've done a great many expeditions and each one was unique"; "a great many" iborasi "a large number" iborasiga mos.
+kg: Автордун сөзү: "I've done a great many expeditions and each one was unique"; "a great many" деген "a large number" дегенге туура келет.
+39 skip
+40 skip
