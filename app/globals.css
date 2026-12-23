@@ -339,3 +339,5 @@ a:hover > .nav-tile { transform: scale(1.1) }
 @keyframes sbWave { 0%, 100% { transform: none } 50% { transform: scale(1.14) } }
 .sb-arrow { animation: dotBlink 1.2s ease-in-out infinite }
 @media (prefers-reduced-motion: reduce) { .sb circle.on, .sb-arrow { animation: none !important } }
+.skill-tile .card { transition: transform .25s cubic-bezier(.2, .8, .2, 1), border-color .25s }
+.skill-tile:hover .card { transform: translateY(-3px); border-color: var(--yellow) }

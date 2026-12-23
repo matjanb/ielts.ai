@@ -23,7 +23,7 @@ function sample(text: string): boolean[] {
   return Array.from({ length: COLS * ROWS }, (_, i) => d[i * 4] > 118)
 }
 
-function Board({ text, label, dim }: { text: string; label: string; dim?: boolean }) {
+export function Board({ text, label, dim }: { text: string; label: string; dim?: boolean }) {
   const [mask, setMask] = useState<boolean[] | null>(null)
   useEffect(() => {
     let live = true
@@ -33,7 +33,7 @@ function Board({ text, label, dim }: { text: string; label: string; dim?: boolea
   }, [text])
   return (
     <figure style={{ margin: 0, flex: '1 1 0', minWidth: 0 }}>
-      <svg className="sb" viewBox={`0 0 ${COLS * 10} ${ROWS * 10}`} role="img" aria-label={`${label} ${text}`} style={{ width: '100%', height: 'auto', display: 'block' }}>
+      <svg className="sb" viewBox={`0 0 ${COLS * 10} ${ROWS * 10}`} role="img" aria-label={label ? `${label} ${text}` : text} style={{ width: '100%', height: 'auto', display: 'block' }}>
         {Array.from({ length: COLS * ROWS }, (_, i) => {
           const on = !!mask?.[i], x = i % COLS, y = (i / COLS) | 0
           return <circle key={i} className={on ? 'on' : undefined} cx={x * 10 + 5} cy={y * 10 + 5} r={4.2}
@@ -41,7 +41,7 @@ function Board({ text, label, dim }: { text: string; label: string; dim?: boolea
             style={{ ['--x' as string]: x, ['--r' as string]: (x * 7 + y * 13) % 17 }} />
         })}
       </svg>
-      <figcaption style={{ marginTop: 10, fontSize: 13, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--text-3)' }}>{label}</figcaption>
+      {label && <figcaption style={{ marginTop: 10, fontSize: 13, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--text-3)' }}>{label}</figcaption>}
     </figure>
   )
 }
