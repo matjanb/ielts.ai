@@ -137,11 +137,11 @@ kz: Піл сигналдың "arrives at the front feet with that at which it r
 uz: Fil signalning "arrives at the front feet with that at which it reaches the back ones" vaqtini solishtiradi.
 kg: Пил белгинин "arrives at the front feet with that at which it reaches the back ones" убактысын салыштырат.
 24 24
-en: She "removed the part that could be heard, and played the remainder into the earth beside a water hole".
-ru: Она "removed the part that could be heard, and played the remainder into the earth beside a water hole".
-kz: Ол "removed the part that could be heard, and played the remainder into the earth beside a water hole".
-uz: U "removed the part that could be heard, and played the remainder into the earth beside a water hole".
-kg: Ал "removed the part that could be heard, and played the remainder into the earth beside a water hole".
+en: To test the idea she "removed the part that could be heard, and played the remainder into the earth beside a water hole", so only the vibration was left.
+ru: Для проверки она "removed the part that could be heard, and played the remainder into the earth beside a water hole", то есть оставила только колебания земли.
+kz: Тексеру үшін ол "removed the part that could be heard, and played the remainder into the earth beside a water hole", яғни тек жердің дірілін қалдырған.
+uz: Tekshirish uchun u "removed the part that could be heard, and played the remainder into the earth beside a water hole", ya'ni faqat yer tebranishini qoldirgan.
+kg: Текшерүү үчүн ал "removed the part that could be heard, and played the remainder into the earth beside a water hole", башкача айтканда, жердин титирөөсүн гана калтырган.
 25 35
 en: The call "is repeated until the rest agree"; "the rest" means the other elephants.
 ru: Этот зов "is repeated until the rest agree"; "the rest" это остальные слоны.
