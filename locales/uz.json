@@ -599,7 +599,12 @@
     "todayDone": "Bugun bajarildi",
     "todayGoal": "Bugun strik olish uchun {{mins}} daqiqa mashq qil",
     "bestStreak": "Rekord",
-    "toNextBadge": "belgigacha {{n}}"
+    "toNextBadge": "belgigacha {{n}}",
+    "heroNow": "Hozirgi balingiz",
+    "heroGoal": "Maqsadingiz",
+    "startHere": "Shu yerdan boshlang",
+    "startBtn": "Boshlash",
+    "startMock": "To‘liq sinov testi to‘rtta qism bo‘yicha balingizni ko‘rsatadi."
   },
   "speak": {
     "readyTitle": "To‘liq gapirish testi",

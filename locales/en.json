@@ -638,7 +638,12 @@
     "todayDone": "Done for today",
     "todayGoal": "Study {{mins}} min to earn today's streak",
     "bestStreak": "Best",
-    "toNextBadge": "{{n}} to next badge"
+    "toNextBadge": "{{n}} to next badge",
+    "heroNow": "Your band now",
+    "heroGoal": "Your goal",
+    "startHere": "Start here",
+    "startBtn": "Start",
+    "startMock": "A full mock test shows your real band in all four parts."
   },
   "speak": {
     "readyTitle": "Full speaking test",

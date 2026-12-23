@@ -332,3 +332,10 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 /* Sidebar: the icon bubble bounces a little on hover */
 a:hover > .nav-tile { transform: scale(1.1) }
+
+/* Overview score boards: lit bubbles pop in, then breathe in a slow wave */
+.sb circle.on { transform-box: fill-box; transform-origin: center; animation: sbPop .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--r) * 40ms) both, sbWave 3.2s ease-in-out calc(700ms + var(--x) * 90ms) infinite }
+@keyframes sbPop { from { transform: scale(0) } to { transform: none } }
+@keyframes sbWave { 0%, 100% { transform: none } 50% { transform: scale(1.14) } }
+.sb-arrow { animation: dotBlink 1.2s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .sb circle.on, .sb-arrow { animation: none !important } }

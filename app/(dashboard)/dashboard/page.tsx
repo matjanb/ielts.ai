@@ -12,6 +12,7 @@ import { getUser } from '@/lib/services/auth'
 import type { Profile } from '@/lib/types/database'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { FreeTierBanner } from '@/components/billing/FreeTierBanner'
+import { ScoreHero } from '@/components/dashboard/ScoreHero'
 
 // ── Sparkline (mini SVG line chart) ───────────────────────────────────────────
 function Sparkline({ data, width = 120, height = 28 }: { data: number[]; width?: number; height?: number }) {
@@ -566,6 +567,13 @@ export default function DashboardPage() {
           {streak > 0 && <> · <span style={{ color: 'var(--warn)', fontWeight: 600 }}>🔥 {streak} {t('dash.dayStreak')}</span></>}
         </p>
       </div>
+
+      {/* Live score boards and the one next step */}
+      {(() => {
+        const next = todaySessions.find(x => !x.done)
+        return <ScoreHero current={typeof overall === 'number' && overall > 0 ? overall : null} target={typeof target === 'number' ? target : 7.5}
+          startHref={next?.href ?? '/mock-tests'} startLabel={next ? next.label + (next.meta ? ' · ' + next.meta : '') : t('dash.startMock')} />
+      })()}
 
       {/* Main grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16, marginBottom: 16 }}>
