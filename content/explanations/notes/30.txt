@@ -1,0 +1,240 @@
+1 4
+en: The earliest examples "were sunshades", which protect people from the sun, not from rain.
+ru: Самые ранние зонты "were sunshades", то есть защищали от солнца, а не от дождя.
+kz: Ең алғашқы қолшатырлар "were sunshades", яғни жаңбырдан емес, күннен қорғаған.
+uz: Eng birinchi soyabonlar "were sunshades", ya'ni yomg'irdan emas, quyoshdan himoya qilgan.
+kg: Эң алгачкы кол чатырлар "were sunshades", башкача айтканда, жамгырдан эмес, күндөн коргогон.
+2 11
+en: The umbrella on the chariot "could be tilted, locked in position or removed altogether".
+ru: Зонт на колеснице "could be tilted, locked in position or removed altogether", то есть его можно было двигать и снимать.
+kz: Күймедегі қолшатыр "could be tilted, locked in position or removed altogether", яғни оны қозғауға да, алуға да болған.
+uz: Aravadagi soyabon "could be tilted, locked in position or removed altogether", ya'ni uni surish ham, olish ham mumkin edi.
+kg: Арабадагы кол чатыр "could be tilted, locked in position or removed altogether", башкача айтканда, аны кыймылдатууга да, алууга да болгон.
+3 16
+en: The sunshade was for women, and "a man who was seen with one was likely to be laughed at".
+ru: Зонт от солнца был женской вещью, и "a man who was seen with one was likely to be laughed at".
+kz: Күнқағар әйелдердің заты болған, "a man who was seen with one was likely to be laughed at".
+uz: Soyabon ayollar buyumi bo'lgan, "a man who was seen with one was likely to be laughed at".
+kg: Күндөн калкалагыч аялдардын буюму болгон, "a man who was seen with one was likely to be laughed at".
+4 -
+en: The passage describes the weight of the umbrella and says that court ladies admired it, but it does not mention the price.
+ru: Описан вес зонта и сказано, что он нравился придворным дамам, но о цене ничего нет.
+kz: Қолшатырдың салмағы және оның сарай ханымдарына ұнағаны айтылған, бірақ бағасы туралы ештеңе жоқ.
+uz: Soyabonning vazni va u saroy xonimlariga yoqqani aytilgan, lekin narxi haqida hech narsa yo'q.
+kg: Кол чатырдын салмагы жана ал сарай айымдарына жакканы айтылган, бирок баасы тууралуу эч нерсе жок.
+5 34
+en: The story is told, "but it cannot be right", because those skirts became fashionable only later.
+ru: Так рассказывают, "but it cannot be right": такие юбки вошли в моду позже.
+kz: Осылай айтылады, "but it cannot be right": мұндай юбкалар кейінірек сәнге енген.
+uz: Shunday deyishadi, "but it cannot be right": bunday yubkalar keyinroq urfga kirgan.
+kg: Ушинтип айтышат, "but it cannot be right": мындай юбкалар кийинчерээк модага кирген.
+6 37
+en: His "wounded leg obliged him to walk with a stick", and a long umbrella was awkward to carry as well.
+ru: Его "wounded leg obliged him to walk with a stick", и носить ещё и длинный зонт было неудобно.
+kz: Оның "wounded leg obliged him to walk with a stick", сондықтан ұзын қолшатырды қоса алып жүру қолайсыз болған.
+uz: Uning "wounded leg obliged him to walk with a stick", shuning uchun uzun soyabonni ham ko'tarib yurish noqulay edi.
+kg: Анын "wounded leg obliged him to walk with a stick", ошондуктан узун кол чатырды кошо көтөрүү ыңгайсыз болгон.
+7 13
+en: "The Chinese made theirs of silk and later of paper", so silk came first.
+ru: "The Chinese made theirs of silk and later of paper", значит, сначала был шёлк.
+kz: "The Chinese made theirs of silk and later of paper", демек алдымен жібек болған.
+uz: "The Chinese made theirs of silk and later of paper", demak avval ipak bo'lgan.
+kg: "The Chinese made theirs of silk and later of paper", демек адегенде жибек болгон.
+8 26,27
+en: "The strongest hostility came from the drivers of hired carriages", who earned well on wet days.
+ru: "The strongest hostility came from the drivers of hired carriages", ведь в дождь они хорошо зарабатывали.
+kz: "The strongest hostility came from the drivers of hired carriages", өйткені олар жаңбырлы күні жақсы табыс тапқан.
+uz: "The strongest hostility came from the drivers of hired carriages", chunki ular yomg'irli kunda yaxshi pul topgan.
+kg: "The strongest hostility came from the drivers of hired carriages", анткени алар жамгырлуу күнү жакшы акча тапкан.
+9 30,31
+en: The umbrella "had ribs of whalebone", and they cracked if they were folded wet too often.
+ru: У зонта "had ribs of whalebone", то есть спицы из китового уса; они трескались, если складывать его мокрым.
+kz: Қолшатырдың кит мұртынан жасалған сымдары болған, "had ribs of whalebone", оны ылғал күйде жиі бүктесе, олар сынған.
+uz: Soyabon "had ribs of whalebone", ya'ni simlari kit mo'ylovidan bo'lgan; ho'l holda ko'p yig'ilsa, ular yorilgan.
+kg: Кол чатыр "had ribs of whalebone", башкача айтканда, зымдары кит муртунан болгон; суу бойдон көп бүктөлсө, алар жарылган.
+10 38
+en: After the Second World War covers were made of nylon: "Nylon replaced cotton and silk".
+ru: После Второй мировой войны чехлы стали делать из нейлона: "Nylon replaced cotton and silk".
+kz: Екінші дүниежүзілік соғыстан кейін қаптамалар нейлоннан жасалған: "Nylon replaced cotton and silk".
+uz: Ikkinchi jahon urushidan keyin qoplamalar neylondan qilingan: "Nylon replaced cotton and silk".
+kg: Экинчи дүйнөлүк согуштан кийин каптоолор нейлондон жасалган: "Nylon replaced cotton and silk".
+11 42
+en: They combine metal, plastic and cloth, so "they are awkward to recycle"; "awkward" matches "hard".
+ru: В них соединены металл, пластик и ткань, поэтому "they are awkward to recycle"; "awkward" соответствует "hard".
+kz: Олар металл, пластик және матадан тұрады, сондықтан "they are awkward to recycle"; "awkward" сөзі "hard" дегенге сәйкес.
+uz: Ular metall, plastik va matodan iborat, shuning uchun "they are awkward to recycle"; "awkward" so'zi "hard" so'ziga mos.
+kg: Алар металл, пластик жана кездемеден турат, ошондуктан "they are awkward to recycle"; "awkward" сөзү "hard" дегенге туура келет.
+12 43
+en: There are umbrellas "designed in a wind tunnel to survive a gale"; a gale is a very strong wind.
+ru: Есть зонты, "designed in a wind tunnel to survive a gale"; gale это очень сильный ветер.
+kz: "designed in a wind tunnel to survive a gale" қолшатырлар бар; gale өте күшті жел дегенді білдіреді.
+uz: "designed in a wind tunnel to survive a gale" soyabonlar bor; gale juda kuchli shamol degani.
+kg: "designed in a wind tunnel to survive a gale" кол чатырлар бар; gale өтө катуу шамал дегенди билдирет.
+13 45,46
+en: Tokyo's transport authority collects about three hundred thousand umbrellas "on its trains", and very few owners claim them.
+ru: Транспортная служба Токио собирает "on its trains" около трёхсот тысяч зонтов, и владельцы почти не приходят за ними.
+kz: Токио көлік мекемесі "on its trains" үш жүз мыңға жуық қолшатыр жинайды, иелері оларды сирек алады.
+uz: Tokio transport idorasi "on its trains" uch yuz mingga yaqin soyabon yig'adi, egalari ularni kamdan-kam oladi.
+kg: Токионун транспорт мекемеси "on its trains" үч жүз миңге жакын кол чатыр чогултат, ээлери аларды сейрек алышат.
+14 5,8,9
+en: The crisps were identical, but "the sound of their own bite was being altered", so people believed that they were different.
+ru: Чипсы были одинаковые, но "the sound of their own bite was being altered", и людям казалось, что они разные.
+kz: Чипсылар бірдей болған, бірақ "the sound of their own bite was being altered", сондықтан адамдарға олар әртүрлі көрінген.
+uz: Chipslar bir xil bo'lgan, lekin "the sound of their own bite was being altered", shuning uchun ular odamlarga har xil tuyulgan.
+kg: Чипстер бирдей болгон, бирок "the sound of their own bite was being altered", ошондуктан адамдарга алар ар башка сезилген.
+15 13
+en: "Sound was the neglected member of the family"; "neglected" matches "overlooked".
+ru: "Sound was the neglected member of the family"; "neglected" соответствует "overlooked", то есть оставленный без внимания.
+kz: "Sound was the neglected member of the family"; "neglected" сөзі "overlooked", яғни назардан тыс қалған дегенге сәйкес.
+uz: "Sound was the neglected member of the family"; "neglected" so'zi "overlooked", ya'ni e'tibordan chetda qolgan degan so'zga mos.
+kg: "Sound was the neglected member of the family"; "neglected" сөзү "overlooked", башкача айтканда, көңүл сыртында калган дегенге туура келет.
+16 18,19
+en: Food that snaps is fresh, so a creature that liked crunching "would therefore have been better nourished than its rivals".
+ru: Хрустящая еда свежая, поэтому тот, кто любил хруст, "would therefore have been better nourished than its rivals".
+kz: Қытырлаған тағам балғын, сондықтан қытырды ұнататын жануар "would therefore have been better nourished than its rivals".
+uz: Qarsildoq ovqat yangi bo'ladi, shuning uchun qarsillashni yoqtirgan jonivor "would therefore have been better nourished than its rivals".
+kg: Кытыраган тамак жаңы болот, ошондуктан кытыраганды жактырган жаныбар "would therefore have been better nourished than its rivals".
+17 26,27
+en: "Meals served in the air were tasteless", partly because the noise of the engines weakens the taste of salt and sugar.
+ru: "Meals served in the air were tasteless", отчасти потому, что шум двигателей притупляет вкус соли и сахара.
+kz: "Meals served in the air were tasteless", бір себебі қозғалтқыш шуы тұз бен қанттың дәмін әлсіретеді.
+uz: "Meals served in the air were tasteless", qisman dvigatel shovqini tuz va shakar ta'mini susaytirgani uchun.
+kg: "Meals served in the air were tasteless", бир себеби кыймылдаткычтын чуусу туз менен канттын даамын басаңдатат.
+18 30,32
+en: The paragraph asks "can music add it?" and shows that high notes bring out sweetness and low sounds bitterness.
+ru: Абзац спрашивает "can music add it?" и показывает: высокие ноты подчёркивают сладость, а низкие горечь.
+kz: Абзац "can music add it?" деп сұрап, жоғары ноталар тәттілікті, төмендері ащылықты күшейтетінін көрсетеді.
+uz: Abzas "can music add it?" deb so'raydi va baland notalar shirinlikni, past notalar achchiqlikni kuchaytirishini ko'rsatadi.
+kg: Абзац "can music add it?" деп сурап, бийик ноталар таттуулукту, төмөнкүлөрү ачуулукту күчөтөрүн көрсөтөт.
+19 37,38,39
+en: "Not everyone is charmed": Marchand doubts that music improves food and is worried by "the commercial possibilities".
+ru: "Not everyone is charmed": Маршан сомневается, что музыка улучшает еду, и её беспокоят "the commercial possibilities".
+kz: "Not everyone is charmed": Маршан музыка тағамды жақсартатынына күмәнданады, оны "the commercial possibilities" алаңдатады.
+uz: "Not everyone is charmed": Marshan musiqa ovqatni yaxshilashiga shubha qiladi, uni "the commercial possibilities" xavotirga soladi.
+kg: "Not everyone is charmed": Маршан музыка тамакты жакшыртарына күмөн санайт, аны "the commercial possibilities" тынчсыздандырат.
+20 45,47
+en: Many older people lose their interest in eating, and sound "could restore a little of what has been lost".
+ru: Многие пожилые теряют интерес к еде, и звук, возможно, "could restore a little of what has been lost".
+kz: Көп қарт адам тамаққа тәбетін жоғалтады, ал дыбыс "could restore a little of what has been lost".
+uz: Ko'p keksalar ovqatga qiziqishini yo'qotadi, tovush esa "could restore a little of what has been lost".
+kg: Көп улгайган адамдар тамакка кызыгуусун жоготот, ал эми үн "could restore a little of what has been lost".
+21 38
+en: Marchand says that a tomato "which needs an orchestra is not a good tomato" and that ingredients deserve the money.
+ru: Маршан говорит, что помидор, "which needs an orchestra is not a good tomato", и деньги лучше тратить на продукты.
+kz: Маршан "which needs an orchestra is not a good tomato" дейді, ақшаны өнімдерге жұмсаған дұрыс деп санайды.
+uz: Marshan "which needs an orchestra is not a good tomato" deydi va pulni mahsulotlarga sarflash yaxshiroq deb hisoblaydi.
+kg: Маршан "which needs an orchestra is not a good tomato" дейт жана акчаны азыктарга жумшаган жакшы деп эсептейт.
+22 21,22
+en: Tan admits that such theories are hard to test, "but he notes that words for crispness are remarkably common".
+ru: Тан признаёт, что такие теории трудно проверить, "but he notes that words for crispness are remarkably common".
+kz: Тан мұндай теорияларды тексеру қиын екенін мойындайды, "but he notes that words for crispness are remarkably common".
+uz: Tan bunday nazariyalarni tekshirish qiyinligini tan oladi, "but he notes that words for crispness are remarkably common".
+kg: Тан мындай теорияларды текшерүү кыйын экенин моюнга алат, "but he notes that words for crispness are remarkably common".
+23 43
+en: Marchand asks "who will be in charge of our appetites" if companies understand our ears better than we do.
+ru: Маршан спрашивает, "who will be in charge of our appetites", если компании понимают наш слух лучше нас.
+kz: Маршан компаниялар есту қабілетімізді өзімізден жақсы түсінсе, "who will be in charge of our appetites" деп сұрайды.
+uz: Marshan kompaniyalar eshitishimizni o'zimizdan yaxshi tushunsa, "who will be in charge of our appetites" deb so'raydi.
+kg: Маршан компаниялар угуубузду өзүбүздөн жакшы түшүнсө, "who will be in charge of our appetites" деп сурайт.
+24 28
+en: Only one flavour is not weakened: "that is the savoury one found in tomatoes and mushrooms".
+ru: Не страдает только один вкус: "that is the savoury one found in tomatoes and mushrooms".
+kz: Тек бір дәм әлсіремейді: "that is the savoury one found in tomatoes and mushrooms".
+uz: Faqat bitta ta'm susaymaydi: "that is the savoury one found in tomatoes and mushrooms".
+kg: Бир гана даам басаңдабайт: "that is the savoury one found in tomatoes and mushrooms".
+25 35
+en: The seafood "arrives with a large shell, inside which is hidden a small music player".
+ru: Блюдо "arrives with a large shell, inside which is hidden a small music player", то есть в ракушке спрятан плеер.
+kz: Тағам "arrives with a large shell, inside which is hidden a small music player", яғни қабыршақ ішінде плеер жасырылған.
+uz: Taom "arrives with a large shell, inside which is hidden a small music player", ya'ni chig'anoq ichida pleyer yashirilgan.
+kg: Тамак "arrives with a large shell, inside which is hidden a small music player", башкача айтканда, үлүлдүн ичинде плеер катылган.
+26 41
+en: The makers received complaints "because the coating no longer cracked".
+ru: Производители получили жалобы, "because the coating no longer cracked", то есть глазурь перестала хрустеть.
+kz: Өндірушілерге шағым түскен, "because the coating no longer cracked", яғни шоколад қабаты қытырламай қалған.
+uz: Ishlab chiqaruvchilarga shikoyatlar kelgan, "because the coating no longer cracked", ya'ni shokolad qoplama qarsillamay qolgan.
+kg: Өндүрүүчүлөргө даттануулар келген, "because the coating no longer cracked", башкача айтканда, шоколад катмары кытырабай калган.
+27 7,8,9
+en: The writer shows "how young" grades are: Socrates taught Plato well without giving him any.
+ru: Автор показывает, "how young" эта практика: Сократ прекрасно учил Платона без всяких оценок.
+kz: Автор бұл тәжірибенің "how young" екенін көрсетеді: Сократ Платонды ешқандай бағасыз-ақ оқытқан.
+uz: Muallif bu amaliyot "how young" ekanini ko'rsatadi: Sokrat Platonga hech qanday bahosiz dars bergan.
+kg: Автор бул тажрыйба "how young" экенин көрсөтөт: Сократ Платонду эч кандай баасыз эле окуткан.
+28 15,16
+en: The purposes are mentioned together "as though they were the same thing", but the writer says "They are not".
+ru: О целях говорят так, "as though they were the same thing", но автор возражает: "They are not".
+kz: Мақсаттар туралы "as though they were the same thing" айтылады, бірақ автор "They are not" дейді.
+uz: Maqsadlar haqida "as though they were the same thing" gapiriladi, lekin muallif "They are not" deydi.
+kg: Максаттар тууралуу "as though they were the same thing" айтылат, бирок автор "They are not" дейт.
+29 22,24,25
+en: The group with both a mark and a comment "did no better than the first", because pupils looked only at the number.
+ru: Группа с оценкой и комментарием "did no better than the first": ученики смотрели только на число.
+kz: Баға мен пікірді қатар алған топ "did no better than the first": оқушылар тек санға қараған.
+uz: Ham baho, ham izoh olgan guruh "did no better than the first": o'quvchilar faqat raqamga qaragan.
+kg: Баа менен пикирди чогуу алган топ "did no better than the first": окуучулар санга гана карашкан.
+30 33
+en: Okoro was struck "by how few of them could name anything" that they would like to know more about.
+ru: Окоро поразило, "by how few of them could name anything", то есть как мало кто хотел узнать о чём-то больше.
+kz: Окороны "by how few of them could name anything" таңғалдырған, яғни көбірек білгісі келетіндер өте аз болған.
+uz: Okoroni "by how few of them could name anything" hayratda qoldirgan, ya'ni ko'proq bilishni istaganlar juda oz bo'lgan.
+kg: Окорону "by how few of them could name anything" таң калтырган, башкача айтканда, көбүрөөк билгиси келгендер өтө аз болгон.
+31 39
+en: Interviews "favour the confident and the well connected", so the writer does not think that they are fairer.
+ru: Собеседования "favour the confident and the well connected", значит, автор не считает их более честными.
+kz: Сұхбаттар "favour the confident and the well connected", демек автор оларды әділірек деп санамайды.
+uz: Suhbatlar "favour the confident and the well connected", demak muallif ularni adolatliroq deb hisoblamaydi.
+kg: Маектешүүлөр "favour the confident and the well connected", демек автор аларды адилеттүүрөөк деп эсептебейт.
+32 40,41,42
+en: The writer says of anonymous examinations "I would not wish to give it up" and calls them needed "at the age of eighteen".
+ru: Об анонимных экзаменах автор пишет "I would not wish to give it up": они нужны "at the age of eighteen".
+kz: Анонимді емтихан туралы автор "I would not wish to give it up" дейді: ол "at the age of eighteen" қажет.
+uz: Anonim imtihon haqida muallif "I would not wish to give it up" deydi: u "at the age of eighteen" kerak.
+kg: Анонимдүү экзамен тууралуу автор "I would not wish to give it up" дейт: ал "at the age of eighteen" керек.
+33 -
+en: Finland and Canada are both given as examples of schools with few marks, but the results of their pupils are not compared.
+ru: Финляндия и Канада приведены как примеры школ, где мало оценок, но результаты учеников не сравниваются.
+kz: Финляндия мен Канада бағасы аз мектептердің мысалы ретінде берілген, бірақ оқушылардың нәтижесі салыстырылмаған.
+uz: Finlyandiya va Kanada bahosi kam maktablarga misol qilib keltirilgan, lekin o'quvchilarning natijalari solishtirilmagan.
+kg: Финляндия менен Канада баасы аз мектептердин мисалы катары берилген, бирок окуучулардын жыйынтыктары салыштырылган эмес.
+34 52
+en: The evidence from these schools "has to be treated with caution", which means carefully.
+ru: К данным из этих школ нужно относиться осторожно: "has to be treated with caution".
+kz: Бұл мектептерден алынған деректерге сақтықпен қарау керек: "has to be treated with caution".
+uz: Bu maktablardan olingan ma'lumotlarga ehtiyotkorlik bilan qarash kerak: "has to be treated with caution".
+kg: Бул мектептерден алынган маалыматка этияттык менен кароо керек: "has to be treated with caution".
+35 54,55
+en: We ask for proof only from those who would do without grades: "We have never asked the same" of grades themselves.
+ru: Доказательств требуют только от противников оценок, а о самих оценках сказано: "We have never asked the same".
+kz: Дәлелді тек бағаға қарсылардан сұрайды, ал бағаның өзі туралы "We have never asked the same" делінген.
+uz: Dalil faqat bahoga qarshilardan so'raladi, bahoning o'zi haqida esa "We have never asked the same" deyilgan.
+kg: Далилди баага каршылардан гана сурашат, ал эми баанын өзү тууралуу "We have never asked the same" деп айтылган.
+36 44
+en: "Teachers write a short report on each piece of work" and give no grade at that point.
+ru: "Teachers write a short report on each piece of work", а оценку при этом не ставят.
+kz: "Teachers write a short report on each piece of work", ал баға қоймайды.
+uz: "Teachers write a short report on each piece of work", baho esa qo'ymaydi.
+kg: "Teachers write a short report on each piece of work", ал эми баа коюшпайт.
+37 44
+en: "A grade is given only at the end of the final year"; "final" matches "last".
+ru: "A grade is given only at the end of the final year"; "final" соответствует "last".
+kz: "A grade is given only at the end of the final year"; "final" сөзі "last" дегенге сәйкес.
+uz: "A grade is given only at the end of the final year"; "final" so'zi "last" so'ziga mos.
+kg: "A grade is given only at the end of the final year"; "final" сөзү "last" дегенге туура келет.
+38 45,47
+en: Parents were not sure about the new system: "Parents were suspicious".
+ru: Родители не были уверены в новой системе: "Parents were suspicious".
+kz: Ата-аналар жаңа жүйеге сенімсіз қараған: "Parents were suspicious".
+uz: Ota-onalar yangi tizimga ishonqiramay qaragan: "Parents were suspicious".
+kg: Ата-энелер жаңы системага ишенбей карашкан: "Parents were suspicious".
+39 49,50
+en: Where every attempt gets "a mark that cannot be altered", there is no point in improving the work.
+ru: Если каждая попытка получает "a mark that cannot be altered", улучшать работу нет смысла.
+kz: Әр талпынысқа "a mark that cannot be altered" қойылса, жұмысты жақсартудың мәні жоқ.
+uz: Har bir urinishga "a mark that cannot be altered" qo'yilsa, ishni yaxshilashdan ma'no yo'q.
+kg: Ар бир аракетке "a mark that cannot be altered" коюлса, ишти жакшыртуунун мааниси жок.
+40 52
+en: The writer adds that "enthusiasm itself does a great deal", so the new system may not be the only reason.
+ru: Автор добавляет, что "enthusiasm itself does a great deal", то есть дело может быть не только в новой системе.
+kz: Автор "enthusiasm itself does a great deal" деп қосады, яғни себеп тек жаңа жүйеде болмауы мүмкін.
+uz: Muallif "enthusiasm itself does a great deal" deb qo'shadi, ya'ni sabab faqat yangi tizimda bo'lmasligi mumkin.
+kg: Автор "enthusiasm itself does a great deal" деп кошумчалайт, башкача айтканда, себеп жаңы системада гана болбошу мүмкүн.

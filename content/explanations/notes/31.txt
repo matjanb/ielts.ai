@@ -1,0 +1,240 @@
+1 7
+en: By weight seaweed is "more than half of everything that is farmed in the sea".
+ru: По весу водоросли составляют "more than half of everything that is farmed in the sea".
+kz: Салмағы бойынша балдырлар "more than half of everything that is farmed in the sea" құрайды.
+uz: Og'irligi bo'yicha suv o'tlari "more than half of everything that is farmed in the sea" tashkil qiladi.
+kg: Салмагы боюнча балырлар "more than half of everything that is farmed in the sea" түзөт.
+2 9
+en: The holdfast only "grips the rock"; seaweeds take in what they need "directly from the surrounding water".
+ru: Ризоид, holdfast, только "grips the rock", а всё нужное водоросли берут "directly from the surrounding water".
+kz: Holdfast тек "grips the rock", ал балдырлар керектінің бәрін "directly from the surrounding water" алады.
+uz: Holdfast faqat "grips the rock", suv o'tlari esa kerakli hamma narsani "directly from the surrounding water" oladi.
+kg: Holdfast жөн гана "grips the rock", ал эми балырлар керектүүнүн баарын "directly from the surrounding water" алат.
+3 14,15
+en: In the seventeenth century the seaweed settled "on bamboo branches", not on nets, and fishermen began to plant branches.
+ru: В XVII веке водоросли оседали "on bamboo branches", а не на сетях, и рыбаки стали втыкать ветки.
+kz: XVII ғасырда балдырлар торға емес, "on bamboo branches" қонған, балықшылар бұтақтарды қадай бастаған.
+uz: XVII asrda suv o'tlari to'rga emas, "on bamboo branches" o'rnashgan, baliqchilar shoxlarni qadashni boshlagan.
+kg: XVII кылымда балырлар торго эмес, "on bamboo branches" конгон, балыкчылар бутактарды сайып баштаган.
+4 18,19
+en: She never visited Japan and "was studying a related seaweed that grows on the coast of Wales".
+ru: Она никогда не была в Японии и "was studying a related seaweed that grows on the coast of Wales".
+kz: Ол Жапонияда ешқашан болмаған және "was studying a related seaweed that grows on the coast of Wales".
+uz: U Yaponiyada hech qachon bo'lmagan va "was studying a related seaweed that grows on the coast of Wales".
+kg: Ал Японияда эч качан болгон эмес жана "was studying a related seaweed that grows on the coast of Wales".
+5 -
+en: The passage says that she worked at the university and lost her paid post when she married, but not whether she was the first woman there.
+ru: Сказано, что она работала в университете и потеряла оплачиваемую должность после свадьбы, но была ли она там первой женщиной, не сказано.
+kz: Оның университетте істегені және тұрмысқа шыққанда ақылы орнынан айырылғаны айтылған, бірақ ол алғашқы әйел болған ба, айтылмаған.
+uz: U universitetda ishlagani va turmushga chiqqach haq to'lanadigan ishini yo'qotgani aytilgan, lekin u yerdagi birinchi ayol bo'lganmi, aytilmagan.
+kg: Анын университетте иштегени жана турмушка чыкканда акы төлөнүүчү ордунан ажыраганы айтылган, бирок ал жактагы биринчи аял болгонбу, айтылган эмес.
+6 25
+en: She "died in 1957 without knowing its full effect".
+ru: Она "died in 1957 without knowing its full effect", то есть не узнала, как много значит её открытие.
+kz: Ол "died in 1957 without knowing its full effect", яғни ашылуының қаншалықты маңызды екенін білмеген.
+uz: U "died in 1957 without knowing its full effect", ya'ni kashfiyoti qanchalik muhim ekanini bilmagan.
+kg: Ал "died in 1957 without knowing its full effect", башкача айтканда, ачылышы канчалык маанилүү экенин билген эмес.
+7 31
+en: "In Zanzibar about four farmers in five are women"; four out of five means most.
+ru: "In Zanzibar about four farmers in five are women"; четыре из пяти это большинство.
+kz: "In Zanzibar about four farmers in five are women"; бестен төрті көпшілік дегенді білдіреді.
+uz: "In Zanzibar about four farmers in five are women"; beshdan to'rti ko'pchilik degani.
+kg: "In Zanzibar about four farmers in five are women"; бештен төртү көпчүлүк дегенди билдирет.
+8 28
+en: "Tiny young seaweeds are raised in a hatchery" and then attached to ropes in the sea.
+ru: "Tiny young seaweeds are raised in a hatchery", а потом их крепят к верёвкам в море.
+kz: "Tiny young seaweeds are raised in a hatchery", кейін оларды теңіздегі арқандарға бекітеді.
+uz: "Tiny young seaweeds are raised in a hatchery", keyin ular dengizdagi arqonlarga biriktiriladi.
+kg: "Tiny young seaweeds are raised in a hatchery", кийин аларды деңиздеги аркандарга бекитишет.
+9 34
+en: "It provides shelter for young fish"; "provides" matches "offer".
+ru: "It provides shelter for young fish"; "provides" соответствует "offer".
+kz: "It provides shelter for young fish"; "provides" сөзі "offer" дегенге сәйкес.
+uz: "It provides shelter for young fish"; "provides" so'zi "offer" so'ziga mos.
+kg: "It provides shelter for young fish"; "provides" сөзү "offer" дегенге туура келет.
+10 36
+en: In the feed of cattle it can "cut the methane they release by more than half".
+ru: Если добавить её в корм скоту, она может "cut the methane they release by more than half".
+kz: Малдың жеміне қосылса, ол "cut the methane they release by more than half", яғни метанды жартысынан көпке азайтады.
+uz: Mol yemiga qo'shilsa, u "cut the methane they release by more than half", ya'ni metanni yarmidan ko'proqqa kamaytiradi.
+kg: Малдын жемине кошулса, ал "cut the methane they release by more than half", башкача айтканда, метанды жарымынан көпкө азайтат.
+11 39
+en: The farmed varieties "have become vulnerable to disease", which means that they are easily attacked.
+ru: Разводимые сорта "have become vulnerable to disease", то есть легко заболевают.
+kz: Өсірілетін сорттар "have become vulnerable to disease", яғни оңай ауырады.
+uz: Yetishtiriladigan navlar "have become vulnerable to disease", ya'ni oson kasallanadi.
+kg: Өстүрүлгөн сорттор "have become vulnerable to disease", башкача айтканда, оңой ооруйт.
+12 41
+en: The farmers moved into deeper water, "for which they need boats and the ability to swim".
+ru: Фермерам пришлось уйти на глубину, "for which they need boats and the ability to swim".
+kz: Фермерлер тереңірек суға көшкен, "for which they need boats and the ability to swim".
+uz: Fermerlar chuqurroq suvga o'tgan, "for which they need boats and the ability to swim".
+kg: Фермерлер тереңирээк сууга өтүшкөн, "for which they need boats and the ability to swim".
+13 42
+en: "In the West the chief obstacle is the consumer", who is not used to eating seaweed.
+ru: "In the West the chief obstacle is the consumer", который не привык есть водоросли.
+kz: "In the West the chief obstacle is the consumer", ол балдыр жеуге үйренбеген.
+uz: "In the West the chief obstacle is the consumer", u suv o'ti yeyishga o'rganmagan.
+kg: "In the West the chief obstacle is the consumer", ал балыр жегенге көнгөн эмес.
+14 37
+en: Old barriers "prevent foreign species, such as the American signal crayfish, from invading the upper reaches".
+ru: Старые преграды "prevent foreign species, such as the American signal crayfish, from invading the upper reaches".
+kz: Ескі бөгеттер "prevent foreign species, such as the American signal crayfish, from invading the upper reaches", яғни бөтен түрлерді өткізбейді.
+uz: Eski to'siqlar "prevent foreign species, such as the American signal crayfish, from invading the upper reaches", ya'ni begona turlarni o'tkazmaydi.
+kg: Эски тосмолор "prevent foreign species, such as the American signal crayfish, from invading the upper reaches", башкача айтканда, бөтөн түрлөрдү өткөрбөйт.
+15 11
+en: The dam had no way past for fish, "although the law of the time required one".
+ru: В плотине не было прохода для рыбы, "although the law of the time required one", то есть закон этого требовал.
+kz: Бөгетте балық өтетін жол болмаған, "although the law of the time required one", яғни заң соны талап еткен.
+uz: To'g'onda baliq o'tadigan yo'l bo'lmagan, "although the law of the time required one", ya'ni qonun buni talab qilgan.
+kg: Тосмодо балык өтүүчү жол болгон эмес, "although the law of the time required one", башкача айтканда, мыйзам муну талап кылган.
+16 23
+en: The mud "began to rebuild a beach that had been wearing away for decades".
+ru: Ил "began to rebuild a beach that had been wearing away for decades", то есть пляж стал восстанавливаться.
+kz: Лай "began to rebuild a beach that had been wearing away for decades", яғни жағажай қалпына келе бастаған.
+uz: Loy "began to rebuild a beach that had been wearing away for decades", ya'ni plyaj tiklana boshlagan.
+kg: Ылай "began to rebuild a beach that had been wearing away for decades", башкача айтканда, жээк калыбына келе баштаган.
+17 45
+en: "Many appear on no map", which means that nobody has recorded them.
+ru: "Many appear on no map", то есть они нигде не записаны.
+kz: "Many appear on no map", яғни олар ешқайда тіркелмеген.
+uz: "Many appear on no map", ya'ni ular hech qayerda qayd etilmagan.
+kg: "Many appear on no map", башкача айтканда, алар эч жерде катталган эмес.
+18 19
+en: The dams were lowered slowly, "like someone letting air out of a tyre".
+ru: Плотины опускали понемногу, "like someone letting air out of a tyre", то есть как воздух из шины.
+kz: Бөгеттер аз-аздан төмендетілген, "like someone letting air out of a tyre", яғни дөңгелектен ауа шығарғандай.
+uz: To'g'onlar oz-ozdan pasaytirilgan, "like someone letting air out of a tyre", ya'ni g'ildirakdan havo chiqargandek.
+kg: Тосмолор аз-аздан түшүрүлгөн, "like someone letting air out of a tyre", башкача айтканда, дөңгөлөктөн аба чыгаргандай.
+19 8
+en: At some point a dam "would cost more to repair than it can ever earn".
+ru: Наступает день, когда плотина "would cost more to repair than it can ever earn".
+kz: Бір күні бөгет "would cost more to repair than it can ever earn", яғни жөндеу табысынан қымбатқа түседі.
+uz: Bir kuni to'g'on "would cost more to repair than it can ever earn", ya'ni ta'mirlash daromadidan qimmatga tushadi.
+kg: Бир күнү тосмо "would cost more to repair than it can ever earn", башкача айтканда, оңдоо кирешесинен кымбатка түшөт.
+20 29
+en: Salmon "spend most of their lives at sea", and the elements in their bodies then pass into the river and the birds.
+ru: Лосось "spend most of their lives at sea", а потом вещества из его тела попадают в реку и к птицам.
+kz: Албырттар "spend most of their lives at sea", кейін денесіндегі заттар өзенге және құстарға өтеді.
+uz: Losos "spend most of their lives at sea", keyin tanasidagi moddalar daryoga va qushlarga o'tadi.
+kg: Лосось "spend most of their lives at sea", кийин денесиндеги заттар дарыяга жана куштарга өтөт.
+21 30
+en: "Bears drag their catch into the woods"; "woods" matches "forest".
+ru: "Bears drag their catch into the woods"; "woods" соответствует "forest".
+kz: "Bears drag their catch into the woods"; "woods" сөзі "forest" дегенге сәйкес.
+uz: "Bears drag their catch into the woods"; "woods" so'zi "forest" so'ziga mos.
+kg: "Bears drag their catch into the woods"; "woods" сөзү "forest" дегенге туура келет.
+22 31
+en: Ruiz worked "by analysing the nitrogen in the feathers of a small bird"; birds with access to salmon were heavier.
+ru: Руис работала, "by analysing the nitrogen in the feathers of a small bird"; птицы, у которых был лосось, были крупнее.
+kz: Руис "by analysing the nitrogen in the feathers of a small bird" жұмыс істеген; албырт жеген құстар ауырырақ болған.
+uz: Ruis "by analysing the nitrogen in the feathers of a small bird" ishlagan; losos yegan qushlar og'irroq bo'lgan.
+kg: Руис "by analysing the nitrogen in the feathers of a small bird" иштеген; лосось жеген куштар оорураак болгон.
+23 32
+en: Trees near these rivers grow more quickly: "Trees beside salmon streams have been found to grow faster than others".
+ru: Деревья у рек с лососем растут быстрее: "Trees beside salmon streams have been found to grow faster than others".
+kz: Албырт бар өзен бойындағы ағаштар тезірек өседі: "Trees beside salmon streams have been found to grow faster than others".
+uz: Lososli daryo bo'yidagi daraxtlar tezroq o'sadi: "Trees beside salmon streams have been found to grow faster than others".
+kg: Лосось бар дарыянын боюндагы дарактар тезирээк өсөт: "Trees beside salmon streams have been found to grow faster than others".
+24 20,21
+en: "The river ran brown for months, and many fish died", so the critics thought that they were right.
+ru: "The river ran brown for months, and many fish died", и критики решили, что были правы.
+kz: "The river ran brown for months, and many fish died", сондықтан сыншылар өздерін дұрыс деп ойлаған.
+uz: "The river ran brown for months, and many fish died", shuning uchun tanqidchilar o'zini haq deb o'ylagan.
+kg: "The river ran brown for months, and many fish died", ошондуктан сынчылар өздөрүн туура деп ойлошкон.
+25 42
+en: A river absent for three generations "is nobody's childhood memory", so nobody living can miss it.
+ru: Река, которой нет три поколения, "is nobody's childhood memory", поэтому никто по ней не скучает.
+kz: Үш ұрпақ бойы болмаған өзен "is nobody's childhood memory", сондықтан оны ешкім сағынбайды.
+uz: Uch avlod davomida bo'lmagan daryo "is nobody's childhood memory", shuning uchun uni hech kim sog'inmaydi.
+kg: Үч муундан бери жок болгон дарыя "is nobody's childhood memory", ошондуктан аны эч ким сагынбайт.
+26 47
+en: "A digger can take one out in a morning", so it is quick and easy.
+ru: "A digger can take one out in a morning", то есть экскаватор справится за одно утро.
+kz: "A digger can take one out in a morning", яғни экскаватор оны бір таңда алып тастайды.
+uz: "A digger can take one out in a morning", ya'ni ekskavator buni bir ertalabda uddalaydi.
+kg: "A digger can take one out in a morning", башкача айтканда, экскаватор аны бир эртең менен алып салат.
+27 10,11
+en: The story is told "to persuade us that we ought to trust our own", but the writer draws "a more limited lesson".
+ru: Историю рассказывают, "to persuade us that we ought to trust our own", но автор делает более скромный вывод: "a more limited lesson".
+kz: Бұл оқиғаны "to persuade us that we ought to trust our own" үшін айтады, бірақ автор "a more limited lesson" шығарады.
+uz: Bu voqeani "to persuade us that we ought to trust our own" uchun aytishadi, lekin muallif "a more limited lesson" chiqaradi.
+kg: Бул окуяны "to persuade us that we ought to trust our own" үчүн айтышат, бирок автор "a more limited lesson" чыгарат.
+28 17,18
+en: "A child who recognises a dog cannot explain how it is done either", so such recognition is ordinary.
+ru: "A child who recognises a dog cannot explain how it is done either", то есть такое узнавание обычное дело.
+kz: "A child who recognises a dog cannot explain how it is done either", яғни мұндай тану әдеттегі нәрсе.
+uz: "A child who recognises a dog cannot explain how it is done either", ya'ni bunday tanib olish oddiy narsa.
+kg: "A child who recognises a dog cannot explain how it is done either", башкача айтканда, мындай таануу кадимки нерсе.
+29 25
+en: Forecasters "are told every morning whether they were right the day before".
+ru: Синоптикам "are told every morning whether they were right the day before", то есть они быстро узнают об ошибках.
+kz: Синоптиктер "are told every morning whether they were right the day before", яғни қатесін тез біледі.
+uz: Sinoptiklar "are told every morning whether they were right the day before", ya'ni xatosini tez biladi.
+kg: Синоптиктер "are told every morning whether they were right the day before", башкача айтканда, катасын тез билишет.
+30 31,33
+en: "They seldom learn what became of the person whom they turned away", so they do not find out about their mistakes.
+ru: "They seldom learn what became of the person whom they turned away", поэтому о своих ошибках не узнают.
+kz: "They seldom learn what became of the person whom they turned away", сондықтан қателерін білмейді.
+uz: "They seldom learn what became of the person whom they turned away", shuning uchun xatolarini bilmaydi.
+kg: "They seldom learn what became of the person whom they turned away", ошондуктан каталарын билишпейт.
+31 47,48
+en: They "see broken legs everywhere", which means too many exceptions, and do worse than the formula alone.
+ru: Они "see broken legs everywhere", то есть находят слишком много исключений, и ошибаются чаще формулы.
+kz: Олар "see broken legs everywhere", яғни ерекше жағдайды тым көп көреді де, формуладан нашар нәтиже береді.
+uz: Ular "see broken legs everywhere", ya'ni istisnolarni haddan ko'p ko'radi va formuladan yomonroq natija beradi.
+kg: Алар "see broken legs everywhere", башкача айтканда, өзгөчө учурду өтө көп көрүп, формуладан начар жыйынтык беришет.
+32 29
+en: The famous experts "were rather worse than the obscure"; "obscure" means unknown.
+ru: Известные эксперты "were rather worse than the obscure"; "obscure" значит малоизвестные.
+kz: Атақты сарапшылар "were rather worse than the obscure"; "obscure" белгісіз дегенді білдіреді.
+uz: Mashhur ekspertlar "were rather worse than the obscure"; "obscure" noma'lum degani.
+kg: Атактуу эксперттер "were rather worse than the obscure"; "obscure" белгисиз дегенди билдирет.
+33 -
+en: Psychiatrists and judges are named together as people "in an intermediate position", and the writer does not compare them.
+ru: Психиатры и судьи названы вместе, они "in an intermediate position", и между собой автор их не сравнивает.
+kz: Психиатрлар мен судьялар бірге аталған, олар "in an intermediate position", автор оларды өзара салыстырмайды.
+uz: Psixiatrlar va sudyalar birga aytilgan, ular "in an intermediate position", muallif ularni o'zaro solishtirmaydi.
+kg: Психиатрлар менен соттор чогуу айтылган, алар "in an intermediate position", автор аларды өз ара салыштырбайт.
+34 47
+en: They point out "with justice" that a formula cannot see an exceptional case; "with justice" means that they are right about this.
+ru: Они "with justice" указывают, что формула не видит исключений; "with justice" значит справедливо.
+kz: Олар формула ерекше жағдайды көрмейтінін "with justice" айтады; "with justice" орынды дегенді білдіреді.
+uz: Ular formula istisnoni ko'rmasligini "with justice" aytadi; "with justice" haqli ravishda degani.
+kg: Алар формула өзгөчө учурду көрбөй турганын "with justice" айтышат; "with justice" орундуу дегенди билдирет.
+35 51,52
+en: "But his gift does not travel": in choosing a car or a pension he knows no more than anyone else.
+ru: "But his gift does not travel": выбирая машину или пенсию, он знает не больше других.
+kz: "But his gift does not travel": көлік не зейнетақы таңдағанда ол басқалардан артық білмейді.
+uz: "But his gift does not travel": mashina yoki pensiya tanlashda u boshqalardan ortiq bilmaydi.
+kg: "But his gift does not travel": унаа же пенсия тандаганда ал башкалардан артык билбейт.
+36 37
+en: "Her subjects were asked to judge a legal case"; "subjects" means the people in the experiment.
+ru: "Her subjects were asked to judge a legal case"; "subjects" это участники опыта.
+kz: "Her subjects were asked to judge a legal case"; "subjects" тәжірибеге қатысушылар дегенді білдіреді.
+uz: "Her subjects were asked to judge a legal case"; "subjects" tajriba ishtirokchilari degani.
+kg: "Her subjects were asked to judge a legal case"; "subjects" тажрыйбага катышуучулар дегенди билдирет.
+37 38
+en: The text compares those who "had heard only one side" with those who had heard both.
+ru: В тексте сравнивают тех, кто "had heard only one side", и тех, кто слышал обе.
+kz: Мәтінде "had heard only one side" адамдар екі жағын да естігендермен салыстырылады.
+uz: Matnda "had heard only one side" odamlar ikkala tomonni eshitganlar bilan solishtiriladi.
+kg: Текстте "had heard only one side" адамдар эки жагын тең уккандар менен салыштырылат.
+38 38
+en: They "were more certain of their verdict"; a verdict is a decision in a legal case.
+ru: Они "were more certain of their verdict"; verdict это решение по судебному делу.
+kz: Олар "were more certain of their verdict"; verdict сот ісі бойынша шешім дегенді білдіреді.
+uz: Ular "were more certain of their verdict"; verdict sud ishi bo'yicha qaror degani.
+kg: Алар "were more certain of their verdict"; verdict сот иши боюнча чечим дегенди билдирет.
+39 36
+en: Confidence "reflects how well a story hangs together in the mind"; "hangs together" means makes sense.
+ru: Уверенность "reflects how well a story hangs together in the mind"; "hangs together" значит складно, логично.
+kz: Сенімділік "reflects how well a story hangs together in the mind"; "hangs together" қисынды дегенді білдіреді.
+uz: Ishonch "reflects how well a story hangs together in the mind"; "hangs together" mantiqiy degani.
+kg: Ишеним "reflects how well a story hangs together in the mind"; "hangs together" логикалуу дегенди билдирет.
+40 52,53
+en: "We should not ask how strong the feeling is" but how often the person has been in this position before.
+ru: "We should not ask how strong the feeling is", а спросить, как часто человек бывал в такой ситуации.
+kz: "We should not ask how strong the feeling is", оның орнына адам мұндай жағдайда қанша рет болғанын сұрау керек.
+uz: "We should not ask how strong the feeling is", buning o'rniga odam bunday vaziyatda necha marta bo'lganini so'rash kerak.
+kg: "We should not ask how strong the feeling is", анын ордуна адам мындай кырдаалда канча жолу болгонун суроо керек.
