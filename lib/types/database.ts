@@ -81,6 +81,12 @@ export type Database = {
           },
         ]
       }
+      crm_notes: {
+        Row: { id: string; user_id: string; author_id: string | null; body: string; created_at: string }
+        Insert: { id?: string; user_id: string; author_id?: string | null; body: string; created_at?: string }
+        Update: { id?: string; user_id?: string; author_id?: string | null; body?: string; created_at?: string }
+        Relationships: []
+      }
       telegram_broadcasts: {
         Row: {
           id: string
@@ -1281,6 +1287,35 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_crm_students: {
+        Args: { p_user?: string | null }
+        Returns: {
+          id: string
+          email: string
+          full_name: string | null
+          created_at: string
+          email_confirmed_at: string | null
+          last_sign_in_at: string | null
+          last_activity_at: string | null
+          tests_done: number
+          writing_done: number
+          speaking_done: number
+          best_band: number | null
+          target_band: number | null
+          country: string | null
+          preferred_language: string | null
+          telegram_linked: boolean
+          subscription_status: string
+          subscription_expires_at: string | null
+          lifetime_access: boolean
+          subscription_plan: string | null
+          subscription_source: string | null
+          has_paid: boolean
+          is_admin: boolean
+          notes_count: number
+          status: string
+        }[]
+      }
       admin_referral_stats: {
         Args: Record<string, never>
         Returns: {

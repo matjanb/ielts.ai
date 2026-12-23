@@ -1,12 +1,14 @@
-import { redirect } from 'next/navigation'
-import { getAdminUser } from '@/lib/api/admin'
-import { AdminClient } from './AdminClient'
+import { AdminShell } from '@/components/admin/AdminShell'
+import { OverviewClient } from '@/components/admin/OverviewClient'
+import { requireAdmin } from './gate'
 
 export const dynamic = 'force-dynamic'
 
 export default async function AdminPage() {
-  // Server-side gate: non-admins (and anonymous users) never see the panel.
-  const admin = await getAdminUser()
-  if (!admin) redirect('/dashboard')
-  return <AdminClient />
+  await requireAdmin()
+  return (
+    <AdminShell title="Обзор" subtitle="Главное о сайте и учениках на сегодня">
+      <OverviewClient />
+    </AdminShell>
+  )
 }
