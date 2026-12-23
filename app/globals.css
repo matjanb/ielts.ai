@@ -55,13 +55,14 @@
 }
 
 /* The ielts.camp mark: dots jump in a wave on hover */
-.dm circle { transform-box: fill-box; transform-origin: center; transition: fill .45s ease calc(var(--d) * 60ms), stroke .45s ease calc(var(--d) * 60ms) }
+.dm circle { transform-box: fill-box; transform-origin: center; transition: fill .3s ease calc(var(--d) * 45ms), stroke .3s ease calc(var(--d) * 45ms) }
 /* Hover on the logo: empty bubbles fill with yellow in a wave, all bubbles hop, then the letters hop one by one */
 a:hover .dm circle, .dm-host:hover .dm circle, .dm-host-a:hover .dm circle { animation: dmJump .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) * 45ms) both }
 a:hover .dm circle.off, .dm-host:hover .dm circle.off, .ll-ftlogo:hover .dm circle.off { fill: #ffd400; stroke: #ffd400 }
 .ll-ftlogo:hover .dm circle { animation: dmJump .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) * 45ms) both }
 .dm-word { display: inline-flex; white-space: nowrap }
-.dm-word > span { display: inline-block; transition: color .35s ease calc(var(--i) * 30ms) }
+.dm-word > span { display: inline-block; transition: color .25s ease calc(200ms + var(--i) * 40ms) }
+a:hover .dm-word > span, .dm-host:hover .dm-word > span, .ll-ftlogo:hover .dm-word > span { color: #ffd400 }
 a:hover .dm-word > span, .dm-host:hover .dm-word > span, .ll-ftlogo:hover .dm-word > span { animation: dmHop .5s cubic-bezier(.3, 1.6, .5, 1) calc(200ms + var(--i) * 40ms) both }
 @keyframes dmHop { 0%, 100% { transform: none } 40% { transform: translateY(-.28em) } }
 @keyframes dmJump { 0% { transform: none } 35% { transform: translateY(-5px) scale(1.25) } 100% { transform: none } }

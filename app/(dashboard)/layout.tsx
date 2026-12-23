@@ -29,11 +29,11 @@ const EXPANDED_W = 240
 // areas (from /api/entitlement) map straight onto the lock badges below.
 const NAV_ITEMS = [
   { href: '/dashboard',            icon: 'home',      key: 'overview'   },
-  { href: '/listening',            icon: 'headphones', key: 'listening', badge: '40Q' },
-  { href: '/reading',              icon: 'book',      key: 'reading', badge: '40Q' },
-  { href: '/dashboard/writing',    icon: 'pencil',    key: 'writing', badge: '2T' },
-  { href: '/dashboard/speaking',   icon: 'mic',       key: 'speaking', badge: '3P' },
-  { href: '/mock-tests',           icon: 'clipboard', key: 'mockTests', badge: '2h45' },
+  { href: '/listening',            icon: 'headphones', key: 'listening' },
+  { href: '/reading',              icon: 'book',      key: 'reading' },
+  { href: '/dashboard/writing',    icon: 'pencil',    key: 'writing' },
+  { href: '/dashboard/speaking',   icon: 'mic',       key: 'speaking' },
+  { href: '/mock-tests',           icon: 'clipboard', key: 'mockTests' },
   { href: '/vocabulary',           icon: 'layers',    key: 'vocabulary' },
   { href: '/dashboard/study-plan', icon: 'calendar',  key: 'studyPlan'  },
   { href: '/dashboard/roast',       icon: 'compass',   key: 'roast'      },
@@ -345,7 +345,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
 
         {/* Nav items */}
         <nav style={{ flex: 1, padding: '12px 8px', display: 'flex', flexDirection: 'column', gap: 2, overflowY: 'auto', overflowX: 'hidden' }}>
-          {NAV_ITEMS.map(({ href, icon, key, badge }: { href: string; icon: string; key: string; badge?: string }) => {
+          {NAV_ITEMS.map(({ href, icon, key }: { href: string; icon: string; key: string }) => {
             const active = href === '/dashboard' ? pathname === '/dashboard' : pathname.startsWith(href)
             const resumeMock = key === 'mockTests' && lockedSet.has(key) && hasActiveMock
             const locked = lockedSet.has(key) && !resumeMock
@@ -387,11 +387,6 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
                 {locked && expanded && (
                   <span style={{ marginLeft: 'auto', marginRight: 8, display: 'flex' }}>
                     <NavIcon name="lock" size={13} color="var(--text-3)" strokeWidth={1.8} />
-                  </span>
-                )}
-                {!locked && badge && expanded && (
-                  <span style={{ marginLeft: 'auto', marginRight: 6, padding: '2px 8px', borderRadius: 999, fontSize: 11, fontWeight: 600, fontFamily: 'var(--font-mono)', color: active ? 'var(--accent)' : 'var(--text-3)', boxShadow: 'inset 0 0 0 1px var(--border-strong)' }}>
-                    {badge}
                   </span>
                 )}
               </Link>
