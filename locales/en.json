@@ -1406,7 +1406,8 @@
     "signup": "Sign up free →",
     "errGeneric": "Something went wrong. Please try again.",
     "errNetwork": "No connection. Please try again.",
-    "signedIn": "Check it in my account →"
+    "signedIn": "Check it in my account →",
+    "signedInFree": "Go to my account →"
   },
   "oops": {
     "errTitle": "Something went wrong",

@@ -7,6 +7,7 @@ import { track } from '@/lib/analytics/track'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { AiScoreNote } from '@/components/ui/AiScoreNote'
 import { getUser } from '@/lib/services/auth'
+import { getEntitlement } from '@/lib/services/entitlement'
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
 const MIN_WORDS_ESSAY = 50
@@ -45,6 +46,16 @@ export function EssayCheckerForm() {
   const turnstileRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => { track('checker_viewed') }, [])
+
+  // Checked when the page opens, so the button is already right when the result appears.
+  const [visitor, setVisitor] = useState<Visitor>('guest')
+  useEffect(() => {
+    getUser().then(async ({ user }) => {
+      if (!user) return
+      setVisitor('free')
+      if ((await getEntitlement()).subscribed) setVisitor('pro')
+    }).catch(() => {})
+  }, [])
 
   // Render the Turnstile widget as soon as its script is available. Polling
   // (rather than relying on Script.onLoad) handles a cached script that never
@@ -179,7 +190,7 @@ export function EssayCheckerForm() {
         <div style={{ ...card, padding: 28, textAlign: 'center' }}>
           <h2 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 8px' }}>{t('checker.limitT')}</h2>
           <p style={{ color: 'var(--text-2)', margin: '0 0 20px' }}>{t('checker.limitS')}</p>
-          <SignupCta />
+          <SignupCta visitor={visitor} />
         </div>
       )}
 
@@ -227,7 +238,7 @@ export function EssayCheckerForm() {
             <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, textAlign: 'center', padding: 20, background: 'color-mix(in srgb, var(--bg-elev) 55%, transparent)' }}>
               <div style={{ fontSize: 16, fontWeight: 700 }}>{t('checker.gateT')}</div>
               <div style={{ fontSize: 13, color: 'var(--text-2)' }}>{t('checker.gateS', { n: String(result.totalIssues) })}</div>
-              <SignupCta />
+              <SignupCta visitor={visitor} />
             </div>
           </div>
 
@@ -243,17 +254,17 @@ export function EssayCheckerForm() {
   )
 }
 
-/** Sign-up for visitors; people who already have an account go to their Writing page. */
-function SignupCta() {
+type Visitor = 'guest' | 'free' | 'pro'
+
+/** Sign-up for visitors. People with an account go to the page they can use: Writing is closed on the free plan. */
+function SignupCta({ visitor }: { visitor: Visitor }) {
   const { t } = useLanguage()
-  const [signedIn, setSignedIn] = useState(false)
-  useEffect(() => { getUser().then(({ user }) => setSignedIn(!!user)).catch(() => {}) }, [])
   return (
-    <Link href={signedIn ? '/dashboard/writing' : '/signup'} onClick={() => { if (!signedIn) track('checker_signup_cta_clicked') }} style={{
+    <Link href={visitor === 'guest' ? '/signup' : visitor === 'pro' ? '/dashboard/writing' : '/dashboard'} onClick={() => { if (visitor === 'guest') track('checker_signup_cta_clicked') }} style={{
       display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 22px', borderRadius: 12,
       fontSize: 14, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', textDecoration: 'none',
     }}>
-      {t(signedIn ? 'checker.signedIn' : 'checker.signup')}
+      {t(visitor === 'guest' ? 'checker.signup' : visitor === 'pro' ? 'checker.signedIn' : 'checker.signedInFree')}
     </Link>
   )
 }
