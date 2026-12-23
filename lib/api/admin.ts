@@ -1,4 +1,5 @@
 import 'server-only'
+import { cache } from 'react'
 import type { User } from '@supabase/supabase-js'
 import { getApiUser } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -7,8 +8,10 @@ import { createAdminClient } from '@/lib/supabase/admin'
  * Returns the signed-in user ONLY if their profile has is_admin = true,
  * otherwise null. The single gate for every admin page and admin API route —
  * checked server-side with the service-role key so it can't be bypassed.
+ * Wrapped in React cache(): the layout and the page of one request share a
+ * single lookup instead of asking Supabase twice.
  */
-export async function getAdminUser(): Promise<User | null> {
+export const getAdminUser = cache(async (): Promise<User | null> => {
   const user = await getApiUser()
   if (!user) return null
   const admin = createAdminClient()
@@ -18,7 +21,7 @@ export async function getAdminUser(): Promise<User | null> {
     .eq('id', user.id)
     .single()
   return data?.is_admin ? user : null
-}
+})
 
 /**
  * Record an admin action in admin_audit_log (migration 046). Never blocks the
