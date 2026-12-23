@@ -1,0 +1,230 @@
+1 9
+en: The engine was "driven by both the forward and backward strokes of the piston", and "the gear mechanism it was connected to" turned this into rotation.
+ru: Двигатель был "driven by both the forward and backward strokes of the piston", а "the gear mechanism it was connected to" давал вращение.
+kz: Қозғалтқыш "driven by both the forward and backward strokes of the piston" болған, ал "the gear mechanism it was connected to" айналдырған.
+uz: Dvigatel "driven by both the forward and backward strokes of the piston" bo'lgan, "the gear mechanism it was connected to" esa aylantirgan.
+kg: Кыймылдаткыч "driven by both the forward and backward strokes of the piston" болгон, ал эми "the gear mechanism it was connected to" айланткан.
+2 11
+en: "The demand for coal", which powered factories and steam transport, "grew rapidly during the Industrial Revolution".
+ru: "The demand for coal", то есть спрос на уголь для фабрик и паровозов, "grew rapidly during the Industrial Revolution".
+kz: "The demand for coal", яғни фабрикалар мен паровоздарға көмір сұранысы, "grew rapidly during the Industrial Revolution".
+uz: "The demand for coal", ya'ni fabrika va parovozlar uchun ko'mirga talab, "grew rapidly during the Industrial Revolution".
+kg: "The demand for coal", башкача айтканда, фабрикалар менен паровоздорго көмүргө суроо-талап, "grew rapidly during the Industrial Revolution".
+3 14
+en: The work was "performed in small workshops or even homes by individual spinners, weavers and dyers".
+ru: Работа была домашней: "performed in small workshops or even homes by individual spinners, weavers and dyers", то есть в мастерских и дома.
+kz: Жұмыс "performed in small workshops or even homes by individual spinners, weavers and dyers", яғни шеберханада не үйде істелген.
+uz: Ish "performed in small workshops or even homes by individual spinners, weavers and dyers", ya'ni ustaxonada yoki uyda qilingan.
+kg: Иш "performed in small workshops or even homes by individual spinners, weavers and dyers", башкача айтканда, устаканада же үйдө жасалган.
+4 16
+en: "Relatively little labour was required to produce cloth"; "relatively little" matches "not as much".
+ru: "Relatively little labour was required to produce cloth"; "relatively little" соответствует "not as much".
+kz: "Relatively little labour was required to produce cloth"; "relatively little" тіркесі "not as much" дегенге сәйкес.
+uz: "Relatively little labour was required to produce cloth"; "relatively little" iborasi "not as much" iborasiga mos.
+kg: "Relatively little labour was required to produce cloth"; "relatively little" деген "not as much" дегенге туура келет.
+5 18,19
+en: The new method "produced metals that were of a higher quality"; "higher" matches "better".
+ru: Новый способ "produced metals that were of a higher quality"; "higher" соответствует "better".
+kz: Жаңа әдіс "produced metals that were of a higher quality"; "higher" сөзі "better" дегенге сәйкес.
+uz: Yangi usul "produced metals that were of a higher quality"; "higher" so'zi "better" so'ziga mos.
+kg: Жаңы ыкма "produced metals that were of a higher quality"; "higher" сөзү "better" дегенге туура келет.
+6 19
+en: More iron was needed because of the wars and "the expansion of the railways from the 1830s"; "expansion" matches "growth".
+ru: Железа требовалось больше из-за войн и "the expansion of the railways from the 1830s"; "expansion" соответствует "growth".
+kz: Темір соғыстар мен "the expansion of the railways from the 1830s" үшін көбірек қажет болған; "expansion" сөзі "growth" дегенге сәйкес.
+uz: Temir urushlar va "the expansion of the railways from the 1830s" uchun ko'proq kerak bo'lgan; "expansion" so'zi "growth" so'ziga mos.
+kg: Темир согуштар жана "the expansion of the railways from the 1830s" үчүн көбүрөөк керек болгон; "expansion" сөзү "growth" дегенге туура келет.
+7 26
+en: "Overcrowded cities suffered from pollution and inadequate sanitation"; "inadequate" means not sufficient.
+ru: "Overcrowded cities suffered from pollution and inadequate sanitation"; "inadequate" значит недостаточный.
+kz: "Overcrowded cities suffered from pollution and inadequate sanitation"; "inadequate" жеткіліксіз дегенді білдіреді.
+uz: "Overcrowded cities suffered from pollution and inadequate sanitation"; "inadequate" yetarli emas degani.
+kg: "Overcrowded cities suffered from pollution and inadequate sanitation"; "inadequate" жетишсиз дегенди билдирет.
+8 -
+en: The passage says that steam boats carried goods along the canals. It does not say that the canal network grew.
+ru: Сказано, что пароходы возили товары по каналам. О том, что сеть каналов росла, ничего нет.
+kz: Пароходтардың каналдармен тауар тасығаны айтылған. Каналдар желісі өскені туралы ештеңе жоқ.
+uz: Paroxodlar kanallar bo'ylab mol tashigani aytilgan. Kanallar tarmog'i o'sgani haqida hech narsa yo'q.
+kg: Пароходдор каналдар менен товар ташыганы айтылган. Каналдар тармагы өскөнү тууралуу эч нерсе жок.
+9 19
+en: "This method was cheaper", so the costs went down, not up.
+ru: "This method was cheaper", то есть расходы снизились, а не выросли.
+kz: "This method was cheaper", яғни шығын өспеген, азайған.
+uz: "This method was cheaper", ya'ni xarajat oshmagan, kamaygan.
+kg: "This method was cheaper", башкача айтканда, чыгым өскөн эмес, азайган.
+10 -
+en: The passage describes only the system of Cooke and Wheatstone. Samuel Morse is not mentioned, so there is nothing to compare.
+ru: Описана только система Кука и Уитстона. Сэмюэл Морзе в тексте не упомянут, сравнивать не с чем.
+kz: Тек Кук пен Уитстонның жүйесі сипатталған. Сэмюэл Морзе мәтінде аталмаған, салыстыру жоқ.
+uz: Faqat Kuk va Uitston tizimi tasvirlangan. Semyuel Morze matnda tilga olinmagan, solishtirish yo'q.
+kg: Кук менен Уитстондун системасы гана сүрөттөлгөн. Сэмюэл Морзе текстте аталган эмес, салыштыруу жок.
+11 27
+en: The country produced more, but "many poor people continued to struggle", so not everyone gained.
+ru: Страна производила больше, но "many poor people continued to struggle", то есть выиграли не все.
+kz: Ел көбірек өндірген, бірақ "many poor people continued to struggle", яғни бәрі бірдей ұтпаған.
+uz: Mamlakat ko'proq ishlab chiqargan, lekin "many poor people continued to struggle", ya'ni hamma ham yutmagan.
+kg: Өлкө көбүрөөк өндүргөн, бирок "many poor people continued to struggle", башкача айтканда, баары эле уткан эмес.
+12 skip
+13 -
+en: The passage says that a few Luddites were shot near Huddersfield. It mentions neither arrests there nor what local people felt.
+ru: Сказано, что под Хаддерсфилдом застрелили нескольких луддитов. Об арестах там и чувствах жителей ничего нет.
+kz: Хаддерсфилд маңында бірнеше луддит атылғаны айтылған. Ондағы қамауға алу мен тұрғындардың көңіл күйі туралы ештеңе жоқ.
+uz: Xaddersfild yaqinida bir necha luddit otilgani aytilgan. U yerdagi hibslar va aholining hislari haqida hech narsa yo'q.
+kg: Хаддерсфилддин жанында бир нече луддит атылганы айтылган. Ал жердеги камакка алуулар жана элдин сезими тууралуу эч нерсе жок.
+14 19
+en: Stress affects "the production of adrenaline and cortisol - also known as stress hormones"; these are the two compounds.
+ru: Стресс влияет на "the production of adrenaline and cortisol - also known as stress hormones": это и есть два вещества.
+kz: Стресс "the production of adrenaline and cortisol - also known as stress hormones" әсер етеді: екі зат осы.
+uz: Stress "the production of adrenaline and cortisol - also known as stress hormones"ga ta'sir qiladi: ikki modda shu.
+kg: Стресс "the production of adrenaline and cortisol - also known as stress hormones" таасир этет: эки зат ушул.
+15 28,31
+en: "There are many ways athletes can ensure they respond positively under pressure", and the paragraph gives examples.
+ru: "There are many ways athletes can ensure they respond positively under pressure", и дальше идут примеры.
+kz: "There are many ways athletes can ensure they respond positively under pressure", әрі қарай мысалдар берілген.
+uz: "There are many ways athletes can ensure they respond positively under pressure", keyin misollar berilgan.
+kg: "There are many ways athletes can ensure they respond positively under pressure", андан ары мисалдар берилген.
+16 6
+en: Raducanu "later attributed" her problems "to the accumulation of the excitement and the buzz", which was her own explanation.
+ru: Радукану "later attributed" свои трудности "to the accumulation of the excitement and the buzz": это её собственное объяснение.
+kz: Радукану қиындығын "later attributed" "to the accumulation of the excitement and the buzz" деп түсіндірген: бұл оның өз түсіндірмесі.
+uz: Radukanu qiyinchiligini "later attributed" "to the accumulation of the excitement and the buzz" deb izohlagan: bu uning o'z izohi.
+kg: Радукану кыйынчылыгын "later attributed" "to the accumulation of the excitement and the buzz" деп түшүндүргөн: бул анын өз түшүндүрмөсү.
+17 18
+en: The link comes from studies: "Research shows that the challenge states lead to good performance".
+ru: Связь показали исследования: "Research shows that the challenge states lead to good performance".
+kz: Байланысты зерттеулер көрсеткен: "Research shows that the challenge states lead to good performance".
+uz: Bog'liqlikni tadqiqotlar ko'rsatgan: "Research shows that the challenge states lead to good performance".
+kg: Байланышты изилдөөлөр көрсөткөн: "Research shows that the challenge states lead to good performance".
+18 29,30
+en: Coaches, parents and psychologists can "help athletes change how they see their physiological responses".
+ru: Тренеры, родители и психологи могут "help athletes change how they see their physiological responses".
+kz: Жаттықтырушылар, ата-аналар және психологтар "help athletes change how they see their physiological responses" алады.
+uz: Murabbiylar, ota-onalar va psixologlar "help athletes change how they see their physiological responses" oladi.
+kg: Машыктыруучулар, ата-энелер жана психологдор "help athletes change how they see their physiological responses" алышат.
+19 11
+en: The demands include "any potential dangers such as injury"; "potential dangers" matches "possible risk".
+ru: К требованиям относятся "any potential dangers such as injury"; "potential dangers" соответствует "possible risk".
+kz: Талаптарға "any potential dangers such as injury" кіреді; "potential dangers" тіркесі "possible risk" дегенге сәйкес.
+uz: Talablarga "any potential dangers such as injury" kiradi; "potential dangers" iborasi "possible risk" iborasiga mos.
+kg: Талаптарга "any potential dangers such as injury" кирет; "potential dangers" деген "possible risk" дегенге туура келет.
+20 23
+en: Cortisol "has been associated with more unsuccessful serves", which means fewer good ones.
+ru: Кортизол "has been associated with more unsuccessful serves", то есть хороших подач становится меньше.
+kz: Кортизол "has been associated with more unsuccessful serves", яғни допты сәтті беру азаяды.
+uz: Kortizol "has been associated with more unsuccessful serves", ya'ni yaxshi uzatishlar kamayadi.
+kg: Кортизол "has been associated with more unsuccessful serves", башкача айтканда, топту жакшы киргизүү азаят.
+21 30
+en: Psychologists help athletes to see "a higher heart rate as excitement, rather than nerves".
+ru: Психологи учат видеть в частом пульсе радостное волнение: "a higher heart rate as excitement, rather than nerves".
+kz: Психологтар жүректің жиі соғуын басқаша көруге үйретеді: "a higher heart rate as excitement, rather than nerves".
+uz: Psixologlar yurakning tez urishiga boshqacha qarashni o'rgatadi: "a higher heart rate as excitement, rather than nerves".
+kg: Психологдор жүрөктүн тез согушуна башкача кароого үйрөтөт: "a higher heart rate as excitement, rather than nerves".
+22 31
+en: This technique is named: "psychological skills, such as visualisation, can also help decrease physiological responses to threat".
+ru: Этот приём назван прямо: "psychological skills, such as visualisation, can also help decrease physiological responses to threat".
+kz: Бұл тәсіл тікелей аталған: "psychological skills, such as visualisation, can also help decrease physiological responses to threat".
+uz: Bu usul to'g'ridan-to'g'ri aytilgan: "psychological skills, such as visualisation, can also help decrease physiological responses to threat".
+kg: Бул ыкма түз эле аталган: "psychological skills, such as visualisation, can also help decrease physiological responses to threat".
+23 6
+en: Her symptoms are named: "having difficulty regulating her breathing and heart rate during a match".
+ru: Названы её симптомы: "having difficulty regulating her breathing and heart rate during a match".
+kz: Оның белгілері аталған: "having difficulty regulating her breathing and heart rate during a match".
+uz: Uning alomatlari aytilgan: "having difficulty regulating her breathing and heart rate during a match".
+kg: Анын белгилери аталган: "having difficulty regulating her breathing and heart rate during a match".
+24 6
+en: The cause was "the accumulation of the excitement and the buzz" around the tournament.
+ru: Причиной было "the accumulation of the excitement and the buzz", то есть волнение и шум вокруг турнира.
+kz: Себебі "the accumulation of the excitement and the buzz", яғни турнирдің айналасындағы толқу мен дүрмек.
+uz: Sababi "the accumulation of the excitement and the buzz", ya'ni turnir atrofidagi hayajon va shov-shuv.
+kg: Себеби "the accumulation of the excitement and the buzz", башкача айтканда, турнирдин айланасындагы толкундануу жана ызы-чуу.
+25 skip
+26 27
+en: Frequent anxiety does harm: "repeated episodes of anxiety coupled with negative responses can increase risk of heart disease".
+ru: Частая тревога вредит: "repeated episodes of anxiety coupled with negative responses can increase risk of heart disease".
+kz: Жиі мазасыздану зиян: "repeated episodes of anxiety coupled with negative responses can increase risk of heart disease".
+uz: Tez-tez xavotirlanish zarar: "repeated episodes of anxiety coupled with negative responses can increase risk of heart disease".
+kg: Көп тынчсыздануу зыян: "repeated episodes of anxiety coupled with negative responses can increase risk of heart disease".
+27 4
+en: "She was the only woman to win the Fields Medal", which makes her unlike anyone else.
+ru: "She was the only woman to win the Fields Medal", то есть в этом она не похожа ни на кого.
+kz: "She was the only woman to win the Fields Medal", яғни бұл жағынан оған ешкім ұқсамайды.
+uz: "She was the only woman to win the Fields Medal", ya'ni bu jihatdan unga hech kim o'xshamaydi.
+kg: "She was the only woman to win the Fields Medal", башкача айтканда, бул жагынан ага эч ким окшошпойт.
+28 8
+en: At school "maths wasn't her interest - reading was", so maths did not attract her.
+ru: В школе "maths wasn't her interest - reading was", то есть математика её не привлекала.
+kz: Мектепте "maths wasn't her interest - reading was", яғни математика оны қызықтырмаған.
+uz: Maktabda "maths wasn't her interest - reading was", ya'ni matematika uni qiziqtirmagan.
+kg: Мектепте "maths wasn't her interest - reading was", башкача айтканда, математика аны кызыктырган эмес.
+29 11
+en: Her brother showed her "a famous maths problem from a magazine that fascinated her"; "fascinated" matches "intrigued".
+ru: Брат показал ей "a famous maths problem from a magazine that fascinated her"; "fascinated" соответствует "intrigued".
+kz: Ағасы оған "a famous maths problem from a magazine that fascinated her" көрсеткен; "fascinated" сөзі "intrigued" дегенге сәйкес.
+uz: Akasi unga "a famous maths problem from a magazine that fascinated her" ko'rsatgan; "fascinated" so'zi "intrigued" so'ziga mos.
+kg: Агасы ага "a famous maths problem from a magazine that fascinated her" көрсөткөн; "fascinated" сөзү "intrigued" дегенге туура келет.
+30 12
+en: She was "resolute in the face of setbacks"; "resolute" means determined and setbacks are difficulties.
+ru: Она была "resolute in the face of setbacks"; "resolute" значит решительная, то есть трудности её не останавливали.
+kz: Ол "resolute in the face of setbacks" болған; "resolute" табанды дегенді білдіреді, қиындық оны тоқтатпаған.
+uz: U "resolute in the face of setbacks" bo'lgan; "resolute" qat'iyatli degani, qiyinchilik uni to'xtatmagan.
+kg: Ал "resolute in the face of setbacks" болгон; "resolute" туруктуу дегенди билдирет, кыйынчылык аны токтоткон эмес.
+31 13
+en: "The most rewarding part is the Aha moment, the excitement of discovery"; "rewarding" means giving satisfaction.
+ru: "The most rewarding part is the Aha moment, the excitement of discovery"; "rewarding" значит приносящий удовлетворение.
+kz: "The most rewarding part is the Aha moment, the excitement of discovery"; "rewarding" қанағат беретін дегенді білдіреді.
+uz: "The most rewarding part is the Aha moment, the excitement of discovery"; "rewarding" qoniqish beradigan degani.
+kg: "The most rewarding part is the Aha moment, the excitement of discovery"; "rewarding" канааттануу берген дегенди билдирет.
+32 15
+en: Her path "took her to the heights of original research into mathematics"; "original" matches "innovative".
+ru: Путь "took her to the heights of original research into mathematics"; "original" соответствует "innovative".
+kz: Жолы "took her to the heights of original research into mathematics"; "original" сөзі "innovative" дегенге сәйкес.
+uz: Yo'li "took her to the heights of original research into mathematics"; "original" so'zi "innovative" so'ziga mos.
+kg: Жолу "took her to the heights of original research into mathematics"; "original" сөзү "innovative" дегенге туура келет.
+33 18
+en: "Most Nobel prize winners were unexceptional in childhood"; "unexceptional" means average.
+ru: "Most Nobel prize winners were unexceptional in childhood"; "unexceptional" значит обычный, средний.
+kz: "Most Nobel prize winners were unexceptional in childhood"; "unexceptional" кәдімгі, орташа дегенді білдіреді.
+uz: "Most Nobel prize winners were unexceptional in childhood"; "unexceptional" oddiy, o'rtacha degani.
+kg: "Most Nobel prize winners were unexceptional in childhood"; "unexceptional" кадимки, орточо дегенди билдирет.
+34 -
+en: The passage lists his failures, such as the entry test, but it does not say that a lack of confidence caused them.
+ru: Неудачи перечислены, например вступительный экзамен, но что причина в неуверенности, не сказано.
+kz: Сәтсіздіктері аталған, мысалы, түсу емтиханы, бірақ себебі өзіне сенбеу екені айтылмаған.
+uz: Muvaffaqiyatsizliklari sanalgan, masalan, kirish imtihoni, lekin sababi ishonchsizlik ekani aytilmagan.
+kg: Ийгиликсиздиктери саналган, мисалы, кирүү сынагы, бирок себеби өзүнө ишенбөө экени айтылган эмес.
+35 25
+en: "The jury is out on giftedness being innate"; "the jury is out" means that people have not agreed yet.
+ru: "The jury is out on giftedness being innate"; "the jury is out" значит, что единого мнения пока нет.
+kz: "The jury is out on giftedness being innate"; "the jury is out" әлі ортақ пікір жоқ дегенді білдіреді.
+uz: "The jury is out on giftedness being innate"; "the jury is out" hali yagona fikr yo'q degani.
+kg: "The jury is out on giftedness being innate"; "the jury is out" азырынча бирдиктүү пикир жок дегенди билдирет.
+36 -
+en: The passage describes his life and character. It says nothing about how the public saw his work or how he felt about that.
+ru: Описаны жизнь и характер Эйнштейна. Как публика оценивала его труд и что он об этом думал, не сказано.
+kz: Эйнштейннің өмірі мен мінезі сипатталған. Жұрттың еңбегіне қалай қарағаны, оның сезімі айтылмаған.
+uz: Eynshteynning hayoti va fe'li tasvirlangan. Odamlar mehnatiga qanday qaragani va uning hislari aytilmagan.
+kg: Эйнштейндин өмүрү жана мүнөзү сүрөттөлгөн. Эл эмгегине кандай караганы жана анын сезими айтылган эмес.
+37 45
+en: Einstein wrote: "it's just that I stay with problems longer", so he meant patience, not speed.
+ru: Эйнштейн писал: "it's just that I stay with problems longer", то есть дело в терпении, а не в скорости.
+kz: Эйнштейн былай жазған: "it's just that I stay with problems longer", яғни мәселе жылдамдықта емес, шыдамда.
+uz: Eynshteyn shunday yozgan: "it's just that I stay with problems longer", ya'ni gap tezlikda emas, sabrda.
+kg: Эйнштейн мындай жазган: "it's just that I stay with problems longer", башкача айтканда, кеп ылдамдыкта эмес, чыдамда.
+38 27
+en: Children must "develop the attributes of high performers - curiosity, persistence and hard work"; "curiosity" is a spirit of inquiry.
+ru: Дети должны "develop the attributes of high performers - curiosity, persistence and hard work"; "curiosity" и есть дух познания.
+kz: Балалар "develop the attributes of high performers - curiosity, persistence and hard work" керек; "curiosity" білуге құштарлық.
+uz: Bolalar "develop the attributes of high performers - curiosity, persistence and hard work" kerak; "curiosity" bilishga qiziqish.
+kg: Балдар "develop the attributes of high performers - curiosity, persistence and hard work" керек; "curiosity" билүүгө кызыгуу.
+39 30
+en: He "doesn't think unique and innate talents are at the heart of performance"; "innate" means that you are born with it.
+ru: Он "doesn't think unique and innate talents are at the heart of performance"; "innate" значит врождённый.
+kz: Ол "doesn't think unique and innate talents are at the heart of performance"; "innate" туа біткен дегенді білдіреді.
+uz: U "doesn't think unique and innate talents are at the heart of performance"; "innate" tug'ma degani.
+kg: Ал "doesn't think unique and innate talents are at the heart of performance"; "innate" тубаса дегенди билдирет.
+40 40
+en: There was always "an adult or adults in the child's life who valued and supported education".
+ru: У таких детей был взрослый, который ценил учёбу: "an adult or adults in the child's life who valued and supported education".
+kz: Мұндай балаларда оқуды бағалайтын ересек болған: "an adult or adults in the child's life who valued and supported education".
+uz: Bunday bolalarda o'qishni qadrlaydigan katta odam bo'lgan: "an adult or adults in the child's life who valued and supported education".
+kg: Мындай балдарда окууну баалаган чоң киши болгон: "an adult or adults in the child's life who valued and supported education".

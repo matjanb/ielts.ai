@@ -1,0 +1,240 @@
+1 3
+en: They "became the first archaeologists to explore Obi", so nobody had worked there before.
+ru: Они "became the first archaeologists to explore Obi", то есть до них раскопок там не было.
+kz: Олар "became the first archaeologists to explore Obi", яғни бұған дейін онда қазба болмаған.
+uz: Ular "became the first archaeologists to explore Obi", ya'ni ulargacha u yerda qazishma bo'lmagan.
+kg: Алар "became the first archaeologists to explore Obi", башкача айтканда, аларга чейин ал жерде казуу болгон эмес.
+2 14
+en: Shell axes "had also previously been found elsewhere in this region", so these were not the first.
+ru: Топоры из раковин "had also previously been found elsewhere in this region", то есть эти не первые.
+kz: Қабыршақ балталар "had also previously been found elsewhere in this region", яғни бұлар алғашқысы емес.
+uz: Chig'anoq boltalar "had also previously been found elsewhere in this region", ya'ni bular birinchisi emas.
+kg: Кабыктан жасалган балталар "had also previously been found elsewhere in this region", башкача айтканда, булар биринчиси эмес.
+3 16,18
+en: Sea levels were lower then, "meaning Obi was a much larger island".
+ru: Уровень моря тогда был ниже, "meaning Obi was a much larger island", то есть остров был больше.
+kz: Ол кезде теңіз деңгейі төмен болған, "meaning Obi was a much larger island", яғни арал үлкенірек болған.
+uz: U paytda dengiz sathi past bo'lgan, "meaning Obi was a much larger island", ya'ni orol kattaroq bo'lgan.
+kg: Ал кезде деңиздин деңгээли төмөн болгон, "meaning Obi was a much larger island", башкача айтканда, арал чоңураак болгон.
+4 -
+en: The passage describes how the climate changed on Obi, but it does not compare Obi with the islands around it.
+ru: Описано, как изменился климат на Оби, но с соседними островами его не сравнивают.
+kz: Обидегі климаттың қалай өзгергені сипатталған, бірақ көрші аралдармен салыстырылмаған.
+uz: Obida iqlim qanday o'zgargani tasvirlangan, lekin qo'shni orollar bilan solishtirilmagan.
+kg: Обидеги климат кандай өзгөргөнү сүрөттөлгөн, бирок коңшу аралдар менен салыштырылган эмес.
+5 19,20
+en: The researchers see a link: "it is no coincidence that around this time the first axes crafted from stone" appear.
+ru: Учёные видят связь: "it is no coincidence that around this time the first axes crafted from stone" появляются.
+kz: Ғалымдар байланыс көреді: "it is no coincidence that around this time the first axes crafted from stone" пайда болған.
+uz: Olimlar bog'liqlikni ko'radi: "it is no coincidence that around this time the first axes crafted from stone" paydo bo'lgan.
+kg: Окумуштуулар байланышты көрүшөт: "it is no coincidence that around this time the first axes crafted from stone" пайда болгон.
+6 -
+en: The passage says which animal the people hunted. It does not say how the team felt about this evidence.
+ru: Сказано, на какого зверя охотились жители. Удивила ли эта находка учёных, не сообщается.
+kz: Тұрғындардың қандай аңды аулағаны айтылған. Бұл олжа ғалымдарды таңғалдырды ма, айтылмаған.
+uz: Aholi qaysi hayvonni ovlagani aytilgan. Bu topilma olimlarni hayratlantirganmi, aytilmagan.
+kg: Тургундар кайсы жаныбарга аңчылык кылганы айтылган. Бул табылга окумуштууларды таң калтырдыбы, айтылган эмес.
+7 28,31
+en: "About 8,000 years ago, both were abandoned", and people came back only about 1,000 years ago.
+ru: "About 8,000 years ago, both were abandoned", и люди вернулись лишь около тысячи лет назад.
+kz: "About 8,000 years ago, both were abandoned", адамдар тек мың жылдай бұрын қайта келген.
+uz: "About 8,000 years ago, both were abandoned", odamlar faqat ming yilcha oldin qaytgan.
+kg: "About 8,000 years ago, both were abandoned", адамдар миң жылдай мурун гана кайтып келишкен.
+8 10
+en: They "found two caves containing prehistoric rock shelters"; "containing" shows that the shelters were inside.
+ru: Они "found two caves containing prehistoric rock shelters", то есть укрытия были внутри пещер.
+kz: Олар "found two caves containing prehistoric rock shelters", яғни баспаналар үңгірлердің ішінде болған.
+uz: Ular "found two caves containing prehistoric rock shelters", ya'ni boshpanalar g'orlar ichida bo'lgan.
+kg: Алар "found two caves containing prehistoric rock shelters", башкача айтканда, баш калкалоочу жайлар үңкүрдүн ичинде болгон.
+9 19,20
+en: At this time "the first axes crafted from stone rather than sea shells appear"; "crafted from" matches "made out of".
+ru: В это время "the first axes crafted from stone rather than sea shells appear"; "crafted from" соответствует "made out of".
+kz: Осы кезде "the first axes crafted from stone rather than sea shells appear"; "crafted from" тіркесі "made out of" дегенге сәйкес.
+uz: Shu paytda "the first axes crafted from stone rather than sea shells appear"; "crafted from" iborasi "made out of" iborasiga mos.
+kg: Ушул кезде "the first axes crafted from stone rather than sea shells appear"; "crafted from" деген "made out of" дегенге туура келет.
+10 22
+en: "Judging by the bones which the researchers unearthed", the people mainly hunted a small possum-like creature.
+ru: "Judging by the bones which the researchers unearthed", люди охотились в основном на зверька, похожего на опоссума.
+kz: "Judging by the bones which the researchers unearthed", адамдар негізінен опоссумға ұқсас аңды аулаған.
+uz: "Judging by the bones which the researchers unearthed", odamlar asosan opossumga o'xshash hayvonni ovlagan.
+kg: "Judging by the bones which the researchers unearthed", адамдар негизинен опоссумга окшош жаныбарга аңчылык кылышкан.
+11 25
+en: They found "particular types of beads, similar to those previously found on islands in southern Wallacea".
+ru: Нашли "particular types of beads, similar to those previously found on islands in southern Wallacea", то есть похожие бусины.
+kz: Олар "particular types of beads, similar to those previously found on islands in southern Wallacea" тапқан, яғни ұқсас моншақтар.
+uz: Ular "particular types of beads, similar to those previously found on islands in southern Wallacea" topgan, ya'ni o'xshash munchoqlar.
+kg: Алар "particular types of beads, similar to those previously found on islands in southern Wallacea" тапкан, башкача айтканда, окшош мончоктор.
+12 31
+en: The later people "owned pottery as well as items made out of gold and silver", which are metals.
+ru: Поздние жители "owned pottery as well as items made out of gold and silver", а золото и серебро это металлы.
+kz: Кейінгі тұрғындар "owned pottery as well as items made out of gold and silver", ал алтын мен күміс металл.
+uz: Keyingi aholi "owned pottery as well as items made out of gold and silver", oltin va kumush esa metall.
+kg: Кийинки тургундар "owned pottery as well as items made out of gold and silver", ал эми алтын менен күмүш металл.
+13 32
+en: The shelters were probably "used by people involved in the historic trade in spices"; trade means sale.
+ru: Укрытия, вероятно, "used by people involved in the historic trade in spices", то есть торговцами пряностями.
+kz: Баспаналар "used by people involved in the historic trade in spices" болуы мүмкін, яғни дәмдеуіш саудагерлері пайдаланған.
+uz: Boshpanalar "used by people involved in the historic trade in spices" bo'lgan bo'lishi mumkin, ya'ni ziravor savdogarlari.
+kg: Жайлар "used by people involved in the historic trade in spices" болушу мүмкүн, башкача айтканда, татымал соодагерлери.
+14 33,35
+en: People will protect wetlands only "if they value and profit from them", so they need an income from them.
+ru: Люди станут беречь болота, только "if they value and profit from them", то есть если получают от них доход.
+kz: Адамдар батпақты жерді "if they value and profit from them" ғана қорғайды, яғни одан табыс тапса.
+uz: Odamlar botqoqliklarni faqat "if they value and profit from them" himoya qiladi, ya'ni ulardan daromad olsa.
+kg: Адамдар саздарды "if they value and profit from them" гана коргойт, башкача айтканда, андан киреше алса.
+15 5
+en: "Half of the world's wetlands have disappeared since 1990"; half is the proportion.
+ru: "Half of the world's wetlands have disappeared since 1990", то есть исчезла половина.
+kz: "Half of the world's wetlands have disappeared since 1990", яғни жартысы жойылған.
+uz: "Half of the world's wetlands have disappeared since 1990", ya'ni yarmi yo'qolgan.
+kg: "Half of the world's wetlands have disappeared since 1990", башкача айтканда, жарымы жоголгон.
+16 41
+en: McCartney says: "Awareness of the importance of wetlands is growing".
+ru: Маккартни говорит: "Awareness of the importance of wetlands is growing", то есть люди начинают это понимать.
+kz: Маккартни айтады: "Awareness of the importance of wetlands is growing", яғни адамдар мұны түсіне бастады.
+uz: Makkartni aytadi: "Awareness of the importance of wetlands is growing", ya'ni odamlar buni tushuna boshladi.
+kg: Маккартни айтат: "Awareness of the importance of wetlands is growing", башкача айтканда, адамдар муну түшүнө баштады.
+17 8
+en: Wetlands "are of considerable religious, historical and archaeological value", which is their cultural meaning.
+ru: Болота "are of considerable religious, historical and archaeological value", а это и есть культурное значение.
+kz: Батпақты жерлер "are of considerable religious, historical and archaeological value", бұл олардың мәдени маңызы.
+uz: Botqoqliklar "are of considerable religious, historical and archaeological value", bu ularning madaniy ahamiyati.
+kg: Саздар "are of considerable religious, historical and archaeological value", бул алардын маданий мааниси.
+18 17
+en: Drained peatlands "become net carbon emitters instead of active carbon stores"; to emit means to release.
+ru: Осушенные торфяники "become net carbon emitters instead of active carbon stores", то есть выделяют углерод, а не хранят.
+kz: Құрғатылған шымтезек жерлер "become net carbon emitters instead of active carbon stores", яғни көміртекті сақтамай, бөледі.
+uz: Quritilgan torfzorlar "become net carbon emitters instead of active carbon stores", ya'ni uglerodni saqlamay, chiqaradi.
+kg: Кургатылган торф саздары "become net carbon emitters instead of active carbon stores", башкача айтканда, көмүртекти сактабай, бөлүп чыгарат.
+19 18
+en: The danger of fire grows: "The clearance of peatlands for planting also increases the risk of forest fires".
+ru: Опасность пожаров растёт: "The clearance of peatlands for planting also increases the risk of forest fires".
+kz: Өрт қаупі артады: "The clearance of peatlands for planting also increases the risk of forest fires".
+uz: Yong'in xavfi ortadi: "The clearance of peatlands for planting also increases the risk of forest fires".
+kg: Өрт коркунучу өсөт: "The clearance of peatlands for planting also increases the risk of forest fires".
+20 33
+en: Conservationists want "to restore the biodiversity of wetlands", which shows that clearing has destroyed it.
+ru: Защитники природы хотят "to restore the biodiversity of wetlands", значит, вырубка его уничтожает.
+kz: Табиғат қорғаушылар "to restore the biodiversity of wetlands" ниетінде, демек, ағаш кесу оны жояды.
+uz: Tabiat himoyachilari "to restore the biodiversity of wetlands" niyatida, demak, kesish uni yo'q qiladi.
+kg: Жаратылыш коргоочулар "to restore the biodiversity of wetlands" каалашат, демек, токойду кыюу аны жок кылат.
+21 20,21
+en: Logging companies "dig ditches", and these "are then used to drain water out of the peatlands".
+ru: Лесозаготовители "dig ditches", и эти канавы "are then used to drain water out of the peatlands".
+kz: Ағаш кесушілер "dig ditches", сол орлар "are then used to drain water out of the peatlands".
+uz: Yog'och kesuvchilar "dig ditches", o'sha ariqlar "are then used to drain water out of the peatlands".
+kg: Жыгач кесүүчүлөр "dig ditches", ошол арыктар "are then used to drain water out of the peatlands".
+22 23,25
+en: The peat "starts to move downwards, in a process known as subsidence", and later the land "will become flooded".
+ru: Торф "starts to move downwards, in a process known as subsidence", и потом земля "will become flooded".
+kz: Шымтезек "starts to move downwards, in a process known as subsidence", кейін жер "will become flooded".
+uz: Torf "starts to move downwards, in a process known as subsidence", keyin yer "will become flooded".
+kg: Торф "starts to move downwards, in a process known as subsidence", кийин жер "will become flooded".
+23 35,36
+en: McCartney says it is "essential that local people are involved in wetland planning and decision making".
+ru: Маккартни считает: "essential that local people are involved in wetland planning and decision making".
+kz: Маккартнидің ойынша: "essential that local people are involved in wetland planning and decision making".
+uz: Makkartni fikricha: "essential that local people are involved in wetland planning and decision making".
+kg: Маккартнинин оюнча: "essential that local people are involved in wetland planning and decision making".
+24 37,38
+en: Silvius says that "Different governments have different attitudes" towards wetlands.
+ru: Сильвиус говорит: "Different governments have different attitudes", то есть политика у всех стран разная.
+kz: Сильвиус айтады: "Different governments have different attitudes", яғни әр елдің саясаты әртүрлі.
+uz: Silvius aytadi: "Different governments have different attitudes", ya'ni har mamlakat siyosati har xil.
+kg: Сильвиус айтат: "Different governments have different attitudes", башкача айтканда, ар бир өлкөнүн саясаты ар башка.
+25 29,30
+en: Tickner has "never met anybody who wanted to damage a wetland"; people only try to make a living.
+ru: Тикнер "never met anybody who wanted to damage a wetland": люди просто пытаются заработать на жизнь.
+kz: Тикнер "never met anybody who wanted to damage a wetland" дейді: адамдар тек күн көргісі келеді.
+uz: Tikner "never met anybody who wanted to damage a wetland" deydi: odamlar shunchaki tirikchilik qiladi.
+kg: Тикнер "never met anybody who wanted to damage a wetland" дейт: адамдар жөн гана жан багууга аракет кылышат.
+26 12,14
+en: Van Eijk says that "It can be as simple as planting a few trees per hectare".
+ru: Ван Эйк говорит: "It can be as simple as planting a few trees per hectare", то есть сложного тут нет.
+kz: Ван Эйк айтады: "It can be as simple as planting a few trees per hectare", яғни күрделі ештеңе жоқ.
+uz: Van Eyk aytadi: "It can be as simple as planting a few trees per hectare", ya'ni murakkab joyi yo'q.
+kg: Ван Эйк айтат: "It can be as simple as planting a few trees per hectare", башкача айтканда, татаал эч нерсе жок.
+27 6,7
+en: Both have trouble: there is noise, and the writer is "struggling to follow him in English, on a scratchy line".
+ru: Говорить трудно обоим: мешает шум, а автор "struggling to follow him in English, on a scratchy line".
+kz: Екеуіне де қиын: шу кедергі жасайды, ал автор "struggling to follow him in English, on a scratchy line".
+uz: Ikkalasiga ham qiyin: shovqin xalaqit beradi, muallif esa "struggling to follow him in English, on a scratchy line".
+kg: Экөөнө тең кыйын: ызы-чуу тоскоол болот, ал эми автор "struggling to follow him in English, on a scratchy line".
+28 10
+en: The lecturers "say much the same thing each year", so the content is repeated.
+ru: Преподаватели "say much the same thing each year", то есть содержание повторяется.
+kz: Оқытушылар "say much the same thing each year", яғни мазмұны қайталанады.
+uz: O'qituvchilar "say much the same thing each year", ya'ni mazmun takrorlanadi.
+kg: Окутуучулар "say much the same thing each year", башкача айтканда, мазмуну кайталанат.
+29 11,13
+en: The idea is old: technology enthusiasts "dream of" such devices "long before they become practically realisable".
+ru: Идея стара: о таких устройствах любители техники "dream of" задолго до появления, "long before they become practically realisable".
+kz: Идея ескі: мұндай құрылғыларды техника әуесқойлары "dream of", "long before they become practically realisable".
+uz: G'oya eski: bunday qurilmalarni texnika ishqibozlari "dream of", "long before they become practically realisable".
+kg: Идея эски: мындай түзүлүштөрдү техника ышкыбоздору "dream of", "long before they become practically realisable".
+30 21,22
+en: "There's a barrier with sharing one of the earphones with a stranger", because people do not like to share with someone they do not know.
+ru: "There's a barrier with sharing one of the earphones with a stranger": делиться наушником с чужим неприятно, и это понятно.
+kz: "There's a barrier with sharing one of the earphones with a stranger": бейтаныс адаммен құлаққап бөлісу ыңғайсыз, бұл түсінікті.
+uz: "There's a barrier with sharing one of the earphones with a stranger": notanish odam bilan quloqchin bo'lishish noqulay, bu tushunarli.
+kg: "There's a barrier with sharing one of the earphones with a stranger": бейтааныш менен кулакчын бөлүшүү ыңгайсыз, бул түшүнүктүү.
+31 5,23
+en: Voice translation "has really taken off in countries such as Japan", but noise is still "one of the major challenges".
+ru: Голосовой перевод "has really taken off in countries such as Japan", но шум остаётся "one of the major challenges".
+kz: Дауыстық аударма "has really taken off in countries such as Japan", бірақ шу әлі де "one of the major challenges".
+uz: Ovozli tarjima "has really taken off in countries such as Japan", lekin shovqin hali ham "one of the major challenges".
+kg: Үн котормосу "has really taken off in countries such as Japan", бирок ызы-чуу дагы эле "one of the major challenges".
+32 24
+en: A system "needs to be simultaneous, like the translator's voice" on TV; "simultaneous" matches "immediate".
+ru: Система "needs to be simultaneous, like the translator's voice" по телевизору; "simultaneous" соответствует "immediate".
+kz: Жүйе теледидардағыдай "needs to be simultaneous, like the translator's voice"; "simultaneous" сөзі "immediate" дегенге сәйкес.
+uz: Tizim televizordagidek "needs to be simultaneous, like the translator's voice"; "simultaneous" so'zi "immediate" so'ziga mos.
+kg: Система телевизордогудай "needs to be simultaneous, like the translator's voice"; "simultaneous" сөзү "immediate" дегенге туура келет.
+33 26
+en: Systems must "be socially aware by addressing people in the right way", and that is good manners.
+ru: Системы должны "be socially aware by addressing people in the right way", а это и есть хорошие манеры.
+kz: Жүйелер "be socially aware by addressing people in the right way" керек, бұл әдептілік.
+uz: Tizimlar "be socially aware by addressing people in the right way" kerak, bu odoblilik.
+kg: Системалар "be socially aware by addressing people in the right way" керек, бул адептүүлүк.
+34 29
+en: Translators might "preserve local customs, slowing the spread of habits associated with international English".
+ru: Переводчики могут "preserve local customs, slowing the spread of habits associated with international English".
+kz: Аудармашы құрылғылар "preserve local customs, slowing the spread of habits associated with international English" мүмкін.
+uz: Tarjimon qurilmalar "preserve local customs, slowing the spread of habits associated with international English" mumkin.
+kg: Котормочу түзүлүштөр "preserve local customs, slowing the spread of habits associated with international English" мүмкүн.
+35 30
+en: "Professors and other professionals will not outsource language awareness to software", so they will not rely on it.
+ru: "Professors and other professionals will not outsource language awareness to software", то есть полагаться на программу не станут.
+kz: "Professors and other professionals will not outsource language awareness to software", яғни олар бағдарламаға сенбейді.
+uz: "Professors and other professionals will not outsource language awareness to software", ya'ni ular dasturga suyanmaydi.
+kg: "Professors and other professionals will not outsource language awareness to software", башкача айтканда, алар программага таянбайт.
+36 32
+en: Whether it will help family lives "is open to question", which means that nobody knows yet.
+ru: Поможет ли это семьям, "is open to question", то есть пока неизвестно.
+kz: Оның отбасыларға көмектесетіні "is open to question", яғни әлі белгісіз.
+uz: Uning oilalarga yordam berishi "is open to question", ya'ni hali noma'lum.
+kg: Анын үй-бүлөлөргө жардам берери "is open to question", башкача айтканда, азырынча белгисиз.
+37 32
+en: It "could overcome the language barriers that often arise between generations after migration", so it could help such families.
+ru: Он "could overcome the language barriers that often arise between generations after migration", то есть мог бы помочь.
+kz: Ол "could overcome the language barriers that often arise between generations after migration", яғни көмектесуі мүмкін.
+uz: U "could overcome the language barriers that often arise between generations after migration", ya'ni yordam berishi mumkin.
+kg: Ал "could overcome the language barriers that often arise between generations after migration", башкача айтканда, жардам бериши мүмкүн.
+38 -
+en: The passage says that the lip movements will not match the voice. It does not say that scientists are working on this.
+ru: Сказано, что движения губ не совпадут с голосом. Работают ли над этим учёные, не сообщается.
+kz: Ерін қимылы дауысқа сәйкес келмейтіні айтылған. Ғалымдар мұнымен айналысып жүр ме, айтылмаған.
+uz: Lab harakati ovozga mos kelmasligi aytilgan. Olimlar bu ustida ishlayaptimi, aytilmagan.
+kg: Эриндин кыймылы үнгө дал келбеси айтылган. Окумуштуулар мунун үстүндө иштеп жатышабы, айтылган эмес.
+39 -
+en: Latin is not mentioned in the passage, and nobody compares how easy different languages are to translate.
+ru: Латынь в тексте не упоминается, и лёгкость перевода разных языков никто не сравнивает.
+kz: Мәтінде латын тілі аталмаған, тілдерді аударудың оңайлығын ешкім салыстырмаған.
+uz: Matnda lotin tili tilga olinmagan, tillarni tarjima qilish osonligini hech kim solishtirmagan.
+kg: Текстте латын тили аталган эмес, тилдерди которуунун оңойлугун эч ким салыштырган эмес.
+40 37
+en: The practical need "will diminish", but "the social value of sharing one will persist", so the two are different.
+ru: Практическая нужда "will diminish", но "the social value of sharing one will persist", то есть это разные вещи.
+kz: Практикалық қажеттілік "will diminish", бірақ "the social value of sharing one will persist", яғни бұлар екі бөлек нәрсе.
+uz: Amaliy ehtiyoj "will diminish", lekin "the social value of sharing one will persist", ya'ni bular ikki xil narsa.
+kg: Практикалык муктаждык "will diminish", бирок "the social value of sharing one will persist", башкача айтканда, булар эки башка нерсе.

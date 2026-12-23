@@ -1,0 +1,230 @@
+1 5
+en: Five years earlier he "had been regarded as a talented outsider", so nobody expected him to be the best.
+ru: За пять лет до этого он "had been regarded as a talented outsider", то есть первым его никто не ждал.
+kz: Бес жыл бұрын ол "had been regarded as a talented outsider", яғни оның бірінші болатынын ешкім күтпеген.
+uz: Besh yil oldin u "had been regarded as a talented outsider", ya'ni uning birinchi bo'lishini hech kim kutmagan.
+kg: Беш жыл мурун ал "had been regarded as a talented outsider", башкача айтканда, анын биринчи болорун эч ким күткөн эмес.
+2 7,9
+en: The change to his strings "was so subtle as to pass more or less unnoticed".
+ru: Замена струн "was so subtle as to pass more or less unnoticed", то есть её почти не заметили.
+kz: Ішектерді ауыстыруы "was so subtle as to pass more or less unnoticed", яғни оны ешкім дерлік байқамаған.
+uz: Torlarni almashtirgani "was so subtle as to pass more or less unnoticed", ya'ni buni deyarli hech kim sezmagan.
+kg: Кылдарды алмаштырганы "was so subtle as to pass more or less unnoticed", башкача айтканда, аны дээрлик эч ким байкаган эмес.
+3 -
+en: The passage says that professionals have their rackets customised, but not that a stringer travels with them on tour.
+ru: Сказано, что профессионалам подгоняют ракетки, но ездит ли мастер по струнам с ними на турниры, не сказано.
+kz: Кәсіпқойлардың ракеткалары арнайы бапталатыны айтылған, бірақ шебердің олармен бірге турнирге баратыны айтылмаған.
+uz: Professionallarning raketkalari maxsus moslashtirilishi aytilgan, lekin usta ular bilan turnirga borishi aytilmagan.
+kg: Кесипкөйлөрдүн ракеткалары атайын ылайыкташтырылары айтылган, бирок уста алар менен турнирге барары айтылган эмес.
+4 18
+en: "The rackets they use now weigh more than the average model", so they are heavier, not lighter.
+ru: "The rackets they use now weigh more than the average model", то есть они тяжелее обычных, а не легче.
+kz: "The rackets they use now weigh more than the average model", яғни олар жеңіл емес, ауырырақ.
+uz: "The rackets they use now weigh more than the average model", ya'ni ular yengil emas, og'irroq.
+kg: "The rackets they use now weigh more than the average model", башкача айтканда, алар жеңил эмес, оорураак.
+5 -
+en: The passage says that Fischer started playing with this racket. It does not say who designed it.
+ru: Сказано, что Фишер начал играть такой ракеткой. Кто её придумал, не сообщается.
+kz: Фишердің осындай ракеткамен ойнай бастағаны айтылған. Оны кім ойлап тапқаны айтылмаған.
+uz: Fisher shunday raketka bilan o'ynay boshlagani aytilgan. Uni kim o'ylab topgani aytilmagan.
+kg: Фишер ушундай ракетка менен ойной баштаганы айтылган. Аны ким ойлоп тапканы айтылган эмес.
+6 26,27
+en: Players change the strings "depending on various factors including the court surface, climatic conditions"; climate means weather here.
+ru: Струны меняют "depending on various factors including the court surface, climatic conditions", то есть и по погоде.
+kz: Ішектерді "depending on various factors including the court surface, climatic conditions" өзгертеді, яғни ауа райына да қарайды.
+uz: Torlarni "depending on various factors including the court surface, climatic conditions" o'zgartirishadi, ya'ni ob-havoga ham qarashadi.
+kg: Кылдарды "depending on various factors including the court surface, climatic conditions" өзгөртүшөт, башкача айтканда, аба ырайына да карашат.
+7 34
+en: Much of his serving power "was attributed to the addition of four to five lead weights".
+ru: Силу его подачи во многом объясняли грузиками: "was attributed to the addition of four to five lead weights".
+kz: Оның допты күшті беруін жүкшелермен түсіндірген: "was attributed to the addition of four to five lead weights".
+uz: Uning kuchli uzatishini yukchalar bilan izohlashgan: "was attributed to the addition of four to five lead weights".
+kg: Анын топту күчтүү киргизүүсүн жүкчөлөр менен түшүндүрүшкөн: "was attributed to the addition of four to five lead weights".
+8 17
+en: The brothers "even experimented with different kinds of paint"; "kinds" matches "types".
+ru: Братья "even experimented with different kinds of paint"; "kinds" соответствует "types".
+kz: Ағайындылар "even experimented with different kinds of paint"; "kinds" сөзі "types" дегенге сәйкес.
+uz: Aka-uka "even experimented with different kinds of paint"; "kinds" so'zi "types" so'ziga mos.
+kg: Бир туугандар "even experimented with different kinds of paint"; "kinds" сөзү "types" дегенге туура келет.
+9 22
+en: The string bed "generated so much topspin that it was quickly banned"; "banned" means not allowed.
+ru: Такая ракетка "generated so much topspin that it was quickly banned"; "banned" значит запрещена.
+kz: Мұндай ракетка "generated so much topspin that it was quickly banned"; "banned" тыйым салынған дегенді білдіреді.
+uz: Bunday raketka "generated so much topspin that it was quickly banned"; "banned" taqiqlangan degani.
+kg: Мындай ракетка "generated so much topspin that it was quickly banned"; "banned" тыюу салынган дегенди билдирет.
+10 24
+en: Racket changes are "equal in significance to nutrition or training"; "nutrition" matches "diets".
+ru: Изменения ракетки "equal in significance to nutrition or training"; "nutrition" соответствует "diets".
+kz: Ракетканы өзгерту "equal in significance to nutrition or training"; "nutrition" сөзі "diets" дегенге сәйкес.
+uz: Raketkani o'zgartirish "equal in significance to nutrition or training"; "nutrition" so'zi "diets" so'ziga mos.
+kg: Ракетканы өзгөртүү "equal in significance to nutrition or training"; "nutrition" сөзү "diets" дегенге туура келет.
+11 28
+en: Natural strings were "made from the outer layer of sheep or cow intestines".
+ru: Натуральные струны были "made from the outer layer of sheep or cow intestines", то есть из кишок животных.
+kz: Табиғи ішектер "made from the outer layer of sheep or cow intestines", яғни мал ішегінен жасалған.
+uz: Tabiiy torlar "made from the outer layer of sheep or cow intestines", ya'ni mol ichagidan qilingan.
+kg: Табигый кылдар "made from the outer layer of sheep or cow intestines", башкача айтканда, малдын ичегисинен жасалган.
+12 34
+en: He added "four to five lead weights onto his rackets"; "lead" is a metal.
+ru: Он добавил "four to five lead weights onto his rackets"; "lead" это металл свинец.
+kz: Ол "four to five lead weights onto his rackets" қосқан; "lead" қорғасын деген металл.
+uz: U "four to five lead weights onto his rackets" qo'shgan; "lead" qo'rg'oshin degan metall.
+kg: Ал "four to five lead weights onto his rackets" кошкон; "lead" коргошун деген металл.
+13 37
+en: He "replaced the original grips of his rackets with something thinner"; "replaced" matches "changed".
+ru: Он "replaced the original grips of his rackets with something thinner"; "replaced" соответствует "changed".
+kz: Ол "replaced the original grips of his rackets with something thinner"; "replaced" сөзі "changed" дегенге сәйкес.
+uz: U "replaced the original grips of his rackets with something thinner"; "replaced" so'zi "changed" so'ziga mos.
+kg: Ал "replaced the original grips of his rackets with something thinner"; "replaced" сөзү "changed" дегенге туура келет.
+14 25
+en: The king "rejected Akhenaten's claims of a connection with the Lukka"; to reject a claim is to deny it.
+ru: Царь "rejected Akhenaten's claims of a connection with the Lukka", то есть отрицал связь с пиратами.
+kz: Патша "rejected Akhenaten's claims of a connection with the Lukka", яғни қарақшылармен байланысын жоққа шығарған.
+uz: Podsho "rejected Akhenaten's claims of a connection with the Lukka", ya'ni qaroqchilar bilan aloqasini inkor qilgan.
+kg: Падыша "rejected Akhenaten's claims of a connection with the Lukka", башкача айтканда, каракчылар менен байланышын четке каккан.
+15 42,43
+en: The campaign is described: "Pompey divided the entire Mediterranean into 13 districts", and the fleet cleared them one by one.
+ru: Описан ход кампании: "Pompey divided the entire Mediterranean into 13 districts", и флот очищал их по очереди.
+kz: Жорықтың барысы сипатталған: "Pompey divided the entire Mediterranean into 13 districts", флот оларды кезекпен тазартқан.
+uz: Yurishning borishi tasvirlangan: "Pompey divided the entire Mediterranean into 13 districts", flot ularni navbat bilan tozalagan.
+kg: Жортуулдун жүрүшү сүрөттөлгөн: "Pompey divided the entire Mediterranean into 13 districts", флот аларды кезеги менен тазалаган.
+16 18
+en: Governments used pirates "especially during wartime, employing their skills and numbers against their opponents".
+ru: Государства нанимали пиратов, "especially during wartime, employing their skills and numbers against their opponents".
+kz: Мемлекеттер қарақшыларды жалдаған, "especially during wartime, employing their skills and numbers against their opponents".
+uz: Davlatlar qaroqchilarni yollagan, "especially during wartime, employing their skills and numbers against their opponents".
+kg: Мамлекеттер каракчыларды жалдашкан, "especially during wartime, employing their skills and numbers against their opponents".
+17 4
+en: "An image springs to most people's minds" of adventurers on a tall ship in the Caribbean.
+ru: "An image springs to most people's minds": авантюристы на паруснике в Карибском море.
+kz: "An image springs to most people's minds": Кариб теңізіндегі желкенді кемедегі авантюристер бейнесі.
+uz: "An image springs to most people's minds": Karib dengizidagi yelkanli kemadagi sarguzashtchilar.
+kg: "An image springs to most people's minds": Кариб деңизиндеги желкендүү кемедеги укмуштуу окуя издегендер.
+18 44
+en: Many pirates "were offered land in fertile areas located far from the sea", so they became farmers.
+ru: Многим пиратам дали землю, "were offered land in fertile areas located far from the sea", и они стали крестьянами.
+kz: Көп қарақшыға жер берілген, "were offered land in fertile areas located far from the sea", сөйтіп олар диқан болған.
+uz: Ko'p qaroqchilarga yer berilgan, "were offered land in fertile areas located far from the sea", shunda ular dehqon bo'lgan.
+kg: Көп каракчыга жер берилген, "were offered land in fertile areas located far from the sea", ошентип алар дыйкан болушкан.
+19 15,16
+en: Most ships "were restricted to a few well-known navigable routes that followed the coastline".
+ru: Большинство судов "were restricted to a few well-known navigable routes that followed the coastline".
+kz: Кемелердің көбі "were restricted to a few well-known navigable routes that followed the coastline", яғни жағалаумен жүзген.
+uz: Kemalarning ko'pi "were restricted to a few well-known navigable routes that followed the coastline", ya'ni qirg'oq bo'ylab suzgan.
+kg: Кемелердин көбү "were restricted to a few well-known navigable routes that followed the coastline", башкача айтканда, жээк бойлоп сүзгөн.
+20 3,13
+en: They sailed around "avoiding pursuers" and had "unsurpassed knowledge of the local coastline and sailing routes".
+ru: Пираты плавали, "avoiding pursuers", и имели "unsurpassed knowledge of the local coastline and sailing routes".
+kz: Қарақшылар "avoiding pursuers" жүзген, оларда "unsurpassed knowledge of the local coastline and sailing routes" болған.
+uz: Qaroqchilar "avoiding pursuers" suzgan, ularda "unsurpassed knowledge of the local coastline and sailing routes" bo'lgan.
+kg: Каракчылар "avoiding pursuers" сүзүшкөн, аларда "unsurpassed knowledge of the local coastline and sailing routes" болгон.
+21 11,12
+en: Some areas were hilly and hard to farm, so people there "relied heavily on marine resources".
+ru: Местами земля была гористой, и жители "relied heavily on marine resources", то есть жили за счёт моря.
+kz: Кей жерлер таулы болған, тұрғындар "relied heavily on marine resources", яғни теңізге сүйеніп күн көрген.
+uz: Ba'zi joylar tog'li bo'lgan, aholi "relied heavily on marine resources", ya'ni dengiz hisobiga yashagan.
+kg: Кээ бир жерлер тоолуу болгон, тургундар "relied heavily on marine resources", башкача айтканда, деңиздин эсебинен жашашкан.
+22 30,31
+en: "Even high-ranking members of the state were not beyond engaging in such activities", for example ambassadors.
+ru: "Even high-ranking members of the state were not beyond engaging in such activities", например послы.
+kz: "Even high-ranking members of the state were not beyond engaging in such activities", мысалы, елшілер.
+uz: "Even high-ranking members of the state were not beyond engaging in such activities", masalan, elchilar.
+kg: "Even high-ranking members of the state were not beyond engaging in such activities", мисалы, элчилер.
+23 28
+en: The historian Thucydides "glorified pirates' daring attacks on ships or even cities"; "glorified" means praised.
+ru: Историк Фукидид "glorified pirates' daring attacks on ships or even cities"; "glorified" значит прославлял.
+kz: Тарихшы Фукидид "glorified pirates' daring attacks on ships or even cities"; "glorified" дәріптеген дегенді білдіреді.
+uz: Tarixchi Fukidid "glorified pirates' daring attacks on ships or even cities"; "glorified" ulug'lagan degani.
+kg: Тарыхчы Фукидид "glorified pirates' daring attacks on ships or even cities"; "glorified" даңазалаган дегенди билдирет.
+24 37
+en: Attacks on ships with grain made people angry: "Pirate attacks on grain ships led to angry voices in the Senate".
+ru: Недовольство вызвали нападения на суда с зерном: "Pirate attacks on grain ships led to angry voices in the Senate".
+kz: Астық кемелеріне шабуыл наразылық туғызған: "Pirate attacks on grain ships led to angry voices in the Senate".
+uz: Don kemalariga hujum norozilik uyg'otgan: "Pirate attacks on grain ships led to angry voices in the Senate".
+kg: Дан кемелерине чабуул нааразылык жараткан: "Pirate attacks on grain ships led to angry voices in the Senate".
+25 skip
+26 38
+en: Pirates "kidnapped prominent Roman dignitaries, asking for a large ransom to be paid".
+ru: Пираты "kidnapped prominent Roman dignitaries, asking for a large ransom to be paid", то есть требовали выкуп.
+kz: Қарақшылар "kidnapped prominent Roman dignitaries, asking for a large ransom to be paid", яғни төлем сұраған.
+uz: Qaroqchilar "kidnapped prominent Roman dignitaries, asking for a large ransom to be paid", ya'ni to'lov so'ragan.
+kg: Каракчылар "kidnapped prominent Roman dignitaries, asking for a large ransom to be paid", башкача айтканда, кун сурашкан.
+27 4,6
+en: It is "deliberately promoted and accidentally shared", and people lie to gain an advantage, to motivate or to protect bonds.
+ru: Её "deliberately promoted and accidentally shared", а лгут ради выгоды, чтобы побудить к делу или сберечь отношения.
+kz: Ол "deliberately promoted and accidentally shared", ал адамдар пайда үшін, түрткі болу не қарым-қатынасты сақтау үшін өтірік айтады.
+uz: U "deliberately promoted and accidentally shared", odamlar esa foyda, undash yoki munosabatni saqlash uchun yolg'on gapiradi.
+kg: Ал "deliberately promoted and accidentally shared", ал эми адамдар пайда, түрткү берүү же мамилени сактоо үчүн калп айтышат.
+28 9
+en: Technology may help one day: "the means to correct misinformation might, over time, be found" in mass communication.
+ru: Со временем технологии могут и помочь: "the means to correct misinformation might, over time, be found".
+kz: Уақыт өте технология көмектесуі де мүмкін: "the means to correct misinformation might, over time, be found".
+uz: Vaqt o'tib texnologiya yordam berishi ham mumkin: "the means to correct misinformation might, over time, be found".
+kg: Убакыт өтүп технология жардам бериши да мүмкүн: "the means to correct misinformation might, over time, be found".
+29 12
+en: The writer lists "At least three observations" that today "warrant the attention of researchers, policy makers".
+ru: Автор перечисляет "At least three observations", которые "warrant the attention of researchers, policy makers", то есть важны сейчас.
+kz: Автор "At least three observations" атайды, олар "warrant the attention of researchers, policy makers", яғни қазір маңызды.
+uz: Muallif "At least three observations"ni sanaydi, ular "warrant the attention of researchers, policy makers", ya'ni hozir muhim.
+kg: Автор "At least three observations" санап өтөт, алар "warrant the attention of researchers, policy makers", башкача айтканда, азыр маанилүү.
+30 23
+en: Such programs are useful, but they "do not keep false advertising off the airwaves".
+ru: Такие программы полезны, но "do not keep false advertising off the airwaves", то есть ложь всё равно выходит в эфир.
+kz: Мұндай бағдарламалар пайдалы, бірақ "do not keep false advertising off the airwaves", яғни өтірік жарнама бәрібір шығады.
+uz: Bunday dasturlar foydali, lekin "do not keep false advertising off the airwaves", ya'ni yolg'on reklama baribir chiqadi.
+kg: Мындай программалар пайдалуу, бирок "do not keep false advertising off the airwaves", башкача айтканда, калп жарнама баары бир чыгат.
+31 29
+en: "We live at a time when widespread misinformation is common", so people meet it often.
+ru: "We live at a time when widespread misinformation is common", то есть люди часто с ней сталкиваются.
+kz: "We live at a time when widespread misinformation is common", яғни адамдар онымен жиі кездеседі.
+uz: "We live at a time when widespread misinformation is common", ya'ni odamlar unga tez-tez duch keladi.
+kg: "We live at a time when widespread misinformation is common", башкача айтканда, адамдар ага көп туш болот.
+32 17
+en: The two philosophers described human thinking differently, "with conflicting predictions"; "conflicting" matches "different".
+ru: Философы описывали мышление по-разному, "with conflicting predictions"; "conflicting" соответствует "different".
+kz: Философтар ойлауды әртүрлі сипаттаған, "with conflicting predictions"; "conflicting" сөзі "different" дегенге сәйкес.
+uz: Faylasuflar tafakkurni har xil tasvirlagan, "with conflicting predictions"; "conflicting" so'zi "different" so'ziga mos.
+kg: Философтор ой жүгүртүүнү ар башкача сүрөттөшкөн, "with conflicting predictions"; "conflicting" сөзү "different" дегенге туура келет.
+33 18
+en: For Spinoza people first accept information "and then subsequently verify or reject it", and this checking is a separate act of the mind.
+ru: По Спинозе, люди сначала верят, "and then subsequently verify or reject it", и эта проверка есть отдельное действие ума.
+kz: Спинозаның ойынша, адамдар алдымен сенеді, "and then subsequently verify or reject it", бұл тексеру ақылдың бөлек әрекеті.
+uz: Spinoza fikricha, odamlar avval ishonadi, "and then subsequently verify or reject it", bu tekshirish aqlning alohida ishi.
+kg: Спинозанын оюнча, адамдар адегенде ишенет, "and then subsequently verify or reject it", бул текшерүү акылдын өзүнчө иши.
+34 19
+en: "Recent empirical evidence has supported Spinoza's account", so new data confirmed his theory.
+ru: "Recent empirical evidence has supported Spinoza's account", то есть новые данные подтвердили его теорию.
+kz: "Recent empirical evidence has supported Spinoza's account", яғни жаңа деректер оның теориясын растаған.
+uz: "Recent empirical evidence has supported Spinoza's account", ya'ni yangi dalillar uning nazariyasini tasdiqlagan.
+kg: "Recent empirical evidence has supported Spinoza's account", башкача айтканда, жаңы далилдер анын теориясын ырастаган.
+35 19
+en: People take information as true, "even if only momentarily"; "momentarily" means for a very short time.
+ru: Люди принимают сведения за правду, "even if only momentarily"; "momentarily" значит на мгновение.
+kz: Адамдар ақпаратты шындық деп қабылдайды, "even if only momentarily"; "momentarily" бір сәтке дегенді білдіреді.
+uz: Odamlar ma'lumotni rost deb qabul qiladi, "even if only momentarily"; "momentarily" bir lahzaga degani.
+kg: Адамдар маалыматты чындык деп кабыл алышат, "even if only momentarily"; "momentarily" бир көз ирмемге дегенди билдирет.
+36 skip
+37 26
+en: "For corrective campaigns to be persuasive, audiences need to be able to comprehend them"; "comprehend" means understand.
+ru: "For corrective campaigns to be persuasive, audiences need to be able to comprehend them"; "comprehend" значит понимать.
+kz: "For corrective campaigns to be persuasive, audiences need to be able to comprehend them"; "comprehend" түсіну дегенді білдіреді.
+uz: "For corrective campaigns to be persuasive, audiences need to be able to comprehend them"; "comprehend" tushunish degani.
+kg: "For corrective campaigns to be persuasive, audiences need to be able to comprehend them"; "comprehend" түшүнүү дегенди билдирет.
+38 -
+en: The passage says that lessons in elementary school would be useful. It does not say that anyone has opposed them.
+ru: Сказано, что такие уроки в начальной школе были бы полезны. О том, что кто-то был против, ничего нет.
+kz: Бастауыш мектепте мұндай сабақтар пайдалы болар еді делінген. Біреудің қарсы болғаны айтылмаған.
+uz: Boshlang'ich maktabda bunday darslar foydali bo'lishi aytilgan. Kimdir qarshi bo'lgani haqida hech narsa yo'q.
+kg: Башталгыч мектепте мындай сабактар пайдалуу болору айтылган. Бирөө каршы болгону тууралуу эч нерсе жок.
+39 31,34
+en: "The journey forward undoubtedly will be a long and arduous one", and efforts are needed "over time".
+ru: "The journey forward undoubtedly will be a long and arduous one", и усилия нужны "over time", то есть это надолго.
+kz: "The journey forward undoubtedly will be a long and arduous one", күш-жігер "over time" қажет, яғни бұл ұзаққа созылады.
+uz: "The journey forward undoubtedly will be a long and arduous one", sa'y-harakat "over time" kerak, ya'ni bu uzoq davom etadi.
+kg: "The journey forward undoubtedly will be a long and arduous one", аракет "over time" керек, башкача айтканда, бул көпкө созулат.
+40 -
+en: The passage is about false information. It does not discuss whether people really need to keep up with the news.
+ru: Текст посвящён ложной информации. Нужно ли на самом деле следить за всем новым, в нём не обсуждается.
+kz: Мәтін жалған ақпарат туралы. Жаңалықтың бәрін қадағалау шынымен қажет пе, ол талқыланбаған.
+uz: Matn yolg'on ma'lumot haqida. Hamma yangilikni kuzatib borish haqiqatan kerakmi, bu muhokama qilinmagan.
+kg: Текст жалган маалымат жөнүндө. Бардык жаңылыкты көзөмөлдөө чын эле керекпи, ал талкууланган эмес.
