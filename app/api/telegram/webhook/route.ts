@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { secretMatches } from '@/lib/security'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database, SkillType } from '@/lib/types/database'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -26,7 +27,7 @@ type Db = SupabaseClient<Database>
 // this header on every update.
 export async function POST(req: NextRequest) {
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET
-  if (!secret || req.headers.get('x-telegram-bot-api-secret-token') !== secret) {
+  if (!secretMatches(req.headers.get('x-telegram-bot-api-secret-token'), secret)) {
     return NextResponse.json({ ok: false }, { status: 401 })
   }
 

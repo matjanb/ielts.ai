@@ -19,7 +19,7 @@ registerHooks({
   resolve(spec, ctx, next) {
     if (spec in STUBS) return { url: stub(STUBS[spec]), shortCircuit: true }
     if (spec === 'next/server') return next('next/server.js', ctx)
-    if (spec.startsWith('@/')) return { url: pathToFileURL([root + spec.slice(2) + '.ts', root + spec.slice(2) + '/route.ts'].find(existsSync)).href, shortCircuit: true }
+    if (spec.startsWith('@/')) return { url: pathToFileURL([root + spec.slice(2) + '.ts', root + spec.slice(2) + '/route.ts', root + spec.slice(2) + '/index.ts'].find(existsSync)).href, shortCircuit: true }
     if (spec.startsWith('.') && ctx.parentURL?.endsWith('.ts')) {
       const file = fileURLToPath(new URL(spec, ctx.parentURL))
       const found = [file, file + '.ts', file + '/index.ts'].find(p => existsSync(p) && !p.endsWith('/'))

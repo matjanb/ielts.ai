@@ -61,8 +61,10 @@ export async function updateSession(request: NextRequest) {
   // on the dashboard.
   const AUTH_ONLY_ROUTES = [
     '/dashboard', '/mock-tests', '/listening', '/reading', '/writing', '/vocabulary',
-    '/onboarding', '/subscription', '/admin',
+    '/onboarding', '/subscription',
   ]
+  // /admin is not listed: app/admin/page.tsx answers 404 to everyone who is
+  // not an admin (signed in or not), so the panel's address gives nothing away.
 
   const matches = (routes: string[]) =>
     routes.some(r => pathname === r || pathname.startsWith(r + '/'))
