@@ -37,9 +37,9 @@ for (const file of files) {
         if (!note[lang]) { fail(`no ${lang}`); continue }
         if (note[lang].length > 330) fail(`${lang} is too long`)
         if (lang !== 'en' && !sameQuotes(note.en, note[lang])) fail(`${lang}: quotes differ from English`)
-        // Short Kyrgyz notes may have none of ө ү ң, so there only foreign letters count.
+        // Short Kazakh and Kyrgyz notes have few letters of their own, so the usual share is not asked for.
         const own = note[lang].replace(/"[^"]*"/g, '')
-        if (lang !== 'en' && !(lang === 'kg' ? !/[іғқұәһ]/i.test(own) && /[а-я]/i.test(own) : rightLanguage(lang, note[lang]))) fail(`${lang}: wrong language or letters`)
+        if (lang !== 'en' && !(lang === 'kg' ? !/[іғқұәһ]/i.test(own) && /[а-я]/i.test(own) : lang === 'kz' ? /[әғқңөұүһі]/i.test(own) : rightLanguage(lang, note[lang]))) fail(`${lang}: wrong language or letters`)
       }
       for (const [, words] of (note.en ?? '').matchAll(/"([^"]+)"/g))
         if (!text.includes(plain(words)) && !plain(q.text).includes(plain(words))) fail(`"${words}" is not in the passage or the question`)
