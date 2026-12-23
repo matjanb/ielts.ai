@@ -1,0 +1,240 @@
+1 6
+en: It can be extracted "from the leaves of a surprising number of plants that are not related to each other".
+ru: Его получают "from the leaves of a surprising number of plants that are not related to each other", то есть из разных растений.
+kz: Оны "from the leaves of a surprising number of plants that are not related to each other", яғни әртүрлі өсімдіктерден алады.
+uz: Uni "from the leaves of a surprising number of plants that are not related to each other", ya'ni har xil o'simliklardan olishadi.
+kg: Аны "from the leaves of a surprising number of plants that are not related to each other", башкача айтканда, ар кандай өсүмдүктөрдөн алышат.
+2 8
+en: The leaves are green, "and nothing about them suggests what they contain".
+ru: Листья зелёные, "and nothing about them suggests what they contain", то есть краску по ним не угадать.
+kz: Жапырақтары жасыл, "and nothing about them suggests what they contain", яғни бояу бары көрінбейді.
+uz: Barglari yashil, "and nothing about them suggests what they contain", ya'ni bo'yoq borligi bilinmaydi.
+kg: Жалбырактары жашыл, "and nothing about them suggests what they contain", башкача айтканда, боёк бары билинбейт.
+3 13,14
+en: The cloth comes out yellowish green and only "as the air reaches it, turns blue".
+ru: Ткань выходит желтовато-зелёной и только потом, "as the air reaches it, turns blue".
+kz: Мата сарғыш жасыл болып шығады, тек кейін, "as the air reaches it, turns blue".
+uz: Mato sarg'ish yashil bo'lib chiqadi, faqat keyin, "as the air reaches it, turns blue".
+kg: Кездеме саргыч жашыл болуп чыгат, кийин гана, "as the air reaches it, turns blue".
+4 24
+en: "The Indian plant contained far more of the dye" than woad did, so its blue was stronger.
+ru: "The Indian plant contained far more of the dye", чем вайда, поэтому его цвет был сильнее.
+kz: "The Indian plant contained far more of the dye", яғни вайдадан гөрі бояуы әлдеқайда көп болған.
+uz: "The Indian plant contained far more of the dye", ya'ni unda vaydaga qaraganda bo'yoq ancha ko'p bo'lgan.
+kg: "The Indian plant contained far more of the dye", башкача айтканда, вайдага караганда боёгу алда канча көп болгон.
+5 30
+en: "She shared the seed with her neighbours", so she did not refuse.
+ru: "She shared the seed with her neighbours", то есть поделилась семенами с соседями.
+kz: "She shared the seed with her neighbours", яғни тұқымды көршілерімен бөліскен.
+uz: "She shared the seed with her neighbours", ya'ni urug'ni qo'shnilari bilan bo'lishgan.
+kg: "She shared the seed with her neighbours", башкача айтканда, уругун кошуналары менен бөлүшкөн.
+6 -
+en: The passage says that an official inquiry followed the mutiny, but it does not say what the inquiry decided about pay.
+ru: Сказано, что после бунта было официальное расследование, но что оно решило об оплате, не сказано.
+kz: Көтерілістен кейін ресми тергеу болғаны айтылған, бірақ оның ақы туралы шешімі айтылмаған.
+uz: Isyondan keyin rasmiy tekshiruv bo'lgani aytilgan, lekin u haq to'lash haqida nima qaror qilgani aytilmagan.
+kg: Көтөрүлүштөн кийин расмий иликтөө болгону айтылган, бирок ал акы тууралуу эмнени чечкени айтылган эмес.
+7 36
+en: His method "was much too expensive to be of practical use"; "expensive" matches "costly".
+ru: Его метод "was much too expensive to be of practical use"; "expensive" соответствует "costly".
+kz: Оның әдісі "was much too expensive to be of practical use"; "expensive" сөзі "costly" дегенге сәйкес.
+uz: Uning usuli "was much too expensive to be of practical use"; "expensive" so'zi "costly" so'ziga mos.
+kg: Анын ыкмасы "was much too expensive to be of practical use"; "expensive" сөзү "costly" дегенге туура келет.
+8 7
+en: "Cotton cloth found at Huaca Prieta on the coast of Peru" is about six thousand years old.
+ru: "Cotton cloth found at Huaca Prieta on the coast of Peru", то есть хлопковой ткани, около шести тысяч лет.
+kz: "Cotton cloth found at Huaca Prieta on the coast of Peru", яғни мақта матаға алты мың жылдай болған.
+uz: "Cotton cloth found at Huaca Prieta on the coast of Peru", ya'ni paxta mato olti ming yilcha eski.
+kg: "Cotton cloth found at Huaca Prieta on the coast of Peru", башкача айтканда, пахта кездемеге алты миң жылдай болгон.
+9 10
+en: The liquid is "beaten vigorously to mix air into it".
+ru: Жидкость "beaten vigorously to mix air into it", то есть её взбивают, чтобы насытить воздухом.
+kz: Сұйықтықты "beaten vigorously to mix air into it", яғни ауа қосу үшін қатты шайқайды.
+uz: Suyuqlik "beaten vigorously to mix air into it", ya'ni havo aralashtirish uchun kuchli ko'pirtiriladi.
+kg: Суюктукту "beaten vigorously to mix air into it", башкача айтканда, аба кошуу үчүн катуу чалышат.
+10 23
+en: "The smell of fermenting leaves was so offensive" that the queen banned the work near her palaces.
+ru: "The smell of fermenting leaves was so offensive", что королева запретила это делать рядом с дворцами.
+kz: "The smell of fermenting leaves was so offensive", сондықтан патшайым сарайларының маңында бұған тыйым салған.
+uz: "The smell of fermenting leaves was so offensive", shuning uchun qirolicha saroylari yaqinida buni taqiqlagan.
+kg: "The smell of fermenting leaves was so offensive", ошондуктан ханыша сарайларынын жанында буга тыюу салган.
+11 32
+en: Peasants had to grow indigo "on land that they needed for rice".
+ru: Крестьян заставляли сажать индиго "on land that they needed for rice".
+kz: Шаруаларды индигоны "on land that they needed for rice", яғни күріш егетін жерге егуге мәжбүрлеген.
+uz: Dehqonlar indigoni "on land that they needed for rice", ya'ni sholi yeriga ekishga majbur qilingan.
+kg: Дыйкандарды индигону "on land that they needed for rice", башкача айтканда, күрүч эгилчү жерге эгүүгө мажбурлашкан.
+12 38
+en: An accident helped: "a thermometer broke, and the mercury that ran out of it speeded up a crucial reaction".
+ru: Помог случай: "a thermometer broke, and the mercury that ran out of it speeded up a crucial reaction".
+kz: Кездейсоқтық көмектескен: "a thermometer broke, and the mercury that ran out of it speeded up a crucial reaction".
+uz: Tasodif yordam bergan: "a thermometer broke, and the mercury that ran out of it speeded up a crucial reaction".
+kg: Кокустук жардам берген: "a thermometer broke, and the mercury that ran out of it speeded up a crucial reaction".
+13 45
+en: Researchers "have therefore modified bacteria so that they produce the dye"; "modified" matches "altered".
+ru: Учёные "have therefore modified bacteria so that they produce the dye"; "modified" соответствует "altered".
+kz: Ғалымдар "have therefore modified bacteria so that they produce the dye"; "modified" сөзі "altered" дегенге сәйкес.
+uz: Olimlar "have therefore modified bacteria so that they produce the dye"; "modified" so'zi "altered" so'ziga mos.
+kg: Окумуштуулар "have therefore modified bacteria so that they produce the dye"; "modified" сөзү "altered" дегенге туура келет.
+14 4,5,6
+en: People were alarmed by a strange cloud: "It was the Milky Way", but "They had lived beneath it all their lives".
+ru: Людей напугало странное облако: "It was the Milky Way", хотя "They had lived beneath it all their lives".
+kz: Адамдар оғаш бұлттан қорыққан: "It was the Milky Way", ал "They had lived beneath it all their lives".
+uz: Odamlar g'alati bulutdan qo'rqqan: "It was the Milky Way", holbuki "They had lived beneath it all their lives".
+kg: Адамдар кызык булуттан коркушкан: "It was the Milky Way", ал эми "They had lived beneath it all their lives".
+15 13,14
+en: At night plants got fewer visits, and "the day shift" could not "make up for the absence of the night shift", so work stayed undone.
+ru: Ночью насекомых стало меньше, и "the day shift" не смогла "make up for the absence of the night shift": работа осталась несделанной.
+kz: Түнде жәндіктер азайған, "the day shift" болса "make up for the absence of the night shift" жасай алмаған, жұмыс істелмей қалған.
+uz: Tunda hasharotlar kamaygan, "the day shift" esa "make up for the absence of the night shift" qila olmagan, ish bajarilmay qolgan.
+kg: Түнкүсүн курт-кумурска азайган, "the day shift" болсо "make up for the absence of the night shift" кыла алган эмес, иш бүтпөй калган.
+16 16,18,19
+en: Young turtles crawl towards a bright hotel instead of the sea, and birds "circle until they are exhausted".
+ru: Черепашата ползут к яркому отелю вместо моря, а птицы "circle until they are exhausted".
+kz: Тасбақа балалары теңіздің орнына жарық қонақүйге жорғалайды, ал құстар "circle until they are exhausted".
+uz: Toshbaqa bolalari dengiz o'rniga yorug' mehmonxonaga o'rmalaydi, qushlar esa "circle until they are exhausted".
+kg: Ташбака балдары деңиздин ордуна жарык мейманканага сойлойт, ал эми куштар "circle until they are exhausted".
+17 26,28
+en: Vogel says that the arguments for darkness are "strong enough without being exaggerated", so we should not claim too much.
+ru: Фогель говорит, что доводы в пользу темноты сильны и без преувеличений: "strong enough without being exaggerated".
+kz: Фогельдің айтуынша, қараңғылықты жақтайтын дәлелдер асыра айтпай-ақ күшті: "strong enough without being exaggerated".
+uz: Fogelning aytishicha, qorong'ilik foydasidagi dalillar oshirib aytmasdan ham kuchli: "strong enough without being exaggerated".
+kg: Фогелдин айтымында, караңгылыкты колдогон далилдер ашыра айтпай эле күчтүү: "strong enough without being exaggerated".
+18 29,32
+en: The paragraph asks whether light is "the price of safety"; one study found "no increase in either crime or road accidents".
+ru: Абзац спрашивает, не "the price of safety" ли свет; одно исследование не нашло роста: "no increase in either crime or road accidents".
+kz: Абзац жарық "the price of safety" ме деп сұрайды; бір зерттеу өсім таппаған: "no increase in either crime or road accidents".
+uz: Abzas yorug'lik "the price of safety" emasmi deb so'raydi; bir tadqiqot o'sish topmagan: "no increase in either crime or road accidents".
+kg: Абзац жарык "the price of safety" эмеспи деп сурайт; бир изилдөө өсүштү тапкан эмес: "no increase in either crime or road accidents".
+19 36,38,40
+en: "It was hoped that new technology would solve the problem", but people used more light and "the night sky grew brighter".
+ru: "It was hoped that new technology would solve the problem", но света стало больше: "the night sky grew brighter".
+kz: "It was hoped that new technology would solve the problem", бірақ жарық көбейген: "the night sky grew brighter".
+uz: "It was hoped that new technology would solve the problem", lekin yorug'lik ko'paygan: "the night sky grew brighter".
+kg: "It was hoped that new technology would solve the problem", бирок жарык көбөйгөн: "the night sky grew brighter".
+20 42,43
+en: Among all the forms of pollution "this must be the easiest to cure": the lamp is simply switched off.
+ru: Из всех видов загрязнения "this must be the easiest to cure": достаточно выключить лампу.
+kz: Ластанудың барлық түрінің ішінде "this must be the easiest to cure": шамды өшірсе болғаны.
+uz: Ifloslanishning hamma turlari ichida "this must be the easiest to cure": chiroqni o'chirish kifoya.
+kg: Булгануунун бардык түрүнүн ичинен "this must be the easiest to cure": чыракты өчүрүп койсо жетиштүү.
+21 13
+en: Fewer insects came at night: "the plants received sixty-two per cent fewer visits from insects at night".
+ru: Ночью насекомые прилетали реже: "the plants received sixty-two per cent fewer visits from insects at night".
+kz: Түнде жәндіктер сирек келген: "the plants received sixty-two per cent fewer visits from insects at night".
+uz: Tunda hasharotlar kamroq kelgan: "the plants received sixty-two per cent fewer visits from insects at night".
+kg: Түнкүсүн курт-кумурска азыраак келген: "the plants received sixty-two per cent fewer visits from insects at night".
+22 16,18
+en: Turtles crawl towards the brightest part of the horizon, and "Now it is often a hotel".
+ru: Черепахи ползут туда, где ярче всего, а "Now it is often a hotel".
+kz: Тасбақалар ең жарық жаққа жорғалайды, ал "Now it is often a hotel", яғни ол көбіне қонақүй.
+uz: Toshbaqalar eng yorug' tomonga o'rmalaydi, "Now it is often a hotel", ya'ni u ko'pincha mehmonxona.
+kg: Ташбакалар эң жарык тарапка сойлойт, ал эми "Now it is often a hotel", башкача айтканда, ал көбүнчө мейманкана.
+23 24
+en: Light delays melatonin, "and blue light does so more than red".
+ru: Свет задерживает выработку мелатонина, "and blue light does so more than red".
+kz: Жарық мелатониннің бөлінуін кешіктіреді, "and blue light does so more than red".
+uz: Yorug'lik melatonin ajralishini kechiktiradi, "and blue light does so more than red".
+kg: Жарык мелатониндин бөлүнүшүн кечеңдетет, "and blue light does so more than red".
+24 26
+en: Studies "that connect cancer with street lamps" could not rule out other explanations, such as noise or income.
+ru: Исследования, "that connect cancer with street lamps", не смогли исключить другие причины, например шум или доход.
+kz: "that connect cancer with street lamps" зерттеулер шу не табыс сияқты басқа себептерді жоққа шығара алмаған.
+uz: "that connect cancer with street lamps" tadqiqotlar shovqin yoki daromad kabi boshqa sabablarni inkor qila olmagan.
+kg: "that connect cancer with street lamps" изилдөөлөр ызы-чуу же киреше сыяктуу башка себептерди жокко чыгара алган эмес.
+25 34
+en: "Glare can hide as much as it reveals", because everything beyond the bright object "becomes black".
+ru: "Glare can hide as much as it reveals": всё, что дальше яркого предмета, "becomes black".
+kz: "Glare can hide as much as it reveals": жарық заттың арғы жағындағының бәрі "becomes black".
+uz: "Glare can hide as much as it reveals": yorqin narsaning narigi tomonidagi hamma narsa "becomes black".
+kg: "Glare can hide as much as it reveals": жарык нерсенин аркы жагындагынын баары "becomes black".
+26 43
+en: When the lamp is switched off, "the damage it was doing to the sky is over" at once.
+ru: Стоит погасить лампу, и вреда больше нет: "the damage it was doing to the sky is over".
+kz: Шамды өшірген бойда зияны тоқтайды: "the damage it was doing to the sky is over".
+uz: Chiroq o'chirilishi bilan zarar to'xtaydi: "the damage it was doing to the sky is over".
+kg: Чырак өчкөндө эле зыяны токтойт: "the damage it was doing to the sky is over".
+27 5,6
+en: The writer asks a "what if" question of the sort that teachers "have generally discouraged", and this introduces the topic.
+ru: Автор задаёт вопрос «а что если», из тех, что преподаватели "have generally discouraged", и так вводит тему.
+kz: Автор «егер де» деген сұрақ қояды, оқытушылар мұндайды "have generally discouraged", тақырып осылай басталады.
+uz: Muallif «agar shunday bo'lsa-chi» degan savol beradi, o'qituvchilar bundaylarni "have generally discouraged", mavzu shunday boshlanadi.
+kg: Автор «эгер ошондой болсочу» деген суроо берет, окутуучулар мындайды "have generally discouraged", тема ушинтип башталат.
+28 12,13
+en: In these books everything turns out "as the author would have wished", so they teach us "about the opinions of the author".
+ru: В таких книгах всё выходит "as the author would have wished", и узнаём мы больше "about the opinions of the author".
+kz: Мұндай кітаптарда бәрі "as the author would have wished" болып шығады, біз көбіне "about the opinions of the author" білеміз.
+uz: Bunday kitoblarda hammasi "as the author would have wished" bo'lib chiqadi, biz ko'proq "about the opinions of the author" bilib olamiz.
+kg: Мындай китептерде баары "as the author would have wished" болуп чыгат, биз көбүнчө "about the opinions of the author" билебиз.
+29 18,19,21
+en: Fogel calculated an America without railways, and after that nobody could repeat the old claim "as if it needed no defence".
+ru: Фогель просчитал Америку без железных дорог, и старое мнение уже нельзя было повторять, "as if it needed no defence".
+kz: Фогель теміржолсыз Американы есептеген, содан кейін ескі пікірді "as if it needed no defence" қайталау мүмкін болмаған.
+uz: Fogel temir yo'lsiz Amerikani hisoblab chiqqan, shundan keyin eski fikrni "as if it needed no defence" takrorlab bo'lmagan.
+kg: Фогел темир жолсуз Американы эсептеп чыккан, андан кийин эски пикирди "as if it needed no defence" кайталоого болбой калган.
+30 52,53
+en: The player "asks what else was possible", and "No one accuses him of playing games", so this is serious work.
+ru: Шахматист "asks what else was possible", и "No one accuses him of playing games", то есть это серьёзное дело.
+kz: Шахматшы "asks what else was possible", "No one accuses him of playing games", яғни бұл байсалды іс.
+uz: Shaxmatchi "asks what else was possible", "No one accuses him of playing games", ya'ni bu jiddiy ish.
+kg: Шахматчы "asks what else was possible", "No one accuses him of playing games", башкача айтканда, бул олуттуу иш.
+31 16
+en: Anyone who names a cause "has already said" that "without the first the second would not have occurred".
+ru: Кто называет причину, тот "has already said", что "without the first the second would not have occurred".
+kz: Себепті атаған адам "without the first the second would not have occurred" дегенді "has already said".
+uz: Sababni aytgan odam "without the first the second would not have occurred" deganini "has already said".
+kg: Себепти атаган адам "without the first the second would not have occurred" дегенди "has already said".
+32 28
+en: Her rule is that "we should not follow the consequences too far", because each step is less certain.
+ru: Её правило: "we should not follow the consequences too far", ведь каждый шаг всё менее надёжен.
+kz: Оның ережесі: "we should not follow the consequences too far", өйткені әр қадам сенімсіздеу бола береді.
+uz: Uning qoidasi: "we should not follow the consequences too far", chunki har bir qadam ishonchsizroq bo'ladi.
+kg: Анын эрежеси: "we should not follow the consequences too far", анткени ар бир кадам барган сайын ишенимсиз болот.
+33 36
+en: The markets "showed scarcely any alarm until the last week of July", and the war began a few days later.
+ru: Биржи "showed scarcely any alarm until the last week of July", то есть почти до самого начала войны.
+kz: Биржалар "showed scarcely any alarm until the last week of July", яғни соғыс басталғанға дейін дерлік.
+uz: Birjalar "showed scarcely any alarm until the last week of July", ya'ni deyarli urush boshlangunga qadar.
+kg: Биржалар "showed scarcely any alarm until the last week of July", башкача айтканда, согуш башталганга чейин дээрлик.
+34 -
+en: The passage describes what Olsson examined in her book about the famine, but it says nothing about the reaction of politicians.
+ru: Описано, что Ульссон изучила в книге о голоде, но о реакции политиков ничего не сказано.
+kz: Ульссонның аштық туралы кітабында не зерттегені айтылған, бірақ саясаткерлердің пікірі туралы ештеңе жоқ.
+uz: Ulsson ocharchilik haqidagi kitobida nimani o'rgangani aytilgan, lekin siyosatchilarning munosabati haqida hech narsa yo'q.
+kg: Улссон ачарчылык тууралуу китебинде эмнени изилдегени айтылган, бирок саясатчылардын пикири тууралуу эч нерсе жок.
+35 48,49
+en: Europe "might well have found another reason to go to war by 1916", and "We cannot tell".
+ru: Европа "might well have found another reason to go to war by 1916", и "We cannot tell", то есть уверенности нет.
+kz: Еуропа "might well have found another reason to go to war by 1916", "We cannot tell", яғни анық айту мүмкін емес.
+uz: Yevropa "might well have found another reason to go to war by 1916", "We cannot tell", ya'ni aniq aytib bo'lmaydi.
+kg: Европа "might well have found another reason to go to war by 1916", "We cannot tell", башкача айтканда, так айтуу мүмкүн эмес.
+36 26
+en: The first rule is that "The change that we imagine should be small", and it must also be possible.
+ru: Первое правило: "The change that we imagine should be small", и оно должно быть возможным на самом деле.
+kz: Бірінші ереже: "The change that we imagine should be small", әрі ол шын мәнінде мүмкін болуы керек.
+uz: Birinchi qoida: "The change that we imagine should be small", va u haqiqatda mumkin bo'lishi kerak.
+kg: Биринчи эреже: "The change that we imagine should be small", жана ал чындыгында мүмкүн болушу керек.
+37 33
+en: People who know the result "consider that outcome to have been far more likely" and think that they would have predicted it.
+ru: Кто знает исход, тот "consider that outcome to have been far more likely" и уверен, что сам бы его предсказал.
+kz: Нәтижені білетіндер "consider that outcome to have been far more likely" және оны өзіміз болжар едік деп ойлайды.
+uz: Natijani biladiganlar "consider that outcome to have been far more likely" va uni o'zimiz bashorat qilardik deb o'ylaydi.
+kg: Жыйынтыкты билгендер "consider that outcome to have been far more likely" жана аны өзүбүз божомолдойт элек деп ойлошот.
+38 35,37
+en: "To recover their ignorance is one of the hardest tasks"; the people of 1914 did not know what was coming.
+ru: "To recover their ignorance is one of the hardest tasks": люди 1914 года не знали, что их ждёт.
+kz: "To recover their ignorance is one of the hardest tasks": 1914 жылғы адамдар алда не күтіп тұрғанын білмеген.
+uz: "To recover their ignorance is one of the hardest tasks": 1914-yildagi odamlar oldinda nima kutayotganini bilmagan.
+kg: "To recover their ignorance is one of the hardest tasks": 1914-жылдагы адамдар алдыда эмне күтүп турганын билишкен эмес.
+39 40
+en: The politician who signs an order "likes to say that he had no choice".
+ru: Политик, подписавший приказ, "likes to say that he had no choice", то есть что у него не было выбора.
+kz: Бұйрыққа қол қойған саясаткер "likes to say that he had no choice", яғни таңдауым болмады дейді.
+uz: Buyruqqa imzo qo'ygan siyosatchi "likes to say that he had no choice", ya'ni tanlovim yo'q edi deydi.
+kg: Буйрукка кол койгон саясатчы "likes to say that he had no choice", башкача айтканда, тандоом жок болчу дейт.
+40 43
+en: "Grain that might have been sent in October was sent in March", five months later than was possible.
+ru: "Grain that might have been sent in October was sent in March", то есть на пять месяцев позже, чем было возможно.
+kz: "Grain that might have been sent in October was sent in March", яғни мүмкін мерзімнен бес ай кеш.
+uz: "Grain that might have been sent in October was sent in March", ya'ni mumkin bo'lgan vaqtdan besh oy kech.
+kg: "Grain that might have been sent in October was sent in March", башкача айтканда, мүмкүн болгон убакыттан беш ай кеч.
