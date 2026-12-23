@@ -1,12 +1,12 @@
-1 5
+1 ~5
 en: They "stored fire by keeping slow burning logs alight"; to keep something alight is to preserve the fire.
 ru: Они "stored fire by keeping slow burning logs alight", то есть старались сохранить огонь.
 kz: Олар "stored fire by keeping slow burning logs alight", яғни отты сақтауға тырысқан.
 uz: Ular "stored fire by keeping slow burning logs alight", ya'ni olovni saqlashga harakat qilgan.
 kg: Алар "stored fire by keeping slow burning logs alight", башкача айтканда, отту сактоого аракет кылышкан.
 2 skip
-3 7
-en: It was "accidentally made during tool-making operations with wood or stone"; "accidentally" matches "by chance".
+3 ~7
+en: It was "accidentally made during tool-making operations with wood or stone"; "accidentally" means that nobody planned it.
 ru: Огонь "accidentally made during tool-making operations with wood or stone"; "accidentally" значит случайно.
 kz: От "accidentally made during tool-making operations with wood or stone"; "accidentally" кездейсоқ деген сөз.
 uz: Olov "accidentally made during tool-making operations with wood or stone"; "accidentally" tasodifan degani.
@@ -17,7 +17,7 @@ ru: "The earliest method of making fire was through friction"; "earliest" соо
 kz: "The earliest method of making fire was through friction"; "earliest" сөзі "first" дегенге сәйкес.
 uz: "The earliest method of making fire was through friction"; "earliest" so'zi "first" so'ziga mos.
 kg: "The earliest method of making fire was through friction"; "earliest" сөзү "first" дегенге туура келет.
-5 9
+5 ~9
 en: Peasants put a drill in a round hole "and rotate it briskly between their palms"; "briskly" matches "rapidly".
 ru: Крестьяне вставляли палочку в отверстие "and rotate it briskly between their palms"; "briskly" соответствует "rapidly".
 kz: Шаруалар таяқшаны тесікке салып, "and rotate it briskly between their palms"; "briskly" сөзі "rapidly" дегенге сәйкес.
@@ -35,7 +35,7 @@ ru: "The Eskimos produced a slow-burning spark by striking quartz", а кита�
 kz: "The Eskimos produced a slow-burning spark by striking quartz", ал қытайлар фарфорды бамбукпен ұрған.
 uz: "The Eskimos produced a slow-burning spark by striking quartz", xitoyliklar esa chinnini bambuk bilan urgan.
 kg: "The Eskimos produced a slow-burning spark by striking quartz", ал эми кытайлар фарфорду бамбук менен урушкан.
-8 15,16
+8 ~15,16
 en: Phosphorus was "isolated in 1669", yet steel and flint "remained the main method of fire-lighting until the mid 19th century".
 ru: Фосфор "isolated in 1669", но сталь и кремень "remained the main method of fire-lighting until the mid 19th century".
 kz: Фосфор "isolated in 1669", бірақ болат пен шақпақтас "remained the main method of fire-lighting until the mid 19th century".
@@ -151,7 +151,7 @@ ru: Надеются спасти "around 2,000 species", а пока спасе
 kz: Үміт "around 2,000 species" сақтау, ал әзірге тек "approximately 16 species" құтқарылған.
 uz: Umid "around 2,000 species"ni saqlash, hozircha esa faqat "approximately 16 species" qutqarilgan.
 kg: Үмүт "around 2,000 species" сактап калуу, ал эми азырынча "approximately 16 species" гана куткарылган.
-29 5
+29 ~5
 en: Modern architects worked "Instead of using timber, stone and traditional building techniques", so these were the old materials.
 ru: Новые архитекторы строили "Instead of using timber, stone and traditional building techniques", значит, раньше брали именно их.
 kz: Жаңа сәулетшілер "Instead of using timber, stone and traditional building techniques" жұмыс істеген, яғни бұрынғы материал осылар.
@@ -187,7 +187,7 @@ ru: "The High Tech style celebrated engineering achievements"; в тексте �
 kz: "The High Tech style celebrated engineering achievements"; мәтінде бұл стиль 1970 және 1980-жылдардың арасында тұр, өз орнында.
 uz: "The High Tech style celebrated engineering achievements"; matnda bu uslub 1970 va 1980-yillar orasida turadi.
 kg: "The High Tech style celebrated engineering achievements"; текстте бул стиль 1970 жана 1980-жылдардын ортосунда турат.
-35 19
+35 ~19
 en: "By the 1980s the coexistence of different styles became known as Post Modern"; to coexist is to exist together.
 ru: "By the 1980s the coexistence of different styles became known as Post Modern", то есть стили жили рядом.
 kz: "By the 1980s the coexistence of different styles became known as Post Modern", яғни стильдер қатар өмір сүрген.

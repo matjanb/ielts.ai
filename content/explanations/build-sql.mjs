@@ -2,6 +2,7 @@
 // A note: "<question> <sentence ids, or ->" and one line for each language.
 // Evidence is taken from the passage by sentence id, so it cannot differ from it.
 // "<question> skip" leaves out a question that the passage does not support: no note is better than an invented one.
+// "<question> ~<ids>": the answer is in the passage in other words (a word from the question's own list), so it is not looked for.
 // Usage: node content/explanations/build-sql.mjs [NN ...]
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { sentences } from './sentences.mjs'
@@ -21,7 +22,7 @@ for (const file of files) {
   const sections = db.filter(s => s.title === title)
   const notes = readFileSync(new URL(`notes/${file}`, here), 'utf8').trim().split(/\n(?=\d+ )/).map(block => {
     const [head, ...lines] = block.split('\n'), [n, ids] = head.split(' ')
-    return { n: +n, skip: ids === 'skip', ids: ids === '-' ? [] : ids.split(',').map(Number), note: Object.fromEntries(lines.map(l => [l.slice(0, 2), l.slice(4).trim()])) }
+    return { n: +n, skip: ids === 'skip', reworded: ids[0] === '~', ids: ids === '-' ? [] : ids.replace('~', '').split(',').map(Number), note: Object.fromEntries(lines.map(l => [l.slice(0, 2), l.slice(4).trim()])) }
   })
   const rows = [], skipped = []
   for (const s of sections) {
@@ -45,8 +46,10 @@ for (const file of files) {
       }
       for (const [, words] of (note.en ?? '').matchAll(/"([^"]+)"/g))
         if (!text.includes(plain(words)) && !plain(q.text).includes(plain(words))) fail(`"${words}" is not in the passage or the question`)
-      const words = q.answer.split('//')[0].replace(/\([^)]*\)/g, '').trim() // "(a) pistol": the part in brackets is optional
-      if (!/^([A-Z]|[ivx]+|TRUE|FALSE|YES|NO|NOT GIVEN)$/.test(words) && !plain(proof.join(' ')).includes(plain(words))) fail('the evidence does not contain the answer')
+      // "harbour / harbor": either spelling will do. "(a) pistol": the part in brackets is optional.
+      const spellings = q.answer.split(/\/+/).map(w => w.replace(/\([^)]*\)/g, '').trim())
+      const loose = w => plain(w).replaceAll('-', ' ').replace(/'s$/, '')
+      if (!mine[0].reworded && !spellings.some(w => /^([A-Z]|[ivx]+|TRUE|FALSE|YES|NO|NOT GIVEN)$/.test(w) || loose(proof.join(' ')).includes(loose(w)))) fail('the evidence does not contain the answer')
       rows.push(`(${sql(q.id)}, ${proof.length ? `array[${proof.map(sql).join(', ')}]` : "'{}'"}::text[], ${sql(JSON.stringify(note))}::jsonb)`)
     }
   }
