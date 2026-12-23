@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect, useCallback, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useTheme } from 'next-themes'
@@ -17,6 +17,8 @@ import { getNotifications, type NotifItem } from '@/lib/services/notifications'
 import { getEntitlement, type Entitlement } from '@/lib/services/entitlement'
 import { loadCurrentMock } from '@/lib/services/mock'
 import type { ReactNode } from 'react'
+
+const noopSubscribe = () => () => {}
 import { DotMark } from '@/components/brand/DotMark'
 import { DotWipe } from '@/components/motion/DotWipe'
 
@@ -86,6 +88,9 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   const { t } = useLanguage()
   const { toast } = useToast()
   const { theme, setTheme } = useTheme()
+  // The saved theme is only known in the browser; until then draw no icon, so
+  // the server's HTML and the first browser render match (no React #418).
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false)
   const pathname = usePathname()
   const router = useRouter()
 
@@ -562,7 +567,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
               onMouseEnter={e => (e.currentTarget.style.background = 'var(--bg-soft)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
             >
-              <NavIcon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />
+              {mounted ? <NavIcon name={theme === 'dark' ? 'sun' : 'moon'} size={15} /> : <span style={{ width: 15, height: 15 }} />}
             </button>
 
             {/* Settings gear */}
