@@ -9,10 +9,19 @@ import type { CrmStudent } from './crm'
 let cache: CrmStudent[] | null = null
 let inflight: Promise<CrmStudent[]> | null = null
 
+class AccessLost extends Error {
+  constructor() { super('Нет доступа к админке. Войди заново под аккаунтом админа.') }
+}
+
 function fetchStudents(): Promise<CrmStudent[]> {
   inflight ??= fetch('/api/admin/crm/students')
     .then(async r => {
       const d = await r.json()
+      if (r.status === 401 || r.status === 403) {
+        // No longer an admin (rights removed or signed out): drop what we had.
+        cache = null
+        throw new AccessLost()
+      }
       if (!r.ok) throw new Error(d.error ?? 'Не удалось загрузить учеников')
       cache = d.students ?? []
       return cache!
@@ -32,7 +41,11 @@ export function useStudents() {
     let alive = true
     fetchStudents()
       .then(list => { if (alive) setStudents(list) })
-      .catch(e => { if (alive && !cache) setError(e instanceof Error ? e.message : 'Нет связи с сервером') })
+      .catch(e => {
+        if (!alive) return
+        if (e instanceof AccessLost) { setStudents(null); setError(e.message); return }
+        if (!cache) setError(e instanceof Error ? e.message : 'Нет связи с сервером')
+      })
     return () => { alive = false }
   }, [])
   return { students, error }
