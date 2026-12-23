@@ -79,7 +79,7 @@ export function Board({ text, label, dim, minCols = 22 }: { text: string; label:
             <stop offset="0" stopColor="#fff4a8" /><stop offset=".35" stopColor="#ffd400" /><stop offset="1" stopColor="#d9ad00" />
           </radialGradient>
           <radialGradient id={gid + "d"} cx="35%" cy="30%" r="75%">
-            <stop offset="0" stopColor="#c9a92a" /><stop offset=".45" stopColor="#9c8000" /><stop offset="1" stopColor="#6e5a00" />
+            <stop offset="0" stopColor="#fff4a8" /><stop offset=".35" stopColor="#ffd400" /><stop offset="1" stopColor="#d9ad00" />
           </radialGradient>
         </defs>
         {Array.from({ length: cols * ROWS }, (_, i) => {
