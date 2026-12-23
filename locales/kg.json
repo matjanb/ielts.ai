@@ -431,7 +431,7 @@
   },
   "listening": {
     "title": "Угуу тесттери",
-    "subtitle": "Толук Cambridge стилиндеги угуу тесттери менен машыгыңыз",
+    "subtitle": "IELTS Listening боюнча толук тесттер менен машыгыңыз",
     "noTests": "Азырынча угуу тесттери жок.",
     "minutes": "мүн",
     "startTitle": "IELTS Угуу тести",
@@ -726,8 +726,6 @@
     "currentBand": "учурдагы балл",
     "hPracticed": "с машыгылды",
     "nextTest": "Кийинки тест",
-    "book": "Китеп",
-    "test": "Тест",
     "min": "мүн",
     "questions40": "40 суроо",
     "tasks2": "2 тапшырма",

@@ -430,7 +430,7 @@
   },
   "listening": {
     "title": "Listening Tests",
-    "subtitle": "Practice with full Cambridge-style listening tests",
+    "subtitle": "Practice with full IELTS Listening tests",
     "noTests": "No listening tests available yet.",
     "minutes": "min",
     "startTitle": "IELTS Listening Test",
@@ -725,8 +725,6 @@
     "currentBand": "current band",
     "hPracticed": "h practiced",
     "nextTest": "Next test",
-    "book": "Book",
-    "test": "Test",
     "min": "min",
     "questions40": "40 questions",
     "tasks2": "2 tasks",

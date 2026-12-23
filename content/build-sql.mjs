@@ -24,14 +24,14 @@ const reading = load('reading.json')
 for (let i = 0; i < reading.length; i += 5) {
   const part = reading.slice(i, i + 5)
   emit(`reading_${part[0].number}_${part.at(-1).number}`,
-    part.map(t => [id('a', t.number), `IELTS Academic — Reading Test ${t.number}`, 'reading', 0, t.number, 'hard', at(23, t.number), false]),
+    part.map(t => [id('a', t.number), `Reading Test ${t.number}`, 'reading', 0, t.number, 'hard', at(23, t.number), false]),
     part.flatMap(t => t.sections.map(s => [id('b', t.number, s.number), id('a', t.number), s.number, s.title, s.passage, s.difficulty])),
     part.flatMap(t => t.sections.flatMap(s => s.questions.map(x => [id('c', t.number, s.number, x.n), id('b', t.number, s.number), x.n, x.type, x.text, null, x.options ?? null, x.answer, 1]))))
 }
 const W = 1000 // keeps Writing ids apart from Reading ones
 const writing = load('writing.json')
 emit(`writing_${writing[0].number}_${writing.at(-1).number}`,
-  writing.map(t => [id('a', W + t.number), `IELTS Academic — Writing Test ${t.number}`, 'writing', 0, t.number, 'hard', at(23, t.number), false]),
+  writing.map(t => [id('a', W + t.number), `Writing Test ${t.number}`, 'writing', 0, t.number, 'hard', at(23, t.number), false]),
   writing.flatMap(t => [1, 2].map(n => [id('b', W + t.number, n), id('a', W + t.number), n, `Writing Task ${n}`, n === 1 ? 'You should spend about 20 minutes on this task. Write at least 150 words.' : 'You should spend about 40 minutes on this task. Write at least 250 words.', null])),
   writing.flatMap(t => [
     [id('c', W + t.number, 1, 1), id('b', W + t.number, 1), 1, 'essay', t.task1.text, t.task1.image, { note: 'Write at least 150 words.', minutes: 20, min_words: 150, task_type: '1', task_subtype: t.task1.subtype }, t.task1.reference, 1],

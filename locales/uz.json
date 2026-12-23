@@ -391,7 +391,7 @@
   },
   "listening": {
     "title": "Tinglash Testlari",
-    "subtitle": "Cambridge uslubidagi to'liq testlar bilan mashq qiling",
+    "subtitle": "To'liq IELTS Listening testlari bilan mashq qiling",
     "noTests": "Hali tinglash testlari mavjud emas.",
     "minutes": "daq",
     "startTitle": "IELTS Tinglash Testi",
@@ -686,8 +686,6 @@
     "currentBand": "joriy ball",
     "hPracticed": "soat mashq",
     "nextTest": "Keyingi test",
-    "book": "Kitob",
-    "test": "Test",
     "min": "daq",
     "questions40": "40 savol",
     "tasks2": "2 topshiriq",

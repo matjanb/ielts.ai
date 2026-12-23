@@ -1,10 +1,10 @@
 begin;
 insert into tests (id, title, type, book_number, test_number, difficulty, created_at, is_free) values
-('a2600000-0000-4000-8000-000035000000', 'IELTS Academic — Reading Test 35', 'reading', 0, 35, 'hard', '2026-12-23T08:35:00Z', 'false'),
-('a2600000-0000-4000-8000-000036000000', 'IELTS Academic — Reading Test 36', 'reading', 0, 36, 'hard', '2026-12-23T08:36:00Z', 'false'),
-('a2600000-0000-4000-8000-000037000000', 'IELTS Academic — Reading Test 37', 'reading', 0, 37, 'hard', '2026-12-23T08:37:00Z', 'false'),
-('a2600000-0000-4000-8000-000038000000', 'IELTS Academic — Reading Test 38', 'reading', 0, 38, 'hard', '2026-12-23T08:38:00Z', 'false'),
-('a2600000-0000-4000-8000-000039000000', 'IELTS Academic — Reading Test 39', 'reading', 0, 39, 'hard', '2026-12-23T08:39:00Z', 'false')
+('a2600000-0000-4000-8000-000035000000', 'Reading Test 35', 'reading', 0, 35, 'hard', '2026-12-23T08:35:00Z', 'false'),
+('a2600000-0000-4000-8000-000036000000', 'Reading Test 36', 'reading', 0, 36, 'hard', '2026-12-23T08:36:00Z', 'false'),
+('a2600000-0000-4000-8000-000037000000', 'Reading Test 37', 'reading', 0, 37, 'hard', '2026-12-23T08:37:00Z', 'false'),
+('a2600000-0000-4000-8000-000038000000', 'Reading Test 38', 'reading', 0, 38, 'hard', '2026-12-23T08:38:00Z', 'false'),
+('a2600000-0000-4000-8000-000039000000', 'Reading Test 39', 'reading', 0, 39, 'hard', '2026-12-23T08:39:00Z', 'false')
 on conflict (id) do update set title = excluded.title, type = excluded.type, book_number = excluded.book_number, test_number = excluded.test_number, difficulty = excluded.difficulty, created_at = excluded.created_at, is_free = excluded.is_free;
 
 insert into test_sections (id, test_id, section_number, title, instructions, difficulty) values

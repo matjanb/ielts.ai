@@ -11,7 +11,7 @@ ALTER TABLE questions ADD CONSTRAINT questions_question_type_check
 -- ── TEST ──────────────────────────────────────────────────────
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1000000-0000-0000-0000-000000000001', 'Cambridge IELTS 1 — Reading Test 1', 'reading', 1, 1, 'medium');
+  ('a1000000-0000-0000-0000-000000000001', 'Reading Test 1', 'reading', 1, 1, 'medium');
 
 -- ── SECTIONS ──────────────────────────────────────────────────
 
@@ -69,7 +69,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1900000-0000-0000-0000-000000000001', 'Cambridge IELTS 19 — Reading Test 1', 'reading', 19, 1, 'medium');
+  ('a1900000-0000-0000-0000-000000000001', 'Reading Test 2', 'reading', 19, 1, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -150,7 +150,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1900000-0000-0000-0000-000000000002', 'Cambridge IELTS 19 — Reading Test 2', 'reading', 19, 2, 'medium');
+  ('a1900000-0000-0000-0000-000000000002', 'Reading Test 3', 'reading', 19, 2, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -231,7 +231,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1900000-0000-0000-0000-000000000003', 'Cambridge IELTS 19 — Reading Test 3', 'reading', 19, 3, 'medium');
+  ('a1900000-0000-0000-0000-000000000003', 'Reading Test 4', 'reading', 19, 3, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -311,7 +311,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1900000-0000-0000-0000-000000000004', 'Cambridge IELTS 19 — Reading Test 5', 'reading', 19, 5, 'medium');
+  ('a1900000-0000-0000-0000-000000000004', 'Reading Test 5', 'reading', 19, 5, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -391,7 +391,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1800000-0000-0000-0000-000000000001', 'Cambridge IELTS 18 — Reading Test 6', 'reading', 18, 6, 'medium');
+  ('a1800000-0000-0000-0000-000000000001', 'Reading Test 6', 'reading', 18, 6, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -472,7 +472,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1800000-0000-0000-0000-000000000002', 'Cambridge IELTS 18 — Reading Test 7', 'reading', 18, 7, 'medium');
+  ('a1800000-0000-0000-0000-000000000002', 'Reading Test 7', 'reading', 18, 7, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -543,7 +543,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1900000-0000-0000-0000-000000000008', 'Cambridge IELTS 19 — Reading Test 8', 'reading', 19, 8, 'medium');
+  ('a1900000-0000-0000-0000-000000000008', 'Reading Test 8', 'reading', 19, 8, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -686,7 +686,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1900000-0000-0000-0000-000000000009', 'Cambridge IELTS 19 — Reading Test 9', 'reading', 19, 9, 'medium');
+  ('a1900000-0000-0000-0000-000000000009', 'Reading Test 9', 'reading', 19, 9, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -824,7 +824,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1800000-0000-0000-0000-000000000010', 'Cambridge IELTS 18 — Reading Test 10', 'reading', 18, 10, 'medium');
+  ('a1800000-0000-0000-0000-000000000010', 'Reading Test 10', 'reading', 18, 10, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -969,7 +969,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1800000-0000-0000-0000-000000000011', 'Cambridge IELTS 18 — Reading Test 11', 'reading', 18, 11, 'medium');
+  ('a1800000-0000-0000-0000-000000000011', 'Reading Test 11', 'reading', 18, 11, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -1127,7 +1127,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1800000-0000-0000-0000-000000000012', 'Cambridge IELTS 18 — Reading Test 12', 'reading', 18, 12, 'medium');
+  ('a1800000-0000-0000-0000-000000000012', 'Reading Test 12', 'reading', 18, 12, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -1269,7 +1269,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1800000-0000-0000-0000-000000000013', 'Cambridge IELTS 18 — Reading Test 13', 'reading', 18, 13, 'medium');
+  ('a1800000-0000-0000-0000-000000000013', 'Reading Test 13', 'reading', 18, 13, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -1414,7 +1414,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1700000-0000-0000-0000-000000000014', 'Cambridge IELTS 17 — Reading Test 14', 'reading', 17, 14, 'medium');
+  ('a1700000-0000-0000-0000-000000000014', 'Reading Test 14', 'reading', 17, 14, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -1558,7 +1558,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1700000-0000-0000-0000-000000000015', 'Cambridge IELTS 17 — Reading Test 15', 'reading', 17, 15, 'medium');
+  ('a1700000-0000-0000-0000-000000000015', 'Reading Test 15', 'reading', 17, 15, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -1702,7 +1702,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1700000-0000-0000-0000-000000000016', 'Cambridge IELTS 17 — Reading Test 16', 'reading', 17, 16, 'medium');
+  ('a1700000-0000-0000-0000-000000000016', 'Reading Test 16', 'reading', 17, 16, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -1854,7 +1854,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 -- ============================================================
 
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1500000-0000-0000-0000-000000000017', 'Cambridge IELTS 15 — Reading Test 17', 'reading', 15, 17, 'medium');
+  ('a1500000-0000-0000-0000-000000000017', 'Reading Test 17', 'reading', 15, 17, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 (
@@ -1978,7 +1978,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 
 -- IELTS 15 Test 2 (Test 18) — PART 1: tests + test_sections
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1500000-0000-0000-0000-000000000018', 'Cambridge IELTS 15 — Reading Test 18', 'reading', 15, 18, 'medium');
+  ('a1500000-0000-0000-0000-000000000018', 'Reading Test 18', 'reading', 15, 18, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 ('b1500000-0000-0000-0000-000000000181','a1500000-0000-0000-0000-000000000018',1,'Could urban engineers learn from dance?','PASSAGE 1: Could urban engineers learn from dance?
@@ -2085,7 +2085,7 @@ INSERT INTO questions (id, section_id, question_number, question_type, question_
 ('c1500000-0000-0000-0000-000000001840','b1500000-0000-0000-0000-000000000183',40,'true_false','[Do the following statements agree with the claims of the writer? Write YES if agrees, NO if contradicts, NOT GIVEN if impossible to say.] Cheng and Wang''s conclusions were in line with established notions regarding task performance.','NO',1);
 -- IELTS 15 Test 3 (Test 19) — PART 1: tests + test_sections
 INSERT INTO tests (id, title, type, book_number, test_number, difficulty) VALUES
-  ('a1500000-0000-0000-0000-000000000019', 'Cambridge IELTS 15 — Reading Test 19', 'reading', 15, 19, 'medium');
+  ('a1500000-0000-0000-0000-000000000019', 'Reading Test 19', 'reading', 15, 19, 'medium');
 
 INSERT INTO test_sections (id, test_id, section_number, title, instructions) VALUES
 ('b1500000-0000-0000-0000-000000000191','a1500000-0000-0000-0000-000000000019',1,'Henry Moore (1898-1986)','PASSAGE 1: Henry Moore (1898-1986)

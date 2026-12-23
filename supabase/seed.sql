@@ -6,7 +6,7 @@
 insert into tests (id, title, type, book_number, test_number, difficulty)
 values (
   '11111111-0001-0001-0001-000000000001',
-  'Cambridge IELTS 1 — Test 1',
+  'Retired Listening Test 1',
   'listening', 1, 1, 'medium'
 ) on conflict (id) do nothing;
  
@@ -437,7 +437,7 @@ BEGIN
 
 -- Test
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 1 — Test 2', 'listening', 1, 2, 'medium')
+VALUES ('Retired Listening Test 2', 'listening', 1, 2, 'medium')
 RETURNING id INTO t2_id;
 
 -- Sections
@@ -708,7 +708,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 1 — Test 3', 'listening', 1, 3, 'medium')
+VALUES ('Retired Listening Test 3', 'listening', 1, 3, 'medium')
 RETURNING id INTO t3_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions, audio_url)
@@ -1002,7 +1002,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 1 — Test 4', 'listening', 1, 4, 'medium')
+VALUES ('Retired Listening Test 4', 'listening', 1, 4, 'medium')
 RETURNING id INTO t4_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions, audio_url)
@@ -1306,7 +1306,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 19 — Test 1', 'listening', 2, 1, 'medium')
+VALUES ('Listening Test 1', 'listening', 2, 1, 'medium')
 RETURNING id INTO t5_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions, audio_url)
@@ -1604,7 +1604,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 19 — Test 2', 'listening', 2, 2, 'medium')
+VALUES ('Listening Test 2', 'listening', 2, 2, 'medium')
 RETURNING id INTO t6_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions, audio_url)
@@ -1905,7 +1905,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 19 — Test 3', 'listening', 2, 3, 'medium')
+VALUES ('Listening Test 3', 'listening', 2, 3, 'medium')
 RETURNING id INTO t7_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions, audio_url)
@@ -2205,7 +2205,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 19 — Test 4', 'listening', 2, 4, 'medium')
+VALUES ('Listening Test 4', 'listening', 2, 4, 'medium')
 RETURNING id INTO t8_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions, audio_url)
@@ -2503,7 +2503,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 18 — Test 1', 'listening', 3, 1, 'medium')
+VALUES ('Listening Test 5', 'listening', 3, 1, 'medium')
 RETURNING id INTO t9_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions, audio_url)
@@ -2740,7 +2740,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 18 — Test 2', 'listening', 3, 2, 'medium')
+VALUES ('Listening Test 6', 'listening', 3, 2, 'medium')
 RETURNING id INTO t10_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions, audio_url)
@@ -2973,35 +2973,35 @@ UPDATE questions SET options = '{"table":true,"table_title":"","col1":"Location"
 WHERE section_id IN (
   SELECT ts.id FROM test_sections ts
   JOIN tests t ON ts.test_id = t.id
-  WHERE t.title = 'Cambridge IELTS 18 — Test 2' AND ts.section_number = 1
+  WHERE t.title = 'Listening Test 6' AND ts.section_number = 1
 ) AND question_number = 6;
 
 UPDATE questions SET options = '{"table":true,"row":1,"cell":"col3_part2"}'
 WHERE section_id IN (
   SELECT ts.id FROM test_sections ts
   JOIN tests t ON ts.test_id = t.id
-  WHERE t.title = 'Cambridge IELTS 18 — Test 2' AND ts.section_number = 1
+  WHERE t.title = 'Listening Test 6' AND ts.section_number = 1
 ) AND question_number = 7;
 
 UPDATE questions SET options = '{"table":true,"row":1,"cell":"col4_part1"}'
 WHERE section_id IN (
   SELECT ts.id FROM test_sections ts
   JOIN tests t ON ts.test_id = t.id
-  WHERE t.title = 'Cambridge IELTS 18 — Test 2' AND ts.section_number = 1
+  WHERE t.title = 'Listening Test 6' AND ts.section_number = 1
 ) AND question_number = 8;
 
 UPDATE questions SET options = '{"table":true,"row":2,"cell":"col3_part2","row_static":{"col1":"City Road","col2":"Junior chef","col3":"Supporting senior chefs\nMaintaining stock and organising (9) ___","col4":"Annual salary £23,000\nNo work on a (10) ___ once a month"}}'
 WHERE section_id IN (
   SELECT ts.id FROM test_sections ts
   JOIN tests t ON ts.test_id = t.id
-  WHERE t.title = 'Cambridge IELTS 18 — Test 2' AND ts.section_number = 1
+  WHERE t.title = 'Listening Test 6' AND ts.section_number = 1
 ) AND question_number = 9;
 
 UPDATE questions SET options = '{"table":true,"row":2,"cell":"col4_part2"}'
 WHERE section_id IN (
   SELECT ts.id FROM test_sections ts
   JOIN tests t ON ts.test_id = t.id
-  WHERE t.title = 'Cambridge IELTS 18 — Test 2' AND ts.section_number = 1
+  WHERE t.title = 'Listening Test 6' AND ts.section_number = 1
 ) AND question_number = 10;
 
 
@@ -3019,7 +3019,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 18 — Test 3', 'listening', 3, 3, 'medium')
+VALUES ('Listening Test 7', 'listening', 3, 3, 'medium')
 RETURNING id INTO t11_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions, audio_url)
@@ -3268,7 +3268,7 @@ BEGIN
 
 -- Insert test
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 18 — Test 4', 'listening', 3, 4, 'medium')
+VALUES ('Listening Test 8', 'listening', 3, 4, 'medium')
 RETURNING id INTO v_test_id;
 
 -- Sections
@@ -3589,7 +3589,7 @@ VALUES (v_s4_id, 39, 'fill_blank', 'He entertained other writers as well as poor
 INSERT INTO questions (section_id, question_number, question_type, question_text, correct_answer, options, points)
 VALUES (v_s4_id, 40, 'fill_blank', 'Victor Hugo''s 40 ___ gave ownership of the house to the city of Paris in 1927.', 'relatives', '{"format": "box_ref"}', 1);
 
-RAISE NOTICE 'Cambridge IELTS 18 Test 4 inserted successfully. Test ID: %', v_test_id;
+RAISE NOTICE 'Listening Test 8 inserted successfully. Test ID: %', v_test_id;
 
 END $$;
 
@@ -3607,7 +3607,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 17 — Test 1', 'listening', 4, 1, 'medium')
+VALUES ('Listening Test 9', 'listening', 4, 1, 'medium')
 RETURNING id INTO v_test_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions, audio_url)
@@ -3970,7 +3970,7 @@ VALUES (v_s4_id, 39, 'fill_blank', '''finger labyrinths'' made from ___', 'paper
 INSERT INTO questions (section_id, question_number, question_type, question_text, correct_answer, options, points)
 VALUES (v_s4_id, 40, 'fill_blank', 'Alzheimer''s sufferers experience less ___', 'anxiety', '{"format": "box_ref"}', 1);
 
-RAISE NOTICE 'Cambridge IELTS 17 Test 1 inserted successfully. Test ID: %', v_test_id;
+RAISE NOTICE 'Listening Test 9 inserted successfully. Test ID: %', v_test_id;
 
 END $$;
 
@@ -3988,7 +3988,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 17 — Test 2', 'listening', 4, 2, 'medium')
+VALUES ('Listening Test 10', 'listening', 4, 2, 'medium')
 RETURNING id INTO t_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions, audio_url)
@@ -4212,7 +4212,7 @@ INSERT INTO questions (section_id, question_number, question_type, question_text
 VALUES (s4_id, 40, 'fill_blank', 'is worried about the consequences of children not being (40) ___ in either Icelandic or English', 'fluent',
 '{"box":true}', 1);
 
-RAISE NOTICE 'Cambridge IELTS 17 Test 2 inserted successfully. Test ID: %', t_id;
+RAISE NOTICE 'Listening Test 10 inserted successfully. Test ID: %', t_id;
 
 END $$;
 -- ============================================================
@@ -4223,7 +4223,7 @@ END $$;
 insert into tests (id, title, type, book_number, test_number, difficulty)
 values (
   '11111111-0018-0001-0001-000000000001',
-  'Cambridge IELTS 18 — Test 1 (Writing)',
+  'Writing Test 1',
   'writing', 18, 1, 'medium'
 ) on conflict (id) do nothing;
 

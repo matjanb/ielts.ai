@@ -430,7 +430,7 @@
   },
   "listening": {
     "title": "Тыңдау тесттері",
-    "subtitle": "Cambridge үлгісіндегі толық тесттермен жаттығыңыз",
+    "subtitle": "Толық IELTS Listening тесттерімен жаттығыңыз",
     "noTests": "Тыңдау тесттері әзірге жоқ.",
     "minutes": "мин",
     "startTitle": "IELTS тыңдау тесті",
@@ -725,8 +725,6 @@
     "currentBand": "ағымдағы балл",
     "hPracticed": "сағ жаттығу",
     "nextTest": "Келесі тест",
-    "book": "Кітап",
-    "test": "Тест",
     "min": "мин",
     "questions40": "40 сұрақ",
     "tasks2": "2 тапсырма",

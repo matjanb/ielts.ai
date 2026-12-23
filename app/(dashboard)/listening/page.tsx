@@ -42,22 +42,7 @@ export default function ListeningIndexPage() {
 
       {/* Full tests */}
       <div className="card hub-card" style={{ marginTop: 16 }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
-          <h3 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: 'var(--text)' }}>{t('listeningHub.library')}</h3>
-          <div style={{ display: 'flex', gap: 4 }}>
-            {['All', 'Cambridge 18', 'Cambridge 19'].map(f => (
-              <button key={f} style={{
-                padding: '5px 10px', borderRadius: 8, fontSize: 12, fontWeight: 600,
-                background: f === 'All' ? 'var(--bg-soft)' : 'transparent',
-                color: f === 'All' ? 'var(--text)' : 'var(--text-2)',
-                border: f === 'All' ? '1px solid var(--border)' : '1px solid transparent',
-                cursor: 'pointer',
-              }}>
-                {f}
-              </button>
-            ))}
-          </div>
-        </div>
+        <h3 style={{ margin: '0 0 18px', fontSize: 18, fontWeight: 600, color: 'var(--text)' }}>{t('listeningHub.library')}</h3>
 
         {loading ? (
           <HubSpinner />

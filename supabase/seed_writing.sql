@@ -25,7 +25,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 1 — Writing Test 2', 'writing', 1, 2, 'medium')
+VALUES ('Writing Test 2', 'writing', 1, 2, 'medium')
 RETURNING id INTO wt2_id;
 
 -- ── Task 1 ────────────────────────────────────────────────────
@@ -96,7 +96,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 1 — Writing Test 3', 'writing', 1, 3, 'medium')
+VALUES ('Writing Test 3', 'writing', 1, 3, 'medium')
 RETURNING id INTO wt3_id;
 
 -- ── Task 1 ────────────────────────────────────────────────────
@@ -167,7 +167,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS 1 — Writing Test 4', 'writing', 1, 4, 'medium')
+VALUES ('Writing Test 4', 'writing', 1, 4, 'medium')
 RETURNING id INTO wt4_id;
 
 -- ── Task 1 ────────────────────────────────────────────────────
@@ -238,7 +238,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 5', 'writing', 1, 5, 'medium')
+VALUES ('Writing Test 5', 'writing', 1, 5, 'medium')
 RETURNING id INTO wt5_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -279,7 +279,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 6', 'writing', 1, 6, 'medium')
+VALUES ('Writing Test 6', 'writing', 1, 6, 'medium')
 RETURNING id INTO wt6_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -320,7 +320,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 7', 'writing', 1, 7, 'medium')
+VALUES ('Writing Test 7', 'writing', 1, 7, 'medium')
 RETURNING id INTO wt7_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -361,7 +361,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 8', 'writing', 1, 8, 'medium')
+VALUES ('Writing Test 8', 'writing', 1, 8, 'medium')
 RETURNING id INTO wt8_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -402,7 +402,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 9', 'writing', 1, 9, 'medium')
+VALUES ('Writing Test 9', 'writing', 1, 9, 'medium')
 RETURNING id INTO wt9_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -443,7 +443,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 10', 'writing', 1, 10, 'medium')
+VALUES ('Writing Test 10', 'writing', 1, 10, 'medium')
 RETURNING id INTO wt10_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -484,7 +484,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 11', 'writing', 1, 11, 'medium')
+VALUES ('Writing Test 11', 'writing', 1, 11, 'medium')
 RETURNING id INTO wt11_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -525,7 +525,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 12', 'writing', 1, 12, 'medium')
+VALUES ('Writing Test 12', 'writing', 1, 12, 'medium')
 RETURNING id INTO wt12_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -566,7 +566,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 13', 'writing', 1, 13, 'medium')
+VALUES ('Writing Test 13', 'writing', 1, 13, 'medium')
 RETURNING id INTO wt13_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -607,7 +607,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 14', 'writing', 1, 14, 'medium')
+VALUES ('Writing Test 14', 'writing', 1, 14, 'medium')
 RETURNING id INTO wt14_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -648,7 +648,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 15', 'writing', 1, 15, 'medium')
+VALUES ('Writing Test 15', 'writing', 1, 15, 'medium')
 RETURNING id INTO wt15_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -689,7 +689,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 16', 'writing', 1, 16, 'medium')
+VALUES ('Writing Test 16', 'writing', 1, 16, 'medium')
 RETURNING id INTO wt16_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -730,7 +730,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 17', 'writing', 1, 17, 'medium')
+VALUES ('Writing Test 17', 'writing', 1, 17, 'medium')
 RETURNING id INTO wt17_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -771,7 +771,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 18', 'writing', 1, 18, 'medium')
+VALUES ('Writing Test 18', 'writing', 1, 18, 'medium')
 RETURNING id INTO wt18_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -812,7 +812,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 19', 'writing', 1, 19, 'medium')
+VALUES ('Writing Test 19', 'writing', 1, 19, 'medium')
 RETURNING id INTO wt19_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
@@ -853,7 +853,7 @@ DECLARE
 BEGIN
 
 INSERT INTO tests (title, type, book_number, test_number, difficulty)
-VALUES ('Cambridge IELTS — Writing Test 20', 'writing', 1, 20, 'medium')
+VALUES ('Writing Test 20', 'writing', 1, 20, 'medium')
 RETURNING id INTO wt20_id;
 
 INSERT INTO test_sections (test_id, section_number, title, instructions)
