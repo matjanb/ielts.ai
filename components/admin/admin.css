@@ -112,3 +112,8 @@
 .attn a:last-child { border-bottom: 0; }
 .attn a:hover b { text-decoration: underline; }
 .attn .when { margin-left: auto; color: var(--text-3); font-size: 12.5px; white-space: nowrap; }
+
+/* loading placeholders */
+@keyframes admPulse { 0%, 100% { opacity: .55 } 50% { opacity: 1 } }
+.adm-skel { background: var(--bg-soft); animation: admPulse 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .adm-skel { animation: none } }

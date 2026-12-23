@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { StatusPill } from './StatusPill'
+import { cachedStudent } from './useStudents'
 import { LANG, PLAN, STATUS, ago, band, date, dateTime, displayName, hasAccess, initials, type CrmStudent } from './crm'
 
 interface Note { id: string; body: string; created_at: string }
@@ -20,7 +21,9 @@ const PERIODS: { v: Period; label: string }[] = [
 ]
 
 export function StudentClient({ id }: { id: string }) {
-  const [student, setStudent] = useState<CrmStudent | null>(null)
+  // Show what the list already knows at once; history and notes follow.
+  const [student, setStudent] = useState<CrmStudent | null>(() => cachedStudent(id))
+  const [loaded, setLoaded] = useState(false)
   const [notes, setNotes] = useState<Note[]>([])
   const [timeline, setTimeline] = useState<Item[]>([])
   const [error, setError] = useState('')
@@ -35,7 +38,7 @@ export function StudentClient({ id }: { id: string }) {
       const r = await fetch(`/api/admin/crm/students/${id}`)
       const d = await r.json()
       if (!r.ok) { setError(d.error === 'Not found' ? 'Такого ученика нет' : d.error ?? 'Не удалось загрузить'); return }
-      setStudent(d.student); setNotes(d.notes ?? []); setTimeline(d.timeline ?? [])
+      setStudent(d.student); setNotes(d.notes ?? []); setTimeline(d.timeline ?? []); setLoaded(true)
     } catch { setError('Нет связи с сервером') }
   }, [id])
 
@@ -116,7 +119,7 @@ export function StudentClient({ id }: { id: string }) {
       <div className="stu-cols">
         <div className="card adm-card">
           <h3 style={{ margin: '0 0 6px', fontSize: 16, fontWeight: 700 }}>История</h3>
-          {timeline.length === 0 ? <div className="adm-empty">Пока ничего</div> : (
+          {!loaded ? <div className="adm-empty">Загружаю историю…</div> : timeline.length === 0 ? <div className="adm-empty">Пока ничего</div> : (
             <ul className="tl">
               {timeline.map((it, i) => (
                 <li key={i}>
