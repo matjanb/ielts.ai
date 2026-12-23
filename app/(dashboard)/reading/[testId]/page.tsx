@@ -161,11 +161,12 @@ function ReadingQuestion({
 // people or endings, exactly as a printed paper shows them above the questions.
 
 function BlockInstruction({ question }: { question: Question }) {
-  const { instruction, options } = splitInstruction(question.question_text)
+  const { instruction, heading, options } = splitInstruction(question.question_text)
   if (!instruction && options.length === 0) return null
   return (
     <div style={{ marginBottom: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
       {instruction && <p style={{ fontSize: 14, fontStyle: 'italic', color: 'var(--text-2)', lineHeight: 1.55, margin: 0 }}>{instruction}</p>}
+      {heading && <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)', margin: 0 }}>{heading}</p>}
       {options.length > 0 && (
         <div style={{ padding: '12px 14px', borderRadius: 10, border: '1px solid var(--border-strong)', background: 'var(--bg-soft)', display: 'grid', gridTemplateColumns: 'max-content 1fr', columnGap: 12, rowGap: 6, fontSize: 14, lineHeight: 1.5 }}>
           {options.map(o => (
@@ -478,7 +479,8 @@ export function ReadingExam({ testId, embedded = false, onComplete }: { testId: 
     const nums = `${t('reading.questions')} ${qs[0].question_number}${qs.length > 1 ? `-${qs[qs.length-1].question_number}` : ''}`
     if (type === 'true_false') return `${nums} — ${trueFalseChoices(qs[0].question_text).join(' / ')}`
     if (type === 'multiple_choice') return `${nums} — ${t('reading.gChoose')}`
-    if (type === 'matching' || type === 'matching_headings') return `${nums} — ${t('reading.gMatch')}`
+    if (type === 'matching_headings') return `${nums} — ${t('reading.gHeadings')}`
+    if (type === 'matching') return `${nums} — ${t('reading.gMatch')}`
     if (type === 'fill_blank') return `${nums} — ${t('reading.gComplete')}`
     return nums
   }

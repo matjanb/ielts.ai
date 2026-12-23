@@ -468,6 +468,7 @@
     "next": "Keyingi",
     "minutesFull": "Daqiqa",
     "gChoose": "Toʻgʻri javobni tanlang",
+    "gHeadings": "Mos sarlavhani tanlang",
     "gMatch": "Tavsiflarni moslang",
     "gComplete": "Xulosani toʻldiring"
   },
@@ -965,6 +966,7 @@
     "analysing": "Tahlil…",
     "submit": "AI baholashiga yuborish",
     "spend": "Bu topshiriqqa taxminan {{min}} daqiqa sarflang.",
+    "openFigure": "Rasmni to'liq hajmda ochish",
     "loadingTask": "Topshiriq yuklanmoqda…",
     "noPrompt": "Bu test uchun Writing Task {{n}} topshirig‘i yo‘q.",
     "tipLabel": "Maslahat:",

@@ -5,20 +5,24 @@
 // box (letters or roman numerals) and the question itself.
 
 export interface KeyedOption { key: string; label: string }
-export interface ReadingInstruction { instruction: string; options: KeyedOption[]; text: string }
+/** `heading` is the title of the notes, summary or table that the gaps belong to. */
+export interface ReadingInstruction { instruction: string; heading: string; options: KeyedOption[]; text: string }
 
 const BRACKET = /^\s*\[([\s\S]*?)\]\s*/
 const KEY = '(?:[A-Z]|[ivx]{1,5})'
 
 export function splitInstruction(questionText: string): ReadingInstruction {
   const m = questionText.match(BRACKET)
-  if (!m) return { instruction: '', options: [], text: questionText.trim() }
+  if (!m) return { instruction: '', heading: '', options: [], text: questionText.trim() }
   const body = m[1].trim()
   const text = questionText.slice(m[0].length).trim()
 
   const options = [...body.matchAll(new RegExp(`(?:^|\\s)(${KEY})=\\s*([\\s\\S]*?)(?=\\s${KEY}=|$)`, 'g'))]
     .map(o => ({ key: o[1], label: o[2].trim() }))
-  if (options.length === 0) return { instruction: body, options, text }
+  if (options.length === 0) {
+    const h = body.match(/^([\s\S]*for each answer\.)\s+([^.]{2,90})$/i)
+    return { instruction: h ? h[1] : body, heading: h ? h[2].trim() : '', options, text }
+  }
 
   let instruction = body.slice(0, body.search(new RegExp(`(?:^|\\s)${KEY}=`))).trim()
     .replace(/\s*(?:Headings|Words|Options|People|Endings|Places):$/i, '').replace(/:$/, '.')
@@ -29,7 +33,7 @@ export function splitInstruction(questionText: string): ReadingInstruction {
     instruction = `${instruction} ${last.label.slice(nb).replace(/^\.?\s*/, '')}`.trim()
     last.label = last.label.slice(0, nb).trim()
   }
-  return { instruction, options, text }
+  return { instruction, heading: '', options, text }
 }
 
 /** "YES / NO / NOT GIVEN" blocks are stored as true_false too; the instruction tells them apart. */

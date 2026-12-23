@@ -329,6 +329,8 @@ test('the reading page gets the instruction, the option box and the question sep
   assert.deepEqual(trueFalseChoices('[Write TRUE, FALSE or NOT GIVEN.] x')[0], 'TRUE')
   assert.equal(letterRange('[Which paragraph contains it? A–G] x').length, 7)
   assert.equal(splitInstruction('No bracket').text, 'No bracket')
+  const n = splitInstruction('[Complete the notes below. Choose ONE WORD ONLY from the passage for each answer. Cork trees] Bark is ___')
+  assert.deepEqual([n.instruction.endsWith('for each answer.'), n.heading], [true, 'Cork trees'])
 })
 
 test('a Task 1 figure description reaches the examiner only for its own prompt', async () => {

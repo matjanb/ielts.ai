@@ -507,6 +507,7 @@
     "next": "Next",
     "minutesFull": "Minutes",
     "gChoose": "Choose the correct answer",
+    "gHeadings": "Choose the correct heading",
     "gMatch": "Match the descriptions",
     "gComplete": "Complete the summary"
   },
@@ -1004,6 +1005,7 @@
     "analysing": "Analysing…",
     "submit": "Submit for AI grading",
     "spend": "You should spend about {{min}} minutes on this task.",
+    "openFigure": "Open the figure in full size",
     "loadingTask": "Loading task…",
     "noPrompt": "No Writing Task {{n}} prompt available for this test.",
     "tipLabel": "Tip:",

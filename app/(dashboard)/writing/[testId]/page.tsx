@@ -276,12 +276,16 @@ export function WritingExam({ testId, embedded = false, onComplete }: { testId: 
                 <p style={{ fontSize: 14, fontStyle: 'normal', color: 'var(--text-3)', whiteSpace: 'pre-wrap' }}>{currentPrompt.note}</p>
               )}
               {currentPrompt.imageUrl && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={currentPrompt.imageUrl}
-                  alt={`Writing Task ${taskType} chart`}
-                  style={{ marginTop: 16, width: '100%', borderRadius: 8, border: '1px solid var(--border)', background: '#fff' }}
-                />
+                <a href={currentPrompt.imageUrl} target="_blank" rel="noopener noreferrer" title={t('wtest.openFigure')}
+                  style={{ display: 'block', marginTop: 16, cursor: 'zoom-in' }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={currentPrompt.imageUrl}
+                    alt={`Writing Task ${taskType} chart`}
+                    style={{ display: 'block', width: '100%', borderRadius: 8, border: '1px solid var(--border)', background: '#fff' }}
+                  />
+                  <span style={{ display: 'block', marginTop: 6, fontSize: 12, color: 'var(--text-3)' }}>{t('wtest.openFigure')}</span>
+                </a>
               )}
               {taskType === '2' && !currentPrompt.imageUrl && (
                 <div style={{ marginTop: 20, padding: 14, background: 'color-mix(in srgb, var(--warn) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--warn) 30%, transparent)', borderRadius: 8, fontSize: 12, color: 'var(--text-2)' }}>
