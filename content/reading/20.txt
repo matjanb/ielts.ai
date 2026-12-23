@@ -1,0 +1,125 @@
+### medium | Bending light: the lens that remade the lighthouse
+How a road engineer's fascination with optics changed navigation at sea
+For most of recorded history, a lighthouse was little more than a fire on a tower. Wood, and later coal, was burned in open braziers, and the glow could be swallowed by rain or by the smoke of the fire itself. Enclosing the flame behind glass protected it from the weather, but soot quickly blackened the panes. The first real improvement came in the 1780s, when the Swiss inventor Aimé Argand produced an oil lamp with a hollow circular wick. Air rose through the centre of the flame as well as around it, so the oil burned brightly and with very little smoke.
+A better lamp, however, solved only half of the problem. A flame throws its light in every direction, and most of it is wasted on the sky, the ground and the land behind the tower. Lighthouse keepers therefore placed curved metal reflectors behind their lamps to push the light out to sea. These were an advance, but even a carefully polished mirror absorbed around half of the light that struck it, and the silvered surface was gradually worn away by the very cleaning that kept it bright. Sailors continued to complain that they were often close to the rocks before they could see the warning.
+An alternative was to use a lens, which bends light rather than reflecting it. Lenses had in fact been tried in a few English lighthouses during the eighteenth century, with poor results. To gather light from a wide angle, a conventional lens has to be extremely thick in the middle, and the glass of the period was greenish and full of bubbles. A lens large enough to be useful was enormously heavy, and it swallowed almost as much light as a mirror did.
+The man who found a way out of this difficulty was not a sailor or an instrument maker but a French civil engineer. Augustin Fresnel had spent his early career supervising the building of roads in the provinces, work that he found tedious, and he studied the behaviour of light in his spare time. His theoretical papers, which argued that light travels as a wave, brought him to the attention of the scientific establishment in Paris, and in 1819 he was invited to join a government commission charged with improving the nation's lighthouses.
+Fresnel's insight was that a lens does its work at its surface. It is the angle at which light enters and leaves the glass that determines how far it is bent; the material in between contributes nothing but weight. He therefore proposed to remove the unnecessary interior, leaving a central disc surrounded by a series of concentric rings, each cut at a slightly different angle so that every ring sent its portion of the light in the same direction. Seen from the side, the result resembled a glass beehive. Others, among them the naturalist Buffon, had suggested something similar decades earlier, a fact of which Fresnel was unaware when he presented his plan. What distinguished his version was that he assembled the lens from many separate prisms, which could be made with the glass-working techniques then available, rather than attempting to carve it from a single block.
+Manufacture was nevertheless demanding. The Parisian optician François Soleil, who took on the task, had to grind each prism by hand, and early batches of glass were so uneven that many pieces were rejected. The first complete apparatus was installed in 1823 in the Cordouan lighthouse, which stands in the mouth of the Gironde estuary on the Atlantic coast. Its beam could be seen from more than thirty kilometres away, and captains reported that the light was visible as soon as it rose above the horizon. In other words, the limit was no longer the strength of the lamp but the curve of the Earth.
+Fresnel also gave thought to how lighthouses might be told apart, since a bright light is of little use to a sailor who mistakes it for another. By mounting the lens panels on a frame turned by clockwork, he could make the beam sweep past an observer as a flash, and by varying the interval between flashes each station could be given its own signature. He went on to classify his lenses into sizes, known as orders, with the largest reserved for major sea coasts and the smallest for harbours. The system is still in use.
+Fresnel did not live to see his invention spread; he died of tuberculosis in 1827, at the age of thirty-nine. France and Scotland adopted his lenses rapidly. The United States did not, largely because the official in charge of its lighthouses, a treasury accountant with no technical training, was suspicious of their high price. Only after a critical report in 1852 did a new board begin to replace the old reflectors, and it soon found that the savings in oil more than repaid the cost of the glass. Today satellite navigation has made many lighthouses redundant, and a number of the original lenses have been moved to museums. Yet the principle survives in unexpected places: thin plastic versions of Fresnel's rings now focus sunlight on to solar cells, sharpen the beams of car headlamps and light the stages of theatres.
+@TFNG
+Argand's lamp produced less smoke than earlier sources of light. => TRUE ~ the oil burned brightly and with very little smoke
+The metal reflectors used in lighthouses were damaged by regular cleaning. => TRUE ~ gradually worn away by the very cleaning
+Lenses had never been used in lighthouses before Fresnel's time. => FALSE ~ Lenses had in fact been tried in a few English lighthouses
+Fresnel enjoyed his work as a builder of roads. => FALSE ~ work that he found tedious
+Fresnel's design was influenced by Buffon's earlier suggestion. => FALSE ~ a fact of which Fresnel was unaware
+The lens at Cordouan was more expensive to make than had been expected. => NOT GIVEN ~ early batches of glass were so uneven that many pieces were rejected
+@GAP ONE WORD ONLY | notes | Fresnel's lens and its influence
+Design: consisted of a central disc with ___ around it => rings ~ a series of concentric rings
+Design: built up from a large number of individual ___ => prisms ~ he assembled the lens from many separate prisms
+Identification: lens panels were rotated by means of ___ => clockwork ~ on a frame turned by clockwork
+Identification: the smallest order of lens was intended for use in ___ => harbours ~ the smallest for harbours
+Adoption in the USA: delayed because the man responsible objected to the ___ of the lenses => price ~ was suspicious of their high price
+Adoption in the USA: it was later discovered that less ___ was required => oil ~ the savings in oil more than repaid
+Modern uses: vehicle headlamps, lighting in theatres and the generation of power by ___ cells => solar ~ focus sunlight on to solar cells
+### hard | Singing over the city
+What birds can tell us about the cost of noise
+A On a weekday morning in the centre of any large city, the air is dominated by a low, continuous rumble. It comes mainly from tyres and engines, and most of its energy lies at frequencies below two kilohertz. Human residents learn to ignore it. For a bird, however, the rumble poses a practical difficulty, because song is not decoration. Males sing to hold territory and to attract mates, and a song that cannot be heard achieves neither. Over the past quarter of a century, biologists have come to treat cities as vast accidental experiments, in which it is possible to observe how animals adjust when the channel through which they communicate is suddenly filled with something else.
+B The first clue came from great tits, small birds that are common in European parks. Recordings made in the noisiest streets of several cities showed that the lowest notes in the birds' songs were noticeably higher than those in quiet woodland nearby. The simplest explanation was that the low notes were being lost beneath the traffic and that singers had shifted upwards to escape it. Similar shifts have since been described in dozens of species on several continents. What is striking is the consistency of the pattern: whatever the local style of song, it is the bottom of the range that disappears.
+C Describing a pattern is easier than accounting for it. One possibility is that individual birds alter their songs from moment to moment. Another is that young birds, which learn by imitating adults, simply copy the songs that they can hear most clearly, so that low versions drop out of the local culture over several generations. A third is that natural selection has favoured birds that happen to sing at a higher pitch. The ecologist Marta Lindqvist played recorded traffic to captive birds and found that many raised their pitch within minutes, which supports the first idea. Yet she is careful to point out that the three mechanisms are not rivals, and that all of them may be operating in the same park.
+D A fourth explanation is less flattering to the birds. When people talk in a crowded restaurant they raise their voices, and as they do so their pitch tends to rise as well, without any intention on their part. Birds may be doing exactly the same. According to the acoustician Daniel Osei, a high-pitched song gives a bird only a slight advantage in traffic, whereas simply singing louder gives it a considerable one. On this view, the change in pitch that attracted so much attention is a side effect, and researchers had been measuring the wrong thing, partly because loudness is awkward to record in the field: it requires knowing exactly how far the bird is from the microphone and which way it is facing.
+E Other birds respond not by changing what they sing but by changing when. Robins in some British cities have become known for singing in the middle of the night. This was long blamed on street lamps, which were thought to confuse the birds into believing that dawn had arrived. A survey of more than a hundred sites, however, found that daytime noise was a much better predictor of night singing than brightness was. The birds, it seemed, were not confused at all. They were using the only quiet hours available. The strategy has a price, since a bird that sings at night has less time to rest and must find additional food to make up for the energy it has used.
+F Whatever form the adjustment takes, it appears to matter to the listener. In one set of experiments, female birds were offered a choice between recordings of low and high songs. In silence, they preferred the low ones, which are generally produced by larger and healthier males. When traffic noise was added, the preference vanished, apparently because the females could no longer detect the low notes. A male in a noisy street therefore faces an uncomfortable choice between a song that is attractive but inaudible and one that is audible but unattractive. Some biologists suspect that this helps to explain why birds beside busy roads raise fewer young, although pollution and collisions with vehicles make the effect of noise difficult to isolate.
+G An unplanned test of these ideas arrived in the spring of 2020, when restrictions on movement emptied the streets of many cities. Researchers who had recorded sparrows in one urban area for years found that, within weeks, the birds were singing more softly and had recovered low notes that had not been heard there for decades. Because the song had become quieter while the city had become quieter still, it could be heard at roughly twice the former distance. For Lindqvist, the lesson is encouraging. Most forms of environmental damage take generations to undo, she notes, but noise leaves no residue. Lower speed limits, smoother road surfaces and electric buses would bring benefits almost as soon as they were introduced, and not only to birds.
+@HEAD
+i=A preference that noise removes
+ii=The benefits of an unexpected silence
+iii=Birds that have abandoned the city
+iv=Several compatible explanations
+v=A change in timing and its true cause
+vi=Why urban sound is a problem for some animals
+vii=The dangers of street lighting
+viii=The same alteration found in many places
+ix=A change that may be accidental
+A => vi ~ the rumble poses a practical difficulty
+B => viii ~ Similar shifts have since been described in dozens of species
+C => iv ~ the three mechanisms are not rivals
+D => ix ~ the change in pitch that attracted so much attention is a side effect
+E => v ~ daytime noise was a much better predictor of night singing
+F => i ~ When traffic noise was added, the preference vanished
+G => ii ~ restrictions on movement emptied the streets of many cities
+@GAP NO MORE THAN TWO WORDS | summary | Night singing in robins
+In some British cities, robins sing during the night. For a long time ___ were considered to be the reason for this. => street lamps ~ This was long blamed on street lamps
+A study of over one hundred locations showed that the behaviour was more closely linked to ___ than to levels of light. => daytime noise // noise ~ daytime noise was a much better predictor
+The habit has disadvantages, because the birds lose the opportunity to rest and need extra ___ in order to replace lost energy. => food ~ must find additional food
+@TWO
+Which TWO points does the writer make about the loudness of birdsong?
+A) It is harder to measure than pitch in natural conditions.
+B) It has a greater effect than pitch on whether a song is heard in traffic.
+C) It is controlled deliberately by most species.
+D) It increases more in woodland birds than in urban ones.
+E) It remained unchanged in sparrows during 2020.
+=> A,B ~ loudness is awkward to record in the field ^^ simply singing louder gives it a considerable one
+@MC
+Q: What does Lindqvist find encouraging about noise as an environmental problem?
+A) Most people are willing to help to reduce it.
+B) Its effects are less serious than was once believed.
+C) Birds have proved that they can adapt to it permanently.
+D) Measures against it would produce results very quickly.
+=> D ~ would bring benefits almost as soon as they were introduced
+### hard | In defence of boredom
+Is an empty hour a problem to be solved, or a signal worth hearing?
+Few states of mind have a worse reputation than boredom. It is blamed for overeating, for vandalism and for careless driving, and a good deal of modern technology appears to have been designed with the sole purpose of abolishing it. Nobody, we are assured, need ever again stare out of the window of a train. Recently, however, boredom has acquired some unlikely defenders. Popular books urge us to welcome it, schools have been advised to schedule it, and it is regularly claimed that the greatest ideas in history arrived when their owners had nothing to do. I have some sympathy with this movement, but I believe that it has misunderstood what boredom is, and has therefore recommended it for the wrong reasons.
+Consider first the evidence that is usually cited. In a much-repeated type of experiment, volunteers are given a dull task, such as copying numbers from a telephone directory, and are then asked to think of as many uses as they can for an ordinary object. Those who have been bored tend to produce longer lists than those who have not. The result is interesting, but it is far less conclusive than its admirers suppose. A long list is not the same as a good one, and when independent judges have rated the originality of the suggestions, the advantage has often shrunk or disappeared. Nor is it obvious that ten minutes of tedium in a laboratory, with a payment at the end, has much in common with the boredom of a night-shift worker or a pupil in the last lesson of the day.
+The deeper difficulty is one of definition. Those who praise boredom almost always describe something else: a walk without a telephone, an idle afternoon in a garden, the pleasant drifting of the mind that occurs in the shower. These are forms of rest, and there are good reasons to value them. But a person who is enjoying a daydream is not bored. The psychologist Helena Brandt, who has studied the subject for twenty years, defines boredom as the uncomfortable feeling of wanting to be engaged and being unable to find anything that engages us. The discomfort is essential. Remove it and what remains may be delightful, but it is not boredom.
+If boredom is by its nature unpleasant, why should we have it at all? Here Brandt's answer seems to me persuasive. She compares it with physical pain. Pain is not good in itself, and nobody would recommend that we seek it out, yet people who are born without the ability to feel it injure themselves repeatedly and often die young. Pain is valuable because it carries information. Boredom, on this account, does the same: it tells us that what we are doing has ceased to be meaningful, or that it is too easy or too hard for us, and it pushes us to do something about it. The signal says nothing, however, about what the something should be. That is why boredom can lead one teenager to take up the guitar and another to break windows.
+This view has an important consequence. If boredom is a message, then the worst response is neither to suffer it nor to enjoy it, but to silence it without reading it. That, I would argue, is precisely what our devices allow us to do. The moment that the discomfort begins, a stream of short videos removes it, and we never discover what it was trying to say. Brandt's own surveys point in the same direction. People who reach for their phones at the first hint of tedium do not report being bored less often than others. They report being bored more often, and over the course of a year the frequency tends to rise. Her data cannot tell us whether the phone is the cause or merely the refuge of those who are already easily bored, and she admits as much. But they offer no comfort to anyone who hoped that endless entertainment would provide a cure.
+It would be wrong to conclude that boredom is always the fault of the person who feels it. A great deal of it is built into the way that work and education are organised. Employees who monitor automatic systems, waiting for a fault that may never occur, are bored because their jobs have been badly designed, and to advise them to appreciate the experience would be insulting. The same applies to pupils who have already mastered what they are being taught. In such cases the message is not addressed to the individual at all. It is addressed to the managers and head teachers who have the power to change things, and who find it convenient to regard boredom as a defect of character.
+What, then, should we do? I would not put boredom on the school timetable, any more than I would arrange for children to be given regular doses of pain. Nor would I promise anyone that an hour of tedium will make them more creative. My proposal is more modest. When boredom arrives, we might wait a little before driving it away, for just long enough to ask what it is complaining about. Sometimes the answer will be trivial. Occasionally it will be that we are in the wrong job, or the wrong conversation, or simply that we have stopped paying attention to something that would reward it. We are unlikely to hear any of this if we are already watching something else.
+@MC
+Q: What is the writer's attitude to the recent movement in favour of boredom in the first paragraph?
+A) He considers that it has been invented by technology companies.
+B) He supports it to some extent but thinks it rests on a mistake.
+C) He believes that it has come too late to be effective.
+D) He is surprised that it has had so little influence on schools.
+=> B ~ I have some sympathy with this movement
+Q: The writer mentions 'a telephone directory' in order to
+A) show how boredom was dealt with in the past.
+B) give an example of a job that few people wish to do.
+C) describe how researchers make participants feel bored.
+D) explain why certain volunteers refused to continue.
+=> C ~ copying numbers from a telephone directory
+Q: What criticism does the writer make of the experiments described in the second paragraph?
+A) The participants were not paid enough to take them seriously.
+B) The number of ideas was treated as a measure of their quality.
+C) The judges disagreed with one another about the results.
+D) The same people were tested too many times.
+=> B ~ A long list is not the same as a good one
+Q: In the fourth paragraph, the writer refers to people who cannot feel pain because they
+A) demonstrate that an unpleasant sensation can serve a purpose.
+B) are less likely than others to suffer from boredom.
+C) show that pain and boredom are produced in the same way.
+D) have been the main subjects of Brandt's research.
+=> A ~ Pain is valuable because it carries information
+@YNNG
+People who enjoy daydreaming should be described as bored. => NO ~ a person who is enjoying a daydream is not bored
+The guitar is a more suitable hobby for teenagers than most others. => NOT GIVEN ~ boredom can lead one teenager to take up the guitar
+Brandt's surveys prove that using a phone makes people more easily bored. => NO ~ Her data cannot tell us whether the phone is the cause
+Some workers are bored because of the way their jobs have been planned. => YES ~ are bored because their jobs have been badly designed
+Periods of boredom ought to be included in the school timetable. => NO ~ I would not put boredom on the school timetable
+@MATCH Complete the summary using the list of words A-I. Write the correct letter, A-I.
+A=message
+B=reward
+C=discomfort
+D=creativity
+E=action
+F=rest
+G=memory
+H=distraction
+I=weakness
+Boredom as a signal: Brandt believes that a feeling of ___ is a necessary part of boredom. => C ~ The discomfort is essential
+Without it, a person is simply experiencing some kind of ___. => F ~ These are forms of rest
+Boredom informs us that an activity no longer suits us and encourages us to take ___, although it does not specify which kind. => E ~ it pushes us to do something about it
+The writer feels that the worst thing we can do is to use a ___ to remove the feeling before we have understood it. => H ~ a stream of short videos removes it
+He adds that those in charge of workplaces and schools often prefer to see boredom as a personal ___. => I ~ regard boredom as a defect of character

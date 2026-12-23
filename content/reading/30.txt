@@ -1,0 +1,106 @@
+### medium | Rooms for the rain: a history of the umbrella
+How a sign of power became the most frequently lost object in the world
+The umbrella is older than the raincoat, the coin and the printed book, but for most of its history it had nothing to do with rain. The earliest examples, which appear in carvings from Egypt and Assyria more than three thousand years old, were sunshades. They were large, heavy and carried by servants, and they were reserved for kings and gods. An Assyrian law is believed to have prohibited anyone but the king from being shaded in this way. Several languages preserve the original purpose. The English word comes from the Latin for 'shadow', and 'parasol' means literally 'against the sun'.
+It was in China that the device acquired two features that made it practical. The first was a frame that could be folded. Bronze hinges which appear to have belonged to a collapsible umbrella have been found in a tomb of the sixth century BC, and the famous terracotta army, buried some three centuries later, includes a chariot whose large umbrella could be tilted, locked in position or removed altogether. The second was a waterproof cover. The Chinese made theirs of silk and later of paper, treated with oil and wax. Even so, rank was not forgotten. The emperor's umbrella had four layers, and lesser officials were permitted fewer according to their position.
+The Greeks and Romans knew the sunshade chiefly as an accessory for women, and a man who was seen with one was likely to be laughed at. With the end of the Roman Empire it disappeared from most of Europe for a thousand years. People who had to go out in the rain wore cloaks of thick wool or leather, or simply got wet. When the umbrella returned, in Italy in the sixteenth century, it did so by way of trade with the East, and once again as a luxury against the sun. In 1709 a Parisian maker of purses, Jean Marius, offered for sale an umbrella that weighed less than half a kilogram and folded into a small case. It was much admired by the ladies of the court, and is remarkably similar to the models that are now sold at railway stations.
+In England the person who did most to make the umbrella respectable was Jonas Hanway, a merchant who had travelled in Russia and Persia. From about 1750 he carried one through the streets of London in all kinds of weather, and for the best part of thirty years he was mocked for it. Some people considered that it was a French habit and therefore ridiculous. Others thought it showed a lack of money, since a gentleman ought to have a carriage. The strongest hostility came from the drivers of hired carriages, who did good business on wet days and saw the umbrella as a threat. They shouted at Hanway, splashed him with mud and on one occasion tried to run him down. He was not discouraged, and by the time of his death in 1786 umbrellas were a familiar sight.
+They were still far from convenient. An umbrella of that time had ribs of whalebone and a cover of oiled cotton. It weighed as much as two kilograms, dripped on its owner, and had to be dried with care, since the ribs cracked if they were folded wet too often. The decisive improvement was made by Samuel Fox, the owner of a wire factory in Yorkshire, who in 1852 patented a rib of steel with a U-shaped section. It was light, strong and elastic. The story that Fox had been looking for a way to use up wire left over from the manufacture of ladies' skirts is often told, but it cannot be right, as the skirts in question did not become fashionable until several years afterwards. The steel rib was so successful that he had soon earned a fortune, and the pattern is still in use.
+In the twentieth century the umbrella was made smaller and cheaper. In 1928 Hans Haupt, a mining engineer in Berlin whose wounded leg obliged him to walk with a stick and who found it awkward to carry a full-length umbrella as well, designed one that slid together like a telescope and could be kept in a pocket. Nylon replaced cotton and silk after the Second World War. Today the great majority of umbrellas are made in China, where one city alone, Shangyu, has more than a thousand factories. A skilled worker can sew the panels of a cover in under two minutes.
+It is estimated that more than a billion umbrellas are sold every year, and that a large number of them are thrown away after a single storm. Because they combine metal, plastic and cloth in one object they are awkward to recycle. Inventors have not given up: the American patent office has more than three thousand active patents on the subject, among them umbrellas that open downwards, so that the wet side is on the inside, and umbrellas designed in a wind tunnel to survive a gale. One problem that nobody has solved is that of forgetfulness. The transport authority in Tokyo collects around three hundred thousand umbrellas on its trains in a typical year. Fewer than one in a hundred are ever claimed by their owners.
+@TFNG
+The first umbrellas were designed to protect people from the sun. => TRUE ~ were sunshades
+The umbrella in the terracotta army was fixed in one position. => FALSE ~ could be tilted, locked in position or removed altogether
+In ancient Rome it was usual for men to carry sunshades. => FALSE ~ a man who was seen with one was likely to be laughed at
+The umbrella made by Jean Marius was too expensive for most people in Paris. => NOT GIVEN ~ It was much admired by the ladies of the court
+Fox developed his steel rib in order to use wire that remained from making skirts. => FALSE ~ but it cannot be right
+Haupt's umbrella was inspired by his own physical difficulties. => TRUE ~ whose wounded leg obliged him to walk with a stick
+@GAP ONE WORD ONLY | notes | The umbrella in use
+Ancient China: covers were first made of ___ => silk ~ The Chinese made theirs of silk and later of paper
+18th-century London: Hanway was attacked by ___ of carriages, who feared that they would lose customers => drivers ~ came from the drivers of hired carriages
+18th-century umbrellas: ribs were made of ___, which could easily be damaged => whalebone ~ ribs of whalebone and a cover of oiled cotton
+After the Second World War: a new material, ___, was used for covers => nylon ~ Nylon replaced cotton and silk
+Problems today: a mixture of materials makes it hard to ___ umbrellas => recycle ~ they are awkward to recycle
+New designs: some models have been tested in a wind ___ => tunnel ~ designed in a wind tunnel to survive a gale
+Lost umbrellas: very few of those left on ___ in Tokyo are reclaimed => trains ~ collects around three hundred thousand umbrellas on its trains
+### hard | The sound of flavour
+What we hear while we eat turns out to matter almost as much as what we taste
+A In a laboratory in Oxford in the early 2000s, volunteers sat down before a microphone, put on headphones and were given a hundred and eighty potato crisps. They were asked to bite each one once and to say how fresh it seemed. What they did not know was that the sound of their own bite was being altered electronically before it reached their ears. When the higher frequencies were made louder, the crisps were judged to be fresher and crunchier. When they were reduced, the same crisps were described as soft and stale. All of them had come from the same kind of tube and were, as far as any instrument could tell, identical. Three quarters of the volunteers left convinced that they had been eating different products.
+B Scientists have long known that what we call taste is mostly something else. The tongue can report only a handful of basic sensations, such as sweet, salty, sour and bitter. The rest of flavour is supplied by the nose, as anyone who has eaten a good meal with a heavy cold will be aware. Sound was the neglected member of the family. The study won no friends among purists, but it did win an Ig Nobel Prize, an award that is given every year for research that 'first makes people laugh, and then makes them think'. Fifteen years later there were hundreds of papers on the subject.
+C Why should our brains care what food sounds like? The sensory scientist Akira Tan believes that the explanation lies in our past. A fruit or vegetable that snaps when it is bitten is full of water and has been recently picked; one that is silent is old and may be rotten. A creature that found crunching delightful would therefore have been better nourished than its rivals. Insects, which our distant relatives consumed in great numbers, are crunchy too. Tan admits that theories of this kind are easier to invent than to test. But he notes that words for crispness are remarkably common in the languages of the world. Japanese alone has more than a hundred terms for the texture of food, and many of them imitate the noise that it makes.
+D It is not only the sound of the food itself that counts. Background noise plays a part as well, a discovery that owes something to airlines. Passengers had complained for years that meals served in the air were tasteless, and the blame had been laid on dry air and low pressure, which do indeed dull the sense of smell. But the engines of an aircraft also produce around eighty-five decibels of steady noise, and when people are exposed to such a noise on the ground they find food less salty and less sweet. One flavour is unaffected or even strengthened, and that is the savoury one found in tomatoes and mushrooms. It may be the reason why so many travellers who never touch tomato juice at home ask for it at ten thousand metres.
+E If noise can take flavour away, can music add it? In a number of experiments people have been given the same chocolate or the same wine with different accompaniments. High notes on a piano tend to bring out sweetness; low, slow sounds from brass instruments draw attention to bitterness. The effects are modest, in the region of five to ten per cent, but they recur in country after country. Some restaurants have been quick to act on the news. At one of them, in the south of England, a dish of seafood arrives with a large shell, inside which is hidden a small music player, and diners are invited to listen to waves and seagulls as they eat. The chef maintains that the fish tastes fresher as a result, and several of his guests have been moved to tears.
+F Not everyone is charmed. The food critic Sylvie Marchand protests that a tomato which needs an orchestra is not a good tomato, and that money spent on loudspeakers would be better spent on ingredients. She is troubled above all by the commercial possibilities. Manufacturers already adjust the design of packets so that they crackle in an appetising way, since we take the noise as evidence of what is inside. The makers of one brand of ice cream are said to have altered the chocolate coating to stop pieces from falling on to people's clothes, only to receive a flood of complaints because the coating no longer cracked. They changed it back. If companies understand our ears better than we do, asks Marchand, who will be in charge of our appetites?
+G Tan prefers to emphasise the good that might be done. Many older people lose their sense of smell and with it their interest in eating, and some become dangerously thin. Others have been told by their doctors to cut down on sugar or salt and find their meals dull. If sound could restore a little of what has been lost, it would be cheap and without side effects. Trials in several homes for the elderly are in progress. In the meantime he has some simple advice for anyone who wishes to enjoy dinner more, and it requires no equipment. Turn off the television, he says, and listen to the food.
+@HEAD
+i=Why a noisy meal may have meant a healthy one
+ii=Using sound to help those who need it
+iii=A disagreement between two chefs
+iv=The sense that researchers had overlooked
+v=An effect of flying
+vi=The dangers of eating too fast
+vii=Deceived by their own ears
+viii=Doubts about art and business
+ix=The right tune for the right taste
+A => vii ~ convinced that they had been eating different products
+B => iv ~ Sound was the neglected member of the family
+C => i ~ would therefore have been better nourished than its rivals
+D => v ~ a discovery that owes something to airlines
+E => ix ~ High notes on a piano tend to bring out sweetness
+F => viii ~ She is troubled above all by the commercial possibilities
+G => ii ~ emphasise the good that might be done
+@MATCH Look at the following statements and the list of people below. Match each statement with the correct person, A or B. NB You may use any letter more than once.
+A=Akira Tan
+B=Sylvie Marchand
+The quality of the food itself is more important than any sound. => B ~ a tomato which needs an orchestra is not a good tomato
+Language gives some support to an idea that is difficult to prove. => A ~ words for crispness are remarkably common
+People may lose control over what they want to eat. => B ~ who will be in charge of our appetites
+@GAP NO MORE THAN TWO WORDS | sentences
+Conditions in an aircraft reduce the taste of most food, but not of food that is ___. => savoury ~ that is the savoury one found in tomatoes
+Diners at a restaurant in England listen to recorded sounds that come from inside a ___. => large shell // shell ~ a dish of seafood arrives with a large shell
+Customers complained when the ___ of an ice cream stopped making a noise. => (chocolate) coating ~ because the coating no longer cracked
+### hard | Against the grade
+Marks are supposed to tell us how much pupils have learned. They may be one of the reasons why they learn so little
+At the end of every term, in almost every country, teachers perform a curious ritual. They take everything that a child has done over several months, the brilliant essay, the failed experiment, the slow improvement in arithmetic, and convert it into a letter or a number. The result is entered on a form and sent home, where it is read with far more interest than anything else that the school produces. So familiar is the practice that it is a shock to discover how young it is. Cambridge began to give marks for examinations only at the end of the eighteenth century, and in most American schools they were unknown before 1900. Socrates did not give Plato a B.
+What are they for? Ask a teacher and you will generally be offered three answers. Grades inform: they tell pupils and parents how things are going. They motivate, since children will work for a good mark and fear a bad one. And they sort, so that universities and employers can choose between applicants whom they have never met. The three purposes are usually mentioned in one breath, as though they were the same thing. They are not, and a tool that has been designed for the third is by no means well suited to the first two.
+Let us begin with information. In a study that ought to be better known, the educational psychologist Ruth Butler returned work to three groups of pupils. The first received a mark, the second a written comment and the third both. On the next task, those who had been given comments alone did considerably better, by about thirty per cent. Those who had been given marks alone did not improve. It is the third group that is of interest. One would expect it to benefit at least as much as the second, having received exactly the same advice. In fact it did no better than the first. Once there was a number on the page, the pupils looked at the number, compared it with their neighbour's, and did not read the rest. A mark, it seems, does not merely fail to inform. It prevents other information from getting through.
+As for motivation, nobody can deny that grades make pupils do things. The question is what. When something that was interesting for its own sake is turned into a means of earning a reward, the interest tends to fade, a finding that has been repeated many times since the 1970s. Pupils who are working for marks choose easier tasks when they are given a choice, and who can blame them? They ask whether something will be in the examination, and if it will not they stop writing. The education researcher Samuel Okoro interviewed two hundred teenagers with excellent results and was struck by how few of them could name anything that they had studied in the past year and would like to know more about. They had not been taught to learn. They had been taught to win.
+There remains the sorting. Here the defenders of grades are on firmer ground, and some critics are too quick to dismiss them. Societies do have to decide who will be trained as a surgeon. If marks were abolished tomorrow, selection would not disappear but would be carried out by other means, by interviews, for instance, or by letters of recommendation, and we know from long experience that these favour the confident and the well connected. An anonymous examination was, when it was introduced, a weapon against privilege, and to some extent it still is. I would not wish to give it up. But it does not follow that a system which is needed at the age of eighteen must be applied to children of seven.
+Some schools have already drawn this distinction. In Finland, pupils are given few numerical marks in their early years, and in several Canadian schools that Okoro has studied, teachers write a short report on each piece of work, and a grade is given only at the end of the final year. The teachers found the change exhausting at first. A comment takes longer than a number, and they had to give up some of the work that they used to set. Parents were suspicious, and many of them demanded to know where their child stood. By the second year most of the protests had died away. Pupils had started to do something that teachers there had rarely seen: they handed in the same piece of work twice, because they had thought of a way to make it better. Where every attempt is given a mark that cannot be altered, there is no point in doing so. A first draft is simply a low score.
+I do not suppose that marks will vanish, and I am conscious that the evidence from a few enthusiastic schools has to be treated with caution, since enthusiasm itself does a great deal. But the burden of proof has been placed on the wrong side. We demand that those who would do without grades should show that no harm will result. We have never asked the same of a practice that is barely a century old and that we have extended, year after year, to younger and younger children. If a new medicine had such effects on those who took it, we should at least want to read the label.
+@MC
+Q: The writer mentions Socrates and Plato in order to
+A) suggest that education was better in ancient times.
+B) emphasise that teaching was possible without grades.
+C) show that famous thinkers were often poor students.
+D) explain where the idea of examinations came from.
+=> B ~ it is a shock to discover how young it is
+Q: What does the writer say about the three purposes of grades?
+A) They should not be treated as if they were one.
+B) Teachers disagree about which is most important.
+C) None of them can be achieved in practice.
+D) They were recognised only recently.
+=> A ~ as though they were the same thing. They are not
+Q: What was most significant about the results of Butler's study?
+A) Pupils who were given marks alone became less confident.
+B) Written comments took too long to produce.
+C) Marks cancelled the benefit of written comments.
+D) Pupils preferred comments to marks.
+=> C ~ In fact it did no better than the first
+Q: What impressed Okoro about the teenagers he interviewed?
+A) their ability to remember what they had studied
+B) their desire to win competitions
+C) their dislike of examinations
+D) their lack of curiosity about their subjects
+=> D ~ how few of them could name anything
+@YNNG
+Interviews are a fairer way of selecting students than examinations. => NO ~ these favour the confident and the well connected
+Examinations should be kept for older students. => YES ~ I would not wish to give it up
+Finnish pupils obtain better results than Canadian pupils. => NOT GIVEN ~ In Finland, pupils are given few numerical marks
+The results from schools without grades should be accepted without question. => NO ~ has to be treated with caution
+Supporters of grades have been asked to prove that they do no harm. => NO ~ We have never asked the same of a practice
+@GAP ONE WORD ONLY | summary | Schools without grades
+In the Canadian schools studied by Okoro, teachers produced a ___ on each piece of work instead of a mark. => report ~ teachers write a short report on each piece of work
+Grades were awarded only in the last ___. => year ~ only at the end of the final year
+At first the new system was tiring for teachers, and ___ were not convinced that it was a good idea. => parents ~ Parents were suspicious
+Later, pupils began to hand in improved versions of their work, which they would not do if they received a permanent ___ for each attempt. => mark ~ given a mark that cannot be altered
+The writer warns, however, that the ___ of these schools may partly explain their success. => enthusiasm ~ enthusiasm itself does a great deal

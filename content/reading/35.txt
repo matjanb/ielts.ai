@@ -1,0 +1,109 @@
+### medium | The blue that conquered the world
+Before it coloured the jeans of millions, indigo was grown, traded and fought over for thousands of years
+Blue is common in the sky and rare almost everywhere else. Few animals are truly blue, few foods, and hardly any plants will yield a blue dye that does not fade. For most of history there was only one substance that could be relied upon to turn cloth a deep and lasting blue. It is called indigo, and it can be extracted from the leaves of a surprising number of plants that are not related to each other, among them a shrub of the pea family that grows in India and a yellow-flowered herb, woad, that grows in the fields of northern Europe. Cotton cloth found at Huaca Prieta on the coast of Peru, and dyed with indigo from a local plant, is about six thousand years old.
+The leaves themselves are green, and nothing about them suggests what they contain. To obtain the dye, they are soaked in water until they ferment. The liquid is drained off and beaten vigorously to mix air into it, and a blue mud gradually sinks to the bottom, which is dried and cut into cakes. But the mud will not dissolve in water, and therefore cannot colour anything. It has first to be put into a vat with an alkali, such as wood ash, and something that removes the oxygen; for centuries dyers used bran, honey or stale urine. The liquid turns a yellowish green. Cloth dipped into it comes out the same colour, and then, as the air reaches it, turns blue before one's eyes. Dyers in many countries surrounded the process with secrecy and superstition. In parts of Indonesia, men were not allowed near the vats.
+Because the dye does not penetrate the threads but lies on their surface in layers, repeated dipping gives a darker shade, and wear gradually removes it again. This was long regarded as a defect. It is, however, the very quality that makes a pair of old jeans attractive.
+In medieval Europe the source of blue was woad, and whole regions grew rich on it. The merchants of Toulouse, in the south-west of France, built themselves mansions out of the profits, some of which are still standing. The industry was not popular with its neighbours. The smell of fermenting leaves was so offensive that Queen Elizabeth I of England forbade the processing of woad within eight miles of any of her palaces. When Portuguese ships began to bring indigo directly from India in the sixteenth century, the woad growers were alarmed, for the Indian plant contained far more of the dye. They persuaded governments to act. In France its use was at one time punishable by death, and in Nuremberg dyers had to swear every year that they would not touch the 'devil's dye'. Such measures merely delayed the inevitable.
+European powers soon set up plantations of their own. In South Carolina in the 1740s a teenager, Eliza Lucas, who had been left in charge of her father's estates, experimented with seeds that he had sent her from the Caribbean and succeeded, after several failures, in producing a crop of good quality. She shared the seed with her neighbours, and within a few years indigo was the colony's second most valuable export. Much of the knowledge, and all of the labour, came from enslaved Africans, in whose homelands the craft was ancient. In Bengal, under British rule, peasants were forced by means of loans that they could never repay to grow indigo on land that they needed for rice. In 1859 they refused to sow it. The 'blue mutiny', as it was called, was followed by an official inquiry, and planters gradually moved elsewhere.
+The end of the plantations, when it came, was brought about by chemistry. The German scientist Adolf von Baeyer first made indigo in the laboratory in 1880, but by a method that was much too expensive to be of practical use. It took the company BASF seventeen years, and more money than the firm itself was worth, to find a better one. A lucky accident is supposed to have helped: a thermometer broke, and the mercury that ran out of it speeded up a crucial reaction. In 1897, when synthetic indigo went on sale, India had some seven thousand square kilometres under cultivation. By 1914 little more than a tenth of this remained.
+The new product might itself have disappeared in the middle of the twentieth century, as better blues were invented, had it not been for the working trousers that Levi Strauss and Jacob Davis had patented in San Francisco in 1873. When jeans were adopted by film stars and then by teenagers, demand for indigo recovered. More than fifty thousand tonnes are now produced annually, nearly all of it for denim. The manufacture still involves poisonous substances, and in some textile towns the rivers run blue. Researchers have therefore modified bacteria so that they produce the dye, together with an enzyme that would make the vat of chemicals unnecessary. On a much smaller scale, farmers in Japan, El Salvador and Tennessee have returned to growing the plants. Their indigo costs many times as much as the synthetic kind, and its colour is less uniform. That, their customers explain, is why they buy it.
+@TFNG
+Indigo can be obtained from several different plants. => TRUE ~ from the leaves of a surprising number of plants
+The colour of the leaves shows how much dye they contain. => FALSE ~ nothing about them suggests what they contain
+Cloth is already blue when it is taken out of the vat. => FALSE ~ comes out the same colour
+Woad produced a stronger blue than Indian indigo. => FALSE ~ the Indian plant contained far more of the dye
+Eliza Lucas refused to give indigo seeds to other farmers. => FALSE ~ She shared the seed with her neighbours
+The inquiry in Bengal decided that the peasants should be paid more. => NOT GIVEN ~ was followed by an official inquiry
+Baeyer's method of making indigo was too costly to be used in industry. => TRUE ~ much too expensive to be of practical use
+@GAP ONE WORD ONLY | notes | Indigo through the ages
+Peru: a piece of ___ was dyed about six thousand years ago => cotton ~ Cotton cloth found at Huaca Prieta
+Making the dye: ___ is mixed into the liquid by beating it => air ~ beaten vigorously to mix air into it
+England: the queen found the ___ of woad unpleasant => smell ~ The smell of fermenting leaves was so offensive
+Bengal: peasants had to grow indigo in place of ___ => rice ~ on land that they needed for rice
+BASF: a broken ___ is said to have helped scientists => thermometer ~ a thermometer broke
+Today: genetically altered ___ may offer a cleaner method => bacteria ~ Researchers have therefore modified bacteria
+### hard | The stage of the night
+What we lose when we light up the dark
+A When an earthquake cut off the electricity in Los Angeles before dawn in January 1994, thousands of people ran into the streets. Some of them, it is said, telephoned the local observatory in alarm to report a strange silvery cloud that had appeared above the city. It was the Milky Way. They had lived beneath it all their lives. A map published in 2016 calculated that a third of the human race, and almost four fifths of North Americans, can no longer see our own galaxy from their homes. In Singapore the night is so bright that the eye never fully changes to the kind of vision that evolved for the dark.
+B Astronomers were the first to complain, and for a long time nobody else took much notice. Then biologists began to look at what happened around a street lamp. Everybody knows that insects gather there; until lately, few had wondered what they would otherwise have been doing. The ecologist Franka Vogel compared meadows in the Swiss mountains, some of which she had lit with ordinary street lamps for the purpose of the experiment. In the lit meadows the plants received sixty-two per cent fewer visits from insects at night, and one common thistle produced thirteen per cent less fruit, although bees and butterflies were as busy as ever by day. The day shift, she concluded, was not able to make up for the absence of the night shift.
+C Larger animals are affected too. Young sea turtles, which hatch on beaches after sunset, find the ocean by crawling towards the brightest part of the horizon. For millions of years that was the water, shining under the stars. Now it is often a hotel. Birds that migrate at night are drawn to illuminated towers, around which they circle until they are exhausted. In New York two beams of light are projected into the sky each September in memory of the attacks of 2001, and researchers using radar found that they attracted more than a million birds in the course of seven nights. When the beams were turned off for twenty minutes, the birds departed almost at once. The organisers now agree to do this whenever too many are seen.
+D About human beings it is wise to be careful. Light in the evening delays the release of melatonin, the hormone that prepares the body for sleep, and blue light does so more than red. People who work at night for many years have a higher risk of several diseases. But a nurse on a hospital ward is exposed to light that is hundreds of times stronger than anything that comes through a bedroom curtain, and studies that connect cancer with street lamps have generally been unable to rule out other explanations, such as noise, income or polluted air. Vogel, who is often quoted by campaigners, wishes that they would quote her more exactly. The case for darkness, she says, is strong enough without being exaggerated.
+E Is light not the price of safety? Most people assume so, and few councils dare to turn lamps off. The evidence is surprisingly mixed. A study of sixty-two local authorities in England and Wales over fourteen years looked at streets where the lighting had been reduced or switched off for part of the night, and found no increase in either crime or road accidents. In a trial in New York, on the other hand, powerful temporary lamps placed around blocks of flats were followed by a fall in serious crime outdoors. Glare can hide as much as it reveals, since the eye adjusts to the brightest object in view and everything beyond it becomes black. What makes people feel safe and what makes them safe are not always the same thing.
+F It was hoped that new technology would solve the problem. Light-emitting diodes, or LEDs, use far less electricity than the lamps that they replaced and can be aimed precisely where they are wanted. What happened was something that economists have known since the age of coal: when a thing becomes cheaper, people use more of it. Cities that had saved money on their streets spent it on lighting bridges, car parks and trees. According to reports collected from fifty thousand amateur observers, the night sky grew brighter by nearly ten per cent a year between 2011 and 2022, which means that a child who is born where two hundred and fifty stars can be seen will be able to see only about a hundred of them at the age of eighteen. Many of the early lamps were, besides, rich in the blue light that does most harm.
+G And yet, among all the forms of pollution, this must be the easiest to cure. Oil has to be scraped from beaches and plastic lasts for centuries, but when a lamp is switched off, the damage it was doing to the sky is over in the time that it takes to say so. Lights can be shielded so that they point downwards, dimmed after midnight and given a warmer colour. Since 2001 more than two hundred places have been recognised as dark sky reserves or parks, and some of them have discovered that visitors will travel a long way to look at nothing. On the island of Sark, which has no cars and no street lamps, hotels are now full in winter. Vogel took her own children there. Her son, who was six, asked who had put all the holes in the sky.
+@HEAD
+i=Work that is left undone
+ii=The simplest of remedies
+iii=A sight that has become unfamiliar
+iv=Confused travellers
+v=The high cost of new lamps
+vi=A solution that made matters worse
+vii=The danger of claiming too much
+viii=Does darkness lead to crime?
+ix=How the eye adapts to darkness
+A => iii ~ can no longer see our own galaxy from their homes
+B => i ~ was not able to make up for the absence of the night shift
+C => iv ~ find the ocean by crawling towards the brightest part of the horizon
+D => vii ~ strong enough without being exaggerated
+E => viii ~ found no increase in either crime or road accidents
+F => vi ~ when a thing becomes cheaper, people use more of it
+G => ii ~ this must be the easiest to cure
+@GAP ONE WORD ONLY | sentences
+In Vogel's experiment, plants in lit meadows attracted fewer ___ after dark. => insects ~ fewer visits from insects at night
+Young turtles that crawl in the wrong direction may be heading for a ___. => hotel ~ Now it is often a hotel
+Light that is ___ in colour has the greatest effect on the production of melatonin. => blue ~ blue light does so more than red
+Studies have not proved that ___ is caused by street lighting. => cancer ~ studies that connect cancer with street lamps
+@TWO
+Which TWO of the following statements are made by the writer?
+A) Bright light can make it harder to see what is beyond it.
+B) Reduced lighting has always led to an increase in accidents.
+C) LEDs consume more electricity than older types of lamp.
+D) The effect of light on the sky ends as soon as it is turned off.
+E) Dark sky reserves have lost money.
+=> A,D ~ Glare can hide as much as it reveals ^^ is over in the time that it takes to say so
+### hard | What if?
+Serious historians have usually despised the question. They ask it all the time
+Suppose that on 28 June 1914 the driver of Archduke Franz Ferdinand had not taken a wrong turning in the city of Sarajevo and stopped, by chance, a few steps from the man who had come to kill him. Would there have been a war? It is the sort of question that students like and that their teachers have generally discouraged. E. H. Carr called it a 'parlour game', and E. P. Thompson used a German word that is too rude to translate here. History, they felt, is hard enough to establish when it did happen. To speculate about what did not is to leave the library for the bar.
+There is something to be said for this severity. A good deal of what is published under the name of counterfactual history is entertainment, and not always good entertainment. It has a weakness for generals and assassins, as though the fate of the world had been in the hands of a few men on horseback, and it has a tendency to discover that if only the other side had won, everything would have turned out as the author would have wished. One may learn a great deal from such books about the opinions of the author. One seldom learns much about the past.
+Yet the critics overlook something. Anyone who claims that one event caused another has already said, whether he admits it or not, that without the first the second would not have occurred. To write that the railway made industrial growth possible in the United States is to imagine an America without railways. The economist Robert Fogel took the trouble in 1964 to imagine it properly. He calculated what it would have cost to carry the goods of 1890 by river, canal and wagon, and concluded that the national income would have been lower by less than three per cent. Many historians were infuriated, and parts of the calculation have been corrected since then. But nobody could go on repeating the old claim as if it needed no defence. The unspoken 'what if' had been obliged to show its face.
+Counterfactuals, then, are not an alternative to the study of causes. They are a way of being honest about it. The difficulty lies in telling the useful ones from the rest, and here the historian Margit Olsson has proposed some rules that seem to me admirably clear. The change that we imagine should be small, and it should be one that could really have happened: the archduke's driver may be given a better map, but Napoleon may not be given aircraft. It should be an alternative that people at the time considered and wrote down. And we should not follow the consequences too far, since each step is less certain than the last. After ten steps, Olsson remarks, we are writing a novel, and we should hand the work over to someone who can write.
+What do we gain if we keep to these rules? The first thing is a cure for the disease of thinking that whatever happened had to happen. Psychologists call it hindsight bias, and they have shown how quickly it sets in. When people are told the outcome of a battle of which they had never heard, they consider that outcome to have been far more likely than others do who have not been told, and they are convinced that they would have predicted it. All of us read the summer of 1914 with the autumn in our minds. The people who lived through it did not. The financial markets of London and Paris, whose members had every reason to be well informed, showed scarcely any alarm until the last week of July. To recover their ignorance is one of the hardest tasks that a historian faces, and a well-chosen 'what if' is one of the few tools that will do it.
+The second gain is a moral one. If nothing could have been otherwise, nobody was to blame, and nobody deserves any praise either. The politician who signs an order likes to say that he had no choice, and it is the historian's business to ask whether that is so. Olsson's own best-known book concerns the famine of the 1860s in her native part of Sweden. She examined what each official knew, and in which week, and what the neighbouring districts did with the same information. Grain that might have been sent in October was sent in March. She does not need to add an adjective. The comparison does the work.
+I am aware that the method can be abused, and that there are readers who go to it for comfort, hoping to find a world in which their country was never defeated. They will be disappointed by the books that I am recommending, in which the alternative is generally only a little different from what we know, and is often no better. A Europe without the shots in Sarajevo might well have found another reason to go to war by 1916. We cannot tell. But we can say what would have had to be different, and that is a form of knowledge. A chess player who studies a lost game does not only write down the moves that were made. He sets up the pieces again and asks what else was possible. No one accuses him of playing games.
+@MC
+Q: What is the writer's purpose in the first paragraph?
+A) to introduce an approach that many scholars have rejected
+B) to explain the causes of the First World War
+C) to criticise the way in which history is taught
+D) to show that Carr and Thompson disagreed
+=> A ~ that their teachers have generally discouraged
+Q: What does the writer say about popular books of counterfactual history?
+A) They are more accurate than is generally believed.
+B) They are written mainly by former soldiers.
+C) They tend to reveal the author's own wishes.
+D) They should not be published.
+=> C ~ everything would have turned out as the author would have wished
+Q: Why does the writer describe Fogel's work on railways?
+A) to prove that railways had no effect on the economy
+B) to show how an assumption can be tested
+C) to give an example of a calculation without errors
+D) to explain why historians dislike economists
+=> B ~ nobody could go on repeating the old claim as if it needed no defence
+Q: The writer compares the historian to a chess player in order to
+A) admit that counterfactual history is only a game.
+B) suggest that historians should be more competitive.
+C) emphasise how hard it is to predict events.
+D) defend the examination of alternatives as a serious activity.
+=> D ~ He sets up the pieces again and asks what else was possible
+@YNNG
+Every statement about historical causes contains a hidden counterfactual. => YES ~ Anyone who claims that one event caused another has already said
+Olsson believes that historians should trace the results of an imagined change as far as possible. => NO ~ we should not follow the consequences too far
+The financial markets of London gave warning of the war several months in advance. => NO ~ showed scarcely any alarm until the last week of July
+Olsson's book about the famine was criticised by Swedish politicians. => NOT GIVEN ~ Olsson's own best-known book concerns the famine
+There would certainly have been no war if the archduke had survived. => NO ~ might well have found another reason to go to war by 1916
+@GAP ONE WORD ONLY | summary | The value of counterfactuals
+According to Olsson, the imagined change should be ___, realistic, and known to people of the period. => small ~ The change that we imagine should be small
+Used in this way, counterfactuals protect us from hindsight, which makes people believe that an ___ was easy to predict. => outcome ~ they consider that outcome to have been far more likely
+They help historians to recover the ___ of people who did not know what was coming. => ignorance ~ To recover their ignorance is one of the hardest tasks
+They also make it possible to judge those in power, who often claim that they had no ___. => choice ~ likes to say that he had no choice
+In her own work on a famine, Olsson showed that ___ had been sent much later than was necessary. => grain ~ Grain that might have been sent in October was sent in March

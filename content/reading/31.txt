@@ -1,0 +1,115 @@
+### medium | Gardens under the waves
+Seaweed has been farmed in Asia for centuries. The rest of the world is beginning to catch up
+Most people in Europe and America think of seaweed, if they think of it at all, as something slippery to be stepped over on the way to the water. Yet almost everybody has eaten it that day. Extracts of seaweed thicken ice cream, keep the chocolate from sinking in chocolate milk, hold toothpaste together and give beer a longer-lasting foam. The industry that supplies them now harvests around thirty-five million tonnes a year, and by weight seaweed accounts for more than half of everything that is farmed in the sea.
+Strictly speaking, seaweeds are not plants but large algae. They have no true roots, only a structure called a holdfast that grips the rock, and they take in everything they need directly from the surrounding water. There are some twelve thousand species, divided by colour into green, red and brown. Some of the brown ones, the kelps, are among the fastest-growing organisms on Earth: a giant kelp in good conditions may lengthen by half a metre in a single day. Because they need no soil, no fresh water and no fertiliser, they are a tempting crop for a crowded planet.
+The Japanese were gathering seaweed from the shore long before they began to farm it. In the seventeenth century, fishermen in what is now Tokyo Bay noticed that the red seaweed used to make nori, the dark sheets in which rice is wrapped, would settle on bamboo branches that had been pushed into the mud. They began to plant branches for the purpose each autumn. It was an uncertain business, however, for in some years the seaweed failed to appear and nobody could say why. Since no one had ever seen it in summer, its life story was a mystery, and nori was known as 'gambler's grass'.
+The mystery was solved by a scientist who never visited Japan. Kathleen Drew-Baker, a specialist in algae at the University of Manchester, was studying a related seaweed that grows on the coast of Wales. In 1949 she reported that a pink sludge found on old oyster shells, which had always been taken for a separate species, was in fact the same seaweed in another stage of its life. It spent the summer hidden inside the shells and released its spores in the autumn. Japanese biologists saw at once what this meant. If shells could be kept in tanks and provided with spores, nets could be seeded in a controlled way and carried out to sea. A series of storms and pollution had almost destroyed the industry in the years after the Second World War, and within a decade it had recovered and grown beyond all expectation. Drew-Baker, who had been obliged to give up her paid post at the university when she married, received nothing for her discovery and died in 1957 without knowing its full effect. Every April, a ceremony in her honour is held beside a monument overlooking the Ariake Sea.
+Today the method used for most species is much the same. Tiny young seaweeds are raised in a hatchery, attached to ropes or nets, and hung between buoys in sheltered water. After several months the ropes are lifted and the crop cut by hand or machine. Hardly anything is needed in the way of equipment, and in countries such as Indonesia, the Philippines and Tanzania the work has given an income to large numbers of coastal families. In Zanzibar about four farmers in five are women, many of whom had never before earned money of their own.
+There are benefits for the sea as well. Growing seaweed absorbs nitrogen and phosphorus that wash off the land and would otherwise lead to blooms of harmful algae. It provides shelter for young fish. Some farmers in North America and China now raise it together with mussels and salmon, so that the waste of one species becomes the food of another. A red seaweed from Australia has aroused particular interest, because small quantities of it, added to the feed of cattle, have been shown to cut the methane they release by more than half, and in certain trials by over eighty per cent. Whether enough of it can be grown, and whether the animals continue to respond year after year, has still to be established.
+The picture is not entirely bright. Most farms rely on a handful of varieties that have been multiplied again and again from the same stock, and these have become vulnerable to disease. A bacterial infection known as ice-ice, which turns the branches white and brittle, has ruined harvests across South-East Asia, and it spreads more readily when the water is warm. In Zanzibar the shallow lagoons in which the women used to work have become too hot for the most valuable species, and farmers have had to move into deeper water, for which they need boats and the ability to swim. In the West the chief obstacle is the consumer. Chefs have introduced seaweed to a few fashionable restaurants, and shops sell it as a salty snack, but it will be some time before it takes its place beside the potato. Perhaps the word itself is to blame. No one, after all, would expect to sell much of a vegetable that was called a weed.
+@TFNG
+Seaweed makes up more than half the weight of all crops grown in the sea. => TRUE ~ more than half of everything that is farmed in the sea
+Seaweeds take in most of their food through the holdfast. => FALSE ~ directly from the surrounding water
+Japanese fishermen first used nets to collect nori in the seventeenth century. => FALSE ~ would settle on bamboo branches
+Drew-Baker made her discovery while she was investigating a problem for the Japanese. => FALSE ~ was studying a related seaweed that grows on the coast of Wales
+Drew-Baker was the first woman to teach at the University of Manchester. => NOT GIVEN ~ a specialist in algae at the University of Manchester
+Drew-Baker did not realise how important her work would be. => TRUE ~ died in 1957 without knowing its full effect
+Most seaweed farmers in Zanzibar are women. => TRUE ~ about four farmers in five are women
+@GAP ONE WORD ONLY | notes | Seaweed farming today
+Early stage: young seaweed is grown in a ___ before it is taken to the sea => hatchery ~ are raised in a hatchery
+Benefit: farms offer ___ to small fish => shelter ~ It provides shelter for young fish
+Benefit: a type of seaweed can reduce the amount of ___ produced by cattle => methane ~ have been shown to cut the methane they release
+Problem: farmed varieties are easily attacked by ___ => disease ~ these have become vulnerable to disease
+Problem: in Zanzibar, farmers now need ___ to reach suitable water => boats ~ for which they need boats and the ability to swim
+Problem: in Western countries, the ___ still has to be persuaded to eat seaweed => consumer ~ the chief obstacle is the consumer
+### hard | When the river comes back
+Thousands of old dams are being taken down. What happens next is often a surprise
+A For most of the twentieth century a dam was the very image of progress. Politicians cut ribbons in front of them, and they appeared on stamps and banknotes. The world now has some fifty-eight thousand large ones and several million small ones, and nobody would deny that they have provided power, water and protection against floods. But a dam is a machine, and like all machines it wears out. Its concrete cracks, its reservoir fills with mud, and there comes a day when it would cost more to repair than it can ever earn. In the United States, on average, a dam is now removed every five or six days.
+B The one that attracted most attention stood on the Elwha River in the north-west of the country. It had been built in 1913 to supply electricity to a timber mill, without any means by which fish could get past it, although the law of the time required one. Before then, some four hundred thousand salmon a year had swum up the river to breed. Afterwards, there were about four thousand, crowded into the last eight kilometres below the wall. For the Lower Elwha Klallam people, whose way of life had been founded on the salmon, it was a catastrophe, and it took them the better part of a century to persuade the government to undo it. The removal of this dam and of a second one further up began in 2011 and cost, together with the associated works, more than three hundred million dollars.
+C What worried the engineers was not the concrete but the mud. Behind the two walls lay more than twenty million cubic metres of sand, gravel and silt that the river had been carrying down from the mountains for a hundred years. Released all at once, it would have buried everything below. They therefore lowered the dams a little at a time, like someone letting air out of a tyre, and stopped whenever the water became too thick. Even so, the river ran brown for months, and many fish died. Critics who had opposed the scheme felt that they had been proved right.
+D They spoke too soon. As the mud reached the coast, it began to rebuild a beach that had been wearing away for decades, since the dams had cut off its supply of sand. Within five years there were some forty hectares of new land at the mouth of the river, with lagoons in which young fish could shelter. Plants spread over the bare floor of the former reservoirs, some of them sown by volunteers and others brought by birds. And the salmon returned. The first were seen above the site of the lower dam within days of the opening of the channel, in a stretch of water that no salmon had entered for ninety-nine years.
+E The biologist Carmen Ruiz has been especially interested in what the salmon bring with them. They spend most of their lives at sea, and when they come back to breed and die, the elements stored in their bodies pass into the river, the insects and the birds. Bears drag their catch into the woods and leave a good part of it uneaten. By analysing the nitrogen in the feathers of a small bird, the dipper, Ruiz showed that birds with access to salmon were heavier and more likely to raise two families in a year. Trees beside salmon streams have been found to grow faster than others. A dam, she says, does not merely divide a river into two. It cuts the forest off from the ocean.
+F Not every case is as simple. Two thirds of the electricity generated from renewable sources in some countries still comes from water, and removing a productive dam may mean burning more gas. In parts of Europe, old barriers prevent foreign species, such as the American signal crayfish, from invading the upper reaches of rivers, where the last of the native ones survive. Sometimes the mud contains poisons left by factories that closed long ago. And people become fond of their lakes. In one French valley, residents fought for years to keep a reservoir on which their children had learned to sail. Ruiz has sympathy with them. A river that has been absent for three generations, she observes, is nobody's childhood memory.
+G Most removals, however, involve nothing so grand. Europe has more than a million barriers in its rivers, and the majority of them are less than two metres high: the remains of mills that ground their last flour a century ago. Many appear on no map, and have been discovered only by volunteers walking along the banks with a telephone application. They serve no purpose and belong to nobody in particular, yet even a wall of fifty centimetres can stop a small fish. A digger can take one out in a morning. In 2023 almost five hundred were removed across the continent, a record at the time. Ruiz advises anyone who doubts the value of the exercise to go and stand on the bank on the following day. The sound, she says, is the first thing to change.
+@PARA
+an example of water keeping out an unwelcome animal => F ~ prevent foreign species, such as the American signal crayfish
+evidence that a structure broke a legal requirement => B ~ although the law of the time required one
+a description of a positive effect on the coast => D ~ it began to rebuild a beach
+a reference to unrecorded structures => G ~ Many appear on no map
+a comparison used to describe a cautious method => C ~ like someone letting air out of a tyre
+a financial reason for getting rid of dams => A ~ it would cost more to repair than it can ever earn
+@GAP ONE WORD ONLY | summary | The influence of salmon
+Salmon carry elements from the ___ to the land. => sea // ocean ~ They spend most of their lives at sea
+When they die, these pass into other living things, and animals such as ___ take the fish into the forest. => bears ~ Bears drag their catch into the woods
+Ruiz examined the ___ of one type of bird and discovered that those that had eaten salmon had an advantage. => feathers ~ the nitrogen in the feathers of a small bird
+There is also evidence that ___ grow more quickly near rivers in which salmon are found. => trees ~ Trees beside salmon streams have been found to grow faster
+@MC
+Q: Why did many people criticise the Elwha project at first?
+A) It had cost more than had been promised.
+B) The water became dirty and harmed the fish.
+C) The local people had not been consulted.
+D) The dams were removed too quickly.
+=> B ~ the river ran brown for months, and many fish died
+Q: What does Ruiz suggest about people who wish to keep a reservoir?
+A) They cannot miss something that they have never known.
+B) They fail to understand the importance of electricity.
+C) They should be offered another place to sail.
+D) They will change their minds when the river returns.
+=> A ~ is nobody's childhood memory
+Q: What is said about the small barriers in European rivers?
+A) Their owners are often unwilling to remove them.
+B) They are too low to have any effect on fish.
+C) They can usually be removed without difficulty.
+D) Most of them were built during the last century.
+=> C ~ A digger can take one out in a morning
+### hard | Trusting your gut
+Experts often know the answer before they know why. When should the rest of us believe them?
+A fire captain leads his team into the kitchen of a burning house. They aim their hoses at the flames, but the fire does not respond as it should. Without knowing why, the captain orders everyone out. A few moments later the floor on which they had been standing collapses. The fire, it turns out, had been in the basement beneath them. The captain, interviewed afterwards, puts his decision down to a sixth sense. The story is told in almost every book on intuition, and it is generally told in order to persuade us that we ought to trust our own.
+I would draw a more limited lesson. What the captain had was not a sixth sense but twenty years of experience with the other five. The room was hotter than a small kitchen fire could make it, and quieter, since the floor was muffling the sound. He had noticed both facts without noticing that he had noticed them. Intuition, in the useful definition of the economist Herbert Simon, is 'nothing more and nothing less than recognition'. A situation provides a clue, the clue gives access to something stored in the memory, and the memory supplies the answer. There is nothing magical about it. A child who recognises a dog cannot explain how it is done either.
+If that is so, the value of an intuition depends entirely upon how it was acquired. The psychologist Joanna Pell has set out two conditions. In the first place, the world in which the expert works must be regular enough to be learned. In the second, the expert must have had a long opportunity to learn it, with quick and clear information about mistakes. Chess satisfies both. So do firefighting, the nursing of newborn babies and the driving of a bus. Weather forecasters, who are told every morning whether they were right the day before, turn out to have excellent judgement about how far they should trust themselves. It is an occupation at which we like to laugh, and we should do better to envy it.
+Other occupations fail the test, and they include some of the most highly paid. Those who choose shares for a living work in a world that is scarcely regular at all, and numerous studies have shown that most of them do no better over the years than a blindfolded monkey. Experts on politics who were asked to predict events over two decades were barely more accurate than chance, and the famous ones were rather worse than the obscure. Psychiatrists, judges and those who interview applicants for jobs are in an intermediate position. Their world does contain patterns, but they seldom learn what became of the person whom they turned away. A surgeon whose patient dies on the table knows that something has gone wrong. An interviewer who has rejected a genius will never hear about it.
+The awkward fact is that all of these people feel equally sure. Confidence, as Pell has shown in a series of experiments, is a poor guide to accuracy. It reflects how well a story hangs together in the mind, and a story hangs together most easily when we know very little. Her subjects were asked to judge a legal case. Those who had heard only one side were more certain of their verdict than those who had heard both, even though they were aware that there was another side which they had not been told. I find this result as disturbing as anything in the literature. We do not merely fail to notice what we do not know. We are comforted by its absence.
+Should we then replace the experts by formulas? In a surprising number of cases it would be an improvement. As early as the 1950s it was demonstrated that simple rules, combining a handful of facts, predicted the success of students and the behaviour of prisoners at least as well as experienced professionals who had interviewed them at length. Dozens of comparisons since then have given the same result. Professionals hate it. They point out, with justice, that a formula cannot recognise the exceptional case, such as the reliable man who will not go to the cinema this evening because he has just broken his leg. The trouble is that professionals who are permitted to make exceptions see broken legs everywhere, and once they are allowed to overrule the formula they do worse than the formula alone.
+None of this should lead us to despise the captain. He was right, and if I am ever in a burning kitchen I hope that he will be there. But his gift does not travel. The same man choosing a wife, a used car or a pension has no more access to hidden wisdom than you or I. When somebody tells us that he has a feeling about something, we should not ask how strong the feeling is. We should ask how often he has been in this position before, and how he found out whether he was right. If he has a good answer to both questions, we should follow him out of the building at once. If he has not, we may thank him politely and go to look for the figures.
+@MC
+Q: The writer believes that the story of the fire captain
+A) has often been used to support a doubtful conclusion.
+B) is probably not true in every detail.
+C) shows that some people possess an unusual sense.
+D) proves that decisions should be made quickly.
+=> A ~ I would draw a more limited lesson
+Q: The writer mentions a child and a dog in order to
+A) show that intuition is stronger in the young.
+B) illustrate how common unexplained recognition is.
+C) argue that experience is unnecessary.
+D) give an example of an unreliable memory.
+=> B ~ A child who recognises a dog cannot explain how it is done either
+Q: What does the writer say about weather forecasters?
+A) They are more confident than they ought to be.
+B) They are laughed at because they make many mistakes.
+C) They learn from being told promptly about their errors.
+D) They work in a world with no regular patterns.
+=> C ~ who are told every morning whether they were right the day before
+Q: Why do interviewers find it hard to develop reliable intuitions?
+A) They have to make decisions too quickly.
+B) They meet too few unusual people.
+C) They are influenced by the opinions of others.
+D) They rarely discover the results of their mistakes.
+=> D ~ An interviewer who has rejected a genius will never hear about it
+Q: What does the writer say about professionals who may overrule a formula?
+A) They do so more often than is justified.
+B) They usually improve the results.
+C) They prefer to work without any rules.
+D) They are quick to recognise a genuine exception.
+=> A ~ see broken legs everywhere
+@YNNG
+Well-known political experts make better predictions than unknown ones. => NO ~ the famous ones were rather worse than the obscure
+Judges are more reliable than psychiatrists. => NOT GIVEN ~ Psychiatrists, judges and those who interview applicants for jobs
+Professionals are completely wrong to say that formulas have weaknesses. => NO ~ They point out, with justice
+The captain's intuition would be of little help to him in other areas of life. => YES ~ But his gift does not travel
+@GAP NO MORE THAN TWO WORDS | summary | Confidence and accuracy
+Pell carried out an experiment in which people gave their opinion on a ___. => legal case ~ asked to judge a legal case
+Some had been told about both sides, while others knew about only ___. => one side ~ Those who had heard only one side
+The second group were more sure that their ___ was correct, although they knew that their information was not complete. => verdict ~ were more certain of their verdict
+According to Pell, we are confident when we can create a ___ that makes sense to us. => story ~ It reflects how well a story hangs together
+The writer recommends that, instead of considering the strength of a person's ___, we should ask about the experience on which it is based. => feeling ~ we should not ask how strong the feeling is

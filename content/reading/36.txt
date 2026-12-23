@@ -1,0 +1,117 @@
+### medium | A small square of paper
+How the postage stamp turned the letter from a luxury into a habit
+In the Britain of the 1830s, it was generally the person who received a letter who had to pay for it. The charge depended on the distance that it had travelled and the number of sheets it contained, and it might easily amount to a day's wages for a labourer. People went to some trouble to avoid it. They wrote across the page in one direction and then again at right angles, in order to save a sheet. Others agreed on a system of secret marks on the outside of the letter, so that the person to whom it was addressed could learn that all was well merely by looking at it, and could then hand it back to the postman and refuse to pay. Members of Parliament, meanwhile, were entitled to send their letters free of charge, and used the privilege to post laundry, hunting dogs and, on one occasion, a piano.
+Rowland Hill, a former schoolmaster, began to study the matter in 1836. He discovered that the cost of actually carrying a letter from London to Edinburgh was a tiny fraction of a penny. What was expensive was everything else: calculating the charge, recording it, and sending postmen from door to door in order to collect it. In a pamphlet that he published the following year he proposed that a letter should cost the same wherever it was going, that the price should be a single penny, and that it should be paid in advance. As proof of payment, he suggested 'a bit of paper just large enough to bear the stamp, and covered at the back with a glutinous wash', which might be attached by applying a little moisture. The head of the Post Office declared that of all the wild schemes he had ever heard of, it was the most extravagant. But merchants, newspapers and reformers supported it, and Parliament gave way.
+The Penny Black came into use on 6 May 1840. It carried a portrait of Queen Victoria, engraved from a medal that had been made when she was a girl of fifteen, because it was believed that people would be quick to notice any change in a familiar face and that forgery would therefore be difficult. The name of the country was not mentioned, and British stamps still omit it. Black turned out to be a mistake. The red ink with which the stamps were cancelled could hardly be seen on it, and could be washed off by those who wished to use the stamp again. Within a year the colour of the stamp had been changed to red and that of the ink to black. There was as yet no convenient way to separate the stamps, which had to be cut from the sheet with scissors, until a machine for making rows of small holes was brought into use in the 1850s.
+At the same time as the stamp, the Post Office issued a prepaid envelope, with an elaborate design in which Britannia was seen sending messengers to all parts of the world. Hill expected it to be the more successful of the two. The public found it so absurdly pompous that they laughed at it, comic versions were soon on sale, and most of the stock had to be destroyed.
+The number of letters sent in Britain more than doubled in the first year and had increased fivefold by 1850. It took more than thirty years, on the other hand, for the income of the Post Office to return to its former level, a fact of which Hill's opponents often reminded him. The social effects were plain at once. Families separated by the search for work were able to keep in touch, businesses sent out price lists and samples, and campaigners flooded the country with their leaflets. The first commercial Christmas card appeared in 1843. A cheap post was also an encouragement to learn to read and write, and some reformers had supported it for that very reason.
+Other countries followed: Brazil in 1843, the United States in 1847, and by 1860 some ninety countries, colonies and districts. But a stamp was valid only in the country that had issued it, and letters sent abroad were subject to a jungle of separate agreements. A letter from Germany to Rome might be charged at any of several rates, depending on its route. In 1874, on the initiative of the German official Heinrich von Stephan, twenty-two nations met at Berne in Switzerland and agreed to form what became the Universal Postal Union. Its principle was simple. Each country would deliver the letters of all the others and would keep the money for those that it sent, on the assumption that every letter would receive an answer. It was one of the first truly international organisations, and it is still at work.
+People had begun to collect stamps almost at once. As early as 1841 a young lady advertised in The Times for used ones, with which she wished to cover the walls of her dressing room. Governments learned that a stamp sold to a collector is almost pure profit, since no letter has to be delivered, and several small states have at times drawn a large part of their income from this source. The rarest of all, a one-cent stamp printed in British Guiana in 1856 when a shipment from London was late, is known from a single copy, and was sold in 2014 for nearly nine and a half million dollars. As for the ordinary letter, its great age is over. In Denmark, where the number sent has fallen by more than ninety per cent since 2000, the state postal service announced that it would stop delivering them altogether at the end of 2025.
+@TFNG
+Before 1840 letters in Britain were always paid for by the sender. => FALSE ~ it was generally the person who received a letter who had to pay for it
+Some people obtained information from a letter without paying for it. => TRUE ~ could learn that all was well merely by looking at it
+Hill had worked for the Post Office before he wrote his pamphlet. => NOT GIVEN ~ Rowland Hill, a former schoolmaster
+The portrait on the Penny Black showed the queen as she looked in 1840. => FALSE ~ when she was a girl of fifteen
+Hill believed that the envelope would be more popular than the stamp. => TRUE ~ Hill expected it to be the more successful of the two
+The Post Office earned more money as soon as the price of letters was reduced. => FALSE ~ It took more than thirty years
+@GAP ONE WORD ONLY | notes | The development of the postage stamp
+Hill's research: the cost of ___ letters was tiny compared with other costs => carrying ~ the cost of actually carrying a letter
+The Penny Black: the ___ of the stamp was soon changed, because marks on it were hard to see => colour ~ the colour of the stamp had been changed to red
+1840s: ___ were needed to separate stamps => scissors ~ had to be cut from the sheet with scissors
+Results: more people wanted to be able to ___ letters as well as write them => read ~ an encouragement to learn to read and write
+1874: the new union assumed that each letter would be followed by an ___ => answer ~ every letter would receive an answer
+Collecting: stamps bought by collectors bring almost pure ___ to governments => profit ~ is almost pure profit
+British Guiana: a rare stamp was printed locally because a ___ had not arrived in time => shipment ~ when a shipment from London was late
+### hard | The web beneath the wood
+Fungi link the roots of trees. How much have we read into the connection?
+A Dig up a handful of soil in any forest, and you will find it full of fine white threads. They belong to fungi, and they are so thin that a teaspoon of earth may contain several kilometres of them. About nine tenths of all plants live in partnership with such organisms. The fungus wraps itself around the roots, or grows into them, and explores the soil far more thoroughly than the roots could do on their own; it delivers water, nitrogen and phosphorus, and in return it receives sugar that the plant has made from sunlight. The arrangement is more than four hundred million years old, and it is generally believed that plants would not have been able to move from water to land without it.
+B What gave the subject its present fame was an experiment that was carried out in the forests of British Columbia in the 1990s. A young forester, Suzanne Simard, covered seedlings of birch and Douglas fir with plastic bags and injected carbon dioxide marked with different isotopes, so that she could find out where the carbon went. Some of what had been absorbed by the birch turned up in the fir, and some had moved the other way. When the fir was shaded, and could make less sugar for itself, it received more. The two species were known to share the same fungi. The journal Nature put the study on its cover in 1997, under a heading that nobody has been able to forget: 'the wood-wide web'.
+C From there the idea set out on a career of its own. Books, films and lectures have described forests in which old 'mother trees' recognise their own offspring and feed them through the network, in which trees send each other warnings of insects, and in which the dying leave their wealth to the young. It is a beautiful story, and it came at the right moment. For a century and a half the public had been told that nature was nothing but competition. Here, beneath our feet, was a society founded on care. The mycologist Tobias Lindgren, who has given many talks to general audiences, says that there is always somebody who comes up to him afterwards in tears.
+D Lindgren's own attitude is more reserved. In 2023 he and two colleagues went back over the evidence and asked three simple questions. Are such networks common in forests? Do substances travel through them in quantities that make a difference? And do old trees favour their relatives? To the first they answered that nobody knows. To prove that a thread runs unbroken from one tree to another it is necessary to examine the genes of the fungus at both ends, and this had been done for only two of the world's seventy-three thousand or so species of tree. On the second, they found that in most field experiments the carbon could equally well have travelled through the soil. For the third they were unable to find a single published study that had been carried out in a forest.
+E They found something else that troubled them more. They followed the most influential papers through the later literature and noted how each of them had been cited. In the course of twenty-five years, statements that had been cautious in the original had lost their 'may' and their 'might'. By 2022 roughly a quarter of the citations claimed something that the experiment had not shown. The authors included their own earlier work among the offenders. Nobody had lied. Each writer had relied on the one before, and had added a little warmth. It is a process that can be observed in every branch of science, but it moves faster when everybody would like the thing to be true.
+F Simard and her supporters have replied that the critics are asking for a kind of proof that is all but impossible to obtain in a real forest, and that experiments in greenhouses do show that seedlings can benefit. They also fear that the quarrel will be used as an excuse to go on felling old trees. There is a danger on the other side as well. If foresters are led to believe that large trees always nourish the small ones around them, they may leave seedlings in places where they are in fact deprived of light and water. In several trials, young trees that were connected to the network grew no better than those that had been cut off from it, and in some cases they grew worse.
+G None of this makes the fungi themselves any less remarkable. They hold the soil together, and a great part of the carbon that is stored in northern forests has passed through them. An international team has begun to map them by collecting samples from ten thousand places, since at present we know less about their distribution than about the surface of Mars. Lindgren hopes that the public will not lose interest if the fungi turn out to have purposes of their own. We look at the threads and see telephone lines that have been laid for the convenience of trees, he says. It would be just as reasonable to regard the trees as the fungus's sugar farm.
+@PARA
+an explanation of why an idea appealed to people at a certain time => C ~ the public had been told that nature was nothing but competition
+an examination of how scientific claims change as they are repeated => E ~ had lost their 'may' and their 'might'
+a suggestion that a relationship could be seen from the opposite point of view => G ~ regard the trees as the fungus's sugar farm
+a description of a technique for following the movement of a substance => B ~ marked with different isotopes
+possible harm that could be caused by believing a theory => F ~ they may leave seedlings in places where they are in fact deprived
+a reference to the role of fungi in the history of life on land => A ~ move from water to land without it
+@GAP ONE WORD ONLY | summary | Lindgren's review of the evidence
+In 2023, Lindgren and his colleagues examined claims about underground networks. In order to show that two trees are joined by one fungus, scientists must study its ___, and this has rarely been done. => genes ~ examine the genes of the fungus at both ends
+In many experiments, it was possible that the ___ had not moved through the fungus at all. => carbon ~ the carbon could equally well have travelled through the soil
+It might simply have passed through the ___. => soil ~ the carbon could equally well have travelled through the soil
+Finally, no research in a ___ had shown that old trees help their relatives. => forest ~ a single published study that had been carried out in a forest
+@MC
+Q: What did Lindgren and his colleagues discover about their own earlier papers?
+A) They had been ignored by other scientists.
+B) They were guilty of the same fault as others.
+C) They had been more cautious than most.
+D) They contained errors of calculation.
+=> B ~ The authors included their own earlier work among the offenders
+Q: What do Simard's supporters say about the critics?
+A) They have never worked in a forest.
+B) They wish to increase the sale of timber.
+C) They have misunderstood the results of greenhouse experiments.
+D) They demand evidence that can hardly be provided.
+=> D ~ asking for a kind of proof that is all but impossible to obtain
+Q: What is said about the map of fungi in the final paragraph?
+A) It will fill a large gap in our knowledge.
+B) It will include fungi from other planets.
+C) It has already been completed.
+D) It is being made by members of the public.
+=> A ~ we know less about their distribution than about the surface of Mars
+### hard | Afraid of the wrong things
+Why we worry about sharks and not about stairs
+In the twelve months after the attacks of 11 September 2001, a great many Americans decided not to fly. It was an understandable reaction, and it was a deadly one. The journeys had to be made somehow, and they were made by car. The psychologist Gerd Gigerenzer compared the number of deaths on the roads with the average of previous years and estimated that about one thousand six hundred people had lost their lives because they had tried to avoid danger. Nobody held a ceremony for them. They do not know, so to speak, that they belong together.
+Human beings are poor judges of risk, and we are poor in ways that are quite regular. We overestimate what is dramatic, unfamiliar and beyond our control, and we underestimate what is ordinary, gradual and apparently in our own hands. Sharks kill about six people a year in the whole world. Falls on the stairs kill several hundred in Britain alone, yet I have never seen a film about stairs. Part of the explanation is the way in which the memory works. Asked how frequent something is, we do not count; we notice how easily an example comes to mind, and take that as our answer. The method served our ancestors well enough, since what they could remember had for the most part happened near them. It serves us badly, for the examples in our minds have been put there by people whose business it is to choose the most frightening event out of eight billion lives.
+Experts like to tell this story, and they tell it with a certain satisfaction, for it has a flattering moral. The public is emotional, the expert is rational, and the remedy is education. I used to believe it. I have been persuaded otherwise mainly by the work of Ingrid Falk, who has spent thirty years asking ordinary people what they are afraid of and, more unusually, why. She found that when people are asked to estimate the number of deaths that a technology causes in an average year, their answers are not at all bad. But when they are asked how risky it is, they give a different answer, because they understand a different question. They want to know who will be harmed and who will profit, whether those exposed to the danger have agreed to it, whether children will be affected, and whether the people in charge can be trusted to tell the truth. These are not errors of arithmetic. They are matters that arithmetic leaves out.
+Consider two cases. A mountaineer who dies on a mountain and a miner who dies in a mine count for the same in a table of statistics. Nobody but a statistician would say that they were the same event. The first chose the danger for its own sake; the second accepted it because there was no other work. To tell the miner's widow that the risk was lower than that of climbing would be true, and would be an insult. When residents object to a chemical plant that is, according to the engineers, less dangerous than their own cars, they may have understood the engineers perfectly well.
+This does not mean that the public is always right. Fear can be manufactured, and it has often been directed at whoever was least able to answer back. A false report in 1998 linking a vaccine to autism has cost lives, and no respect for people's feelings should prevent us from saying so. What Falk teaches us is not that all fears are reasonable but that we must find out what they are about before we try to correct them. A parent who distrusts a vaccine is often a parent who distrusts a government, and sometimes with good cause. To send such a person a leaflet full of percentages is to answer a question that has not been asked.
+Even when numbers are wanted, they are frequently given in a form that nobody can use. In 1995 British women were warned that a new type of contraceptive pill 'doubled' the risk of a dangerous blood clot. Many stopped taking it at once, and there were thousands of unplanned pregnancies in the following year. The risk had indeed doubled: from about one woman in seven thousand to about two. Had the warning been expressed in that way, it would have been just as true and much less harmful. 'Doubled' is a word for a headline. 'One more in seven thousand' is a piece of information. A pregnancy, it might have been added, carries a greater risk of a clot than either pill. Gigerenzer has been pointing out for years that doctors themselves are regularly confused by the figures that they pass on, and that the confusion disappears when percentages are replaced by simple numbers of people.
+What should we do, then, with our unreliable fears? I do not recommend that we get rid of them, for they are the only ones we have. But we might treat them as we treat a dog that barks in the night. It would be foolish to shoot at whatever it is barking at, and it would be equally foolish to assume that there is nothing there. The sensible thing is to get up, put on the light and look. And we should take care on the way downstairs.
+@MC
+Q: What point does the writer make in the first paragraph?
+A) An attempt to be safe can itself be dangerous.
+B) Flying was more dangerous than driving in 2001.
+C) The victims of road accidents are soon forgotten by their families.
+D) Americans travelled less than usual after the attacks.
+=> A ~ had lost their lives because they had tried to avoid danger
+Q: According to the writer, why does our method of judging risk no longer work well?
+A) We have worse memories than our ancestors.
+B) We live in a more dangerous world.
+C) We are shown a selection of unusual events.
+D) We count examples instead of remembering them.
+=> C ~ to choose the most frightening event out of eight billion lives
+Q: The writer compares a mountaineer and a miner in order to show that
+A) mining is safer than most people think.
+B) statistics about deaths are frequently wrong.
+C) people should not take unnecessary risks.
+D) the circumstances of a risk matter as well as its size.
+=> D ~ The first chose the danger for its own sake
+Q: What does the writer suggest about the warning given in 1995?
+A) It was based on a mistaken calculation.
+B) It was accurate but badly expressed.
+C) It should have been given earlier.
+D) It was ignored by most women.
+=> B ~ it would have been just as true and much less harmful
+@YNNG
+The writer has changed his mind about the reasons for public fears. => YES ~ I used to believe it
+Falk found that people cannot estimate how many deaths a technology causes. => NO ~ their answers are not at all bad
+Television programmes about sharks should be banned. => NOT GIVEN ~ Sharks kill about six people a year in the whole world
+We should avoid criticising a false belief if people feel strongly about it. => NO ~ no respect for people's feelings should prevent us from saying so
+Doctors always understand the statistics that they give to patients. => NO ~ doctors themselves are regularly confused by the figures
+@MATCH Complete each sentence with the correct ending, A-G.
+A=may really be worried about the honesty of those in power.
+B=are most easily understood when they refer to numbers of people.
+C=should be investigated rather than obeyed or ignored.
+D=tend to be given too little attention.
+E=are caused mainly by a lack of education.
+F=usually disappear with age.
+G=may understand the facts but object for other reasons.
+Dangers that are familiar and develop slowly => D ~ we underestimate what is ordinary, gradual
+People who oppose the building of a chemical plant => G ~ they may have understood the engineers perfectly well
+Parents who refuse a vaccine => A ~ is often a parent who distrusts a government
+Statistics about risk => B ~ the confusion disappears when percentages are replaced by simple numbers of people
+Our fears => C ~ The sensible thing is to get up, put on the light and look

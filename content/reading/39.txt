@@ -1,0 +1,110 @@
+### medium | A bag that stands up by itself
+The flat-bottomed paper bag looks as though nobody had needed to invent it. In fact it was the subject of a famous legal battle
+There are objects so simple that it is hard to believe that anyone had to think of them. The paper bag with a flat bottom, which can be folded, stored in a pile, and opened with a single shake so that it stands upright on a counter, is one of these. Before it existed, shopkeepers wrapped goods in a sheet of paper twisted into a cone and tied with string, or put them into whatever the customer had brought. Paper bags of a sort had been made by machine since 1852, when Francis Wolle, a schoolteacher in Pennsylvania, patented a device for producing them. But his were shaped like envelopes, with a narrow bottom, and were useless for anything that was bulky. Bags with flat bottoms could be bought too. They were made by hand, slowly, and at considerable expense.
+In 1867 Margaret Knight went to work for the Columbia Paper Bag Company in Springfield, Massachusetts. She had been born in 1838 and had been left without a father at an early age. As a child she had preferred a knife and pieces of wood to dolls, and was well known in the neighbourhood for her kites and sledges. At the age of twelve, when she was employed in a cotton mill, she had seen a worker injured by a shuttle with a steel point that had flown out of a loom, and within weeks had thought of a device that would stop the machine if anything went wrong. It was adopted by other mills in the area. She did not know that such an idea could be patented, and she never earned anything from it.
+At the bag factory she watched the workers folding by hand and was convinced that a machine could cut, fold and paste the bottoms in one movement. Her employer was not pleased to find her studying the equipment during working hours, until she hinted that he might be allowed to buy the rights. Within six months she had made a wooden model that worked, though it shook, and with it she produced more than a thousand bags. In order to apply for a patent she needed a model in iron, and she had one built in a workshop in Boston. One of the visitors there was a man named Charles Annan, who took a great interest in it. When she sent in her application, she was informed that a patent for an almost identical machine had just been granted, and that it belonged to Annan.
+She took him to court. The hearing in Washington lasted for sixteen days in the autumn of 1870 and cost her a hundred dollars a day besides expenses, which was a very large sum for a factory worker. Annan's chief argument was that a woman could not possibly understand the mechanical difficulties of such a machine. Knight replied with evidence: her drawings, pages from her diary, the paper patterns that she had cut, and the testimony of people who had seen the wooden model long before Annan ever entered the workshop. He claimed to have been working on the idea for some time, but was able to produce nothing that he had made before he saw hers. The decision was in her favour, and in July 1871 she received the patent. A small version of her machine can now be seen in the Smithsonian museum in Washington.
+Together with a partner she set up the Eastern Paper Bag Company in Hartford, Connecticut, and she continued to invent. More than twenty patents were granted to her, among them a clasp for holding robes, a window frame, machines for cutting the soles of shoes, and, towards the end of her life, parts for car engines. Newspapers called her 'the woman Edison'. She often sold her rights for a single payment, however, and when she died in 1914 she left less than three hundred dollars.
+Others improved on what she had begun. In 1883 Charles Stilwell patented a bag with pleated sides, which made it easier to fold flat and to pile up. He named it the S.O.S., for 'self-opening sack'. By the 1930s, when supermarkets were spreading across America and customers were beginning to serve themselves, it was being made by the billion. In 1912 a grocer in Saint Paul, Minnesota, Walter Deubener, had noticed that his customers bought only as much as they could carry, and by running a cord through the bag to form handles he had enabled them to buy more. Within three years he was selling a million of them annually.
+From the late 1970s the plastic bag, which weighed less, cost a quarter as much and did not fall apart in the rain, drove paper out of most supermarkets. The victory was not permanent. As plastic began to fill rivers and the stomachs of whales, one government after another taxed or banned it, and paper returned. Its supporters should not be too pleased with themselves. More energy and far more water are used to make a paper bag than a thin plastic one, and according to an official British study it would have to be used at least three times in order to have a smaller effect on the climate. Few survive so long. Perhaps the best that can be said of the paper bag is that, when it has been forgotten on a beach, it does not stay there for four hundred years.
+@TFNG
+Wolle's machine produced bags that were suitable for large objects. => FALSE ~ were useless for anything that was bulky
+Knight made money from the device that she had invented as a child. => FALSE ~ she never earned anything from it
+Knight's employer at first objected to her interest in the machines. => TRUE ~ Her employer was not pleased to find her studying the equipment
+Annan had worked in the same factory as Knight. => NOT GIVEN ~ One of the visitors there was a man named Charles Annan
+Annan was unable to show any early work of his own. => TRUE ~ was able to produce nothing that he had made before he saw hers
+Knight was a rich woman when she died. => FALSE ~ she left less than three hundred dollars
+@GAP ONE WORD ONLY | notes | The history of the bag
+Before the paper bag: goods were often sold in a paper ___ => cone ~ a sheet of paper twisted into a cone
+Knight's first model: was made of wood; a second one was made of ___ => iron ~ she needed a model in iron
+The court case: Knight presented drawings and parts of her ___ as proof => diary ~ pages from her diary
+1883: Stilwell's bag had folded ___, so that it took up less space => sides ~ patented a bag with pleated sides
+1912: Deubener used ___ to make handles => cord ~ by running a cord through the bag
+1970s: plastic bags were cheaper and could be used in ___ => rain ~ did not fall apart in the rain
+Disadvantage of paper: production requires more energy and much more ___ => water ~ More energy and far more water are used
+### hard | A language below hearing
+Elephants talk to one another through the air and, it now appears, through the ground
+A In May 1984 Katharine Payne, an American biologist who had made her name by studying the songs of whales, spent a week beside the elephant house of a zoo in Oregon. From time to time she felt a slight throbbing in the air, like thunder too far away to be heard. On the flight home she remembered that she had had the same sensation as a girl, when she sang in a church choir and stood next to the largest pipes of the organ. She went back with equipment that could record sounds below the range of the human ear. When the tape was played at ten times its normal speed, the silent elephants turned out to have been in constant conversation, some of it through a concrete wall.
+B Low sounds have an advantage that is well known to the makers of foghorns. They lose very little energy as they travel, and pass around trees and hills that would block a higher note. The calls that Payne had discovered could be recognised by other elephants at a distance of at least four kilometres. This helped to explain a number of old puzzles. Hunters and rangers had often reported that families several kilometres apart would turn at the same moment and walk in the same direction, as if on a signal. Because she is pregnant or feeding a calf for most of her life, a female may be ready to mate for only a few days in every four or five years, and yet males arrive from all sides. Conditions are best in the hour after sunset, when a layer of cool air forms close to the ground and holds the sound beneath it. At such times a call may be heard over an area of nearly three hundred square kilometres.
+C Another discovery began with an insect. The ecologist Caitlin O'Connell had written her thesis on small plant-hoppers that communicate by shaking the leaf on which they are sitting. Later, in Namibia, where she had been employed to find ways of keeping elephants out of farmers' fields, she observed a group at a water hole that seemed to be doing something familiar. They stopped, leaned forward on their front feet, sometimes lifted one of them, and stood perfectly still. A few minutes later another herd would come into view. She wondered whether they were listening through their toes.
+D It took her a decade to show that they could. The rumble of an elephant, like the footstep of a six-tonne animal, sends a ripple through the surface of the ground which travels separately from the sound in the air. O'Connell recorded an alarm call that had been given when lions were near, removed the part that could be heard, and played the remainder into the earth beside a water hole. The elephants bunched together, with the calves in the middle, and left sooner than they otherwise would have. When the call had been recorded among elephants in Kenya, whom they did not know, they paid much less attention. They had learned not only that somebody was frightened but, it would seem, who it was.
+E The body of the animal is well adapted to the purpose. Its heel rests on a thick cushion of fat, similar to the fat in the jaw of a dolphin, which is known to conduct sound. From the toes the vibration can pass through the bones of the leg and shoulder to the middle ear, one of whose bones is unusually large. There are also special nerve endings, sensitive to pressure, around the edge of the foot and at the tip of the trunk. By comparing the moment at which a signal arrives at the front feet with that at which it reaches the back ones, an elephant may even be able to tell where it has come from, although this has not yet been tested in the wild.
+F What do they say to each other? A project that has been running in Kenya since the 1970s has described more than seventy kinds of call, together with the situations in which each is used. There is one that means 'let's go', which is given by a female who has turned to face in the direction in which she wishes to travel, and which is repeated until the rest agree. In 2024 researchers who had analysed four hundred and sixty-nine calls with the help of a computer reported that some of them appeared to contain something like a name. When recordings were played back, elephants approached the loudspeaker more quickly if the call was one that had originally been addressed to them. Dolphins and parrots call one another by imitating the sound that the other makes. The elephants did not seem to be imitating anything. If the finding is confirmed, they will be the first animals apart from ourselves known to invent names.
+G Such knowledge can be put to use. In the forests of central Africa, where elephants can hardly be seen from the air, microphones hung in the trees now count them by their voices, and also pick up the shots of poachers. Attempts to keep herds away from crops by playing recorded alarm calls have been less successful, since the animals soon find out that nothing follows. But O'Connell's work has raised a new concern. The ground in many reserves is no longer quiet. Lorries, drilling and trains produce vibrations at precisely the frequencies that elephants use. Researchers in Kenya have found that these can drown an elephant's footsteps, and that when noise is added the animals become nervous and move away. We had taken care not to disturb their view, O'Connell remarks. It had not occurred to anyone that we were shouting in their ears.
+@PARA
+a childhood experience that led to a scientific discovery => A ~ she had had the same sensation as a girl
+a time of day that is particularly suitable for communication => B ~ Conditions are best in the hour after sunset
+evidence that elephants know which individuals are calling => D ~ but, it would seem, who it was
+research into another creature that proved useful => C ~ small plant-hoppers that communicate by shaking the leaf
+an ability that may exist only in elephants and humans => F ~ the first animals apart from ourselves known to invent names
+a human activity that may interfere with elephants' signals => G ~ Lorries, drilling and trains produce vibrations
+@GAP ONE WORD ONLY | summary | How elephants detect vibrations
+The foot of an elephant contains a layer of ___ that carries sound well and resembles tissue found in dolphins. => fat ~ rests on a thick cushion of fat
+Vibrations travel through the ___ of the leg until they reach the ear. => bones ~ can pass through the bones of the leg and shoulder
+Elephants also have ___ endings in their feet and trunk that respond to pressure. => nerve ~ There are also special nerve endings
+They may work out the origin of a signal by comparing the times at which it reaches their front and back ___. => feet ~ arrives at the front feet
+@MC
+Q: What did O'Connell do in order to test her theory?
+A) She recorded the footsteps of lions.
+B) She played part of a call through the ground.
+C) She moved elephants from Kenya to Namibia.
+D) She prevented elephants from reaching water.
+=> B ~ played the remainder into the earth beside a water hole
+Q: What is said about the call that means 'let's go'?
+A) It is used only when there is danger.
+B) It is given by the oldest male.
+C) It cannot be heard by human beings.
+D) It continues until the others accept it.
+=> D ~ repeated until the rest agree
+Q: What has been learned from playing alarm calls near farms?
+A) Elephants quickly learn to ignore them.
+B) They attract poachers.
+C) They work only in forests.
+D) Farmers object to the noise.
+=> A ~ the animals soon find out that nothing follows
+### hard | The map is not the country
+Every map tells the truth about something, and conceals the rest
+There is a story by Jorge Luis Borges about an empire in which the art of map-making reached such perfection that the geographers produced a map of the empire on the same scale as the empire itself, coinciding with it point for point. Later generations found it useless, and left it to the sun and the rain. The story takes up less than a page, and it contains the whole theory of the subject. A map that showed everything would be no help to anyone. A map is useful because of what it leaves out; and what has been left out has been left out by somebody, for a reason.
+This would hardly need saying if maps did not have such an air of innocence. We argue with books and we distrust photographs, but we spread a map on the table and put our finger on it and say, 'We are here.' The geographer Brian Harley, who did more than anyone to disturb this confidence, liked to ask his students to consider the road map that is given away at a petrol station. Churches are not shown, nor is the state of the soil, nor the fact that one side of the town is afraid of the other. No one has told a lie. It is simply a picture of the world as it appears to somebody who wishes to buy petrol.
+The best-known quarrel concerns the shape of the world itself. Because the surface of a ball cannot be made flat without being stretched or torn, every flat map distorts something, and the only choice is what. The projection that Gerardus Mercator devised in 1569 keeps angles correct, so that a sailor can draw a straight line and follow it with a compass. The price is paid in area. Greenland looks as large as Africa, which is in truth fourteen times bigger, and Europe swells to a size of which its kings might have been proud. In the 1970s a German historian, Arno Peters, accused the map of being an instrument of empire, and offered one of his own on which every country had its correct area, though Africa had come to resemble a wet sock hung up to dry. It was adopted by churches and aid agencies. Professional geographers were furious, partly because the idea was not new, and partly, I suspect, because they had been caught napping.
+I find it difficult to take sides in this affair. Mercator was trying to prevent shipwrecks and not to insult Africans, and it was hardly his fault if schools hung his chart on their walls for four centuries after it had been drawn for quite another purpose. But Peters had asked the right question, which is not 'Is this map correct?' but 'What is it for, and who is asking?' A tool that is excellent for steering a ship may be a very poor one for teaching children how big the world is. The scandal lay not in the map but in the wall.
+In other cases the innocence is harder to defend. The historian Amara Diallo has examined the maps that were laid before the Berlin Conference of 1884, at which the powers of Europe settled the rules for dividing Africa. Large parts of them were blank. Yet earlier maps of the same regions, some of them more than a century older, had been crowded with towns, rivers and the names of kingdoms. It is true that much of this information was second-hand, and that conscientious geographers of the eighteenth century had removed whatever could not be verified. It was done in the name of science. But a blank space, Diallo observes, does not say 'We do not know.' It says 'There is nobody there.' The men who drew their lines across it with a ruler may even have believed it.
+Nowadays the map has moved into our pockets, and it has acquired an unfamiliar feature: we are in the middle of it. A paper map obliged us to discover where we were. The new kind tells us, turns itself round to suit us, and shows us those shops that have paid to be seen. It is wonderfully convenient, and I should be lost without it, in more than one sense. In a study of London taxi drivers and other navigators, researchers found that when people followed the instructions of a device, the parts of the brain that deal with routes and choices were scarcely active. Two people who are standing on the same corner may today be looking at two different cities. On one matter the companies are extremely discreet. In several regions where a border is in dispute, the line that you see on your screen depends upon the country from which you are looking.
+What is the remedy? It is not to distrust maps, for we cannot do without them, and a person who believes nothing is as easy to deceive as one who believes everything. It is to look at more than one. In northern Canada, Inuit communities have recorded the names of places for themselves, and where the official sheet has an empty bay they have some forty words, which tell you where the ice is thin and where somebody's grandmother was born. Neither of the two maps is false. Laid one on top of the other, they begin to show what kind of place it is. And if there is still a gap between the map and the country, so much the better. That is where we have to look up.
+@MC
+Q: Why does the writer describe the story by Borges?
+A) to show that map-makers have become more skilful
+B) to make the point that a useful map must be selective
+C) to criticise the ambitions of empires
+D) to argue that maps should be as detailed as possible
+=> B ~ A map is useful because of what it leaves out
+Q: What does the writer say about the Mercator projection?
+A) It was suitable for its original purpose.
+B) It was designed to make Europe look important.
+C) It is more accurate than that of Peters.
+D) It should have been replaced by sailors.
+=> A ~ so that a sailor can draw a straight line and follow it with a compass
+Q: What does Diallo suggest about the blank spaces on maps of Africa?
+A) They showed that geographers were lazy.
+B) They were the result of a secret agreement.
+C) They were corrected at the Berlin Conference.
+D) They gave a false impression that land was empty.
+=> D ~ It says 'There is nobody there.'
+Q: What concerns the writer about digital maps?
+A) They are too expensive for some users.
+B) They contain more mistakes than paper ones.
+C) They do not show the same things to everyone.
+D) They have put taxi drivers out of work.
+=> C ~ may today be looking at two different cities
+@YNNG
+People are generally less critical of maps than of photographs. => YES ~ we distrust photographs, but we spread a map on the table
+Peters was the first person to make a map that showed areas correctly. => NO ~ partly because the idea was not new
+Harley's students disagreed with his opinions about road maps. => NOT GIVEN ~ liked to ask his students to consider the road map
+The writer never uses a digital map. => NO ~ I should be lost without it
+The official maps of northern Canada are false. => NO ~ Neither of the two maps is false
+@GAP NO MORE THAN TWO WORDS | summary | What maps leave out
+Harley used a map from a ___ to show that maps reflect the interests of those who make them. => petrol station ~ given away at a petrol station
+In the eighteenth century, geographers took away from maps of Africa everything that could not be ___, including towns and kingdoms. => verified ~ whatever could not be verified
+Digital maps give prominence to ___ that have paid for it, => shops ~ shows us those shops that have paid to be seen
+and may show a disputed ___ differently in different countries. => border ~ where a border is in dispute
+The writer concludes that it is best to compare several maps. Those made by the Inuit, for example, include information about places where the ___ is dangerous. => ice ~ where the ice is thin

@@ -1,0 +1,113 @@
+### medium | The ice trade
+How frozen water from New England lakes became an international business
+In the winter of 1805, a prosperous Boston family gathered for a picnic at which chilled drinks were served, and one of the guests joked that ice from the local ponds could be sold in the tropics. Most of those present laughed. Frederic Tudor, then in his early twenties, did not. Within weeks he had begun to keep a notebook of ideas for shipping ice to the Caribbean, and in February 1806 he sent his first cargo to the island of Martinique. No shipowner would agree to carry it, for fear that the melting water would ruin the vessel, so Tudor was obliged to buy a ship of his own. The newspapers treated the venture as a joke.
+At first it looked as though the newspapers were right. A good part of the ice survived the three-week voyage, but there was nowhere on the island to store it, and the inhabitants had no idea what to do with it. Some buyers left their purchase in the sun or put it in water, and then complained when it vanished. Tudor lost several thousand dollars. Over the next decade, war, shipwreck and yellow fever interrupted his plans, and he was imprisoned for debt on more than one occasion. What kept him going was the conviction that people who had once tasted a cold drink would never willingly return to a warm one.
+He therefore set about creating the demand that did not yet exist. In each new port he offered ice free of charge to the owners of bars, on condition that they sold chilled drinks at the same price as ordinary ones. Customers soon came to expect them, and the owners were then ready to pay. He persuaded doctors to recommend ice for patients with fever, and he showed the owners of coffee houses how to make ice cream. By the 1820s ice was no longer a curiosity in Havana, Charleston or New Orleans but something close to a necessity.
+The other half of the problem was how to prevent the ice from melting. Tudor experimented with straw, wood shavings and blankets before settling on sawdust, which the timber mills of Maine regarded as rubbish and were happy to give away. Packed tightly around the blocks, it trapped air and kept out the heat. He also designed storage houses with double walls and good drainage, having observed that ice deteriorates far more quickly when it is standing in its own meltwater. In his early buildings more than half of the stock was lost in a summer; in the later ones the figure fell to less than a tenth.
+Supply, too, had to be improved. Cutting ice by hand with axes and saws was slow and produced irregular lumps that could not be packed closely together. In 1825 one of Tudor's suppliers, Nathaniel Wyeth, invented a cutter with metal teeth that was pulled across the frozen surface by a horse. It scored the ice into a grid, like the squares of a chessboard, after which men with iron bars could break off blocks of identical size. The new method is said to have tripled production, and because uniform blocks left few gaps between them, less of the cargo melted on the way. Horses had to be fitted with spiked shoes, and accidents in which animals fell through the ice were common enough for each to wear a rope around its neck so that it could be hauled out.
+The trade reached its most ambitious point in 1833, when Tudor sent a ship from Boston to Calcutta, a journey of four months that crossed the equator twice. Of the 180 tons of ice on board, about 100 arrived intact. The British residents were delighted, and within three days had raised enough money to build an ice house. Ships had often sailed to India almost empty, carrying stones to keep them stable, so that ice cost very little to transport: it simply took the place of the stones. India was to become the most profitable of all Tudor's markets, and it was largely thanks to Calcutta that he was at last able to pay off his debts.
+By the middle of the century, dozens of companies had entered the business, and ice had changed the way in which Americans ate. Fresh fish could be sent inland, fruit could be carried across the continent, and butchers could slaughter animals throughout the summer instead of only in cold weather. Many households owned an icebox, a wooden cabinet lined with tin, which was refilled several times a week by a delivery man.
+The end came gradually. Machines capable of manufacturing ice had been demonstrated as early as the 1850s, but they were expensive and occasionally exploded, and the public believed that natural ice was purer. In fact the opposite was increasingly true. As towns expanded, the rivers and lakes from which ice was taken became polluted with sewage, and outbreaks of typhoid were traced to it. A series of mild winters around 1890, which left the companies with little to sell, encouraged customers to turn to factories. By the time of the First World War the natural trade was in steep decline, and the spread of the domestic refrigerator finished it off. Of the great ice houses, built of wood and easily burned, almost nothing remains.
+@TFNG
+Tudor had to purchase a ship because others were unwilling to transport his ice. => TRUE ~ No shipowner would agree to carry it
+Most of the ice sent to Martinique had melted by the time it arrived. => FALSE ~ A good part of the ice survived the three-week voyage
+Tudor's family paid the debts for which he was sent to prison. => NOT GIVEN ~ he was imprisoned for debt on more than one occasion
+Bar owners who received free ice had to charge more for cold drinks. => FALSE ~ on condition that they sold chilled drinks at the same price
+The sawdust used by Tudor cost him very little. => TRUE ~ were happy to give away
+The ice cutter was designed by Tudor himself. => FALSE ~ Nathaniel Wyeth, invented a cutter
+@GAP ONE WORD ONLY | notes | The growth and decline of the ice trade
+Safety on the lakes: a ___ was attached to every horse in case it needed to be rescued => rope ~ each to wear a rope around its neck
+Trade with India: ice replaced the ___ that ships normally carried => stones ~ it simply took the place of the stones
+Trade with India: a building for storing the ice was paid for by British ___ => residents ~ The British residents were delighted
+Effects at home: iceboxes had an inner layer of ___ => tin ~ a wooden cabinet lined with tin
+Reasons for decline: water supplies near towns were contaminated by ___ => sewage ~ became polluted with sewage
+Reasons for decline: ice was found to be responsible for cases of ___ => typhoid ~ outbreaks of typhoid were traced to it
+Reasons for decline: unusually warm ___ reduced the amount of ice available => winters ~ A series of mild winters around 1890
+### hard | Forests with their feet in the sea
+Mangroves protect coasts and store carbon, but putting them back is harder than it looks
+A To early European travellers, a mangrove forest was a place to be avoided. The mud was deep, the insects were unbearable and the tangled roots made it impossible to walk or to sail. The seventeenth-century accounts are almost comically hostile. That reputation proved remarkably durable. Well into the 1980s, development agencies were lending money to convert these 'wastelands' into something useful, by which they usually meant rice fields, tourist resorts or ponds for raising shrimp. In the course of about fifty years, somewhere between a quarter and a third of the world's mangroves disappeared, and few people outside the affected villages noticed.
+B The trees that make up these forests are not closely related to one another. About seventy species from some twenty different plant families have independently arrived at ways of living where almost no other tree can, in salty, airless mud that is flooded twice a day. Some filter out the salt at their roots; others allow it in and then expel it through their leaves, on which crystals can be seen and even tasted. Since roots need oxygen and the mud contains almost none, many species send up thousands of vertical tubes, like pencils pushed through the ground from below, that take in air when the tide retreats. The seeds of several species begin to grow while still attached to the parent, so that what falls into the water is not a seed at all but a young plant ready to take root.
+C It is what the roots do to the water that makes mangroves so valuable to people. By slowing the flow, they cause it to drop the fine material it is carrying, and in this way they build land. They also break the force of waves. Measurements suggest that a belt of forest one hundred metres wide can reduce the height of ordinary waves by anything from an eighth to two thirds, depending on the density of the trees and the depth of the water. Against a major tsunami the protection is far more limited, and some widely reported claims made after the disaster of 2004 were later withdrawn. Villages behind the trees had indeed suffered less damage, but many of them also stood on higher ground and further from the shore.
+D More recently, attention has shifted to the mud itself. In an ordinary forest, fallen leaves rot and return their carbon to the air within a few years. In waterlogged mud there is too little oxygen for this to happen, and the material simply accumulates, sometimes to a depth of several metres and over thousands of years. As a result, a hectare of mangrove can hold three or four times as much carbon as a hectare of rainforest on dry land. The bad news follows directly from the good. When the trees are cleared and the mud is dug up for a shrimp pond, carbon that took centuries to accumulate can escape within a decade.
+E Governments and companies have therefore become enthusiastic about replanting. Photographs of schoolchildren pushing seedlings into the mud have become a familiar feature of annual reports, and records have been set for the number planted in a single day. The results are less photogenic. In one country, a review of large projects carried out over two decades found that fewer than one seedling in five had survived. The usual cause was simple: they had been planted in the wrong place. The easiest sites to obtain are open mudflats, because nobody owns them, but mudflats are generally bare for a good reason. They lie too low, and remain under water for longer than any mangrove can tolerate.
+F The ecologist Inés Robledo, who has spent much of her career studying such failures, argues that planting should be the last step and not the first. If a site was once covered in mangroves and is so no longer, something must be preventing their return, and it is usually the movement of water. An abandoned shrimp pond is surrounded by banks that keep out the tide. Break the banks in the right places, let the sea come and go, and seeds will drift in of their own accord. In the projects that she has supervised, forests restored in this way contained more species after ten years than those planted by hand, and had cost a fraction of the price. The approach is unpopular with sponsors, however, since for the first two or three years there is nothing whatever to photograph.
+G There is a further obstacle, which is legal rather than biological. Many abandoned ponds still belong to someone, often a business that has ceased to operate or a family that has moved away, and establishing who has the right to break the banks can take longer than growing the trees. Where villagers have been given secure rights over the forest and its fish and crabs, on the other hand, they have generally looked after it, and the rate of loss has fallen sharply. Worldwide, mangroves are now disappearing at only a small fraction of the speed at which they vanished in the 1980s. For a forest once regarded as fit for nothing, it is a notable change of fortune.
+@PARA
+a reason why unsuitable locations are often chosen for new trees => E ~ because nobody owns them
+a claim about mangroves that turned out to be exaggerated => C ~ some widely reported claims made after the disaster of 2004 were later withdrawn
+an explanation of why dead plant material does not decay => D ~ there is too little oxygen for this to happen
+examples of what mangrove areas were turned into => A ~ rice fields, tourist resorts or ponds for raising shrimp
+a method of getting rid of an unwanted substance => B ~ expel it through their leaves
+the difficulty of finding out who has authority over certain sites => G ~ establishing who has the right to break the banks
+@GAP NO MORE THAN TWO WORDS | summary | Restoring mangrove forests
+According to Robledo, mangroves usually fail to come back to an area because of a change in the ___ of water. => movement ~ it is usually the movement of water
+In former shrimp ponds, for instance, the tide is held back by ___. => banks ~ surrounded by banks that keep out the tide
+If these are opened, ___ will arrive naturally and the forest will grow again. => seeds ~ seeds will drift in of their own accord
+Forests that recover in this way are less expensive and have a greater number of ___ than planted ones. => species ~ contained more species after ten years
+However, ___ are not keen on the method because there are no visible results at first. => sponsors ~ The approach is unpopular with sponsors
+@TWO
+Which TWO of the following statements about mangrove trees are made in the passage?
+A) They are all descended from the same type of plant.
+B) Some of them produce young plants rather than seeds.
+C) Their roots always prevent salt from entering.
+D) Some of them have roots that grow upwards out of the mud.
+E) They grow faster than trees in other kinds of forest.
+=> B,D ~ what falls into the water is not a seed at all but a young plant ^^ many species send up thousands of vertical tubes
+### hard | The case for copies
+Must an object be original to deserve a place in a museum?
+In 1873 the museum now known as the Victoria and Albert opened two vast halls in London and filled them with fakes. That, at least, is how a modern visitor might put it. The Cast Courts contained full-size plaster copies of the most celebrated sculptures and doorways of Europe, among them Trajan's Column, so tall that it had to be displayed in two pieces. The public was enchanted, and nobody felt cheated. The museum had been founded to educate, and it was obvious to the Victorians that a British worker who would never be able to afford a journey to Rome was better served by an accurate copy than by nothing at all.
+Within fifty years, opinion had swung to the opposite extreme. Curators in Europe and America began to regard their casts as an embarrassment. Collections that had cost fortunes were put into storage, given to art schools or, in several notorious cases, smashed with hammers. A museum, it was now felt, was a place in which one came face to face with the real thing, and a copy was at best a teaching aid and at worst a lie. That conviction has shaped museums ever since, and most visitors share it without ever having examined it. I think it is time that they did.
+What precisely do we believe that an original has and a perfect copy lacks? It cannot be anything visible, since the copy is by definition identical to the eye. The philosopher Edmund Hale has called it 'the thread': an unbroken connection between the object and the hand that made it. When we stand before a page written by a great poet, we are moved because the poet touched it. Hale does not dismiss this feeling as superstition, and neither do I. In his studies, children as young as five refuse to exchange a favourite toy for an exact duplicate. Something so universal deserves respect.
+Respect, though, is not the same as obedience. For one thing, the thread is often thinner than we imagine. Many ancient statues were pieced together in the eighteenth century by restorers who supplied noses, arms and occasionally heads, and wooden temples in Japan are rebuilt at regular intervals with new timber without anyone suggesting that they have become forgeries. For another, the demand for originals has a cost, which is paid by the objects themselves. The painted caves at Lascaux in France survived for some seventeen thousand years in darkness. After they were opened to tourists in 1948, it took a mere fifteen years of breath and body heat for mould to threaten the paintings, and the caves had to be closed. What visitors see today is a replica nearby. If they had insisted on the original, there would soon have been no original to insist upon.
+It is instructive to look at how people behave in such places. The museum researcher Anneke Vos has followed several hundred visitors to a reconstructed cave, some of whom had been told clearly at the entrance that it was modern while others had missed the notice. Both groups spent roughly the same time in front of the paintings and described similar emotions. The difference emerged only afterwards. Those who learned at the exit that they had been looking at a copy were often angry, not because the experience had been poor but because they had not been informed. It appears, then, that what offends us is not the copy but the deception. A replica that announces itself commits no offence.
+New technology has made the question more urgent. Scanners can now record a surface to a fraction of a millimetre, and printers can reproduce it in stone, metal or resin. The casts that were despised a century ago have acquired an unexpected value for the same reason: some of them preserve details that pollution has since erased from the originals, so that the copy is now, in a sense, more authentic than its model. Digital files can also be shared. A museum in Lagos and a museum in Berlin may display the same bronze on the same day. It is sometimes suggested that this will settle the arguments about objects removed from their countries of origin during the colonial period. I doubt it. Those who took the originals generally propose to send back the copies, and it is not difficult to see why the offer is received coldly. If copies are as good as their owners claim, let them keep the copies and return the rest.
+That example shows, I hope, that I am not arguing that originals do not matter. They plainly do, and the thread is worth preserving. My complaint is that we have allowed one kind of value to drive out all the others. A copy can be touched by a blind visitor, carried to a village school, or set up in the open air where the original once stood. It can be painted in the bright colours that Greek sculpture once wore, an experiment that no sane curator would try on real marble. None of these things is a poor substitute for looking at the original behind glass. They are different things, and for many purposes they are better ones. The Victorians knew this. We forgot it out of snobbery, and we should have the humility to learn it again.
+@MC
+Q: What does the writer say about the Cast Courts in the first paragraph?
+A) Their purpose suited the aims of the museum.
+B) Their contents were not as accurate as visitors believed.
+C) They were intended mainly for people who had been to Italy.
+D) They were criticised by the public when they opened.
+=> A ~ The museum had been founded to educate
+Q: In the second paragraph, what does the writer suggest about the preference for originals?
+A) It began among visitors rather than curators.
+B) It was a reaction to the high price of casts.
+C) It is accepted by most people without much thought.
+D) It has become weaker in recent times.
+=> C ~ most visitors share it without ever having examined it
+Q: The writer refers to Japanese temples in order to
+A) contrast Asian and European standards of craftsmanship.
+B) question the idea that authenticity depends on original material.
+C) show how expensive it is to preserve wooden buildings.
+D) give an example of a restoration that went wrong.
+=> B ~ without anyone suggesting that they have become forgeries
+Q: What did Vos's research reveal about visitors to the reconstructed cave?
+A) They could tell that the paintings were modern.
+B) They spent less time there if they had read the notice.
+C) They were disappointed by the quality of the paintings.
+D) They objected to not having been told the truth.
+=> D ~ because they had not been informed
+Q: What is the writer's main point in the final paragraph?
+A) Copies should be given the same legal protection as originals.
+B) Copies will eventually replace originals in most museums.
+C) Copies can do some things more successfully than originals.
+D) Copies of Greek sculptures ought always to be painted.
+=> C ~ for many purposes they are better ones
+@YNNG
+Hale is wrong to take people's feelings about originals seriously. => NO ~ Hale does not dismiss this feeling as superstition, and neither do I
+The replica at Lascaux receives more visitors than the original cave did. => NOT GIVEN ~ What visitors see today is a replica nearby
+Some old plaster casts provide information that can no longer be obtained from the originals. => YES ~ some of them preserve details that pollution has since erased
+Digital copies will probably bring disputes about colonial objects to an end. => NO ~ It is sometimes suggested that this will settle the arguments
+@MATCH Complete each sentence with the correct ending, A-G.
+A=allowed the public to damage what it had come to see.
+B=proves that people cannot recognise a genuine work.
+C=suggests that the wish for a genuine object is present from an early age.
+D=could not be attempted with the original.
+E=involved the deliberate destruction of whole collections.
+F=was made necessary by the size of the object.
+G=has made museums less willing to share their collections.
+The way in which Trajan's Column was shown => F ~ so tall that it had to be displayed in two pieces
+The change in attitude towards casts in the early twentieth century sometimes => E ~ smashed with hammers
+The behaviour of children with a favourite toy => C ~ refuse to exchange a favourite toy for an exact duplicate
+The opening of the Lascaux caves in 1948 => A ~ it took a mere fifteen years of breath and body heat
+The painting of statues in their former colours => D ~ an experiment that no sane curator would try on real marble

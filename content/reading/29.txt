@@ -1,0 +1,116 @@
+### medium | The wire that divided the West
+A cheap invention for controlling cattle changed the landscape and the laws of a continent
+When farmers from the wooded eastern states of America began to move on to the Great Plains in the middle of the nineteenth century, they found a landscape that had almost everything they wanted: deep soil, open ground and grass as far as the eye could see. What it did not have was trees, and without trees there could be no fences. The question was not a trivial one. Cattle belonging to the big ranches wandered freely across the plains, following the grass and the water, and a herd could destroy a year's crop in an afternoon. In 1870 a government report calculated that the cost of fencing the nation's farms was greater than that of all the livestock they contained.
+Various substitutes were tried. Stone was scarce, and walls of earth were washed away by the rain. Some farmers planted hedges of a thorny shrub called the Osage orange, which was described as 'horse high, bull strong and pig tight', but it took four or five years to grow and could not be moved. Plain wire was cheap, but cattle soon learned that they could lean on it until it snapped, and it broke in winter when the metal contracted with the cold.
+The answer came from the small town of DeKalb, Illinois. At a county fair there in 1873, three local men, a farmer, a timber merchant and a shopkeeper, stopped to look at a wooden rail fitted with metal points that was intended to discourage a troublesome cow. Each went home and began to experiment on his own. It was the farmer, Joseph Glidden, who found the best solution. He bent short pieces of wire into sharp barbs, using a converted coffee mill, and then twisted a second strand of wire around the first so that the barbs were locked in place and could neither slide nor spin. The double strand had the further advantage of being able to stretch and shrink with the temperature. He received his patent in November 1874. Several hundred others were granted for rival designs, and the lawsuits that followed were not settled until the Supreme Court decided in Glidden's favour eighteen years later.
+Ranchers were at first doubtful that something so thin could stop a bull. In 1876 a young salesman, John Warne Gates, is said to have built a pen of the new wire in the main square of San Antonio, Texas, and to have invited the public to watch as a herd of fierce longhorn cattle was driven into it. The animals charged, felt the points, and retreated. By nightfall Gates had taken more orders than the factory could supply. He described his product as 'light as air, stronger than whiskey, and cheap as dirt'. Production, which had been about five tonnes in 1874, reached forty thousand tonnes six years later, while the price fell by more than half.
+The consequences were far from simple. For the small farmer the wire meant that crops were at last safe, and land that had been considered worthless could be ploughed. For the owners of large herds it was a more doubtful benefit. Some of them put fences around enormous areas, including public land to which they had no right and in some cases roads, schools and rivers. Cowboys who found the way to water blocked came back at night with wire cutters. In Texas the 'fence-cutting wars' of 1883 caused damage estimated at twenty million dollars, and several men lost their lives before the state made it a crime both to cut a fence and to put one up on somebody else's property.
+Nature added its own disaster. Cattle on the open range had always escaped winter storms by drifting south ahead of the wind. In the terrible winter of 1886 they drifted until they came to a fence, and there they stopped, pressed against each other, and froze to death in their tens of thousands. Many of the big companies never recovered. The days when cowboys drove herds for months across open country were over, and they became instead men who rode along fences, repairing them. The worst losses, however, were suffered by the native peoples of the plains. The buffalo on which they had depended could no longer migrate, and their own movements were hemmed in. They called the wire 'the devil's rope'.
+Not all of its uses were foreseen. In the 1890s, isolated farmers discovered that if a telephone was attached to the top strand of a fence, a conversation could be carried on with neighbours many kilometres away. The sound was poor, and it disappeared altogether when the posts were wet, until somebody thought of using the necks of broken bottles as insulators. By 1907 there were some eighteen thousand such co-operatives, whose members enjoyed what was in effect a free service, though everyone on the line could listen to everyone else.
+The darker history of the material belongs to the following century, when armies discovered that what would stop a bull would also stop a man. On the farm, meanwhile, its place is gradually being taken by other systems. Electric fences need only a single thin wire, and trials are under way of collars that play a warning sound as an animal approaches a boundary that exists only on a satellite map. If these succeed, the plains may one day be as open to the eye as they were before 1874, although no less divided.
+@TFNG
+In 1870 fences cost farmers in America more than their animals were worth. => TRUE ~ was greater than that of all the livestock they contained
+Hedges of Osage orange were too weak to stop cattle. => FALSE ~ described as 'horse high, bull strong and pig tight'
+Glidden worked together with the two other men who had visited the fair. => FALSE ~ Each went home and began to experiment on his own
+Gates made more money from barbed wire than Glidden did. => NOT GIVEN ~ Gates had taken more orders than the factory could supply
+Barbed wire became cheaper as more of it was produced. => TRUE ~ while the price fell by more than half
+In 1883 Texas made all fences on large ranches illegal. => FALSE ~ made it a crime both to cut a fence and to put one up on somebody else's property
+@GAP ONE WORD ONLY | notes | Barbed wire and its effects
+Glidden's method: used a machine originally made for grinding ___ => coffee ~ using a converted coffee mill
+Glidden's method: added another ___ of wire to stop the barbs from moving => strand ~ twisted a second strand of wire around the first
+Winter of 1886: huge numbers of cattle ___ after fences had blocked their path => froze ~ froze to death in their tens of thousands
+Cowboys: their main task became ___ the fences => repairing ~ men who rode along fences, repairing them
+Native peoples: suffered because ___ were unable to move across the plains => buffalo ~ The buffalo on which they had depended could no longer migrate
+Telephone service: pieces of ___ prevented problems caused by rain => bottles ~ using the necks of broken bottles as insulators
+The future: animals may be controlled by ___ that make a noise => collars ~ trials are under way of collars that play a warning sound
+### hard | A gift from the Sahara
+Every year, millions of tonnes of dust cross the Atlantic. They bring both life and trouble
+A From space it looks like smoke. A pale brown plume, sometimes the size of a continent, leaves the west coast of Africa and stretches out over the ocean, thinning as it goes, until about a week later it reaches the Caribbean or the mouth of the Amazon. It is the largest movement of dust on the planet. Sailors have known about it for centuries, and in 1832 Charles Darwin, whose ship was covered with fine powder near the Cape Verde islands, scraped some of it together and sent it to a specialist, who found in it the remains of dozens of tiny freshwater creatures. Darwin was puzzled. What were the inhabitants of a lake doing in a desert wind?
+B The answer lay in a place that he had never heard of. Bodélé, in the north of Chad, is the floor of a vanished lake that was once larger than Germany. It dried out over several thousand years, leaving a bed of white powder formed from the shells of microscopic algae. The spot is also, by an accident of geography, one of the windiest on Earth, because two ranges of mountains squeeze the air between them like a thumb over the end of a hose. On about a hundred mornings a year the wind rises soon after sunrise and tears the surface away. An area that makes up less than half of one per cent of the Sahara produces, by some estimates, a large part of the dust that leaves it.
+C What the powder contains is as important as where it goes. The soil of the Amazon rainforest is surprisingly poor. Rain washes nutrients out of it all the time, and one of them in particular, phosphorus, without which no plant can grow, is lost to the rivers at the rate of some twenty-two thousand tonnes a year. In 2015 a team using satellite measurements calculated how much phosphorus arrives from Africa. Their figure was almost exactly the same. The neatness of the result delighted journalists, and the picture of a desert feeding a forest across an ocean has been repeated in countless articles and at least one television series.
+D The atmospheric chemist Rosa Teixeira is among those who would like to see the picture redrawn. The estimate, she points out, was based on seven years of data and varied enormously from one year to the next. More recent samples, collected from the top of a tower more than three hundred metres high in the middle of the forest, suggest that a good part of the phosphorus comes not from the desert at all but from fires, both in the Amazon and in the grasslands of southern Africa. She does not deny that the desert contributes. She objects to the word 'exactly', which in her opinion should never be used of anything that blows about in the wind.
+E In the sea the benefits are easier to demonstrate. Large areas of the Atlantic are short of iron, which microscopic marine plants need in minute quantities, and the dust is full of it. Within days of a storm, satellites show the water turning greener. These plants take in carbon dioxide, and when they die some of the carbon sinks to the bottom with them. Cores drilled from the ocean bed show that the ice ages were much dustier than our own time, and a number of researchers believe that the extra fertiliser may have helped to keep the planet cold. Attempts to imitate the process by scattering iron from ships have, however, been disappointing. The plants bloom, but most of the carbon returns to the air within a few months.
+F For people who live in its path, dust is less welcome. When it is thick over the Canary Islands, airports close and hospitals admit more patients with breathing difficulties. In a belt of countries south of the Sahara, outbreaks of meningitis tend to occur in the dusty season, and although the reasons are still debated, it is thought that the dry particles damage the lining of the nose and throat. On the other side of the ocean, coral reefs in the Caribbean have been in decline since the 1970s, a period in which there was much dust, and one species was attacked by a fungus that normally lives in soil. Storms, on the other hand, are held in check. The dusty layer of air is so hot and dry that hurricanes find it hard to form within it, and quiet hurricane seasons are frequently dusty ones.
+G What will happen as the climate warms is anybody's guess. Some models predict stronger winds and more dust, others more rain in the Sahara and therefore less. Teixeira is not embarrassed by the disagreement. A system that connects a dead lake, a forest, an ocean and the weather of three continents was never likely to be simple, she says. In the meantime there is a practical question to consider. The bed of powder at Bodélé is not being renewed. It is only a few metres thick in most places, and the wind has been removing it for at least a thousand years. At some point, the supply will come to an end.
+@PARA
+a criticism of the way in which a result has been expressed => D ~ She objects to the word 'exactly'
+a comparison that explains why a place is unusually windy => B ~ like a thumb over the end of a hose
+an experiment that failed to have a lasting effect => E ~ most of the carbon returns to the air within a few months
+an early attempt to discover what the dust consisted of => A ~ sent it to a specialist
+a way in which the dust may protect people => F ~ hurricanes find it hard to form within it
+a reminder that the source of the dust is limited => G ~ the supply will come to an end
+@GAP ONE WORD ONLY | summary | Phosphorus in the Amazon
+The Amazon forest loses phosphorus because ___ removes it from the soil. => rain ~ Rain washes nutrients out of it all the time
+In 2015, scientists used information from a ___ to show that the same quantity arrived in dust from Africa. => satellite ~ a team using satellite measurements
+However, material collected later on a tall ___ in the forest indicated that the desert was not the only source. => tower ~ collected from the top of a tower
+Much of the phosphorus appears to be produced by ___ in two continents. => fires ~ not from the desert at all but from fires
+@TWO
+Which TWO harmful effects does the writer connect with dust?
+A) disease among a type of coral
+B) a shortage of iron in the Atlantic
+C) the disappearance of freshwater creatures
+D) interruptions to air travel
+E) the growth of the Sahara
+=> A,D ~ one species was attacked by a fungus ^^ airports close
+@MC
+Q: What does paragraph G say about predictions of future levels of dust?
+A) They have become more reliable.
+B) They do not agree with one another.
+C) They ignore the effects of rain.
+D) They are a source of embarrassment to scientists.
+=> B ~ Some models predict stronger winds and more dust, others more rain
+### hard | Paying attention
+We are told that our powers of concentration have been stolen. The truth is less exciting and more useful
+'The average human attention span is now shorter than that of a goldfish.' You have almost certainly read this sentence, or one very like it, probably with the figures attached: eight seconds for us, nine for the fish. It has appeared in newspapers, in business books and in the speeches of ministers. It is also nonsense. Journalists who tried to trace it found that it came from a marketing report, which had taken it from a website, which could not say where it had come from. Nobody appears to have measured the attention of a goldfish at all. The irony is hard to miss. A claim about our inability to concentrate went round the world because so few people could be bothered to check it.
+The mistake is not only one of fact. There is no such thing as an 'attention span', if by that we mean a fixed quantity that a person carries about, like height. How long we attend depends on what we are attending to. The teenager who cannot get through a page of a history textbook may play a complicated game for six hours, and the manager who looks at his telephone during every meeting will sit through a three-hour film without moving. The psychologist Hannah Whitlock, who has worked on the subject since before the invention of the smartphone, reports that when people are tested on the same laboratory tasks as they were thirty years ago, their scores have scarcely altered. The machinery, she concludes, is intact. What has changed is what we ask it to do.
+And here there really is cause for concern. Observers with stopwatches followed office workers in 2004 and found that they spent an average of two and a half minutes on any one screen before turning to another. When the study was repeated some years later with automatic recording, the average had fallen to about forty-seven seconds. The interesting question is who does the interrupting. We tend to blame bells and messages, but in about half of the cases there had been no signal of any kind. The workers interrupted themselves. Having been trained by years of alerts to expect something new every minute, they supplied the interruption when none arrived.
+Each of these changes has a price. It is commonly believed that people can be divided into those who are good at doing several things at once and those who are not. Strictly speaking, hardly anyone can do it at all. What we call multitasking is in most cases rapid switching, and at every switch the mind has to put away one set of rules and take out another. A part of it stays behind with the previous task, still turning over the unfinished sentence. Whitlock calls this 'residue'. In her experiments those who switched frequently took up to forty per cent longer to finish the same work and made twice as many mistakes. What is more, those who described themselves as excellent multitaskers were on average the worst. They were not people with a talent for dividing their attention. They were people who found it hard not to.
+It is at this point that writers on the subject generally recommend discipline. We should switch off, get up early, and take up meditation. I have nothing against any of these, but I am uneasy about the moral. The most skilful engineers of our age are employed to keep us looking at their products, and they test thousands of versions in order to find the colour of button that holds us for an extra second. To tell a fourteen-year-old that she ought to resist all this by strength of character is like telling her to resist polluted air by breathing less. We did not deal with polluted air in that way. We passed laws about chimneys.
+What would a law about chimneys look like in this case? The philosopher Matteo Greco has proposed that attention should be regarded as a common resource, like a river, which private companies may use but may not exhaust. He would forbid certain techniques outright, such as the page that never ends and the video that starts by itself, at least in products that are used by children. The proposal has been ridiculed as unworkable by the companies concerned. It may be so. They said the same of the seat belt. I should be content for the moment with something more modest: that such features be switched off when the product is bought, and that anyone who wants them should have to ask.
+Meanwhile there is a good deal that schools, offices and families can do, and it has less to do with will than with arrangement. A telephone that lies on the desk, even face down and silent, has been found to lower performance in some studies, though not in all; one that is in another room can do no harm. Meetings can be put together in the afternoon so that the morning is left whole. Above all, we can stop repeating the goldfish story. It is not merely false but discouraging. A person who has been assured that his mind is ruined will not trouble to use it. Ours are not ruined. They are, for much of the day, being used by somebody else, and it is within our power to ask for them back.
+@YNNG
+The claim about goldfish was based on an experiment that was badly designed. => NO ~ Nobody appears to have measured the attention of a goldfish at all
+The same person may concentrate well on one thing and badly on another. => YES ~ How long we attend depends on what we are attending to
+Adults now perform much worse than they used to on tests of attention. => NO ~ their scores have scarcely altered
+Meditation is more effective than getting up early. => NOT GIVEN ~ We should switch off, get up early, and take up meditation
+Greco's proposal has been supported by several governments. => NOT GIVEN ~ The proposal has been ridiculed as unworkable
+@MC
+Q: What does the writer find interesting about the later study of office workers?
+A) Many of the interruptions were caused by the workers themselves.
+B) Messages arrived more often than they had in 2004.
+C) The workers did not realise that they were being recorded.
+D) Older workers were interrupted less often than younger ones.
+=> A ~ The workers interrupted themselves
+Q: What did Whitlock find out about people who believed that they were good at multitasking?
+A) They worked faster than other people but made more mistakes.
+B) They usually performed less well than others.
+C) They had developed the skill through practice.
+D) They had a special talent for dividing their attention.
+=> B ~ those who described themselves as excellent multitaskers were on average the worst
+Q: The writer refers to polluted air in order to argue that
+A) technology companies damage the environment.
+B) young people ignore advice about their health.
+C) individuals should not have to solve the problem alone.
+D) laws are less effective than personal discipline.
+=> C ~ We did not deal with polluted air in that way
+Q: Why does the writer object to the goldfish story in the final paragraph?
+A) It is unfair to young people.
+B) It may stop people from making an effort.
+C) It was invented in order to sell a product.
+D) It distracts attention from schools and offices.
+=> B ~ will not trouble to use it
+@MATCH Complete the summary using the list of words A-I. Write the correct letter, A-I.
+A=rules
+B=river
+C=rewards
+D=chimney
+E=children
+F=request
+G=residue
+H=punishment
+I=errors
+Costs and remedies: Whenever we change from one task to another, the mind has to adopt different ___. => A ~ put away one set of rules and take out another
+Some attention remains with the earlier task, an effect that Whitlock describes as ___. => G ~ Whitlock calls this 'residue'
+As a result, the work takes longer and contains more ___. => I ~ made twice as many mistakes
+Greco believes that attention should be protected in the same way as a ___. => B ~ like a river, which private companies may use but may not exhaust
+The writer would like certain features to be available only on ___. => F ~ anyone who wants them should have to ask

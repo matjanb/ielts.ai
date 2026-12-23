@@ -1,0 +1,106 @@
+### medium | Going up
+The safety lift did more than save people from the stairs; it turned the city on its head
+In the spring of 1854, visitors to an exhibition in New York could watch an alarming performance. A man in a top hat stood on a platform, surrounded by barrels and boxes, and was hoisted high above the crowd. He then gave an order, and an assistant cut the only rope with an axe. The spectators gasped. The platform dropped a few centimetres and stopped. 'All safe, gentlemen,' announced Elisha Otis, removing his hat. 'All safe.'
+Otis had not invented the lift. Hoists worked by men, animals or water had been used since ancient times; the Colosseum in Rome had more than twenty of them, by means of which wild beasts were raised into the arena. By the 1840s, steam-powered platforms were a common sight in factories and warehouses. But ropes frayed, and when they broke the platform and everything on it fell. Few people would ride on one unless they had to. Otis, a mechanic employed in a bed factory, had been asked to move some heavy equipment to an upper floor, and it occurred to him to fix a strong wagon spring to the top of the platform. As long as the rope was tight, the spring was held flat. If the rope broke, the spring opened and its ends caught in notched rails at the sides of the shaft.
+The invention attracted little notice until the demonstration, and not a great deal after it. In 1857 Otis installed the first passenger lift in a five-storey shop on Broadway that sold china and glass. It was driven by a steam engine in the basement and climbed at about twelve metres a minute, slower than a healthy person on the stairs. The public came to look, but preferred to walk, and within three years the lift had been closed down. Otis himself died in 1861, in debt, and left the business to his sons.
+What finally made the lift indispensable was the need for space. Land in the centre of New York and Chicago was becoming so costly that owners could make a profit only by building upwards, yet nobody would rent an office that could be reached only by climbing six flights of stairs. The Equitable Life Building, completed in New York in 1870, was the first office block to be designed with passenger lifts from the beginning, and its upper floors were let at once. A second development, the use of steel frames, freed architects from the need for immensely thick walls. Neither would have been of much use without the other. The steel frame made it possible to build a tower, and the lift gave people a reason to enter it.
+The effect on the social order of buildings was remarkable. In the old apartment houses of Paris and Vienna, the best rooms had been on the first floor above the street, away from the dirt but only a short climb from the door. The higher one went, the lower the rent, and the attics were left to servants, students and poets. Doctors had even warned that living at the top was bad for the nerves. The lift reversed all this. Upper floors were found to have light, air, quiet and a view, and by the 1920s the attic had been renamed the penthouse and had become the most desirable address in the building. Hotels, which had once charged less for their top rooms, now charged more.
+Travelling in a small closed box with strangers was a novelty, and people were unsure how to behave. Etiquette books debated whether a gentleman ought to take off his hat in the presence of a lady, as he would in a room, or keep it on, as he would in the street. Early lifts were controlled by an operator, who had to bring the car level with the floor by skill alone. Automatic lifts, with buttons that the passengers pressed for themselves, were available by 1900, but the public distrusted them, and it was not until a strike by operators in New York in 1945 brought the city to a standstill that the owners of buildings began to replace their staff in large numbers. Telephones, emergency buttons and soothing recorded voices were added to reassure the nervous.
+Today the lift is, by most calculations, the safest form of transport in the world. A typical car hangs from between four and eight steel cables, any one of which could support its full weight, and a descendant of Otis's spring is still there in case all of them should fail. The limits are now of another kind. A steel cable more than about five hundred metres long can hardly carry even its own weight, so that in the tallest towers passengers must change from one lift to another on the way. Lighter ropes made of carbon fibre may double that distance. Another approach, tested in Germany, dispenses with ropes altogether and moves the cars by means of magnets, sideways as well as up and down. If it proves practical, several cars will be able to share a single shaft, and less of the building will need to be given over to moving people about. The shafts of a modern skyscraper can occupy as much as forty per cent of its floors, which means that the machine that made tall buildings possible is also what stops them from growing taller.
+@TFNG
+The first lifts in the world were built in the nineteenth century. => FALSE ~ had been used since ancient times
+Otis had his idea while he was working for a company that made beds. => TRUE ~ a mechanic employed in a bed factory
+The passenger lift installed in 1857 was a commercial success. => FALSE ~ within three years the lift had been closed down
+The sons of Otis improved the design of his lift. => NOT GIVEN ~ left the business to his sons
+Before lifts existed, the top floors of apartment houses were the cheapest. => TRUE ~ The higher one went, the lower the rent
+The first penthouses were built in New York. => NOT GIVEN ~ the attic had been renamed the penthouse
+Automatic lifts were popular as soon as they became available. => FALSE ~ but the public distrusted them
+@GAP ONE WORD ONLY | notes | Lifts and tall buildings
+1870s: high price of ___ in city centres made it necessary to build upwards => land ~ Land in the centre of New York and Chicago
+1870s: ___ frames meant that walls could be thinner => steel ~ the use of steel frames, freed architects
+1945: a ___ in New York led to the wider use of automatic lifts => strike ~ until a strike by operators in New York
+Safety today: each of the ___ is strong enough to hold the car => cables ~ any one of which could support its full weight
+The future: ropes of carbon fibre, or lifts moved by ___ => magnets ~ moves the cars by means of magnets
+Remaining problem: a large part of a tall building is taken up by ___ => shafts ~ The shafts of a modern skyscraper can occupy
+### hard | Sleeping across the continent
+The night train was supposed to be finished. What brought it back, and can it last?
+A On a December evening in 2016, a small crowd gathered on a platform in Berlin to say farewell to a train. Germany's national railway had decided to give up its sleeping cars, which had been losing about thirty million euros a year, and the last of them was about to leave. Newspapers printed affectionate memories of shared compartments and breakfast on a tray, and agreed that it was sad but inevitable. Few of them noticed a small item in the business pages. The Austrian national railway, a company less than a tenth of the size, had just bought forty-two of the unwanted sleeping cars and announced that it intended to run them.
+B It seemed an eccentric decision. Night trains had been in decline for half a century, and the reasons were well known. From the 1990s cheap airlines carried passengers across Europe for less than the price of a bunk, and high-speed lines shortened many journeys to the point at which there was no longer a night to be slept through. The economics are unforgiving. A seat in a daytime train may be sold four or five times between morning and evening, whereas a bed can be sold only once. A sleeping car holds perhaps a third as many people as an ordinary one, needs clean sheets and more staff, and spends the day standing idle in a siding.
+C Kurt Leitner, who was in charge of the Austrian plan, had looked at the same figures and drawn a different conclusion. His passengers, he argued, were not paying for transport alone. They were paying for transport and a hotel, and the correct comparison was with the price of both. He also believed that the Germans had been running too many trains on too many routes with too few people in them. The Austrians concentrated on a small number of lines between large cities, offered three classes at very different prices, and sold tickets in the simplest possible way. The service made a small profit in its first year, which surprised everyone except, he claims, himself.
+D Then came something that no one had planned. In Sweden in 2018 a movement arose among people who were ashamed of the damage that their flying did to the climate, and a new word, meaning 'flight shame', entered the language and then several others. A journey by night train produces only a small fraction of the emissions of the same journey by air. Bookings on the line from southern Sweden to Berlin doubled. Politicians, who had closed one route after another, began to compete with each other in promising to reopen them. By 2023 it was once again possible to go to bed in Paris and wake in Berlin.
+E Nostalgia and good intentions do not turn wheels, however. The transport economist Beatriz Fonseca has made a list of the obstacles, and it is a long one. Europe's railways were built by separate nations, and they still use different voltages, signals and safety rules, so that a train crossing three countries may need three locomotives and a driver who is qualified in each language. At night the tracks are wanted for freight and for repairs. Railways pay a fee for every kilometre that a train runs, while the fuel burned by an airliner on an international flight is not taxed at all. Worst of all, there is hardly any rolling stock. Most of the sleeping cars in service are more than thirty years old, and a new one takes several years to obtain.
+F Do passengers actually sleep? Researchers in Norway fitted sixty volunteers with monitors and found that on average they slept for about an hour less than they did at home and woke more often, chiefly when the train braked or stood still. Curiously, steady movement did not disturb them, and several slept worse on the following night in a motionless bed. Yet when they were asked, a large majority described the journey as restful. Fonseca suspects that what they valued was not so much the sleep as the evening: some hours in which nobody expected them to do anything, and in which, thanks to a poor connection, nobody could ask.
+G The latest Austrian cars have been designed with this in mind. Instead of the traditional six bunks in a compartment, one section contains rows of single cabins, each scarcely larger than its bed, with a door that locks. They are inspired by the capsule hotels of Japan, and they answer the commonest objection to the night train, which is the prospect of spending it with five strangers. They were sold out for months ahead. Whether the revival will spread beyond a few favoured routes depends, in Fonseca's opinion, on decisions about taxes and tracks that only governments can make. The passengers, she says, have already made up their minds. It is the first time in fifty years that the demand has been waiting for the trains, and not the trains for the demand.
+@PARA
+a contrast between what was measured and what people reported => F ~ a large majority described the journey as restful
+an explanation of why beds are less profitable than seats => B ~ whereas a bed can be sold only once
+a change in attitude that nobody had expected => D ~ Then came something that no one had planned
+a source of ideas in another country => G ~ inspired by the capsule hotels of Japan
+an advantage that is enjoyed by a rival form of transport => E ~ is not taxed at all
+the purchase of equipment that was no longer required => A ~ had just bought forty-two of the unwanted sleeping cars
+@MATCH Look at the following statements and the list of people below. Match each statement with the correct person, A or B. NB You may use any letter more than once.
+A=Kurt Leitner
+B=Beatriz Fonseca
+The cost of a night train should not be compared with that of a flight alone. => A ~ the correct comparison was with the price of both
+Passengers may enjoy the freedom from demands as much as the rest. => B ~ some hours in which nobody expected them to do anything
+The future of night trains is in the hands of politicians. => B ~ decisions about taxes and tracks that only governments can make
+Another company had offered a service on more routes than was sensible. => A ~ running too many trains on too many routes
+@GAP ONE WORD ONLY | sentences
+Trains that cross borders may have to change ___ several times. => locomotives ~ may need three locomotives
+At night, passenger trains have to compete with ___ for the use of the tracks. => freight ~ the tracks are wanted for freight and for repairs
+The Norwegian volunteers were often woken when the train slowed down or stopped, but not by regular ___. => movement ~ steady movement did not disturb them
+### hard | The country that never was
+Nostalgia was once a disease. Now it is a business, a comfort and a political weapon
+The word was invented by a medical student. In 1688 a nineteen-year-old named Johannes Hofer, writing his dissertation at the University of Basel, needed a term for the illness that he had observed in Swiss soldiers serving abroad. They wept, they could not eat, and some of them wasted away and died. He joined two Greek words, one meaning 'return home' and the other 'pain', and nostalgia entered the medical dictionary. For two centuries doctors treated it with leeches, opium and, in the case of one Russian general, the threat of burying the sufferers alive. The best cure was generally agreed to be a journey home.
+We should all be surprised today to be offered leeches for it. In the course of the twentieth century the meaning drifted from place to time, and what we call nostalgia is a longing not for a home that we have left but for a past to which nobody can return. The change matters. The homesick soldier could be cured, because Switzerland was still there. The modern sufferer is in a more difficult position, not merely because the past has gone but because, in the form in which he remembers it, it never existed.
+Psychologists, it must be said, have recently taken a kindly view of the condition. In a long series of studies, the social psychologist Eleni Markou has asked volunteers to write about an event that makes them feel nostalgic, and has compared them with others who wrote about something ordinary. The nostalgic writers report feeling less lonely, more confident that their lives have a meaning and even, in one experiment, physically warmer. Bad moods and loneliness seem to bring nostalgia on, and nostalgia in turn relieves them, as though the mind possessed its own medicine cabinet. Markou points out that the memories people choose are seldom of solitary triumphs. They are of weddings, kitchens and summer evenings with friends. What we miss, on her account, is not so much the past as the people in it.
+I have no reason to doubt these findings, and I am glad to know that my own weakness for the songs of my schooldays is good for me. But they concern private nostalgia, the kind that has a real, if polished, memory at its centre. There is another sort, and it behaves differently. It is possible to be nostalgic for a period that one never knew. Surveys in several countries have found that a majority of citizens believe that life was better fifty years ago, and that the belief is common even among those who were not born at the time. The same surveys find that such people are generally mistaken about the facts. They think that there was less crime, when there was more, and that families were happier, about which nobody has any reliable information whatever.
+Where do these false memories come from? Partly from films and advertisements. A bakery that opened last year hangs up a sign in an antique style, and the bread tastes of our grandmother's kitchen, although our grandmother may have bought hers in a plastic bag. This is harmless enough. It becomes less so when the shop sign is replaced by a party manifesto. The promise to bring back a golden age has a peculiar strength, since it cannot be tested. If a politician promises a new hospital, we can go and see whether it has been built. If he promises to restore the nation to what it was, no one can ever prove that he has failed, and when things go wrong the fault must lie with those who are supposed to have stolen the past from us. The historian Piotr Zielinski, who has examined the speeches of three generations of European leaders, observes that the golden age is hardly ever given a date. Ask for one, he recommends, and watch what happens.
+Zielinski is sometimes accused of despising ordinary people's attachments, and it is a charge that anyone who writes on the subject must be ready to meet. Those who laugh at nostalgia are often those who have done well out of change. When a mine or a shipyard closes, what disappears is not an illusion. It is a real wage, a real street and a real choir, and to tell those who grieve for them that they are being sentimental is both cruel and stupid. Nostalgia is frequently the only language in which people can say that they have been badly treated. It ought to be listened to with care, even by those who do not accept the remedy that is offered in its name.
+How, then, are we to tell the useful kind from the dangerous? I suggest a simple test, which is to ask what the feeling makes us want to do. A man who misses the shared meals of his childhood may telephone his sister, or invite his neighbours to dinner; he has taken something from the past and carried it forward. A man who misses a time when his country was great, and who has been told who is to blame, is likely to do something quite different. The first knows that he cannot go back. The second has not been informed. Hofer's soldiers, at least, were homesick for somewhere that could be found on a map.
+@MC
+Q: What does the writer say about the modern meaning of nostalgia?
+A) It describes a condition that can no longer be cured in the way it once was.
+B) It is less painful than the illness observed by Hofer.
+C) It has been wrongly defined by psychologists.
+D) It refers mainly to people who live abroad.
+=> A ~ The homesick soldier could be cured, because Switzerland was still there
+Q: According to Markou, nostalgic memories usually concern
+A) personal achievements.
+B) places that have changed.
+C) relationships with others.
+D) childhood fears.
+=> C ~ What we miss, on her account, is not so much the past as the people in it
+Q: The writer mentions a bakery as an example of
+A) a business that has survived for several generations.
+B) a mild form of invented tradition.
+C) the superior quality of food in the past.
+D) the dishonesty of most advertising.
+=> B ~ This is harmless enough
+Q: Why does Zielinski advise people to ask politicians for a date?
+A) to find out when a promise will be kept
+B) to show that they know little about history
+C) to discover how old their supporters are
+D) to reveal that the period they praise is not a real one
+=> D ~ the golden age is hardly ever given a date
+@YNNG
+The writer accepts the results of Markou's research. => YES ~ I have no reason to doubt these findings
+People who were not alive fifty years ago generally think that life was worse then. => NO ~ the belief is common even among those who were not born at the time
+There is reliable evidence that families were happier in the past. => NO ~ about which nobody has any reliable information whatever
+Politicians today make more use of nostalgia than those of earlier generations. => NOT GIVEN ~ has examined the speeches of three generations of European leaders
+People who mourn the closure of an industry are being sentimental. => NO ~ is both cruel and stupid
+@MATCH Complete the summary using the list of words A-I. Write the correct letter, A-I.
+A=blame
+B=proof
+C=action
+D=complaint
+E=weather
+F=soldiers
+G=loneliness
+H=humour
+I=warmth
+Two kinds of nostalgia: Private nostalgia is often started by ___, which it then helps to reduce. => G ~ Bad moods and loneliness seem to bring nostalgia on
+It can even produce a bodily feeling of ___. => I ~ physically warmer
+Political nostalgia is powerful because no ___ of its failure is possible. => B ~ no one can ever prove that he has failed
+Nevertheless, it may express a genuine ___ about the way in which people have been treated. => D ~ the only language in which people can say that they have been badly treated
+The writer proposes that we judge each kind by the ___ that it leads to. => C ~ ask what the feeling makes us want to do

@@ -1,0 +1,111 @@
+### medium | Stop, go and something in between
+The traffic light is older than the motor car, and its beginnings were explosive
+On the evening of 9 December 1868, a crowd gathered outside the Houses of Parliament in London to look at an iron pillar almost seven metres tall. At the top were three wooden arms, like those that controlled trains, and above them a gas lamp with red and green glass. When the arms stood out horizontally, carriages were supposed to stop; when they were lowered to an angle of forty-five degrees, drivers might proceed 'with caution'. A policeman turned a handle at the base to change them. The device was the work of John Peake Knight, a railway manager, and it was intended to help Members of Parliament to cross the road without being run over by horses.
+It was a success for about three weeks. Then, one morning in January, gas that had leaked from a pipe beneath the pavement exploded, badly burning the policeman on duty. The arms remained in use for a few years without the lamp, but the public had taken against the invention, and it was removed. No one tried again for forty years.
+What revived the idea was the automobile. By the second decade of the twentieth century, American cities were full of cars, trams, horses, bicycles and pedestrians, all competing for the same space, and policemen stood on boxes or in small towers at the busiest crossings, waving their arms. It was dangerous and tiring work. In 1912 Lester Wire, a detective in Salt Lake City, mounted a wooden box painted yellow on a pole and fitted it with red and green lamps that he had dipped in paint. It was connected to the electric wires of the trams, and worked by an officer at the side of the road. Local people called it 'Wire's birdcage'. Two years later a more elaborate system was installed in Cleveland, Ohio. It had a bell to warn drivers that the signal was about to change, and it could be switched to red in all directions at once in order to let a fire engine through.
+Why red and green? The colours had been borrowed from the railways, which had themselves borrowed the red from a long tradition of using it for danger. It has a practical advantage too, since red light is scattered less than other colours by the air and so can be seen from further away. The railways had originally used green for caution and white for go, but the arrangement had a fatal weakness. If a red glass fell out of its frame, the lamp behind it appeared white, and at least one serious collision was attributed to this cause. Green was therefore promoted to mean go, and yellow, the colour most easily distinguished from the other two, was chosen for caution.
+The third colour reached the streets in 1920, when William Potts, a policeman in Detroit, built the first signal with three lights and four faces out of about thirty-seven dollars' worth of wire and railway lamps. It did what the bell in Cleveland had done, but more quietly. Potts was unable to patent it because he was an employee of the city. A few years later Garrett Morgan, an inventor from Cleveland who had witnessed a terrible accident between a car and a carriage, designed a signal with an intermediate position that halted traffic in every direction before allowing any to move. He sold the rights to General Electric for forty thousand dollars.
+Controlling a single crossing was one thing, but as signals multiplied it became clear that they had to be co-ordinated. A series of lights that change at random is worse than none at all. The solution, tried in Salt Lake City as early as 1917, was to link them so that a driver who kept to a steady speed would find each one turning green as he approached. This 'green wave' has the additional effect of discouraging people from driving too fast. The first computer to manage traffic was used in Toronto in the 1960s; today detectors buried in the road or cameras above it count the vehicles, and the timing is adjusted from minute to minute.
+Not every country has adopted the system in quite the same way. In Japan the 'green' signal is often distinctly blue, because the traditional word for blue once covered both colours, and in 1973 the government resolved the difficulty by ordering that the lights should be the bluest shade of green permitted by international agreement. In the city of Syracuse, New York, there is a crossing at which the green light has been above the red since the 1920s. Irish immigrants living in the district objected to seeing the colour of Britain placed above that of Ireland, and their children threw stones at the lamp until the authorities gave way.
+In recent years some engineers have begun to ask whether the signals are needed at all. In the 1980s the Dutch planner Hans Monderman removed lights, signs and even kerbs from a number of town centres, on the principle that drivers who are uncertain take more care. At one busy crossing in the town of Drachten, the number of accidents fell from about eight a year to fewer than two, and the traffic moved more quickly. Not all the experiments have been so happy, and groups representing blind people, who depend on kerbs and signals to find their way, have protested strongly. Monderman himself liked to demonstrate his confidence to visiting journalists by walking backwards into the road with his eyes shut.
+@TFNG
+Knight's signal was designed with the needs of politicians in mind. => TRUE ~ to help Members of Parliament to cross the road
+The whole of Knight's signal was taken away immediately after the explosion. => FALSE ~ The arms remained in use for a few years without the lamp
+Wire's signal changed automatically at fixed intervals. => FALSE ~ worked by an officer at the side of the road
+The signal in Cleveland could help the emergency services. => TRUE ~ in order to let a fire engine through
+Potts was given the legal rights to his invention. => FALSE ~ Potts was unable to patent it
+The 'green wave' was more effective in Toronto than in Salt Lake City. => NOT GIVEN ~ The first computer to manage traffic was used in Toronto
+@GAP ONE WORD ONLY | notes | Colours and customs
+Early railway signals: a signal with a missing red glass looked ___ => white ~ the lamp behind it appeared white
+Early railway signals: the mistake was believed to have caused a ___ => collision ~ at least one serious collision was attributed to this cause
+Potts's third light: had the same purpose as a ___ that had been used in Cleveland => bell ~ It did what the bell in Cleveland had done
+Japan: the lights look blue because the same ___ was once used for two colours => word ~ the traditional word for blue once covered both colours
+Syracuse: a set of lights was damaged when ___ were thrown at it => stones ~ their children threw stones at the lamp
+Drachten: ___ became less frequent when the lights were removed => accidents ~ the number of accidents fell
+Drachten: such schemes have been criticised by people who are ___ => blind ~ groups representing blind people
+### hard | The pen and the keyboard
+Does it matter if children no longer learn to write by hand?
+A In 2016 Finland, a country whose schools are studied and envied around the world, stopped teaching its pupils to join up their letters. Children still learned to print, but the hours that had been spent on loops and curves were given to typing instead. The announcement caused little excitement at home. Abroad it was reported as though the Finns had abolished bread. Few skills arouse such strong feelings as handwriting, and few have been defended with such poor arguments. That it is beautiful is true, but so is playing the harp. If it is to keep its place in a crowded timetable, some better reason will have to be found.
+B In 2014 two American psychologists appeared to have found it. They asked students to watch a series of lectures and to take notes, half of them on laptops and the rest on paper. On questions of fact the two groups did equally well. On questions that called for an understanding of ideas, those who had written by hand were clearly ahead. The explanation seemed to lie in a disadvantage. A good typist can record a lecture almost word for word, and will do so without thinking. Someone with a pen cannot keep up, and is therefore forced to select, to summarise and to rephrase; in other words, to understand. When the typists were warned not to copy everything, they went on doing it.
+C The study was quoted everywhere, and a number of professors banned laptops from their classrooms on the strength of it. Later attempts to repeat it have produced a more confused picture. In some of them the difference was much smaller, and in at least one it disappeared, particularly when the students were allowed to revise their notes before being tested. The educational researcher Lena Hoffmann, who carried out one of these, does not conclude that the original was worthless. Her view is that the tool matters less than what is done with it. A student who types a summary will learn more than one who copies out sentences with a fountain pen.
+D With small children the case is stronger. Before they can read, children have to learn that a letter remains the same letter whatever its size or style, and it seems that making it helps them to see it. In one experiment, five-year-olds who did not yet know their letters were taught some of them in one of three ways: by drawing them freely, by tracing over a dotted line, or by finding them on a keyboard. They were then placed in a scanner and shown the letters. In those who had drawn them, a network of areas that adults use for reading became active. In the others it hardly responded. The researchers suspect that the untidiness of the children's efforts was the secret. Every wobbly attempt was different, and from the variety the brain learned what they had in common.
+E Tracing did not have the same result, and this is a point that the makers of educational software would do well to consider. Many of the applications that are sold to parents invite the child to follow a perfect shape with a finger, and reward success with a burst of stars. What is missing is the opportunity to go wrong. Hoffmann has also compared writing on paper with writing on a tablet. Children found it harder to control a plastic pen on glass, because the surface offers so little resistance, and they paid more attention to the movement and less to the word. A sheet of plastic film that made the screen feel rougher removed most of the difference.
+F None of this shows that letters have to be joined. The common belief that a flowing script is quicker is not supported by the evidence: when researchers timed several hundred pupils, the fastest and most legible writers turned out to be those who had invented a mixture of their own, joining some letters and not others. Nor should it be forgotten that for certain children the pen is an instrument of torture. Between five and ten per cent have serious difficulty in forming letters, and are often judged to be lazy or slow. For them the arrival of the keyboard was not a loss but a rescue, for it allowed their teachers to find out for the first time what they had to say.
+G What are schools to do? Several have gone back on their earlier decisions. More than twenty American states, some of which had dropped joined writing from their programmes in 2010, have since restored it, and Sweden has put money into books and paper after a decade in which screens had been given priority. Hoffmann considers that the pendulum has generally been pushed by politics rather than research. Her own recommendation is undramatic. Young children should write by hand every day, because it helps them to read. From about the age of ten they should also learn to type properly, since they will need to. And at every age, she adds, they should be given something that is worth writing.
+@PARA
+a suggestion that a slower method can encourage thought => B ~ is therefore forced to select, to summarise and to rephrase
+a benefit of technology for a particular group => F ~ was not a loss but a rescue
+an example of a change of policy that was later reversed => G ~ have since restored it
+the idea that imperfect work can be useful => D ~ the untidiness of the children's efforts was the secret
+a weakness of products designed for use at home => E ~ What is missing is the opportunity to go wrong
+a contrast between reactions to a decision in different places => A ~ The announcement caused little excitement at home
+@GAP NO MORE THAN TWO WORDS | sentences
+After the study of 2014, some professors no longer allowed ___ in their classes. => laptops ~ a number of professors banned laptops
+When children write on a tablet, there is not enough ___ between the pen and the screen. => resistance ~ the surface offers so little resistance
+The problem was largely solved by covering the screen with ___. => plastic film ~ A sheet of plastic film that made the screen feel rougher
+The pupils who wrote fastest were those who used a ___ of joined and separate letters. => mixture ~ had invented a mixture of their own
+@MC
+Q: What does Hoffmann conclude from her research into note-taking?
+A) Laptops should not be used in lectures.
+B) The original study should never have been published.
+C) The way in which notes are made is more important than the equipment.
+D) Students should be given more time to revise their notes.
+=> C ~ the tool matters less than what is done with it
+Q: What did the brain scans show about five-year-olds?
+A) Those who had drawn letters used areas connected with reading.
+B) All three groups responded to letters in a similar way.
+C) Tracing was more effective than using a keyboard.
+D) Children use different parts of the brain from adults when they draw.
+=> A ~ a network of areas that adults use for reading became active
+Q: According to Hoffmann, decisions about handwriting in schools
+A) have been too slow.
+B) should be left to teachers.
+C) have become less important.
+D) have often not been based on evidence.
+=> D ~ pushed by politics rather than research
+### hard | As good as new
+Should an old building be allowed to look its age?
+On the night of 15 April 2019, millions of people watched on their screens as the roof of Notre-Dame burned. The flames had hardly been put out when the argument began. The spire that had fallen was not medieval at all. It had been added in the nineteenth century by the architect Eugène Viollet-le-Duc, who had also supplied most of the monsters that tourists believe to be typical of the Middle Ages. Ought it to be rebuilt as he had designed it, or as it had been before him, or in glass, or not at all? Within weeks there were proposals for a swimming pool and a greenhouse. In the end, parliament required that the cathedral be restored to its last known state, and in December 2024 it reopened, its spire in place, its stone so clean that some visitors complained that it looked like a film set.
+The quarrel is almost as old as the idea of preservation. Viollet-le-Duc himself had declared that to restore a building was 'to re-establish it in a finished state, which may in fact never have actually existed at any given time'. He was as good as his word. At Carcassonne, in the south of France, he gave the towers pointed roofs of a kind that belonged to another region altogether. Across the Channel, the critic John Ruskin was appalled. Restoration, he wrote, was 'a lie from beginning to end'. A building was the work of dead men and belonged partly to them, and it could no more be restored than the dead could be raised. We should look after our monuments, he said, prop them up and bind them together, and when the end came we should let them go.
+Most people today, if they were asked, would probably side with Ruskin in theory and with Viollet-le-Duc in practice. We say that we want authenticity, and we are disappointed when it turns out to be a heap of stones. I do not think that this is mere hypocrisy. It arises from the fact that an old building is at least two things at once. It is a document, in which a scholar can read how people cut stone in 1240. It is also a place, where people marry, pray, shelter from the rain and arrange to meet. A document must not be altered. A place that cannot be altered is dead. The conflict between the two cannot be removed by a definition, and the experts who have tried to do so in a series of international charters have generally ended up with a sentence that both sides can quote.
+The rule that has found most favour is that new work should be distinguishable from old. If a missing piece of a wall is to be filled, it should be done in such a way that an attentive visitor will be able to tell. The conservator Lucia Ferrante, who has spent thirty years on churches damaged by earthquakes, supports the principle but not the manner in which it is often applied. It has been used, she complains, as a licence for architects to leave their signature. A glass box is attached to a monastery, and we are told that this is honesty. 'Honesty does not have to shout,' she says. In her own work a repair is visible from two metres and disappears from ten.
+It is also worth asking whose authenticity we are discussing. The charters were written for the most part by Europeans, who live among buildings of stone. Where people build in wood, or in earth, the material was never expected to last. The great mosque of Djenné in Mali is plastered with fresh mud every year by the entire population, in a festival that takes a single day, and it would dissolve within a few seasons if they did not. An inspector who insisted on the original mud would destroy the building in order to protect it. What is handed down there is not an object but a skill, together with an occasion for using it. A conference held at Nara in Japan in 1994 finally recognised that authenticity may lie in such things as use, tradition and spirit as well as in substance. It was a sensible decision, and long overdue.
+The case that has done most to shape my own views is that of the old centre of Warsaw. It was destroyed in 1944, house by house, by an army which intended that the city should cease to exist. After the war the inhabitants built it again from paintings, photographs and drawings that students of architecture had hidden during the occupation. By the standards of Ruskin it is a lie from beginning to end. There is not a wall in it older than my father. Yet I have never felt that I was being deceived there. The people of Warsaw were not pretending that nothing had happened. They were refusing to allow it to be the last word, and in 1980 the reconstruction was placed on the World Heritage list, not in spite of being new but because of the reason for which it had been made.
+That suggests to me the question that ought to be put to every restoration. It is not 'Is it old?' or even 'Is it accurate?' but 'What is it for?' If the answer is that visitors will spend more, I should leave the ruin alone. If it is that people have lost a part of their lives and wish to have it back, I should send for the carpenters. As for Notre-Dame, eleven hundred years of French kings and presidents have altered nothing about the simplest argument for repairing the roof. It was raining in.
+@MC
+Q: What does the writer say about the spire of Notre-Dame that fell in 2019?
+A) It was less old than many people supposed.
+B) It had been damaged on a previous occasion.
+C) It was disliked by most tourists.
+D) It was replaced with a modern design.
+=> A ~ The spire that had fallen was not medieval at all
+Q: Viollet-le-Duc's work at Carcassonne is mentioned to show that he
+A) respected the opinions of Ruskin.
+B) did not hesitate to invent.
+C) preferred to work in his own region.
+D) lacked knowledge of medieval architecture.
+=> B ~ He was as good as his word
+Q: According to the writer, the conflict over old buildings arises because
+A) people are not sincere about what they want.
+B) scholars and the public dislike each other.
+C) they have more than one function.
+D) international rules have been badly translated.
+=> C ~ an old building is at least two things at once
+Q: What does the writer say about the old centre of Warsaw?
+A) It should not have been included in the World Heritage list.
+B) It is less accurate than the inhabitants believe.
+C) It was rebuilt mainly to attract visitors.
+D) It is not dishonest, although it is a reconstruction.
+=> D ~ Yet I have never felt that I was being deceived there
+@YNNG
+International charters have succeeded in settling the disagreement about restoration. => NO ~ a sentence that both sides can quote
+Ferrante approves of adding glass buildings to old monasteries. => NO ~ It has been used, she complains, as a licence for architects
+The decision taken at Nara should have been made earlier. => YES ~ It was a sensible decision, and long overdue
+Ruskin's writings were widely read in France. => NOT GIVEN ~ Across the Channel, the critic John Ruskin was appalled
+Buildings should be restored if this will increase the money spent by tourists. => NO ~ I should leave the ruin alone
+@GAP ONE WORD ONLY | summary | Different kinds of authenticity
+Ideas about authenticity were developed in countries where buildings are made of ___. => stone ~ who live among buildings of stone
+In other places they are made of materials that do not last. The mosque of Djenné, for example, is covered with new ___ every year. => mud ~ plastered with fresh mud every year
+This is done during a ___ in which everyone takes part. => festival ~ in a festival that takes a single day
+What is preserved there is not the material itself but a ___ that is passed from one generation to the next. => skill ~ not an object but a skill
+According to the conference at Nara, authenticity may depend on the ___ of a building, and also on tradition and spirit. => use ~ authenticity may lie in such things as use, tradition and spirit

@@ -1,0 +1,120 @@
+### medium | Food in a sealed jar
+How a confectioner's experiments fed armies, explorers and, eventually, everyone else
+In 1795 the French government, whose armies were fighting on several fronts and frequently going hungry, announced a prize of twelve thousand francs for a new method of preserving food. Drying, salting and smoking had been known for thousands of years, but they altered the taste of the food and, as naval surgeons were well aware, a diet of salted meat led to disease. The prize was not claimed for fourteen years. The man who finally won it, Nicolas Appert, was neither a scientist nor a soldier but a maker of sweets.
+Appert had noticed in his work that fruit boiled in sugar syrup and kept in a closed vessel remained good for a long time. He wondered whether the sugar was necessary. In a workshop outside Paris he filled thick glass champagne bottles with peas, soup, beef and milk, closed them with corks held down by wire, wrapped them in cloth and heated them in boiling water for several hours. When they were opened months later, the contents were still fit to eat. In 1806 the French navy took his bottles to sea and reported that the vegetables had 'all the freshness of newly gathered ones'. The government paid him in 1810, on condition that he publish his method. He did so, in a book that ran to several editions and was translated into English, German and Swedish.
+What Appert could not explain was why it worked. He believed that heat, combined with the removal of air, destroyed whatever caused food to rot, but he had no idea what that might be. The leading chemists of the time declared that the secret lay in the absence of oxygen. They were mistaken, and it was another half a century before Louis Pasteur demonstrated that decay is the work of living organisms, which are killed by heat. The error had practical consequences, since manufacturers who thought that air was the enemy tended to worry about the seal and to be careless about the temperature.
+Glass was fragile and heavy. Within months of the publication of Appert's book, an English merchant, Peter Durand, had obtained a patent for a similar process which mentioned vessels of 'glass, pottery, tin or other metals'. Durand himself did not go into business. He sold the patent for a thousand pounds to Bryan Donkin, an engineer with an interest in an ironworks, and in 1813 Donkin's factory in London began to supply the Royal Navy with beef in cans made of iron coated with tin. The early cans were made entirely by hand. A skilled man could turn out no more than about ten in a day, sealing the edges with a mixture of lead and tin, and they were so thick that the instructions printed on them advised the user to 'cut round the top with a chisel and hammer'. The can opener was not invented until the 1850s, more than forty years after the can.
+For decades canned food was a luxury, eaten by polar explorers and by a few wealthy families who served it to impress their guests. Public confidence was badly shaken in 1852, when inspectors in the English port of Portsmouth opened several hundred cans of meat intended for the navy and found that most of the contents were rotten. The supplier had been using larger cans than before without increasing the heating time, so that the middle had never become hot enough. Newspapers described the scene in disgusting detail, and sales fell sharply.
+It was war, once again, that changed the public's habits. During the American Civil War of the 1860s, both sides ate from cans, and soldiers returned home with a taste for condensed milk and tinned peaches. Production in the United States rose from five million cans a year to thirty million within the decade. It had also been speeded up. In the 1860s it was found that adding calcium chloride to the water raised its boiling point, which cut the cooking time from about six hours to less than one, and machines that cut and shaped the metal had reduced the need for skilled labour. By the end of the century a single factory could produce tens of thousands of cans in a day.
+The final step was to make the process truly safe. In the 1890s Samuel Prescott, a young biologist at the Massachusetts Institute of Technology, and William Underwood, whose family owned a canning company, spent months in a laboratory studying cans that had swollen and burst. They discovered bacteria whose spores could survive in boiling water for hours, and they drew up tables that showed exactly what temperature was required, and for how long, for each size of can and type of food. They took out no patent and gave their results freely to the entire industry. Their work became the foundation of modern food technology.
+Appert, meanwhile, had not grown rich. His factory was destroyed by foreign soldiers in 1814, he had spent the prize money on further experiments, and he died poor in 1841. The can has long outlived him. Some of those left behind by early expeditions have been opened after a century or more, and in several cases the meat inside, although hardly appetising, was found to contain no harmful bacteria at all.
+@GAP ONE WORD ONLY | notes | The development of canned food
+Appert's method: food was placed in bottles that had been designed for ___ => champagne ~ he filled thick glass champagne bottles
+Appert's method: corks were kept in place with ___ => wire ~ closed them with corks held down by wire
+Appert received his prize after agreeing to describe his method in a ___ => book ~ He did so, in a book that ran to several editions
+Early cans: made in Donkin's factory from iron and ___ => tin ~ in cans made of iron coated with tin
+Early cans: users were told to open them with a hammer and a ___ => chisel ~ cut round the top with a chisel and hammer
+After the American Civil War, former ___ created a demand for certain products => soldiers ~ soldiers returned home with a taste for condensed milk
+Prescott and Underwood: found bacteria with ___ that were not destroyed by boiling => spores ~ They discovered bacteria whose spores could survive
+@TFNG
+Appert was the only person who entered the competition for the prize. => NOT GIVEN ~ The prize was not claimed for fourteen years
+Chemists in Appert's time understood correctly why his method was successful. => FALSE ~ They were mistaken
+Durand manufactured cans before he sold his patent. => FALSE ~ Durand himself did not go into business
+The meat inspected in 1852 had gone bad because the cans had not been heated for long enough. => TRUE ~ without increasing the heating time
+Adding a chemical to the water made it possible to cook the food more quickly. => TRUE ~ cut the cooking time from about six hours to less than one
+Prescott and Underwood charged other companies for the use of their tables. => FALSE ~ gave their results freely to the entire industry
+### hard | Blue is not always blue
+How the words that we have for colours may, or may not, affect what we see
+A In 1858 William Gladstone, a British politician who was later to be prime minister four times, published a study of the ancient Greek poet Homer in which he drew attention to something odd. Homer describes the sea as looking like wine, honey as green, and iron as violet. Of blue there is no mention whatever. Gladstone concluded that the Greeks had not yet developed the ability to see colours as we do. A few years later a German scholar, Lazarus Geiger, went through the ancient literature of other civilisations and found the same gap everywhere. In almost every language, words for black and white came first, then red, then yellow and green. Blue was always the last to arrive.
+B The idea that our ancestors had defective eyes did not survive for long. Travellers equipped with samples of coloured wool tested people around the world whose languages lacked a word for blue, and found that they could tell the shades apart without difficulty. It was not vision that differed, therefore, but vocabulary. Nor was the order in which the words appeared hard to explain. Blue is rare in nature, apart from the sky, and very few people are ever asked to describe the sky. Red, on the other hand, is the colour of blood and ripe fruit, and red earth has been used as a paint for more than a hundred thousand years. We name what we need to talk about, and above all what we can make.
+C In the twentieth century the question was turned round. Instead of asking whether eyes influenced words, researchers asked whether words might influence eyes. Languages divide up the range of colours in strikingly different ways. Russian has no single term for blue but two, one for light shades and another for dark, and a speaker is obliged to choose between them just as a speaker of English must choose between red and pink. A number of languages in Africa, Asia and the Americas use one word for both blue and green. If the boundaries are in different places, do the speakers perceive the colours differently?
+D For a time the answer appeared to be no. An influential survey of 1969 argued that beneath the variety there was a common pattern, determined by biology. But the case was reopened by a series of ingenious experiments. In one, volunteers were shown three blue squares and asked to press a button to indicate which of the lower two matched the one above. When the odd square lay on the other side of the Russian boundary between light and dark blue, Russian speakers responded about a tenth of a second faster than when it did not. English speakers, who had no such boundary, showed no difference. What clinched the argument was a second task. When the Russian speakers were made to repeat a string of numbers silently while they worked, their advantage disappeared. With the language part of the brain occupied elsewhere, the words could no longer help.
+E The psychologist Naomi Fielding has asked at what age such effects begin. Babies cannot speak, but they look longer at things that seem new to them, and this makes it possible to discover which colours they regard as different. Fielding found that at four months infants already sort colours into about five groups, which appear to be the same in all parts of the world. As children learn to talk, the groups are redrawn to fit the words. There is also some indication that the work moves from the right half of the brain to the left, where language is chiefly processed. In her view we are born with a rough map, and our language then moves the borders.
+F It is easy to make too much of all this. A tenth of a second is of interest to a psychologist, but it is not a different world. The claim, frequently repeated on the internet, that a certain people in Namibia are unable to see blue comes from a television programme in which the results were presented in a misleading way. Fielding has watched it with dismay. Nobody, she says, is blind to a colour because he lacks a word for it. An English speaker has no everyday term for the skin at the inside of the elbow, but can find it without difficulty. What a word provides is a shortcut: something that can be noticed at once, remembered easily and passed on to others.
+G The most convincing evidence that words matter may come not from the laboratory but from the workshop. Painters, dyers and makers of cosmetics learn dozens of terms that the rest of us have never heard, and tests show that they not only name but also distinguish shades more accurately than other people. It is difficult to say how much of this is due to the vocabulary and how much to daily practice, since the two are acquired together. Perhaps the question has no answer. A person who wishes to talk about small differences must first attend to them, and one who attends to them will soon need something to call them.
+@PARA
+a suggestion about why one colour was named later than others => B ~ Blue is rare in nature
+an experiment in which a skill was temporarily removed => D ~ their advantage disappeared
+the mention of an ability that improves together with a set of terms => G ~ the two are acquired together
+an incorrect belief about the eyes of people in the past => A ~ had not yet developed the ability to see colours as we do
+a method used to investigate people who are unable to talk => E ~ they look longer at things that seem new to them
+a reference to information that was not reported honestly => F ~ the results were presented in a misleading way
+@GAP ONE WORD ONLY | summary | Colour in early life
+Fielding studied babies by observing how long they spent looking at things that were ___ to them. => new ~ they look longer at things that seem new to them
+She discovered that, before they are able to speak, babies divide colours into approximately five ___. => groups ~ infants already sort colours into about five groups
+These are changed later to match the ___ that children learn. => words ~ the groups are redrawn to fit the words
+Fielding compares the abilities with which we are born to a ___ whose borders are altered by language. => map ~ we are born with a rough map
+@TWO
+Which TWO of the following statements about languages and colour are made in the passage?
+A) Russian speakers must decide between two terms for blue.
+B) Words for red usually appear later than words for yellow.
+C) Ancient Greek contained more colour terms than other languages.
+D) Some languages do not distinguish between blue and green.
+E) English is the only language with separate terms for red and pink.
+=> A,D ~ a speaker is obliged to choose between them ^^ use one word for both blue and green
+@MC
+Q: Why does Fielding mention the skin inside the elbow?
+A) to give an example of a term that English has borrowed
+B) to show that people can recognise things that they cannot name
+C) to explain how skin colours are described in different languages
+D) to demonstrate that English has fewer terms than other languages
+=> B ~ but can find it without difficulty
+### hard | A gentle push
+Governments have learned to influence our choices without forbidding anything. Is that a reason to be grateful or alarmed?
+A visitor to the men's lavatories at Amsterdam's airport in the 1990s would have found, painted near the drain of each urinal, a small and realistic fly. Men, it seems, cannot resist a target. The amount spilled on the floor was said to have fallen by as much as four fifths, and the cost of cleaning fell with it. No notice had been put up and no fine introduced. The fly has since become the unofficial emblem of a theory, set out in a best-selling book of 2008, according to which people can be led to make better choices by small changes in the way that the choices are presented. The authors, an economist and a lawyer, called such changes 'nudges'.
+The appeal of the idea to politicians is not hard to understand. Laws are unpopular and taxes more so, but a nudge costs little and seems to offend nobody. Britain set up a special unit in 2010, and more than two hundred similar bodies now exist around the world. They have some genuine achievements to their credit. When employees are enrolled in a pension scheme automatically and must fill in a form to leave it, instead of having to fill in a form to join, the proportion who save for their old age rises dramatically. Tax reminders that mention, truthfully, that most of one's neighbours have already paid bring in money faster than those that threaten. In neither case has anybody lost the freedom to act otherwise.
+Critics on the right object that this is the behaviour of a nanny, and critics on the left that it is that of an advertiser. Both have a point, but both, I think, miss a prior one, which is that there is no such thing as a neutral presentation. The food in a school canteen has to be arranged in some order. If the fruit is at the front, more fruit will be eaten; if the cakes are at the front, more cakes. Someone must decide, and to decide without thinking is still to decide. To protest against influence as such is like protesting against the weather. What we can reasonably demand is to know who is influencing us, in what direction and for whose benefit.
+It is on this question of openness that defenders of the policy have been least convincing. It used to be said that nudges work only in the dark, and that to announce them would be to destroy them. If that were so, the democratic objection would be a serious one. The evidence, however, points the other way. The behavioural scientist Oskar Lindgren has carried out a series of trials in which people were told exactly what was being done to them: this option has been selected in advance, the message said, because we would like you to choose it. The effect was barely reduced. A government that conceals its nudges cannot therefore plead that it has no alternative.
+My own doubts are of a different kind, and they concern not the morality of the technique but its size. In 2021 an analysis that combined the results of more than two hundred studies announced that nudges had, on average, a substantial effect. Within months, other researchers had looked at the same figures and pointed out that small studies with disappointing results were suspiciously scarce. Presumably they had never been published. When allowance was made for the missing ones, the average effect shrank almost to nothing. This does not mean that no nudge is effective. The pension scheme is real enough. It means that the famous successes are exceptions, and that for each of them there are many leaflets, text messages and cheerful posters that altered nobody's behaviour at all.
+That would matter little if nudges were merely harmless. But they have a hidden cost, which is that they allow those in power to feel that something is being done. Lindgren and his colleagues asked several hundred people how strongly they supported a tax on carbon. Some of them had first been told about a scheme for nudging households towards green electricity. Those who had heard about the scheme were noticeably less enthusiastic about the tax, although every expert consulted had judged that the tax would achieve incomparably more. A painless remedy, it appears, reduces our appetite for an effective one. If I were the owner of a coal mine or a manufacturer of sugary drinks, I should be a warm supporter of nudging.
+There is a further irony. The theory began from the observation that human beings are short-sighted, easily distracted and inclined to take the easiest path. All this is true. But ministers are human beings too, and for a minister the nudge is the easiest path. It requires no vote, makes no enemies and can be announced on a Monday. The more difficult course would be to ask why unhealthy food is cheaper than healthy food, or why the wages of so many people leave nothing over for a pension, and these are not matters that can be settled by moving the fruit. I do not suggest that the fruit should be moved back. By all means let us paint flies where flies are useful. But a society that has large problems, and that congratulates itself on the cleanness of its floors, has been nudged into looking the wrong way.
+@MC
+Q: The writer describes the painted fly in order to
+A) explain how a theory was first discovered.
+B) give an example of a simple change that affected behaviour.
+C) show that airports have unusual problems.
+D) argue that notices and fines have no effect.
+=> B ~ Men, it seems, cannot resist a target
+Q: What does the writer say about the school canteen?
+A) Children should be free to choose what they eat.
+B) Cakes should no longer be offered to pupils.
+C) Any arrangement will affect what children choose.
+D) The staff rarely think about where food is placed.
+=> C ~ there is no such thing as a neutral presentation
+Q: What did Lindgren's trials show about nudges?
+A) They are almost as effective when people are aware of them.
+B) They work only if they are kept secret.
+C) They are disliked by people who understand them.
+D) They have been concealed by most governments.
+=> A ~ The effect was barely reduced
+Q: What did researchers find when they examined the analysis of 2021?
+A) Its authors had made mistakes in their calculations.
+B) Some of the studies had been counted twice.
+C) Nudges worked better in small studies than in large ones.
+D) Unsuccessful studies were probably missing from it.
+=> D ~ small studies with disappointing results were suspiciously scarce
+Q: Why might the owner of a coal mine support nudging, according to the writer?
+A) It could make people less interested in stronger measures.
+B) It would save the company money on cleaning.
+C) It might improve the image of the industry.
+D) It would encourage employees to join a pension scheme.
+=> A ~ reduces our appetite for an effective one
+@YNNG
+The change to pension schemes in the second paragraph took away people's freedom. => NO ~ In neither case has anybody lost the freedom to act otherwise
+Britain's special unit has been more successful than those in other countries. => NOT GIVEN ~ more than two hundred similar bodies now exist
+People have a right to know when somebody is trying to influence them. => YES ~ What we can reasonably demand is to know who is influencing us
+The public would accept a carbon tax if its purpose were explained more clearly. => NOT GIVEN ~ how strongly they supported a tax on carbon
+All nudges are a waste of public money. => NO ~ This does not mean that no nudge is effective
+@MATCH Complete each sentence with the correct ending, A-H.
+A=because they avoid political difficulties.
+B=because they mention what other people have done.
+C=because they forget how they themselves were influenced.
+D=because they receive higher wages.
+E=because they deal with causes that cannot be changed easily.
+F=because they are not required to take any action.
+G=because they are more expensive than taxes.
+H=because they contain a threat.
+Some tax reminders are effective => B ~ most of one's neighbours have already paid
+More employees now save for a pension => F ~ enrolled in a pension scheme automatically
+Nudges are attractive to ministers => A ~ It requires no vote, makes no enemies
+Questions about food prices and wages are harder to deal with than nudges => E ~ these are not matters that can be settled by moving the fruit

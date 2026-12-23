@@ -1,0 +1,129 @@
+### medium | Cork: the bark that floats
+Why a material known to the ancient Egyptians still travels into space
+Most trees die if their bark is removed all the way round the trunk. The cork oak, which grows in the countries around the western Mediterranean, is a remarkable exception. Its outer bark, a thick, spongy layer that may have evolved as a defence against forest fires, can be stripped away without injuring the living tissue underneath, and the tree then sets about growing a replacement. A single oak may be harvested fifteen times or more in a life of two centuries, and since nothing is cut down, the forests in which cork is produced are among the few commercial woodlands that become richer in wildlife as they grow older.
+The secret of the material lies in its structure. When the English scientist Robert Hooke placed a thin slice under his microscope in the 1660s, he saw rows of tiny empty chambers that reminded him of the rooms occupied by monks, and he called them 'cells', giving biology one of its most important words. A piece the size of a sugar cube contains around forty million of them. Each is filled with a gas very like air and sealed by walls that contain a waxy substance called suberin, through which neither liquids nor gases can easily pass. More than half the volume of cork is therefore gas, which explains why it floats, why it feels warm to the touch, and why it deadens sound. It also has an unusual mechanical property. Squeeze a piece of rubber from one side and it bulges at the others; squeeze cork and it hardly spreads at all. That is why a stopper can be pushed into the neck of a bottle, where it presses outwards against the glass without jamming.
+The ancient world was well aware of these qualities. Fishermen in Egypt used cork to keep their nets at the surface, Greek women wore sandals with cork soles, and Roman writers recommended it for the construction of beehives, since it kept the insects cool in summer and warm in winter. Wine jars were sometimes sealed with it, usually beneath a layer of pitch. After the fall of the Roman Empire, trade across the Mediterranean shrank, and in northern Europe cork was largely forgotten. For centuries, wine was stored in barrels and drunk young, because it rapidly turned sour once exposed to the air.
+The change came in the seventeenth century, when English glassmakers, forbidden to burn wood because the navy needed it for ships, turned to coal. The hotter furnaces produced bottles that were both stronger and more regular in shape, and a regular bottle could be given a tight stopper. Cork was the ideal candidate. It was soon discovered that certain wines, if sealed in this way and laid on their sides, did not merely survive but improved. By the eighteenth century whole districts of Portugal and Spain had been given over to the cork oak, and Portugal today still accounts for about half of the world's production.
+The method of harvesting has altered little since then. The work is done between May and August, when the tree is growing and the bark comes away most readily. Using a specially shaped axe, a pair of workers make a series of cuts and then lever off the bark in curved planks, taking care not to touch the inner layer, for a wound there will never heal properly. The final digit of the year is painted on the trunk as a reminder of when the tree was last stripped. By law, nine years must pass before it can be stripped again. Patience is demanded in other ways too. A tree must be about twenty-five years old before its first harvest, and neither that bark nor the second is of sufficient quality for bottle stoppers; it is ground up for use in flooring. Only with the third harvest, when the tree is over forty, does the owner obtain the smooth, regular cork that commands a high price. 'Plant cork for your grandchildren,' runs a local saying.
+The planks are left outdoors for at least six months, boiled in water to clean them and make them flexible, and then sorted by hand. Whole stoppers are punched from the best pieces, a process that leaves nearly three quarters of the plank unused. Nothing is thrown away, however. The remains are crushed into granules and pressed into tiles, shoe soles and insulation, and the dust is burned to heat the factory's boilers.
+At the end of the twentieth century the industry faced a crisis. A growing number of bottles were found to be spoiled by a chemical that gave the wine a smell of damp cardboard, and it was traced to the corks. Wine producers in Australia and New Zealand switched to metal screw caps, and others followed. Conservationists were alarmed, fearing that if the forests ceased to pay they would be neglected or replaced by faster-growing trees. The manufacturers responded by inspecting stoppers individually with electronic sensors, and the fault has become rare. Meanwhile new customers have appeared. Because cork is light, does not burn easily and insulates well, it is used in the heat shields of spacecraft, in high-speed trains and in the floors of concert halls. The ancient fisherman and the rocket engineer, it turns out, were looking for the same thing.
+@TFNG
+Removing its outer bark damages the living part of a cork oak. => FALSE ~ can be stripped away without injuring the living tissue underneath
+Hooke invented the biological term 'cell' while he was studying cork. => TRUE ~ he called them 'cells'
+Cork spreads out sideways more than rubber does when it is compressed. => FALSE ~ squeeze cork and it hardly spreads at all
+The Romans made better use of cork than the Greeks did. => NOT GIVEN ~ Roman writers recommended it for the construction of beehives
+Cork was little used in northern Europe for a long period after Roman times. => TRUE ~ in northern Europe cork was largely forgotten
+Workers who strip cork oaks are paid more than other forest workers. => NOT GIVEN ~ a pair of workers make a series of cuts
+@GAP ONE WORD AND/OR A NUMBER | notes | Producing cork
+Glass bottles: improved after glassmakers began to burn ___ => coal ~ turned to coal
+Harvest: a tool similar to an ___ is used to cut the bark => axe ~ Using a specially shaped axe
+Harvest: a ___ is painted on each tree to record when it was stripped => digit ~ The final digit of the year is painted on the trunk
+Harvest: there must be a gap of ___ years between harvests => nine ~ nine years must pass before it can be stripped again
+Early harvests: the bark is made into ___ => flooring ~ it is ground up for use in flooring
+Waste: ___ from the process is used as a fuel => dust ~ the dust is burned to heat the factory's boilers
+Quality control: faults in corks are now found by means of ___ => sensors ~ inspecting stoppers individually with electronic sensors
+### hard | Life after a whale
+A dead giant on the ocean floor can feed a community for decades
+A In 1987 a small research submarine was mapping the bottom of a deep basin off the coast of California. The dive had been uneventful, and the pilot was preparing to return when the sonar showed something large on an otherwise featureless plain. It proved to be the skeleton of a whale some twenty metres long. What astonished the scientists on board was not the bones themselves but what was living on them. In a region where they would normally have expected to count a handful of animals, they saw carpets of white bacteria, dense beds of clams and mussels, and snails of kinds that nobody recognised. They had discovered an oasis, and it was made of whale.
+B To understand why, it is necessary to appreciate how hungry the deep sea is. No sunlight reaches it and so no plants can grow. Almost everything that lives there depends on a thin, slow drizzle of dead plankton and waste from the waters above, most of which is eaten long before it arrives. A large whale, by contrast, delivers forty tonnes of flesh and bone in a single afternoon. It has been calculated that this is equivalent to about two thousand years of the usual supply to the patch of mud on which it lands.
+C What follows takes place in stages, which have been worked out largely by sinking the bodies of whales that had died on beaches and returning to observe them year after year. The first to arrive are the scavengers. Sleeper sharks, crabs and hagfish, some of which have detected the smell from many kilometres away, tear off the soft tissue at a rate of up to sixty kilograms a day. Even so, a large animal may keep them occupied for two years. They are untidy eaters, and the surrounding mud becomes soaked with fat and fragments. In the second stage, worms and small crustaceans settle there in extraordinary numbers, as many as forty thousand to the square metre, to consume what the scavengers have spilled.
+D The third stage is the longest and, to a biologist, the most interesting. Whale bones are up to sixty per cent oil, which helps the living animal to float. Bacteria break down this oil in the absence of oxygen and in doing so release hydrogen sulphide, the gas that smells of rotten eggs and is poisonous to most creatures. Other bacteria, however, can use it as a source of energy, in much the same way as plants use light, and these in turn support mussels, clams and tube worms, several of which carry the bacteria inside their own bodies. The chemistry is similar to that of the hot springs found on some parts of the sea floor. A big skeleton may keep such a community alive for fifty years or more.
+E Among the strangest inhabitants are the bone-eating worms, first described in 2004. They have neither mouth nor stomach. Instead they send green, root-like growths into the bone, dissolve it with acid and absorb the contents with the help of bacteria. Every worm that the discoverers examined at first was female, a mystery that was solved only when one of them was placed under a microscope. Around her, in the tube in which she lives, were dozens of males, each no bigger than a grain of dust, which never leave her and never grow up. Similar holes have since been identified in fossil bones a hundred million years old. Since whales did not then exist, the worms must have begun by feeding on the remains of large marine reptiles.
+F That discovery bears upon a question that has occupied Leila Haddad, a specialist in the history of deep-sea life. The animals of hot springs live on tiny islands of warmth separated by hundreds of kilometres of cold desert, and individual springs die out after a few decades. How do the inhabitants find their way from one to the next? Haddad has proposed that skeletons serve as stepping stones. If there are enough of them, a larva that would perish on the journey between two springs might settle on a whale, breed, and send its own offspring further. Critics object that only a small number of species have been found in both habitats. Haddad accepts the point but argues that the bones may have been more important in the distant past, when the ancestors of today's species were first moving into the deep.
+G If she is right, then the hunting of whales in the nineteenth and twentieth centuries did invisible damage. Not only were there fewer whales to die of old age, but those that were killed were dragged ashore or on to ships and never reached the bottom. According to one estimate, the number of skeletons on the sea floor may have been reduced by more than two thirds in some oceans, and species that depended on them could have vanished before anybody knew that they existed. The recovery of several whale populations is thus good news for more than the whales. Because the great skeletons last so long, though, there is a delay in the system. The deep sea may even now be living on animals that died before the hunting stopped, and the full effect of our grandparents' actions may not yet have been felt.
+@HEAD
+i=Doubts about the age of a species
+ii=A puzzle about the sexes
+iii=The scarcity that makes one event so important
+iv=How the feast begins
+v=Bones as a means of spreading
+vi=An unexpected sight at the end of a dive
+vii=Harm that may still be continuing
+viii=Attempts to protect dead whales
+ix=Energy from an unlikely source
+x=Competition between scavengers
+A => vi ~ They had discovered an oasis
+B => iii ~ it is necessary to appreciate how hungry the deep sea is
+C => iv ~ The first to arrive are the scavengers
+D => ix ~ Other bacteria, however, can use it as a source of energy
+E => ii ~ Every worm that the discoverers examined at first was female
+F => v ~ Haddad has proposed that skeletons serve as stepping stones
+G => vii ~ the full effect of our grandparents' actions may not yet have been felt
+@GAP NO MORE THAN TWO WORDS | flow-chart | The stages of life on a dead whale
+Stage 1: animals that have noticed the ___ of the whale come to remove its flesh => smell ~ some of which have detected the smell
+Stage 2: very large numbers of small creatures live in the ___ around the body => mud ~ the surrounding mud becomes soaked
+Stage 3: the ___ contained in the bones is broken down, producing a gas that feeds certain bacteria => oil ~ Bacteria break down this oil
+@MC
+Q: Why does the writer mention fossil bones in paragraph E?
+A) to prove that whales are older than was once supposed
+B) to show that the worms existed before whales did
+C) to explain how the worms lost their mouths
+D) to suggest that marine reptiles lived in deep water
+=> B ~ Since whales did not then exist
+Q: What objection has been made to Haddad's theory?
+A) Whale skeletons do not last long enough.
+B) Hot springs are too far from the places where whales die.
+C) Larvae are unable to survive on bones.
+D) Few kinds of animal are known to live in both places.
+=> D ~ only a small number of species have been found in both habitats
+Q: What does the writer say about the effect of whale hunting on the deep sea?
+A) It has been reversed now that whale numbers are rising.
+B) It was noticed by scientists at the time.
+C) It may have caused unknown species to die out.
+D) It was greater in the nineteenth century than in the twentieth.
+=> C ~ could have vanished before anybody knew that they existed
+### hard | Does travel broaden the mind?
+An old belief is examined, and found to need some luggage of its own
+'Travel is fatal to prejudice, bigotry, and narrow-mindedness,' wrote Mark Twain in 1869, and the travel industry has been quoting him ever since. The idea that going abroad makes us wiser and more tolerant is now so widely held that it is printed on the walls of airports. Universities build it into their programmes, employers look for it on application forms, and parents who can afford it send their children round the world to acquire it. It is surprising how seldom anyone inquires whether it is true.
+It is worth remembering that the opposite view was once respectable. The Roman philosopher Seneca told a friend who complained that travel had not cured his unhappiness that this was only to be expected, since he had taken himself along. Eighteenth-century critics of the Grand Tour, the long journey through France and Italy that completed the education of wealthy young Englishmen, claimed that most of them returned with a few damaged statues, a taste for gambling, and precisely the same opinions with which they had set out. No doubt the critics exaggerated. But their suspicion that one can cross a continent without noticing it does not seem to me out of date.
+What does the modern evidence show? At first sight it supports Twain. Students who have spent a year abroad score more highly on tests of openness than students who have stayed at home. The trouble is that they also did so before they left. People who are curious about the world are more likely to buy a ticket, and to credit the ticket with their curiosity is to put the cart before the horse. Few studies have taken the trouble to test the same individuals before and after. One that did, conducted by the psychologist Ingrid Solberg with some eight hundred students, found that travel did increase openness, but only slightly, and that the gain was concentrated in a particular group: those who had made friends among the local population. Students who had spent their year in the company of their own compatriots came home, on average, a little less tolerant than when they had departed.
+Solberg's result agrees with what is known about contact between groups in general. Since the 1950s, psychologists have understood that merely bringing different people together does not reduce prejudice and can sharpen it. What matters is the kind of contact. It works when the two sides meet as equals, share a purpose and have time to get to know each other. Now consider the ordinary holiday. The visitor is rich and the waiter is not; the one is there to be served and the other to serve; and they will never meet again. If someone set out to design a form of contact that would teach neither side anything, it would be hard to improve on this.
+I do not wish to be unfair to tourists, of whom I am frequently one. There is no shame in wanting a week of sunshine, and the money that visitors leave behind keeps many regions alive. My quarrel is with the pretence that a week of sunshine is an education. It is a pretence that does some harm. Solberg found that travellers who had made brief visits were more confident than others in their judgements about the country concerned, although they did no better when they were asked factual questions about it. A person who has never been to a place generally knows that he is ignorant of it. A person who has been there for five days may have lost even that.
+Nor should we suppose that the only way to broaden the mind is to move the body. The philosopher Immanuel Kant, whose ideas on world citizenship are still studied, spent practically his whole life within a day's journey of the town in which he was born, but he read everything, and he invited foreign merchants to dinner and questioned them until late at night. Many of us live in cities where dozens of languages are spoken within walking distance. It is odd to fly ten thousand kilometres in search of cultures whose members we have never thought of greeting on our own staircase. This matters all the more now that the environmental price of flying is understood. If a journey is to be justified as an education, we ought at least to be sure that the education could not have been obtained more cheaply.
+What, then, distinguishes the traveller who learns from the one who does not? Not distance, evidently, and not expense. Solberg's open-minded students had one characteristic in common, which was that things had gone wrong for them. They had lost their way, been misunderstood, failed at simple tasks and been obliged to ask strangers for help. In other words they had for a time been the ones who did not know. I suspect that this experience of being incompetent, rather than any monument or landscape, is what does us good. It is also, unfortunately, precisely what the travel industry works so hard to spare us. The guided tour, the translation app and the hotel that is the same in every city are all designed to remove friction, and friction is the teacher. Twain, it should be added, went on to say that broad views of people cannot be acquired by staying in one little corner of the earth all one's lifetime. Perhaps so. But it is possible to take one's little corner along.
+@YNNG
+Most people accept the benefits of travel without questioning them. => YES ~ It is surprising how seldom anyone inquires whether it is true
+The critics of the Grand Tour gave a completely accurate account of it. => NO ~ No doubt the critics exaggerated
+The Grand Tour was more expensive than studying at a university. => NOT GIVEN ~ the long journey through France and Italy that completed the education
+Tourists ought to feel guilty about taking holidays in the sun. => NO ~ There is no shame in wanting a week of sunshine
+Kant's conversations with merchants led to his ideas on world citizenship. => NOT GIVEN ~ he invited foreign merchants to dinner
+@MC
+Q: What problem with research on students abroad does the writer describe in the third paragraph?
+A) The tests of openness were not reliable.
+B) Too few students were willing to take part.
+C) The students may have been different from others from the start.
+D) The students did not stay abroad long enough to change.
+=> C ~ The trouble is that they also did so before they left
+Q: The writer describes the visitor and the waiter in order to show that
+A) tourism creates jobs that nobody wants.
+B) the conditions for useful contact are absent on most holidays.
+C) people from rich countries are often impolite.
+D) prejudice is more common among tourists than among local people.
+=> B ~ If someone set out to design a form of contact that would teach neither side anything
+Q: What did Solberg discover about people who made short visits?
+A) They overestimated how well they understood a country.
+B) They soon forgot what they had learned.
+C) They knew fewer facts than people who had stayed at home.
+D) They were unwilling to express an opinion.
+=> A ~ were more confident than others in their judgements
+Q: In the final paragraph, the writer criticises the travel industry for
+A) charging too much for guided tours.
+B) making all cities look the same.
+C) using a quotation from Twain dishonestly.
+D) protecting people from useful difficulties.
+=> D ~ precisely what the travel industry works so hard to spare us
+@MATCH Complete the summary using the list of words A-I. Write the correct letter, A-I.
+A=equals
+B=curiosity
+C=distance
+D=friends
+E=strangers
+F=openness
+G=failure
+H=wealth
+I=compatriots
+Who learns from travel? Solberg measured the same students twice and found that travel had only a small effect on ___. => F ~ travel did increase openness, but only slightly
+The students who benefited were those who had found ___ among the people of the country. => D ~ those who had made friends among the local population
+Those who had mixed mainly with ___ had become slightly less tolerant. => I ~ in the company of their own compatriots
+The writer concludes that neither money nor ___ makes the difference. => C ~ Not distance, evidently, and not expense
+What helps people to learn is the experience of ___ in everyday situations. => G ~ failed at simple tasks

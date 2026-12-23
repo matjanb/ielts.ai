@@ -1,0 +1,109 @@
+### medium | The most expensive flower in the world
+Saffron has been a dye, a medicine and a cause of war, and it still has to be picked by hand
+For about two weeks every autumn, the fields around certain villages in Iran, Kashmir, Greece and Spain turn purple overnight. The flowers must be gathered before the sun is high, since heat makes them wilt, and so whole families are at work by dawn, bent double, dropping blossoms into baskets. What they want is not the purple petals, which will be thrown away, but the three crimson threads inside each flower. These are the stigmas of the saffron crocus. Dried over gentle heat, they become the costliest spice in the world by weight. It takes roughly a hundred and fifty thousand flowers, and some four hundred hours of labour, to produce a single kilogram.
+The plant itself is something of a puzzle, because it cannot spread without human help. It has three sets of chromosomes instead of the usual two, and is therefore sterile. No seed is ever formed. New plants grow only from corms, the bulb-like structures underground, which have to be dug up, divided and replanted by hand every few years. As a consequence, all the saffron in the world is genetically almost identical, and a disease that could kill one field could in principle kill them all. For a long time botanists argued about where the plant had come from. Genetic studies published in 2019 finally traced it to a wild crocus that grows near Athens, and it is thought that a chance mutation there, more than three and a half thousand years ago, caught the eye of somebody who noticed that its threads were unusually long.
+Wall paintings on the Greek island of Santorini, buried by a volcanic eruption around 1600 BC, show girls and a monkey gathering the flowers and offering them to a goddess. From Greece the crocus spread eastwards to Persia and later to Kashmir. The ancient world valued it less as a food than as a dye, a perfume and a drug. It was scattered on the floors of Roman theatres to sweeten the air, and Alexander the Great is reported to have bathed in saffron water in the belief that it would heal his wounds. The golden yellow it gives to cloth became the mark of high rank in several cultures, although the robes of Buddhist monks, often described as saffron, were usually coloured with cheaper materials such as turmeric.
+In medieval Europe demand rose sharply after the Black Death of the fourteenth century, when it was prescribed as a treatment for the plague. Much of the supply came by sea from the eastern Mediterranean and was a tempting target for pirates, who are said to have preferred it to gold. In 1374 a cargo of about three hundred and fifty kilograms, on its way to the Swiss city of Basel, was seized by a group of nobles, and the fourteen-week conflict that followed is remembered as the Saffron War. The cargo was eventually returned, and Basel, having learned its lesson, began to grow its own. For some ten years the town prospered; then the crop failed, and the experiment was abandoned.
+Whatever is precious is imitated. The German city of Nuremberg, a centre of the trade, appointed inspectors to examine every sack, and the penalties for dishonesty were severe. In 1444 a merchant named Jobst Findeker was burned alive together with his goods. Cheats mixed the threads with marigold petals or beetroot fibres, or stored them in damp cellars to increase their weight. The practice has never died out. Modern studies using chemical analysis have found that a substantial share of the powder on sale contains other substances, which is why experienced cooks always buy whole threads.
+England too had its saffron period. A legend, for which there is no evidence at all, claims that a pilgrim brought the first corm from the Middle East hidden inside his hollow walking stick. What is certain is that by the sixteenth century the crop was so important to the town of Walden, north of London, that the place changed its name to Saffron Walden. Its light, chalky soil was well suited to the plant. But the work was hard, wages were rising, and in the eighteenth century new products from overseas, among them chocolate, coffee and vanilla, were winning the affection of the wealthy. By 1800 the purple fields had gone.
+Today about nine tenths of the world's saffron is grown in Iran. Several attempts have been made to mechanise the harvest, but the flowers grow so close to the ground, and the threads are so delicate, that machines have generally done more damage than good. Growing conditions are changing as well. In Kashmir, where production has fallen by more than half since the 1990s, farmers complain that the autumn rains on which the plant depends now arrive late or not at all. Some researchers are experimenting with raising the crocus indoors on shelves, under artificial light. The results are promising, though nobody has yet found a way to remove the threads without using human fingers. Perhaps that is as it should be. A spice whose value has always lain in the patience it demands would hardly be the same without it.
+@TFNG
+Saffron flowers have to be picked early because they are easily spoiled by heat. => TRUE ~ since heat makes them wilt
+The petals of the crocus are sold separately as a dye. => FALSE ~ the purple petals, which will be thrown away
+All saffron plants could be threatened by the same disease. => TRUE ~ could in principle kill them all
+Saffron was mainly used in cooking in ancient times. => FALSE ~ The ancient world valued it less as a food
+Alexander the Great introduced saffron to Persia. => NOT GIVEN ~ Alexander the Great is reported to have bathed in saffron water
+The robes of Buddhist monks were normally dyed with saffron. => FALSE ~ were usually coloured with cheaper materials
+@GAP ONE WORD ONLY | notes | Saffron in Europe
+14th century: believed to be a cure for ___ => plague ~ prescribed as a treatment for the plague
+14th century: ships carrying saffron were attacked by ___ => pirates ~ a tempting target for pirates
+Basel: grew its own saffron for about ten years until the ___ failed => crop ~ then the crop failed
+Nuremberg: saffron was checked by official ___ => inspectors ~ appointed inspectors to examine every sack
+Common tricks: adding other plants, or keeping saffron in ___ to make it heavier => cellars ~ stored them in damp cellars
+Walden, England: the ___ in the area was right for the crop => soil ~ Its light, chalky soil was well suited
+Decline in England: rising ___ and competition from other luxury products => wages ~ the work was hard, wages were rising
+### hard | The invisible line
+What queues reveal about fairness, and how those who manage them play with our minds
+A Some years ago the managers of an airport in Texas were receiving an unusual number of complaints about the time that passengers had to wait for their luggage. They hired more staff, and the average wait fell to eight minutes, which was perfectly respectable. The complaints continued. On looking more closely, the managers noticed that passengers took one minute to walk from the aircraft to the hall and then stood there for the remaining seven. Their solution was to move the arrival gates further away. Passengers now had to walk for six minutes, and their bags appeared almost as soon as they did. Complaints dropped practically to zero. Nobody was receiving their luggage a second sooner.
+B The story is a favourite among those who study queues, because it shows that there are really two subjects. One is mathematical, and it was founded by the Danish engineer Agner Erlang, who in 1909 worked out how many lines a telephone exchange needed in order to keep its callers from waiting too long. His equations are still used to decide how many cash desks a supermarket should open. They contain a warning that managers often overlook. As a system approaches its full capacity, waiting times do not grow steadily but explode. A clinic whose doctors are busy eighty per cent of the time may run smoothly, while one in which they are busy ninety-five per cent of the time is in chaos, even though the difference in the number of patients is quite small.
+C The other subject is psychological. The operations researcher Miriam Katz has spent two decades asking people how long they think they have waited, and has concluded that they overestimate by about a third. Certain conditions make matters worse. Time that is empty seems longer than time that is occupied, which is why there are mirrors beside lifts and magazines in dentists' waiting rooms. Uncertain waits seem longer than those whose length is known. Anxiety stretches time as well. And a wait before a service begins is harder to bear than one that occurs after it has begun, so that a restaurant that brings the menu at once has already done half its work.
+D Above all, however, people care about justice. Katz filmed queues in several countries and found that customers would tolerate a long delay with good humour, provided that everybody was served in the order in which they had arrived. A single person allowed in ahead of them could produce more anger than an extra ten minutes. This is the reason why banks and airports have replaced several parallel lines with one long one that winds back and forth and feeds all the counters. It is not always faster. Customers prefer it because it abolishes the torment of watching the neighbouring line move more quickly than one's own.
+E What happens, then, when somebody pushes in? In a well-known experiment of the 1980s, assistants were sent to do so in stations and ticket offices all over New York. They walked up to a point near the front, said, 'Excuse me, I'd like to get in here,' and stepped into the line. On about half of the occasions, nobody did anything. When there was an objection, it came in most cases from the person directly behind the intruder, who seemed to be regarded by everyone else as responsible for the matter. Those further back suffered exactly the same loss, but they merely stared. If two intruders arrived together, on the other hand, protests were almost certain.
+F Do some nations queue better than others? The British like to think of it as a national talent, but the historian Alan Birch has found little trace of this belief before the Second World War, when government posters urged people to form orderly lines for rationed food. The scenes were often far from orderly, with arguments and even fights, and police were sometimes needed to control them. The image of the patient queue was partly propaganda, Birch suggests, and the public later came to remember the poster and not the reality. Elsewhere, customs differ without being any less strict. In parts of Spain and Latin America, a newcomer to a shop asks who is last, and having found out is then free to sit down or wander about. There is no line to be seen, yet everybody knows exactly where it is.
+G Technology promises to make the line disappear altogether. Theme parks issue visitors with a time at which to return; restaurants send a message when the table is ready. The same companies have also discovered that people will pay not to wait, and many now sell a faster ticket to those who can afford it. Economists see nothing wrong in this, since it gives each customer what he values. Katz is less comfortable. In her interviews, people accept such schemes if the privileged line is hidden, and resent them bitterly if it is not. The queue, she says, is one of the few places in modern life where a millionaire and a cleaner are equal, and we should think carefully before we put that up for sale.
+@HEAD
+i=Different rules, but still rules
+ii=A long walk as an answer to a problem
+iii=The rise and fall of the supermarket
+iv=Why order matters more than speed
+v=Paying to escape equality
+vi=How to make waiting seem longer or shorter
+vii=Reactions to those who break the rules
+viii=The danger of being too busy
+ix=Teaching children to wait
+A => ii ~ Their solution was to move the arrival gates further away
+B => viii ~ waiting times do not grow steadily but explode
+C => vi ~ Certain conditions make matters worse
+D => iv ~ provided that everybody was served in the order in which they had arrived
+E => vii ~ What happens, then, when somebody pushes in
+F => i ~ customs differ without being any less strict
+G => v ~ people will pay not to wait
+@GAP NO MORE THAN TWO WORDS | sentences
+Erlang's work was originally concerned with the number of lines required by a ___. => telephone exchange ~ how many lines a telephone exchange needed
+Katz found that people think they have waited about a ___ longer than they really have. => third ~ they overestimate by about a third
+In New York, people who pushed in were usually challenged by the person ___ them. => (directly) behind ~ from the person directly behind the intruder
+Birch claims that the public's idea of wartime queues is based on a ___ rather than on real events. => poster ~ remember the poster and not the reality
+@TWO
+Which TWO of the following statements does the writer make about queues?
+A) A single line for all counters is not necessarily quicker.
+B) People are more patient when they do not know how long they will wait.
+C) Two people who push in together are likely to be challenged.
+D) Visible queues are always shorter than invisible ones.
+E) Economists believe that faster tickets should be banned.
+=> A,C ~ It is not always faster ^^ protests were almost certain
+### hard | Walls and the lack of them
+The open-plan office was meant to bring people together. Why does it so often drive them apart?
+The office without walls was born of an ideal. In the 1950s two German brothers, Eberhard and Wolfgang Schnelle, looked at the long corridors and closed doors of the traditional company and saw a map of everything they disliked about it: rank, secrecy and waste. In their 'office landscape' the desks of managers and clerks would stand together among screens and pot plants, arranged in irregular groups that followed the flow of paper. Conversation would be easy and information free. It is one of the misfortunes of architecture that good ideas are so often adopted for bad reasons. Within twenty years the pot plants had gone, the irregular groups had become straight rows, and what remained was the one feature that appealed to every finance director. An open floor holds nearly twice as many people as the same space divided into rooms.
+Nobody announces to the staff that they are to be moved to an open plan in order to save money. They are told that it will encourage collaboration, and this claim has been repeated so often that it has acquired the status of common sense. It has also, until recently, gone almost untested. People were asked whether they liked their offices, and generally said that they did not, but opinions about collaboration are not the same as collaboration. In 2018 two researchers at Harvard found a way to measure it. They persuaded the employees of two large companies that were about to remove their internal walls to wear electronic badges which recorded when, and for how long, any two of them met face to face.
+The results should be pinned to the wall of every company that still has one. After the move, the time that people spent in face-to-face conversation did not increase. It fell by about seventy per cent. The number of emails and electronic messages, meanwhile, rose by between twenty and fifty. Deprived of physical barriers, the employees had built invisible ones. They put on headphones, fixed their eyes on their screens, and wrote to colleagues who were sitting four metres away. It is just what we should expect if we reflected for a moment on how people behave in a crowded train.
+Defenders of the open plan have offered several replies. Two companies are not a large sample, they say, and employees may need time to adjust. The first point is fair. The second is contradicted by a Danish survey of more than two thousand workers, which found that those in open offices took sixty-two per cent more days of sick leave than those with rooms of their own, and there was no sign that the figure improved with the years. Infection no doubt accounts for part of the difference, but the authors considered that noise was probably just as important. The acoustic scientist Lotte Bergström has shown that it is not loudness as such that does the damage. A steady hum, like that of an air conditioner, is soon forgotten. What the brain cannot ignore is speech that it can understand, and the most disturbing of all is one side of a telephone conversation, since we are unable to stop ourselves from supplying the other. Her subjects' performance in tasks involving memory for words fell by up to a third.
+Why, in the face of all this, do companies continue to knock down their walls? Money is the obvious answer, and I have no doubt that it is the main one. Bergström has calculated, however, that the saving is largely imaginary. In a typical firm, rent and heating account for less than a tenth of the total cost of an employee, while salaries account for more than four fifths. A small loss of concentration therefore cancels a large reduction in space. The trouble is that the first does not appear in any budget. A finance director can point to the lower rent. Nobody can point to the report that would have been better if its author had been able to hear himself think.
+There is a further reason, about which companies are less frank. An open room is easy to look at. The manager who cannot see his staff must trust them, and the walls that the Schnelle brothers wished to pull down because they protected the powerful also offered some shelter to the weak. I have spoken to people who dreaded the open office not because it was noisy but because they felt that they were on a stage. They stayed late in order to be seen staying late. They read serious documents on their screens that they had no intention of using. This is not work but theatre, and its tickets are expensive.
+Is the solution to put the corridors back? I do not think so. There were good reasons for wanting to be rid of them, and some kinds of work, the news desk of a paper for example, really are done best by people who can shout to one another. But most jobs are a mixture, and the sensible course is to supply a mixture of places: quiet rooms in which talking is forbidden, tables where it is welcome, and doors that can be closed without giving offence. Firms that have tried this report that it costs a little more. They also discover something that the past few years, in which so many of us have worked at the kitchen table, ought to have taught everybody. Given the choice, people will come to an office for each other's company. They will not come for each other's telephone calls.
+@MC
+Q: What does the writer suggest about the Schnelle brothers' idea in the first paragraph?
+A) It was too expensive for most companies.
+B) It was less original than the brothers believed.
+C) It was adopted by others for reasons that they had not intended.
+D) It was rejected by managers who wished to protect their rank.
+=> C ~ good ideas are so often adopted for bad reasons
+Q: What was new about the research of 2018?
+A) It recorded what people did rather than what they thought.
+B) It compared offices in several different countries.
+C) It was paid for by companies with open offices.
+D) It examined the opinions of managers as well as staff.
+=> A ~ opinions about collaboration are not the same as collaboration
+Q: The writer mentions a crowded train in order to
+A) describe the noise in a typical open office.
+B) suggest that the employees' reaction was predictable.
+C) explain why many people now prefer to work at home.
+D) complain about the behaviour of the employees.
+=> B ~ It is just what we should expect
+Q: According to Bergström, which sound is most harmful to concentration?
+A) the hum of a machine
+B) loud music from a colleague's headphones
+C) a discussion between several people
+D) a person speaking on the telephone
+=> D ~ the most disturbing of all is one side of a telephone conversation
+@YNNG
+Employees in open offices become healthier as they get used to them. => NO ~ there was no sign that the figure improved with the years
+Companies always tell their staff the real reason for introducing an open plan. => NO ~ Nobody announces to the staff that they are to be moved
+Women dislike open offices more than men do. => NOT GIVEN ~ I have spoken to people who dreaded the open office
+Some types of work are well suited to an open office. => YES ~ some kinds of work, the news desk of a paper for example
+Every company should return to the traditional system of separate rooms. => NO ~ Is the solution to put the corridors back? I do not think so
+@GAP ONE WORD ONLY | summary | The true cost of open offices
+Bergström argues that companies save much less than they think, because rent and heating are a small expense in comparison with ___. => salaries ~ salaries account for more than four fifths
+The loss of ___ that results from the open plan is never shown in a company's accounts. => concentration ~ A small loss of concentration therefore cancels
+The writer adds that managers like open rooms because they do not have to ___ their staff. => trust ~ The manager who cannot see his staff must trust them
+Some employees therefore only pretend to be busy, and the writer compares this to ___. => theatre ~ This is not work but theatre
+He recommends offering a ___ of different spaces for different tasks. => mixture ~ the sensible course is to supply a mixture of places

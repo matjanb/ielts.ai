@@ -1,0 +1,123 @@
+### medium | The arrangement of the keys
+The typewriter gave us the keyboard on which almost everything is now written. Why does it look like that?
+Look down at the nearest computer, and you will see an arrangement of letters that makes no obvious sense. The alphabet appears to have been dropped from a height. Three of the commonest letters in English, E, T and A, are not under the strongest fingers, and the middle row, on which the hands are supposed to rest, includes the rarely used J and K. The layout is known as QWERTY, after the first six letters of the top row, and it was settled in the 1870s by a small group of men in Milwaukee who were trying to solve a problem that has not existed for decades.
+Christopher Latham Sholes was a newspaper editor and an amateur inventor. In 1867 he was working on a machine for numbering the pages of books when a friend suggested that a similar device might be able to print letters. His first model had a keyboard like that of a piano, with the letters in alphabetical order in two rows. Pressing a key caused a metal bar to swing upwards and strike the paper from below. As a consequence the typist could not see what had been written until several lines later, when the paper had moved up far enough to be visible. A more serious defect was that the bars hung in a circle, and if two neighbours were used in quick succession they tended to collide and stick.
+Over the next five years Sholes built something like fifty different versions, and with each of them the letters moved. The usual explanation is that he separated pairs that often occur together, such as T and H, so that their bars would not meet. A popular story adds that he deliberately made the arrangement awkward in order to slow the typist down. There is no evidence for this, and it would have been a strange way to promote a machine whose whole purpose was speed. Two Japanese researchers, who studied the early models in detail, have drawn attention to another influence. Among the first people to test the machines were telegraph operators, who had to write down messages in Morse code as they heard them. Several of the changes, they argue, make sense only as a response to complaints from these operators, for whom certain letters were easily confused and needed to be close to each other.
+Whatever the reasons, the design was sold in 1873 to the firm of Remington, which had made guns during the Civil War and had been looking for something else to manufacture. The first machines were built in the company's sewing machine department, which is why they were decorated with painted flowers and had a foot pedal to return the carriage. They wrote only in capitals and cost a hundred and twenty-five dollars, as much as a good horse. The writer Mark Twain bought one, and claimed to have been the first author to deliver a typed book to a publisher, but he soon complained that the machine was ruining his character, and gave it away. In the first five years hardly five thousand were sold.
+Sales improved with the arrival of a second model in 1878, which had a shift key and could therefore print small letters as well. But what really established QWERTY was training. In the 1880s, private colleges began to offer courses in typing, and Remington was quick to supply them with machines. Businesses bought the typewriter that their typists had learned to use, and typists learned to use the one that businesses had bought. In 1888 a court stenographer from Salt Lake City, Frank McGurrin, who had memorised the keyboard and typed with all his fingers without looking down, defeated a rival with a different machine in a well-publicised contest. In 1893 the five largest manufacturers joined together and adopted the layout as their standard.
+The typewriter changed more than the look of a page. In 1870 fewer than one in twenty of the clerks in American offices were women. By 1930 more than half were, and among typists the figure was above ninety per cent. The work was poorly paid and offered little hope of promotion, but it was cleaner and safer than a factory, and it gave many young women their first opportunity to live independently.
+Better arrangements have certainly been proposed. The best known was patented in 1936 by August Dvorak, a professor of education in Seattle, who placed the vowels and the commonest consonants on the middle row, so that some seventy per cent of the typing could be done without moving the hands. Tests by the American navy in the 1940s appeared to show that it was much faster. It was later pointed out that Dvorak himself had been in charge of them. An independent study in 1956 found little advantage, and concluded that the cost of retraining would not be recovered. Economists have quarrelled about the case ever since. Some regard QWERTY as proof that an inferior standard can survive simply because it came first. Others reply that it is not so very inferior. In the meantime a generation has grown up that types with two thumbs on a sheet of glass, where no metal bar could possibly stick, and the letters are exactly where Sholes left them.
+@TFNG
+Sholes was already developing another machine when he began work on the typewriter. => TRUE ~ he was working on a machine for numbering the pages of books
+On the early models, typists could see each word as soon as it was printed. => FALSE ~ could not see what had been written until several lines later
+It has been proved that Sholes intended his keyboard to slow typists down. => FALSE ~ There is no evidence for this
+Telegraph operators may have had an effect on the design of the keyboard. => TRUE ~ as a response to complaints from these operators
+Mark Twain was paid by Remington to advertise the typewriter. => NOT GIVEN ~ The writer Mark Twain bought one
+McGurrin used a Remington machine because it was the cheapest one available. => NOT GIVEN ~ defeated a rival with a different machine
+@GAP ONE WORD ONLY | notes | The success of QWERTY
+Remington: had previously produced ___ => guns ~ which had made guns during the Civil War
+First model: was decorated with pictures of ___ => flowers ~ decorated with painted flowers
+Second model: a new ___ key made it possible to type two sizes of letter => shift ~ which had a shift key
+1880s: ___ that taught typing were given Remington machines => colleges ~ private colleges began to offer courses in typing
+Social effects: typing gave women jobs that were safer than those in a ___ => factory ~ it was cleaner and safer than a factory
+Dvorak's keyboard: the middle row contained the ___ and other common letters => vowels ~ placed the vowels and the commonest consonants
+Dvorak's keyboard: early tests of it were carried out for the ___ => navy ~ Tests by the American navy
+### hard | A mind in eight arms
+The octopus is teaching biologists that there is more than one way to be clever
+A In a laboratory in New Zealand, a keeper came to work each morning to find that the lights had gone out. The cause was eventually traced to an octopus, which had learned that a jet of water aimed at the lamp above its tank would produce darkness. It is one of many such stories. Octopuses have been known to climb out at night to steal crabs from a neighbouring tank and be back at home by dawn, to unscrew jars from the inside, and to squirt water at certain members of staff and not at others, even when all were wearing the same uniform. Anecdotes are not science. But there are so many of these, from so many places, that science has been obliged to take an interest.
+B What makes them remarkable is the creature's position in the tree of life. Apes, dolphins and crows, the usual candidates for intelligence, are all vertebrates and share with us an ancestor that already had the outline of a brain. The octopus is a mollusc, a relative of the slug and the oyster. To find an ancestor that we have in common, it is necessary to go back some six hundred million years, to a flat worm a few millimetres long with little more than a net of nerves and perhaps a pair of simple spots that could tell light from dark. Whatever intelligence the octopus has, it has evolved entirely by itself. 'If you want to meet an alien,' the biologist Sofia Marchetti tells her students, 'do not look at the sky. Go for a swim.'
+C The anatomy is certainly strange enough. An octopus has about five hundred million nerve cells, roughly as many as a dog, but two thirds of them are not in its head. They are distributed among the arms, each of which can taste, touch and take decisions to some extent on its own. An arm that has been separated from the body will go on reaching and grasping for up to an hour. Marchetti compares the arrangement to a jazz band. The brain announces the tune, but it does not tell each player which notes to play, and it may not know exactly what they are doing. How such an animal experiences itself, or whether it makes sense to speak of a single self at all, is a question that philosophers have begun to find irresistible.
+D Why should a mollusc have needed so expensive an organ? The probable answer is that it lost something else. The ancestors of the octopus lived in shells. Around the time when fast-swimming fish appeared, some of them gave up this protection in exchange for speed and flexibility, and became, in effect, a soft and nourishing meal for everything with teeth. An animal in that situation has to survive by its wits. It must find a new hiding place every few days, remember the way home, open many different kinds of prey, and disappear against any background. The skin of an octopus contains millions of tiny bags of colour that can be opened and closed by muscles, so that it is able to change its appearance in less than a second. Curiously, tests suggest that it is colour-blind.
+E In one respect the octopus overturns a favourite theory. It has long been held that large brains evolve in animals that live in groups, because others must be recognised, cheated or befriended. The octopus is a hermit. It hatches from an egg the size of a grain of rice, never meets its parents and has nobody from whom to learn. Most species live for only a year or two. The female stops eating when she has laid her eggs, guards them for weeks or months, and dies at about the time that they hatch. Why nature should invest so heavily in a mind and then throw it away so soon is, in Marchetti's opinion, the most interesting question of all. Her own suggestion is that an animal without a shell is unlikely to live long in any case, so that there was never much to be gained by a body designed to last.
+F Lately there have been signs that the hermit may be more sociable than was supposed. In a bay on the east coast of Australia, divers have found places where a dozen or more octopuses live side by side among heaps of empty shells. They wrestle, chase each other away and have been filmed throwing shells and mud, sometimes scoring a direct hit on a neighbour. Whether they mean to do so is disputed. Those who threw at others tended to use more force and a different arm, which suggests that they did, but the number of cases is small.
+G These discoveries have consequences outside the laboratory. In several countries the octopus is now protected by the laws that govern experiments on animals, a privilege that it shares with hardly any other creature without a backbone. At the same time, as wild catches decline and prices rise, companies have been working on ways to breed it for food. In 2022 plans were announced for a farm that would produce a million a year. Marchetti, who has signed a petition against it, does not claim that an octopus thinks as we do. That, she says, is exactly the point. We have only just discovered a second kind of mind on this planet, and our first idea is to put it in a tank and serve it with potatoes.
+@HEAD
+i=Intelligence without company
+ii=The price of losing a home
+iii=Stories that could not be ignored
+iv=A cure for colour-blindness
+v=Evidence of contact between individuals
+vi=Protected and yet threatened
+vii=A very distant relative
+viii=Learning from parents
+ix=Control that is shared out
+A => iii ~ science has been obliged to take an interest
+B => vii ~ it is necessary to go back some six hundred million years
+C => ix ~ They are distributed among the arms
+D => ii ~ gave up this protection in exchange for speed and flexibility
+E => i ~ The octopus is a hermit
+F => v ~ the hermit may be more sociable than was supposed
+G => vi ~ companies have been working on ways to breed it for food
+@GAP ONE WORD ONLY | sentences
+An octopus in New Zealand used ___ to put out a light. => water ~ a jet of water aimed at the lamp
+Marchetti says that the brain and arms of an octopus work together like the members of a jazz ___. => band ~ compares the arrangement to a jazz band
+Octopuses alter their appearance by means of ___ that control small bags of colour. => muscles ~ can be opened and closed by muscles
+@TWO
+Which TWO of the following statements about octopuses are made in the passage?
+A) They can probably see more colours than humans can.
+B) An arm can continue to move after it has been cut off.
+C) Females die soon after laying their eggs because they are attacked.
+D) They are treated differently from most invertebrates by the law.
+E) They are descended from animals with a backbone.
+=> B,D ~ will go on reaching and grasping for up to an hour ^^ a privilege that it shares with hardly any other creature without a backbone
+@MC
+Q: What does Marchetti suggest about the short life of the octopus?
+A) It is a result of living alone.
+B) It prevents the animal from becoming more intelligent.
+C) It may be explained by the dangers that the animal faces.
+D) It has become shorter in recent times.
+=> C ~ an animal without a shell is unlikely to live long in any case
+### hard | Counting what counts
+Can the happiness of a nation be measured, and would it help if it could?
+Since the middle of the last century, governments have been judged by a single number. Gross domestic product, or GDP, adds up the value of everything that a country produces in a year, and if the figure rises, ministers congratulate themselves. The economist who did most to develop it, Simon Kuznets, warned the American Congress as early as 1934 that the welfare of a nation could 'scarcely be inferred' from such a measure. He was politely ignored. GDP goes up when there is an oil spill, because somebody is paid to clean it up. It goes up when parents are too busy to cook and buy a meal instead. It takes no notice of the grandmother who looks after three children for nothing, or of the forest that nobody has yet cut down.
+It is not surprising, therefore, that people have looked for something better, and the most radical suggestion is also the simplest: ask the citizens how they feel. In a typical survey, they are invited to imagine a ladder with ten steps, on which the top represents the best possible life for them and the bottom the worst, and to say where they are standing. The answers are more reliable than one might fear. People who place themselves high on the ladder smile more, sleep better, fall ill less frequently and are described as happy by their friends. The results are collected every year from some hundred and forty countries, and the publication of the list, with Finland generally at the top, has become a small international event.
+What do the figures teach us? One old finding is that, once a country has reached a certain level of comfort, further growth seems to add surprisingly little. The incomes of Americans have roughly tripled since the 1950s, and the proportion who call themselves very happy has hardly moved. Economists still argue over the reason. The one that I find most convincing is that we do not value our income in itself but compare it with that of the neighbours, and it is arithmetically impossible for everyone to be richer than the neighbours. Other factors make more of a difference than we expect. Losing a job hurts far more than the loss of the wages can explain. Having somebody to rely on in times of trouble counts for more than a large increase in salary, and trust, measured by whether people believe that a lost wallet would be returned, counts for a great deal.
+All this is worth knowing, and some governments have acted on it. Bhutan famously declared in the 1970s that Gross National Happiness was more important than gross national product. New Zealand introduced a 'wellbeing budget' in 2019, in which departments were required to show how their spending would improve lives and not just output. I am in favour of such experiments. And yet, the more enthusiastic the supporters of happiness become, the more uneasy I feel, for reasons that I shall try to set out.
+The first is that feelings adapt. The economist Tariq Aziz-Hall has studied villages in which clean water is an hour's walk away and has found that the inhabitants are often no less satisfied than people in the suburbs of a rich city. Human beings make the best of things. It is one of our finest qualities, and it is an extremely bad basis for policy, since it would allow a government to leave the poor without water on the grounds that they had not complained. 'A contented slave is still a slave,' as Aziz-Hall puts it. Justice cannot wait until people are unhappy enough to demand it.
+The second is that any measure which becomes a target ceases to be a good measure. When hospitals are rewarded for short waiting times, patients are kept in ambulances so that the clock does not start. When head teachers are judged by examination results, weak pupils are encouraged to stay at home. A ministry that was instructed to raise the average answer to a question about happiness would soon discover that it is cheaper to influence the answer than the life. It might ask the question on a sunny day. The surveys are honest now, I suspect, largely because so little depends on them.
+The third is the most difficult to express without sounding severe. Happiness is not the only thing that people want, nor, I believe, should it be. Parents of small children report, day by day, more stress and less pleasure than adults without them, but very few of them regret it. Those who write novels, nurse the dying or fight for unpopular causes do not do so because it is agreeable. They do it because it seems to them worth doing. When they look back they may speak of satisfaction, but it is not the kind that moves up and down a ladder.
+So let the surveys continue, by all means. Let us print the figure next to that for GDP, together with others for health, education, leisure and the condition of the rivers, and let us argue about what they mean. A pilot does not fly by a single instrument, and nobody proposes to add up the height, the speed and the fuel in order to obtain one splendid total. The mistake was never that we had chosen the wrong number. It was the belief that one would be enough.
+@YNNG
+Kuznets thought that GDP was a good way of judging how well people were living. => NO ~ could 'scarcely be inferred' from such a measure
+People's answers to questions about happiness are too unreliable to be of use. => NO ~ The answers are more reliable than one might fear
+The Finns are happier today than they were in the 1950s. => NOT GIVEN ~ with Finland generally at the top
+Being unemployed causes unhappiness for reasons other than lack of money. => YES ~ Losing a job hurts far more than the loss of the wages can explain
+New Zealand's budget of 2019 was a mistake. => NO ~ I am in favour of such experiments
+@MC
+Q: The writer mentions an oil spill in the first paragraph in order to show that GDP
+A) is reduced by accidents.
+B) may increase as a result of harmful events.
+C) ignores the cost of energy.
+D) cannot be calculated accurately.
+=> B ~ because somebody is paid to clean it up
+Q: Why, in the writer's opinion, has growing wealth not made Americans happier?
+A) Their wages have not risen as fast as prices.
+B) They no longer trust one another.
+C) They judge their income in relation to that of others.
+D) They work longer hours than they did in the past.
+=> C ~ compare it with that of the neighbours
+Q: What is the writer's main concern about people's ability to adapt?
+A) It could be used as an excuse for failing to help them.
+B) It makes the results of surveys difficult to compare.
+C) It is found only in poor communities.
+D) It prevents people from working hard.
+=> A ~ it would allow a government to leave the poor without water
+Q: The writer mentions hospitals and head teachers in order to describe
+A) services that ought to receive more money.
+B) workers whose happiness has been neglected.
+C) institutions that have used surveys successfully.
+D) situations in which targets have harmful results.
+=> D ~ any measure which becomes a target ceases to be a good measure
+@MATCH Complete each sentence with the correct ending, A-G.
+A=do something because they consider it valuable.
+B=are not counted when GDP is calculated.
+C=should be considered together.
+D=are more generous than others.
+E=are honest because they have little influence.
+F=ought to be replaced by a single figure.
+G=are more likely to be described as happy by people who know them.
+Grandparents who care for children without payment => B ~ It takes no notice of the grandmother
+Those who give a high score to their own lives => G ~ are described as happy by their friends
+At present, surveys of happiness probably => E ~ largely because so little depends on them
+People who care for the dying => A ~ because it seems to them worth doing
+Different measures of a country's progress => C ~ A pilot does not fly by a single instrument

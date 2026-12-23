@@ -1,0 +1,119 @@
+### medium | Messages by air: the pneumatic post
+For a century, letters flew beneath the streets of great cities
+On the desks of several hospitals and at the tills of a few old department stores, it is still possible to see a curious piece of equipment: a tube into which a small cylinder is placed and from which, with a sigh of air, it disappears. This is the last survivor of a technology that once ran for hundreds of kilometres beneath the capitals of Europe and carried millions of messages a year.
+The principle is simple. If the air is pumped out of one end of a sealed pipe, the pressure at the other end will push along any object that fits it closely. The Scottish engineer William Murdoch experimented with the idea at the beginning of the nineteenth century, but nobody could think of a pressing use for it. The use was supplied by the electric telegraph. By the 1850s, telegrams were crossing Britain in a matter of seconds, only to wait in heaps at the central office in London. The lines within the city were so crowded that it was faster to send a boy on foot. In 1853 the Electric Telegraph Company laid a tube about two hundred metres long between its main office and the Stock Exchange, where information was worth more the earlier it arrived. The telegrams were written on paper forms, placed in a container covered with leather, and sucked to their destination in about half a minute.
+Other cities quickly followed. Berlin opened a network in 1865 and Vienna in 1875, but it was in Paris that the system reached its greatest extent. The first Paris tubes were hung from the roofs of the sewers, which had been rebuilt on a generous scale a few years earlier, so there was no need to dig up the streets. This happy accident kept costs low and made repairs easy. At first the tubes were reserved for official telegrams, but from 1879 members of the public could buy a special sheet of blue paper, write a message on it, and drop it into a dedicated box. It would be delivered to any address in the city within about two hours. Since the price depended on the sheet and not on the number of words, as was the case with a telegram, people could write at length, and they did. The 'petit bleu' became the favourite medium of lovers, of theatre critics with a deadline to meet, and of anyone who had forgotten to cancel dinner. By the 1930s the network had grown to more than four hundred kilometres.
+Running it called for ingenuity. Steam engines, later replaced by electric motors, drove the pumps. The containers, which travelled at around ten metres a second, were made of metal with a collar of leather or felt that filled the width of the pipe. Inevitably some became stuck. A common method of finding the place was to fire a pistol into the open end of the tube and measure the time that the sound took to return, from which the distance to the blockage could be calculated. The workers then knew exactly where to open the pipe. In Berlin, blockages in winter were often caused by ice, since moisture in the air condensed and froze, and small quantities of alcohol were poured into the pipes to clear them.
+Across the Atlantic, engineers thought on a larger scale. The tubes opened in New York in 1897 were about twenty centimetres across, wide enough for a container holding six hundred letters. They connected the main post offices of Manhattan and, by way of the Brooklyn Bridge, those of the neighbouring city. At the opening ceremony the officials sent through a Bible, a flag and, according to several witnesses, a live black cat, which emerged dazed but unharmed. The service was fast, yet it was also extremely expensive, because the tubes were owned by private companies that charged the post office a high annual rent. When the motor truck appeared, able to carry far more mail for far less money, the argument for the tubes grew weaker every year. The New York system was closed for good in 1953.
+In Europe the end came more slowly. Telephones took away the urgent messages, and traffic fell steadily after 1945. The tubes themselves were wearing out, and money to replace them was hard to justify. Paris closed its network in 1984, and Prague, whose system had continued to serve banks and government offices, was forced to stop only when the pumping stations were flooded in 2002.
+The idea, however, has refused to die. A large modern hospital may contain several kilometres of tubes, computer-controlled, which carry blood samples from the wards to the laboratory far more quickly than a person could on foot. A few towns have built underground pipes that suck household rubbish to a central collection point, so that no lorries need enter the streets. As for more ambitious plans, in which passengers would be shot between cities in capsules through tubes from which the air has been removed, these have been announced at intervals since the 1820s. They have always been about ten years away.
+@TFNG
+Murdoch found a practical application for his experiments with air pressure. => FALSE ~ nobody could think of a pressing use for it
+In the early 1850s it was quicker to carry a telegram across London on foot than to send it by wire. => TRUE ~ it was faster to send a boy on foot
+The network in Vienna was larger than the one in Berlin. => NOT GIVEN ~ Berlin opened a network in 1865 and Vienna in 1875
+Many streets in Paris had to be dug up to install the first tubes. => FALSE ~ there was no need to dig up the streets
+The cost of a 'petit bleu' increased with the length of the message. => FALSE ~ the price depended on the sheet and not on the number of words
+An animal survived a journey through the New York tubes. => TRUE ~ which emerged dazed but unharmed
+@GAP NO MORE THAN TWO WORDS | questions
+What did workers fire in order to find out where a tube was blocked? => (a) pistol ~ to fire a pistol into the open end
+What was used to remove ice from the pipes in Berlin? => alcohol ~ small quantities of alcohol were poured
+What structure carried the tubes from Manhattan to the neighbouring city? => Brooklyn Bridge ~ by way of the Brooklyn Bridge
+What did the owners of the New York tubes receive from the post office every year? => rent // annual rent // high rent ~ charged the post office a high annual rent
+Which form of transport replaced the tubes in New York? => motor truck // motor trucks ~ When the motor truck appeared
+Which institutions, besides government offices, still used the Prague system in its last years? => banks ~ had continued to serve banks and government offices
+What are transported in the tubes of modern hospitals? => blood samples ~ which carry blood samples from the wards
+### hard | The return of the repair
+Why it became so difficult to mend things, and who is trying to change that
+A On the first Saturday of every month, the hall behind a library in a small Dutch town fills with broken objects. There are toasters, bicycles, trousers without zips and a remarkable number of lamps. Their owners sit beside volunteers who know how to use a screwdriver or a needle, and over coffee the two of them try to find out what is wrong. Nothing is charged, and nothing is guaranteed. The first 'repair café' was held in Amsterdam in 2009; there are now several thousand in more than thirty countries. About two thirds of the objects brought to them leave in working order, and the commonest cause of failure, according to the volunteers, is not a mystery of electronics at all but dirt.
+B Our great-grandparents would have found the idea peculiar, since to them mending was not a hobby but simply what one did. Goods were expensive and labour was cheap. A pair of shoes might cost a week's wages and be given new soles several times. In the second half of the twentieth century the balance was reversed. Factories, many of them on the other side of the world, turned out products at prices that fell year after year, while the wages of the local repairer rose. By the 1990s it often cost more to have a video recorder examined than to buy another. The repairers retired, and their knowledge went with them.
+C Price, however, is only a part of the story. Anyone who has tried to change the battery of a modern telephone will have discovered that it is glued in place, that the case is held together by screws of an unfamiliar pattern, and that no instructions are available. Manufacturers explain that glue makes devices thinner and more resistant to water, and that untrained people may injure themselves. Both statements are true. Yet the engineer Femke de Boer, who has taken apart several hundred appliances, finds that among products of the same size, weight and price some can be opened in two minutes and others only with a saw. The difference, she concludes, is not a matter of technical necessity but of what the designer was asked to care about.
+D Is it, then, a conspiracy? The belief that companies deliberately build things to fail is extremely popular, and it does have a historical basis. In the 1920s the world's leading makers of light bulbs secretly agreed to limit the life of their products to a thousand hours and fined any member whose bulbs lasted longer. But de Boer warns against seeing plots everywhere. Most products fail early for a duller reason: customers compare prices, not lifetimes, because the price is on the label and the lifetime is not. A manufacturer who spends more on a better part will simply lose business to one who does not.
+E If the problem is a lack of information, information may be part of the solution. Since 2021, shops in France have been obliged to display a score out of ten for certain products, showing how easily they can be repaired. The score takes account of whether instructions are published, how many steps are needed to take the product apart, and whether spare parts can be obtained and at what cost. Surveys suggest that a majority of shoppers have noticed it. More significantly, so have the manufacturers. At least two large firms have published repair manuals that they had previously insisted were confidential, apparently in order to gain an extra point or two.
+F Elsewhere legislators have gone further and spoken of a 'right to repair'. Under rules adopted in Europe, makers of washing machines and refrigerators must supply spare parts for up to ten years after a model is withdrawn from sale, and it must be possible to fit them with ordinary tools. In the United States the movement was begun by farmers, who discovered that the software in their new tractors prevented anyone but an authorised dealer from completing even a trivial repair. With crops waiting to be harvested, some took to downloading unofficial programs from abroad. Their protests made allies of rural conservatives and city environmentalists, groups that had rarely agreed about anything.
+G Would a world of easier repairs really be better for the planet? In general, yes. For a small device such as a telephone, most of the environmental damage is done before it is ever switched on, in mining and manufacture, so that every additional year of use is a gain. For a very old refrigerator the reverse can apply, because a new one uses so much less electricity that it soon makes up for the energy spent in building it. The volunteers of the repair cafés are aware of such calculations, but they are not, on the whole, what brings them back each month. What they mention is the look on the face of a person whose late father's radio has just begun to play.
+@PARA
+an example of competitors co-operating for a dishonest purpose => D ~ secretly agreed to limit the life of their products
+a case in which replacing an old product is preferable to mending it => G ~ For a very old refrigerator the reverse can apply
+a description of an unlikely political partnership => F ~ made allies of rural conservatives and city environmentalists
+the most frequent reason why objects stop working => A ~ not a mystery of electronics at all but dirt
+reasons given by companies to defend the way in which products are made => C ~ Manufacturers explain that glue makes devices thinner
+how a change in costs led to the loss of skills => B ~ The repairers retired, and their knowledge went with them
+@GAP ONE WORD ONLY | sentences
+De Boer discovered that certain products could not be opened without a ___. => saw ~ others only with a saw
+The makers of light bulbs ___ companies that broke their agreement. => fined ~ fined any member whose bulbs lasted longer
+In France, some companies released ___ that they had once claimed were secret. => manuals ~ have published repair manuals
+American farmers were unable to mend their tractors because of the ___ they contained. => software ~ the software in their new tractors
+@MC
+Q: According to de Boer, why do many products fail sooner than they need to?
+A) Designers lack the necessary technical skills.
+B) Companies wish to make customers buy replacements.
+C) Shoppers have no means of judging how long products will last.
+D) Good quality parts are increasingly hard to obtain.
+=> C ~ because the price is on the label and the lifetime is not
+Q: What effect of the French scoring system does the writer consider most important?
+A) It has been understood by most customers.
+B) It has influenced the behaviour of manufacturers.
+C) It has reduced the price of spare parts.
+D) It has been copied by other countries.
+=> B ~ More significantly, so have the manufacturers
+Q: What is the main motivation of the volunteers at repair cafés, according to the writer?
+A) protecting the environment
+B) passing on their skills to the young
+C) saving money for their neighbours
+D) seeing the pleasure that they give
+=> D ~ What they mention is the look on the face of a person
+### hard | When the results will not repeat
+Psychology has been forced to ask how much of what it knows is so
+In 2011 a respected American psychologist published an article in a leading journal which appeared to show that people could sense the future. Students had been asked to guess behind which of two curtains a picture was hidden, and they had succeeded slightly more often than chance would allow, although the computer did not choose the position until after they had guessed. Few scientists believed it. What disturbed them was that they could not see what was wrong. The author had collected his data, analysed them and presented them just as everybody else did. If those methods could establish the impossible, what else had they established?
+The question was soon put to the test. In 2015 a team of some two hundred and seventy researchers reported the outcome of an enormous exercise in which they had repeated one hundred published experiments as faithfully as they could, in many cases with the help of the original authors. Ninety-seven of the originals had claimed a positive result. Of the repetitions, only about a third did so, and where an effect was found it was typically half the size of the first. Newspapers announced that psychology was in ruins. Some psychologists agreed with them; others were furious.
+How had it happened? Fraud is the explanation that first comes to mind, and there have been a few spectacular cases of it. But it is far too rare to account for the pattern. The real culprits are more ordinary, and the first of them is the habit of journals. Editors like positive findings. A paper announcing that eating chocolate improves memory will be printed; twenty papers announcing that it does nothing will remain in a drawer. Anyone who reads the journals will then conclude that chocolate improves memory, although the evidence as a whole says otherwise. No single person in this story has behaved badly, and yet the public has been misled.
+The second culprit is flexibility. A researcher must make dozens of small decisions: when to stop collecting data, which participants to leave out, which of several measurements to report. Each choice can be defended. But if they are made after the results have been seen, there is a strong temptation, often quite unconscious, to choose the path that leads to a publishable conclusion. In 2011 the psychologist Joseph Simmons and two colleagues demonstrated how powerful this is by a mischievous experiment of their own. Using real data and only methods that were accepted at the time, they were able to 'prove' that listening to a certain song made people a year and a half younger. They did not mean that the listeners felt younger. They meant that, according to the dates of birth they gave, they were younger.
+It would be a mistake, however, to assume that every failure to repeat a result shows that the original was false. Human beings are not chemicals. An experiment about attitudes to marriage may give one result in Ohio and another in Seoul, or one in 1980 and another today, and both may be right. Defenders of the original studies made a good deal of this point, and it has some force. It has less force than they supposed. When a later project repeated twenty-eight experiments in dozens of countries at once, most of those that worked in one place worked almost everywhere, and those that failed did so almost everywhere too. Culture matters, but it cannot be summoned every time a favourite finding is in trouble.
+What strikes me most about the affair is what happened next. Other subjects have similar difficulties; attempts to repeat important work in cancer biology and in economics have also yielded uncomfortable figures. Psychology, however, was the one that washed its linen in public, and it has changed as a result. Many journals now offer to accept a study before it has been carried out. The researchers submit their question and their method; if these are sound, the paper will be published whatever the outcome. The effect has been dramatic. In one comparison, ninety-six per cent of ordinary articles reported that the authors' prediction had been confirmed. Among those accepted in advance, the figure was forty-four. I find that second number the most reassuring in the whole of the recent literature. A science whose guesses are always right is not testing them.
+Some lessons remain to be learned outside the laboratory. Several of the findings that collapsed had already found their way into schools, companies and best-selling books, and they are still there, because a correction never travels as far as the claim that it corrects. Teachers were told that willpower is a kind of fuel that runs low with use, managers that standing with one's hands on one's hips produces confidence. Neither idea has fared well. As readers we are not in a position to repeat experiments, but we can ask how many people were tested, whether anyone has done it again, and whether the conclusion is one that we should dearly like to be true. The last question is the most useful. It was, after all, the one that the scientists forgot to ask themselves. A single study, however ingenious, is not a fact. It is the opening remark in a conversation, and we should wait to hear the reply.
+@MC
+Q: Why were scientists worried by the article published in 2011?
+A) Its author refused to share his data with them.
+B) It had been accepted by a journal of low quality.
+C) It used the same methods as most other research.
+D) It proved that computers could not be trusted.
+=> C ~ presented them just as everybody else did
+Q: The writer mentions chocolate in order to
+A) show that journals may give a false impression of the evidence.
+B) suggest that some topics are too trivial to be published.
+C) give an example of a result that was obtained by fraud.
+D) explain how the public can influence research.
+=> A ~ although the evidence as a whole says otherwise
+Q: What was the purpose of the experiment with a song carried out by Simmons and his colleagues?
+A) to examine the effect of music on people's mood
+B) to show that accepted methods could lead to an absurd conclusion
+C) to prove that researchers often lie about their work
+D) to test whether participants would remember their age
+=> B ~ They meant that their date of birth had changed
+Q: What does the writer say about the argument that culture affects results?
+A) It is completely without foundation.
+B) It was ignored by those who defended the original studies.
+C) It applies to chemistry as well as to psychology.
+D) It explains less than some people have claimed.
+=> D ~ It has less force than they supposed
+@YNNG
+Dishonesty is the main reason why so many results could not be repeated. => NO ~ it is far too rare to account for the pattern
+Psychology has been more open about its problems than some other subjects. => YES ~ was the one that washed its linen in public
+Economists should adopt the new system used by psychology journals. => NOT GIVEN ~ in economics have also yielded uncomfortable figures
+It is a good sign that fewer predictions are now reported as correct. => YES ~ I find that second number the most reassuring
+Most teachers now realise that the theory about willpower is unreliable. => NOT GIVEN ~ Teachers were told that willpower is a kind of fuel
+@MATCH Complete the summary using the list of words A-I. Write the correct letter, A-I.
+A=outcome
+B=method
+C=funding
+D=correction
+E=claim
+F=size
+G=repetition
+H=participants
+I=delay
+Reforms and lessons: Under a new system, a journal examines the question and the ___ before a study takes place. => B ~ The researchers submit their question and their method
+If it is satisfied, it promises to publish the study regardless of its ___. => A ~ the paper will be published whatever the outcome
+Outside science, false ideas survive because a ___ attracts less attention than the original statement. => D ~ a correction never travels as far as the claim that it corrects
+Readers are advised to check the number of ___ in a study. => H ~ how many people were tested
+They should also find out whether there has been any ___ of the work. => G ~ whether anyone has done it again

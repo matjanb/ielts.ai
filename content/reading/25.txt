@@ -1,0 +1,109 @@
+### medium | Oases of the high desert: the qanat
+An ancient way of moving water without letting it see the sun
+Seen from an aircraft, the plateau of central Iran appears to be marked with long, straight lines of small craters, like the tracks of some enormous insect. Each crater is the mouth of a vertical shaft, and beneath the line runs a tunnel, known as a qanat, that carries water from the foot of the mountains to the fields and villages of the plain. The oldest examples were dug some two and a half thousand years ago, and several of them are still flowing.
+The problem that the qanat solves is a severe one. Rain is scarce on the plateau, rivers are few, and in summer any water that is exposed to the air evaporates at an astonishing rate. Snow falls on the mountains, however, and as it melts it sinks into the loose gravel at their base, where it collects above a layer of clay. A well sunk at that point would reach water, but the best soil lies many kilometres away and far lower down. The builders of the first qanats realised that the slope could be made to do the work. If a tunnel were driven from the plain back towards the mountain, rising a little less steeply than the ground above it, it would eventually meet the water, which would then flow out by its own weight. No pump or animal would ever be needed.
+The work was done by specialists known as muqannis, whose skills passed from father to son. They began by sinking a trial shaft, the 'mother well', near the mountains, sometimes to a depth of a hundred metres or more. If the walls remained damp for several days, the source was judged to be worth pursuing. The surveyor then had to calculate the gradient of the tunnel with nothing more than a rope, a level and a great deal of experience. The figure mattered. Too gentle a slope and the channel would fill with silt; too steep, and the rushing water would eat away the floor and bring down the roof. A drop of about one metre in every thousand was considered ideal.
+Digging started from the lower end. At intervals of between twenty and fifty metres, shafts were cut down to the line of the tunnel, and it is these that produce the rows of craters. They served to remove the earth, which was lifted by means of a hand-turned wheel in leather buckets and piled in a ring around the opening, where it had the additional benefit of keeping out floodwater. They also supplied the diggers with air. An oil lamp was carried to the face of the tunnel, partly to show the workers whether they were keeping a straight line, and partly as a warning: if the flame weakened, there was too little oxygen and it was time to leave. The danger was real, and muqannis dressed in white, it is said, so that if the roof fell they would already be wearing the clothes in which the dead are buried. A long qanat could take several decades to complete.
+Water that had cost so much labour had to be shared with care. The point at which it emerged was generally controlled by the community as a whole, and the flow was divided not by volume but by time. In many villages an official sat beside a large bowl of water on which floated a smaller copper one with a hole in its base. When the small bowl had filled and sunk, a unit of time had passed, and the stream was turned into the next family's field. The position was one of great trust, and the holder was elected. Drinking water was drawn first, at the head of the channel; then came the public baths, then the gardens, and last of all the mills and the most distant fields.
+The tunnels brought another benefit. The underground water was much cooler than the air, and the architects of desert cities such as Yazd made use of the fact. Tall wind towers caught the breeze and led it down over the water before releasing it into the rooms of a house. Domed ice houses, built with walls up to two metres thick, stored ice made on winter nights right through the summer.
+The idea travelled. Persian armies took it to Egypt, the Arabs carried it across North Africa to Spain, and Spanish settlers introduced it to Mexico. In Iran itself, more than thirty thousand qanats are thought to remain in use, but the number falls every year. In the 1960s and 1970s, deep wells with electric pumps were drilled in thousands of places. They could deliver far more water, and at first they seemed to be a liberation. But a qanat takes only what the mountain provides, whereas a pump takes whatever it is asked to, and in many districts the level of the underground water has fallen so far that the ancient tunnels have run dry. The skilled diggers are growing old, and few of their sons wish to follow them. Eleven of the finest qanats were placed on the list of World Heritage sites in 2016, one of them with a mother well almost three hundred metres deep. Engineers from other dry countries now come to study them, not as monuments, but in the hope of learning how to live within a limit.
+@TFNG
+All of the earliest qanats have now stopped working. => FALSE ~ several of them are still flowing
+The tunnel of a qanat rises more steeply than the surface of the land. => FALSE ~ rising a little less steeply than the ground above it
+The muqannis belonged to families that had practised the trade before them. => TRUE ~ whose skills passed from father to son
+More muqannis died from lack of air than from falling earth. => NOT GIVEN ~ if the flame weakened, there was too little oxygen
+The person who measured the time for sharing water was chosen by vote. => TRUE ~ the holder was elected
+Modern wells have reduced the supply of water to many qanats. => TRUE ~ the ancient tunnels have run dry
+@GAP ONE WORD ONLY | notes | How qanats were built and used
+Mother well: the sides had to stay ___ before the work could go ahead => damp ~ If the walls remained damp for several days
+Tunnel: became blocked with ___ if it was not steep enough => silt ~ the channel would fill with silt
+Shafts: allowed earth to be raised in ___ made of leather => buckets ~ in leather buckets
+Shafts: the removed earth protected the qanat against ___ => floodwater ~ keeping out floodwater
+Safety: a ___ helped workers to judge the quality of the air => lamp ~ An oil lamp was carried to the face of the tunnel
+Order of use: after drinking water, the next supply was for the public ___ => baths ~ then came the public baths
+Buildings: air was cooled after being caught by wind ___ => towers ~ Tall wind towers caught the breeze
+### hard | Drinking the clouds
+Fog can supply water to some of the driest places on Earth, but only if people want it to
+A The fishing villages on the edge of the Atacama Desert in northern Chile look out on an ocean of water that they cannot drink, beneath a sky that may give them no rain for years on end. On many mornings, however, they cannot see the ocean at all. A cold current chills the damp sea air, and thick fog rolls in and presses against the coastal mountains. To the visitor it is merely gloomy. To anyone who has walked up into it and come down with soaking clothes, it suggests a possibility. If a jacket can gather water from a cloud, why should a village not do so?
+B The equipment required could hardly be simpler. Two posts are set in the ground, a sheet of plastic mesh of the kind used to shade fruit trees is stretched between them, and a gutter is fixed along the bottom. The droplets in fog are so small, around a fiftieth of a millimetre across, that they do not fall but drift, and as the wind pushes them through the mesh some of them collide with the threads. There they join others, grow heavy, and run down into the gutter and so to a tank. The device has no moving parts and uses no energy. A square metre of mesh collects on average between three and seven litres a day, depending on the site, and the product is generally clean enough to drink.
+C Human beings were by no means the first to discover the trick. In the Namib Desert, a small black beetle climbs to the top of a dune on foggy mornings, lowers its head and lifts its back into the wind until water trickles down to its mouth. On the island of El Hierro in the Canaries, travellers' tales told of a sacred tree whose leaves dripped so generously that it supplied the entire population. A storm destroyed it in 1610, but there is no reason to doubt the story: a tree of the same type was later planted on the spot, and water still collects beneath it. Whole forests on the mountains of Oman and Peru survive in this way in places where the rainfall alone would support little more than cactus.
+D The best known attempt to serve a community from fog was made at Chungungo, a Chilean village of some three hundred and fifty people that had formerly bought its water from a lorry. From 1992 about a hundred collectors on the ridge above it supplied an average of fifteen thousand litres a day, which more than doubled the amount available to each person. Gardens appeared. Families that had left came back. The project was described in magazines around the world as a triumph for simple technology. Ten years later, most of the nets hung in rags, and the water was once again arriving by lorry.
+E The hydrologist Paula Contreras has spent a good deal of time trying to discover what went wrong. The nets did not fail, she insists. They were torn by storms, as all nets are, but nobody mended them, because it had never been settled whose task it was. The engineers who installed them had moved on to other countries. The villagers, for their part, had come to regard the fog as a temporary arrangement suitable for poor people. As the village grew larger, thanks in part to the water, its leaders campaigned for a pipeline, which seemed to them the mark of a proper town. In a sense the scheme was destroyed by its success.
+F More recent projects have drawn on the experience. On the slopes of Mount Boutmezguida in south-western Morocco, a local organisation has built what is now the largest system of its kind in the world, bringing water to more than a dozen villages. The nets, developed in Germany, are held by rubber fasteners that give way slightly in high winds, so that they are rarely torn. Of greater importance, in the opinion of Contreras, is the way in which it is managed. Each household has a meter and pays a small fee, which is used to employ local technicians. It was the women, who had previously spent about three hours a day in walking to distant wells, who were consulted first, and it is they who report faults, in many cases by text message.
+G Nobody claims that fog will solve the water problems of the world. It is of use only where three conditions are met: frequent fog, steady wind and high ground close to the people who need it. Laboratories are at work on improved materials, some of which copy the bumpy surface of the beetle's back, and early trials suggest that the yield could be increased several times over. Contreras welcomes the research but doubts whether it touches the main difficulty. The history of the subject, she points out, contains very few nets that failed to catch water. What it contains is a large number of nets that failed to find an owner.
+@HEAD
+i=The importance of paying and being asked
+ii=A cheap and simple method
+iii=Fog as a danger to shipping
+iv=Natural examples of the same process
+v=A village that rose and fell
+vi=Water that surrounds people but cannot be used
+vii=Why nobody took responsibility
+viii=The search for a purer product
+ix=Better materials are not the whole answer
+A => vi ~ an ocean of water that they cannot drink
+B => ii ~ The equipment required could hardly be simpler
+C => iv ~ Human beings were by no means the first to discover the trick
+D => v ~ Ten years later, most of the nets hung in rags
+E => vii ~ it had never been settled whose task it was
+F => i ~ Each household has a meter and pays a small fee
+G => ix ~ doubts whether it touches the main difficulty
+@GAP NO MORE THAN TWO WORDS | sentences
+Before the nets were installed, Chungungo was supplied with water by a ___. => lorry ~ had formerly bought its water from a lorry
+The leaders of Chungungo believed that a ___ would be more appropriate for a town. => pipeline ~ its leaders campaigned for a pipeline
+In Morocco, damage caused by wind has been greatly reduced by the use of ___. => rubber fasteners ~ held by rubber fasteners that give way slightly
+The surface of a ___ has served as a model for some new materials. => beetle's back // beetle ~ copy the bumpy surface of the beetle's back
+@TWO
+Which TWO reasons for the failure of the project at Chungungo are given by Contreras?
+A) The amount of fog in the area declined.
+B) No agreement had been made about repairs.
+C) The water was too expensive for local people.
+D) The inhabitants saw fog as an inferior source of water.
+E) The nets had been badly designed.
+=> B,D ~ nobody mended them ^^ a temporary arrangement suitable for poor people
+### hard | Rescuing the last words
+Can a dying language be saved, and who should decide whether it is?
+Of the seven thousand or so languages spoken today, about half have fewer than ten thousand speakers each, and many are no longer being learned by children. A language in that position is living on borrowed time. According to a figure that is quoted in almost every article on the subject, one disappears every two weeks. That estimate now appears to have been too gloomy, and recent surveys suggest that the true rate is closer to four a year. It is hardly a cause for celebration. Whatever the pace, the direction is not in doubt, and linguists have been sounding the alarm for thirty years.
+Not everyone hears it. There is a respectable argument, and I have heard it put by people who are neither ignorant nor unkind, that the loss of languages is a natural process and even a welcome one. Languages have always come and gone. Parents who bring up their children in Spanish rather than Quechua, or English rather than Welsh, do so because they want them to have a better life, and it is presumptuous of a professor with a comfortable salary to tell them that they are mistaken. If the whole of humanity could talk to itself in one language, would there not be fewer misunderstandings?
+The last point is easily answered. Some of the cruellest wars in history have been fought between people who spoke the same language perfectly. The first requires more care. It is true that languages have always died, but there is little that is natural about the way in which most of them are dying now. In the nineteenth and twentieth centuries, children in Australia, Canada, Norway and elsewhere were taken away to schools where they were beaten for using their mother tongue. Those children grew up to be parents, and they did indeed choose to raise their families in the dominant language. To describe this as a free decision is to leave out most of the story.
+What is lost when a language goes? Enthusiasts sometimes reply that each one contains a unique way of seeing the world, so that its speakers think thoughts that are unavailable to the rest of us. I should like this to be true, but the evidence is thin, and exaggeration does the cause no good. There are better reasons. Languages are archives. Those spoken in the Amazon forest or on the Arctic coast contain names for plants, winds and kinds of ice that science has not yet catalogued. They are also evidence. Every grammar tells us something about what the human mind is capable of, and to study only the large languages would be like studying biology with nothing but cows and chickens. The strongest reason, however, is one that outsiders tend to overlook. In a number of studies of indigenous communities, those in which the ancestral language is still in daily use have been found to have lower rates of depression and suicide among the young. It is not possible to be sure which is the cause and which the effect. Even so, the finding ought to silence anyone who regards the subject as a hobby for academics.
+Can anything be done? The usual example of success is Hebrew, which became the everyday speech of millions after having been used for many centuries mainly for prayer and scholarship. But Hebrew had a new state behind it, and a population of immigrants who had no other language in common, so the example is more inspiring than useful. The case of Maori in New Zealand is more to the point. In 1982 grandparents began to run nurseries in which nothing but Maori was spoken to the children. The idea came from the community, it was started without waiting for permission, and it jumped over the generation of parents who had never been taught the language. Within a decade there were hundreds of such 'language nests', and they have since been copied from Hawaii to Finland. The number of fluent speakers has not risen as fast as was hoped, but the decline has been halted, and that alone is something that experts had declared to be impossible.
+The linguist Aroha Mitchell, who learned Maori in one of the first nests and now advises communities elsewhere, says that they generally begin by asking her for a dictionary. She tells them that they may have one later. A dictionary, she says, is a very good way to bury a language with honour. What keeps a language alive is a reason to use it: a football team that trains in it, a radio station that jokes in it, a shop where one can be served in it. She is also firm that a revived language must be allowed to change. Elders sometimes complain that the young speak incorrectly, and the young, embarrassed, fall silent. Mitchell would rather hear bad Maori than good English.
+I find myself in agreement with her, and with the principle behind it, which is that a language belongs to those who speak it or whose grandparents did. If they decide, freely and with proper support, to let it go, that is their affair, and the rest of us should make a good recording and hold our tongues. What we may not do is to create the conditions in which there is no choice and then call the result progress.
+@YNNG
+The rate at which languages are disappearing has often been overstated. => YES ~ That estimate now appears to have been too gloomy
+People who are not concerned about the loss of languages are generally uninformed. => NO ~ by people who are neither ignorant nor unkind
+People who speak the same language do not go to war with each other. => NO ~ Some of the cruellest wars in history have been fought between people
+Schools in Norway treated children more harshly than those in Canada. => NOT GIVEN ~ children in Australia, Canada, Norway and elsewhere
+There is good evidence that speakers of different languages have different thoughts. => NO ~ the evidence is thin, and exaggeration does the cause no good
+@MC
+Q: The writer refers to cows and chickens in order to suggest that
+A) indigenous languages contain many names for animals.
+B) research based only on major languages would be incomplete.
+C) linguistics has much in common with biology.
+D) small languages have a simpler structure than large ones.
+=> B ~ to study only the large languages would be like studying biology
+Q: What does the writer regard as the best argument for preserving languages?
+A) the scientific knowledge that they contain
+B) the light that they shed on the human mind
+C) their connection with the welfare of young people
+D) their value to university researchers
+=> C ~ lower rates of depression and suicide among the young
+Q: Why does the writer consider the case of Hebrew to be of limited use?
+A) The circumstances were unusual.
+B) The language had not completely disappeared.
+C) It happened too long ago.
+D) It was used only for religious purposes.
+=> A ~ But Hebrew had a new state behind it
+Q: Which of the following best summarises the writer's conclusion?
+A) Every language should be saved, whatever the cost.
+B) Experts should decide which languages are worth saving.
+C) Languages should be recorded rather than revived.
+D) The decision must be left to the communities concerned.
+=> D ~ a language belongs to those who speak it
+@GAP ONE WORD ONLY | summary | Reviving Maori
+The first 'language nests' were organised by ___, who spoke only Maori to the children. => grandparents ~ grandparents began to run nurseries
+They were successful because the initiative was taken by the ___ itself. => community ~ The idea came from the community
+Mitchell does not recommend starting with a ___. => dictionary ~ A dictionary, she says, is a very good way to bury a language
+She believes that people need a ___ to speak the language in ordinary life. => reason ~ What keeps a language alive is a reason to use it
+She also thinks that criticism by ___ can discourage young speakers. => Elders ~ Elders sometimes complain that the young speak incorrectly
