@@ -22,18 +22,22 @@ const GLYPHS: Record<string, string[]> = {
   '.': ['0', '0', '0', '0', '0', '0', '1'],
   '–': ['000', '000', '000', '111', '000', '000', '000'],
 }
-const ROWS = 11, PAD_X = 2
+// Every font pixel is drawn as a 2×2 block of bubbles, so digits read bold and solid.
+const K = 2, ROWS = 7 * K + 4, PAD_X = 2
 
 function layout(text: string) {
   const glyphs = [...text].map(ch => GLYPHS[ch] ?? GLYPHS['–'])
-  const inner = glyphs.reduce((w, g) => w + g[0].length, 0) + Math.max(0, glyphs.length - 1)
-  const cols = Math.max(inner + PAD_X * 2, 17)
+  const inner = (glyphs.reduce((w, g) => w + g[0].length, 0) + Math.max(0, glyphs.length - 1)) * K
+  const cols = Math.max(inner + PAD_X * 2, 22)
   const on = new Set<number>()
   let cx = Math.floor((cols - inner) / 2)
-  const top = Math.floor((ROWS - 7) / 2)
+  const top = Math.floor((ROWS - 7 * K) / 2)
   for (const g of glyphs) {
-    g.forEach((row, y) => [...row].forEach((c, x) => { if (c === '1') on.add((top + y) * cols + cx + x) }))
-    cx += g[0].length + 1
+    g.forEach((row, y) => [...row].forEach((c, x) => {
+      if (c !== '1') return
+      for (let dy = 0; dy < K; dy++) for (let dx = 0; dx < K; dx++) on.add((top + y * K + dy) * cols + cx + x * K + dx)
+    }))
+    cx += (g[0].length + 1) * K
   }
   return { cols, on }
 }
@@ -53,7 +57,7 @@ export function Board({ text, label, dim }: { text: string; label: string; dim?:
     frame.current = requestAnimationFrame(() => {
       el.querySelectorAll<SVGCircleElement>('circle').forEach((c, i) => {
         const d = Math.hypot((i % cols) + 0.5 - px, ((i / cols) | 0) + 0.5 - py)
-        const k = Math.max(0, 1 - d / 3.2)
+        const k = Math.max(0, 1 - d / 4.5)
         c.style.setProperty('--h', (1 + k * (c.classList.contains('on') ? 0.32 : 0.22)).toFixed(3))
         c.style.setProperty('--lift', (-k * 2.2).toFixed(2) + 'px')
       })
@@ -69,7 +73,7 @@ export function Board({ text, label, dim }: { text: string; label: string; dim?:
     <figure style={{ margin: 0, flex: '1 1 0', minWidth: 0, maxWidth: 340 }}>
       <svg ref={svg} className={'sb' + (dim ? ' dim' : '')} viewBox={`0 0 ${cols * 10} ${ROWS * 10}`} role="img" aria-label={label ? `${label} ${text}` : text}
         onPointerMove={onMove} onPointerLeave={onLeave}
-        style={{ width: '100%', height: 'auto', maxHeight: 180, display: 'block', overflow: 'visible', cursor: 'default' }}>
+        style={{ width: '100%', height: 'auto', maxHeight: 210, display: 'block', overflow: 'visible', cursor: 'default' }}>
         <defs>
           <radialGradient id={gid + "l"} cx="35%" cy="30%" r="75%">
             <stop offset="0" stopColor="#fff4a8" /><stop offset=".35" stopColor="#ffd400" /><stop offset="1" stopColor="#d9ad00" />
