@@ -40,7 +40,7 @@ export default function LoginClient() {
       if (authError.message.toLowerCase().includes('email not confirmed')) {
         setEmailNotConfirmed(true)
       } else if (authError.message.toLowerCase().includes('invalid login credentials')) {
-        setError('Account not found or incorrect password. Please check your details or sign up.')
+        setError(t('auth.errorInvalidCredentials'))
       } else {
         setError(authError.message)
       }
@@ -157,9 +157,9 @@ export default function LoginClient() {
               <label style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-3)', letterSpacing: '0.06em' }}>
                 {t('auth.passwordLabel').toUpperCase()}
               </label>
-              <button type="button" style={{ fontSize: 12, color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer' }}>
+              <Link href="/forgot-password" style={{ fontSize: 12, color: 'var(--accent)' }}>
                 {t('auth.forgotPassword')}
-              </button>
+              </Link>
             </div>
             <div style={{ position: 'relative' }}>
               <input type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} required

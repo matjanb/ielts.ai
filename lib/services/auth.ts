@@ -81,16 +81,57 @@ export async function resendConfirmation(email: string) {
   return { error }
 }
 
+/** Emails a link to /reset-password. The answer does not say whether the account exists. */
 export async function resetPassword(email: string) {
   const supabase = createClient()
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${window.location.origin}/auth/reset-password`,
+    redirectTo: `${window.location.origin}/reset-password`,
   })
   return { error }
 }
 
+/** Spends the one-time key from the email and signs its owner in. */
+export async function openRecoveryLink(tokenHash: string) {
+  const supabase = createClient()
+  const { error } = await supabase.auth.verifyOtp({ type: 'recovery', token_hash: tokenHash })
+  return { error }
+}
+
+/**
+ * For links from Supabase's standard email: the client trades ?code= for a
+ * session when it starts and then removes it from the address. A code or an
+ * error still there means that the link did not work. Someone else may be
+ * signed in in this browser, and their password must stay as it is.
+ */
+export async function hasRecoverySession() {
+  const supabase = createClient()
+  const { data: { session } } = await supabase.auth.getSession()
+  const left = new URLSearchParams(window.location.search)
+  return !!session && !left.has('code') && !left.has('error') && !window.location.hash.includes('error')
+}
+
+/** Sets a new password and signs the account out everywhere else. */
 export async function updatePassword(newPassword: string) {
   const supabase = createClient()
   const { error } = await supabase.auth.updateUser({ password: newPassword })
+  if (!error) {
+    const { error: othersError } = await supabase.auth.signOut({ scope: 'others' })
+    if (othersError) console.error('[auth] sign out of other devices:', othersError.message)
+  }
   return { error }
+}
+
+/** What to tell the user (a translation key) when a password request fails. */
+export function passwordErrorKey(error: { code?: string; status?: number }): string {
+  switch (error.code) {
+    case 'same_password': return 'auth.errorSamePassword'
+    case 'weak_password': return 'auth.errorEasyPassword'
+    case 'otp_expired': return 'auth.resetExpiredBody'
+    case 'reauthentication_needed':
+    case 'session_not_found':
+    case 'session_expired': return 'auth.errorSignInAgain'
+    case 'email_address_invalid':
+    case 'validation_failed': return 'auth.errorEmailInvalid'
+  }
+  return error.status === 429 ? 'auth.errorTooManyRequests' : 'auth.errorGeneric'
 }

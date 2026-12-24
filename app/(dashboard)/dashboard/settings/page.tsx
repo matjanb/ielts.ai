@@ -8,7 +8,7 @@ import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { getProfile, updateProfile } from '@/lib/services/user'
-import { getUser, updatePassword, signOut } from '@/lib/services/auth'
+import { getUser, updatePassword, passwordErrorKey, signOut } from '@/lib/services/auth'
 import { TelegramConnect } from '@/components/agent/TelegramConnect'
 
 const SUPPORT_EMAIL = 'support@ielts.camp'
@@ -123,7 +123,7 @@ export default function SettingsPage() {
     setPwSaving(true)
     const { error: pwErr } = await updatePassword(newPassword)
     setPwSaving(false)
-    if (pwErr) { setPwError(pwErr.message); return }
+    if (pwErr) { setPwError(t(passwordErrorKey(pwErr))); return }
     setNewPassword('')
     setConfirmPassword('')
     setPwSaved(true)
