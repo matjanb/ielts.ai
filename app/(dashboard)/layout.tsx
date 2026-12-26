@@ -488,29 +488,30 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
           flexShrink: 0,
         }}>
           {/* Breadcrumb */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, minWidth: 0 }}>
             {isMobile && (
               <button
                 onClick={() => setMobileNavOpen(true)}
                 aria-label="Open menu"
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, marginLeft: -6, borderRadius: 8, color: 'var(--text)' }}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, marginLeft: -6, borderRadius: 8, color: 'var(--text)', flexShrink: 0 }}
               >
                 <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M3 6h18M3 12h18M3 18h18"/>
                 </svg>
               </button>
             )}
-            <span style={{ color: 'var(--text-3)' }}>Dashboard</span>
+            {/* A phone has room for the page's own name only. */}
+            {!(isMobile && currentNav && currentNav.href !== '/dashboard') && <span style={{ color: 'var(--text-3)' }}>Dashboard</span>}
             {currentNav && currentNav.href !== '/dashboard' && (
               <>
-                <span style={{ color: 'var(--text-3)', fontSize: 13 }}>›</span>
-                <span style={{ fontWeight: 600, color: 'var(--text)' }}>{t(`dashboard.${currentNav.key}`)}</span>
+                {!isMobile && <span style={{ color: 'var(--text-3)', fontSize: 13 }}>›</span>}
+                <span style={{ fontWeight: 600, color: 'var(--text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t(`dashboard.${currentNav.key}`)}</span>
               </>
             )}
           </div>
 
           {/* Right controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 4 : 8, flexShrink: 0, marginLeft: 10 }}>
             {/* Quick find */}
             <button
               onClick={() => setPaletteOpen(true)}
@@ -568,15 +569,15 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
               {mounted ? <NavIcon name={theme === 'dark' ? 'sun' : 'moon'} size={15} /> : <span style={{ width: 15, height: 15 }} />}
             </button>
 
-            {/* Settings gear */}
-            <button
+            {/* Settings gear; on a phone Settings is in the menu */}
+            {!isMobile && <button
               onClick={() => router.push('/dashboard/settings')}
               style={{ width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8, color: 'var(--text-2)', transition: 'background .15s' }}
               onMouseEnter={e => (e.currentTarget.style.background = 'var(--bg-soft)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
             >
               <NavIcon name="settings" size={15} />
-            </button>
+            </button>}
           </div>
         </header>}
 
