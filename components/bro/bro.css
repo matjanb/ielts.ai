@@ -1,0 +1,33 @@
+.bro { display: block; margin: 0 auto; max-width: 100%; overflow: visible; }
+.bro-shadow { fill: var(--text); opacity: .08; }
+.bro-tent { fill: var(--accent); transition: fill .3s; }
+.bro-rope { fill: none; stroke: var(--text-3); stroke-width: 4; stroke-linecap: round; }
+.bro-white { fill: #fff; }
+.bro-ink { fill: #16181a; }
+.bro-brow { fill: none; stroke: #16181a; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.bro-star { fill: #ffc24a; }
+.bro-tear { fill: #bfe3ff; }
+.bro-blink { animation: broBlink 4.5s infinite; }
+.bro-flame-out { fill: #e8622c; }
+.bro-flame-in { fill: #ffc24a; }
+.bro-body { transform-origin: 110px 200px; animation: broIdle 3.2s ease-in-out infinite; }
+.bro-fire { transform-origin: 110px 66px; transform: scale(.75); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.bro-flame-out, .bro-flame-in { transform-origin: 110px 66px; animation: broFlicker .5s ease-in-out infinite alternate; }
+.bro-flame-in { animation-duration: .37s; }
+
+.bro-angry .bro-tent { fill: var(--danger); }
+.bro-angry .bro-fire { transform: scale(1.45); }
+.bro-angry .bro-body { animation: broShake .16s linear infinite; }
+.bro-proud .bro-fire { transform: scale(1); }
+.bro-proud .bro-body { animation: broJump .7s ease-in-out infinite; }
+.bro-laughing .bro-body { animation: broJump .4s ease-in-out infinite; }
+.bro-sad .bro-fire { transform: scale(.35); }
+.bro-busy .bro-body { animation: broThink 1.4s ease-in-out infinite; }
+
+@keyframes broBlink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes broIdle { 50% { transform: scale(1.02, .98); } }
+@keyframes broFlicker { from { transform: scale(1, .94) skewX(-2deg); } to { transform: scale(.95, 1.06) skewX(3deg); } }
+@keyframes broShake { 25% { transform: translateX(-2px) rotate(-.8deg); } 75% { transform: translateX(2px) rotate(.8deg); } }
+@keyframes broJump { 50% { transform: translateY(-7px) scale(.99, 1.02); } }
+@keyframes broThink { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .bro * { animation: none !important; } }
