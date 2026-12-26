@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import type { BroMood } from '@/lib/bro/persona'
+import type { BroMood } from '@/lib/bro/game'
 import './bro.css'
 
 const STAR = 'M0-15l4.4 9.2 10.1 1.3-7.4 7 1.9 10L0 7.6l-9 4.9 1.9-10-7.4-7 10.1-1.3z'
