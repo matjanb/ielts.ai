@@ -2,9 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
-import { newGame, opening, react, type BroGame } from './game'
+import { newGame, opening, react, type BroGame, type BroMood } from './game'
 import type { BroVerdict } from './memes'
-import { BRO_MOODS, type BroMood } from './persona'
 import type { BroLang } from './words'
 
 export type BroPhase = 'connecting' | 'bro' | 'you' | 'thinking' | 'over'
@@ -22,11 +21,10 @@ const SILENCE_MS = 14_000
 const MAX_ANSWER_MS = 20_000
 const MAX_CALL_MS = 10 * 60_000
 
-function parseReact(raw: string | undefined): { verdict: BroVerdict; mood: BroMood } {
-  let args: { verdict?: string; mood?: string } = {}
-  try { args = JSON.parse(raw ?? '{}') } catch { /* treated as chatter below */ }
-  const verdict = (['right', 'wrong', 'no_idea'] as const).find(v => v === args.verdict) ?? 'other'
-  return { verdict, mood: BRO_MOODS.find(m => m === args.mood) ?? 'calm' }
+function parseVerdict(raw: string | undefined): BroVerdict {
+  let verdict: unknown
+  try { verdict = JSON.parse(raw ?? '{}').verdict } catch { /* treated as chatter below */ }
+  return (['right', 'wrong', 'no_idea'] as const).find(v => v === verdict) ?? 'other'
 }
 
 /**
@@ -54,7 +52,7 @@ export function useBroCall(lang: BroLang, spicy: boolean) {
     let silenceTimer: ReturnType<typeof setTimeout> | undefined
     let mic: MediaStream | null = null
     let ctx: AudioContext | null = null
-    const game: BroGame = newGame(lang)
+    const game: BroGame = newGame(lang, spicy)
     const pc = new RTCPeerConnection()
     const dc = pc.createDataChannel('oai-events')
     const audioEl = audioRef.current
@@ -91,6 +89,7 @@ export function useBroCall(lang: BroLang, spicy: boolean) {
     /** Moves the game on and returns what Bro has to say about it. */
     const score = (verdict: BroVerdict): string => {
       const line = react(game, verdict)
+      setMood(game.mood)
       if (verdict !== 'other') setResults(r => [...r, verdict === 'right'])
       finished = game.index >= game.words.length
       return line
@@ -103,7 +102,6 @@ export function useBroCall(lang: BroLang, spicy: boolean) {
       silenceTimer = setTimeout(() => {
         // Two silences in a row: nobody is there, stop paying for the call.
         if (++silences >= 2) { finish(); return }
-        setMood('sad')
         stage(`[The student stays silent.] ${score('no_idea')}`)
       }, SILENCE_MS)
     }
@@ -140,9 +138,7 @@ export function useBroCall(lang: BroLang, spicy: boolean) {
           const call = e.response?.output?.find(o => o.type === 'function_call')
           if (!judging) break
           judging = false
-          const { verdict, mood: next } = parseReact(call?.arguments)
-          setMood(next)
-          const line = score(verdict)
+          const line = score(parseVerdict(call?.arguments))
           if (!call?.call_id) { stage(line); break }
           send({ type: 'conversation.item.create', item: { type: 'function_call_output', call_id: call.call_id, output: line } })
           speak()
