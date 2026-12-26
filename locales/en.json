@@ -399,6 +399,29 @@
     "fillBlankHeading": "Complete the sentences",
     "mcHeading": "Choose the correct answer"
   },
+  "bro": {
+    "title": "Bro, the IELTS teacher",
+    "intro": "He asks ten words out loud and you answer out loud. Get it right and he is proud of you. Get it wrong and, well, hold on.",
+    "spicy": "18+ mode",
+    "spicyNote": "Bro swears. Adults only.",
+    "start": "Start the check",
+    "micNote": "You need a microphone. One round takes three to four minutes.",
+    "connecting": "Bro is on his way…",
+    "bro": "Bro is talking",
+    "thinking": "Bro is thinking…",
+    "yourTurn": "Your turn, say it out loud",
+    "hearing": "Bro is listening…",
+    "you": "You",
+    "end": "End",
+    "score": "{{score}} out of {{total}}",
+    "again": "One more round",
+    "exit": "Back",
+    "error": {
+      "mic": "Bro cannot hear you. Allow the microphone in your browser and try again.",
+      "limit": "That is enough Bro for today. Come back tomorrow.",
+      "network": "The connection dropped. Try again."
+    }
+  },
   "dashboard": {
     "greeting": "Good morning",
     "greetingEvening": "Good evening",
@@ -413,6 +436,7 @@
     "vocabulary": "Vocabulary",
     "studyPlan": "Study Plan",
     "roast": "Strategy",
+    "bro": "Bro",
     "progress": "Progress",
     "settings": "Settings",
     "bandScores": "Band Scores",

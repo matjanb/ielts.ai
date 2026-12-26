@@ -1,0 +1,63 @@
+import { NextRequest, NextResponse } from 'next/server'
+import openai from '@/lib/openai/client'
+import { gateAiRequest, recordUsage, err } from '@/lib/api/helpers'
+import { broInstructions, LANG_NAME, REACT_TOOL } from '@/lib/bro/persona'
+import type { BroLang } from '@/lib/bro/words'
+
+// The full-size voice model: the mini one gives answers away and mixes up words.
+const MODEL = 'gpt-realtime-2.1'
+
+/** Opens Bro's voice call: the browser's WebRTC offer in, OpenAI's answer out. */
+export async function POST(request: NextRequest) {
+  // Counted together with the Strategy coach, the other live voice feature.
+  const { user, error: gate } = await gateAiRequest('roast')
+  if (gate) return gate
+
+  const body = await request.json().catch(() => null) as { sdp?: unknown; lang?: unknown; spicy?: unknown } | null
+  if (typeof body?.sdp !== 'string' || !body.sdp.includes('v=')) return err('Missing SDP offer', 400)
+  const lang: BroLang = typeof body.lang === 'string' && Object.hasOwn(LANG_NAME, body.lang) ? body.lang as BroLang : 'en'
+
+  try {
+    const secret = await openai.realtime.clientSecrets.create({
+      expires_after: { anchor: 'created_at', seconds: 60 },
+      session: {
+        type: 'realtime',
+        model: MODEL,
+        reasoning: { effort: 'low' },
+        instructions: broInstructions(lang, body.spicy === true),
+        output_modalities: ['audio'],
+        tools: [REACT_TOOL],
+        audio: {
+          input: {
+            transcription: { model: 'gpt-live-transcribe' },
+            noise_reduction: { type: 'near_field' },
+            // The page asks for every reply itself: first the verdict, then the line.
+            turn_detection: {
+              type: 'server_vad', threshold: 0.6, prefix_padding_ms: 300, silence_duration_ms: 700,
+              create_response: false, interrupt_response: false,
+            },
+          },
+          output: { voice: 'verse' },
+        },
+      },
+    })
+
+    const answer = await fetch(`https://api.openai.com/v1/realtime/calls?model=${encodeURIComponent(MODEL)}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${secret.value}`, 'Content-Type': 'application/sdp' },
+      body: body.sdp,
+    })
+    if (!answer.ok) {
+      console.error('[bro realtime]', answer.status, await answer.text())
+      return err('Could not connect. Please try again.', 502)
+    }
+
+    await recordUsage(user.id, 'roast')
+    return new NextResponse(await answer.text(), {
+      headers: { 'Content-Type': 'application/sdp', 'Cache-Control': 'no-store' },
+    })
+  } catch (e) {
+    console.error('[bro realtime]', e)
+    return err('Could not connect. Please try again.', 500)
+  }
+}

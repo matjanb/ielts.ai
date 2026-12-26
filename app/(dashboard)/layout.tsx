@@ -33,6 +33,7 @@ const NAV_ITEMS = [
   { href: '/vocabulary',           icon: 'layers',    key: 'vocabulary' },
   { href: '/dashboard/study-plan', icon: 'calendar',  key: 'studyPlan'  },
   { href: '/dashboard/roast',       icon: 'compass',   key: 'roast'      },
+  { href: '/dashboard/bro',        icon: 'flame',     key: 'bro'        },
   { href: '/dashboard/progress',   icon: 'activity',  key: 'progress'   },
   { href: '/dashboard/settings',   icon: 'settings',  key: 'settings'   },
 ]
@@ -248,6 +249,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
     if (path.startsWith('/vocabulary')) return 'vocabulary'
     if (path.startsWith('/dashboard/study-plan')) return 'studyPlan'
     if (path.startsWith('/dashboard/roast')) return 'roast'
+    if (path.startsWith('/dashboard/bro')) return 'bro'
     return null
   }
 

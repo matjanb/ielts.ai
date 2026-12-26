@@ -95,7 +95,7 @@ export interface Entitlement {
 // Areas a free user can never open — their whole free allowance is the one mock,
 // taken inside /mock-tests/run. Standalone skills, practice drills, vocabulary,
 // the study plan and the AI coach are paid from the start.
-const FREE_ALWAYS_LOCKED = ['reading', 'listening', 'writing', 'speaking', 'vocabulary', 'studyPlan', 'roast', 'practice']
+const FREE_ALWAYS_LOCKED = ['reading', 'listening', 'writing', 'speaking', 'vocabulary', 'studyPlan', 'roast', 'bro', 'practice']
 
 /**
  * Billing + onboarding state the client needs to tailor the UI. The free tier is
@@ -140,6 +140,7 @@ export const AI_DAILY_LIMITS: Record<string, number> = {
   study_plan:       15,
   band_estimate:    80,
   test_explanation: 150,
+  roast:            15, // live voice: the Strategy coach and Bro, up to ~$0.30 a call
 }
 
 /**

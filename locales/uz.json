@@ -245,6 +245,29 @@
     "resendEmailSent": "Xat yuborildi! Kiruvchi xatlarni tekshiring.",
     "errorEmailNotConfirmed": "Avval elektron pochtangizni tasdiqlang. Kiruvchi xatlar yoki spam papkasini tekshiring."
   },
+  "bro": {
+    "title": "Bro, IELTS o'qituvchisi",
+    "intro": "U o'nta so'zni ovoz chiqarib so'raydi, sen ovoz chiqarib javob berasan. To'g'ri aytsang, faxrlanadi. Adashsang, mahkam tur.",
+    "spicy": "18+ rejimi",
+    "spicyNote": "Bro so'kinadi. Faqat kattalar uchun.",
+    "start": "Tekshiruvni boshlash",
+    "micNote": "Mikrofon kerak. Bir raund uch-to'rt daqiqa davom etadi.",
+    "connecting": "Bro kelyapti…",
+    "bro": "Bro gapiryapti",
+    "thinking": "Bro o'ylayapti…",
+    "yourTurn": "Sening navbating, ovoz chiqarib ayt",
+    "hearing": "Bro eshityapti…",
+    "you": "Sen",
+    "end": "Tugatish",
+    "score": "{{total}} tadan {{score}} ta to'g'ri",
+    "again": "Yana bir raund",
+    "exit": "Orqaga",
+    "error": {
+      "mic": "Bro seni eshitmayapti. Brauzerda mikrofonga ruxsat berib, qayta urinib ko'r.",
+      "limit": "Bugunga Bro yetadi. Ertaga kel.",
+      "network": "Aloqa uzildi. Qayta urinib ko'r."
+    }
+  },
   "dashboard": {
     "greeting": "Xayrli tong",
     "greetingEvening": "Xayrli kech",
@@ -258,6 +281,7 @@
     "mockTests": "Mashq testlari",
     "studyPlan": "O'quv rejasi",
     "roast": "Strategiya",
+    "bro": "Bro",
     "progress": "Taraqqiyot",
     "settings": "Sozlamalar",
     "bandScores": "Balllar",
