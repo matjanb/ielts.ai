@@ -140,7 +140,7 @@ export const AI_DAILY_LIMITS: Record<string, number> = {
   study_plan:       15,
   band_estimate:    80,
   test_explanation: 150,
-  roast:            15, // live voice: the Strategy coach and Bro, up to ~$0.30 a call
+  roast:             5, // live voice: the Strategy coach and Bro, up to ~$0.30 a call
 }
 
 /**
