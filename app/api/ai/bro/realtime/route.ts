@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
-import { gateAiRequest, recordUsage, err } from '@/lib/api/helpers'
+import { getApiUser, err } from '@/lib/api/helpers'
+import { takeBroRound } from '@/lib/bro/access.server'
 import { broInstructions, LANG_NAME, REACT_TOOL } from '@/lib/bro/persona'
 import type { BroLang } from '@/lib/bro/words'
 
@@ -9,13 +10,15 @@ const MODEL = 'gpt-realtime-2.1'
 
 /** Opens Bro's voice call: the browser's WebRTC offer in, OpenAI's answer out. */
 export async function POST(request: NextRequest) {
-  // Counted together with the Strategy coach, the other live voice feature.
-  const { user, error: gate } = await gateAiRequest('roast')
-  if (gate) return gate
+  const user = await getApiUser()
+  if (!user) return err('Unauthorized', 401)
 
   const body = await request.json().catch(() => null) as { sdp?: unknown; lang?: unknown; spicy?: unknown } | null
   if (typeof body?.sdp !== 'string' || !body.sdp.includes('v=')) return err('Missing SDP offer', 400)
   const lang: BroLang = typeof body.lang === 'string' && Object.hasOwn(LANG_NAME, body.lang) ? body.lang as BroLang : 'en'
+
+  const round = await takeBroRound(user.id)
+  if (round.error) return round.error
 
   try {
     const secret = await openai.realtime.clientSecrets.create({
@@ -48,15 +51,16 @@ export async function POST(request: NextRequest) {
       body: body.sdp,
     })
     if (!answer.ok) {
+      await round.release()
       console.error('[bro realtime]', answer.status, await answer.text())
       return err('Could not connect. Please try again.', 502)
     }
 
-    await recordUsage(user.id, 'roast')
     return new NextResponse(await answer.text(), {
       headers: { 'Content-Type': 'application/sdp', 'Cache-Control': 'no-store' },
     })
   } catch (e) {
+    await round.release()
     console.error('[bro realtime]', e)
     return err('Could not connect. Please try again.', 500)
   }

@@ -13,7 +13,7 @@ function isPaywalledPath(p: string): boolean {
     p.startsWith('/reading') || p.startsWith('/listening') || p.startsWith('/writing') ||
     p.startsWith('/vocabulary') || p.startsWith('/dashboard/writing') ||
     p.startsWith('/dashboard/speaking') || p.startsWith('/dashboard/study-plan') ||
-    p.startsWith('/dashboard/roast') || p.startsWith('/dashboard/bro') || p.startsWith('/mock-tests')
+    p.startsWith('/dashboard/roast') || p.startsWith('/mock-tests')
   )
 }
 

@@ -249,7 +249,6 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
     if (path.startsWith('/vocabulary')) return 'vocabulary'
     if (path.startsWith('/dashboard/study-plan')) return 'studyPlan'
     if (path.startsWith('/dashboard/roast')) return 'roast'
-    if (path.startsWith('/dashboard/bro')) return 'bro'
     return null
   }
 
