@@ -46,6 +46,8 @@ export function useBroCall(lang: BroLang, spicy: boolean) {
 
   useEffect(() => {
     let closed = false
+    // One answer per turn: when a long one is cut off, the rest of it arrives as a second one.
+    let answering = false
     let judging = false
     let finished = false
     let silences = 0
@@ -97,11 +99,13 @@ export function useBroCall(lang: BroLang, spicy: boolean) {
     const yourTurn = () => {
       send({ type: 'input_audio_buffer.clear' })
       listen(true)
+      answering = true
       setYourText('')
       setPhase('you')
       silenceTimer = setTimeout(() => {
         // Two silences in a row: nobody is there, stop paying for the call.
         if (++silences >= 2) { finish(); return }
+        answering = false
         stage(`[The student stays silent.] ${score('no_idea')}`)
       }, SILENCE_MS)
     }
@@ -109,6 +113,7 @@ export function useBroCall(lang: BroLang, spicy: boolean) {
     const onEvent = (e: ServerEvent) => {
       switch (e.type) {
         case 'input_audio_buffer.speech_started':
+          if (!answering) break
           clearTimeout(silenceTimer)
           silences = 0
           setHearing(true)
@@ -116,7 +121,8 @@ export function useBroCall(lang: BroLang, spicy: boolean) {
           break
         case 'input_audio_buffer.speech_stopped': setHearing(false); break
         case 'input_audio_buffer.committed':
-          if (judging) break
+          if (!answering) break
+          answering = false
           judging = true
           clearTimeout(silenceTimer)
           setHearing(false)
@@ -126,7 +132,8 @@ export function useBroCall(lang: BroLang, spicy: boolean) {
           send({ type: 'response.create', response: { output_modalities: ['text'], tool_choice: { type: 'function', name: 'react' } } })
           break
         case 'conversation.item.input_audio_transcription.completed':
-          if (e.transcript?.trim()) setYourText(e.transcript.trim())
+          // Joined, so the tail of a cut answer does not replace it on screen.
+          if (e.transcript?.trim()) setYourText(text => `${text} ${e.transcript}`.trim())
           break
         case 'output_audio_buffer.started': setPhase('bro'); break
         case 'response.output_audio_transcript.done':
