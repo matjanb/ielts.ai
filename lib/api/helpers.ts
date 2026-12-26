@@ -97,7 +97,7 @@ export interface Entitlement {
 // the study plan and the AI coach are paid from the start.
 // Reading and Listening are open: their first three tests are free (tests.is_free),
 // and the database serves the rest only to subscribers.
-const FREE_ALWAYS_LOCKED = ['writing', 'speaking', 'vocabulary', 'studyPlan', 'roast', 'bro', 'practice']
+const FREE_ALWAYS_LOCKED = ['writing', 'speaking', 'vocabulary', 'studyPlan', 'roast', 'practice']
 
 /**
  * Billing + onboarding state the client needs to tailor the UI. The free tier is
@@ -142,7 +142,6 @@ export const AI_DAILY_LIMITS: Record<string, number> = {
   study_plan:       15,
   band_estimate:    80,
   test_explanation: 150,
-  roast:             5, // live voice: the Strategy coach and Bro, up to ~$0.30 a call
 }
 
 /**

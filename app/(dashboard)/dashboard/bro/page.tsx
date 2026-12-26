@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { BroFace } from '@/components/bro/BroFace'
 import { useBroCall } from '@/lib/bro/useBroCall'
@@ -13,6 +13,10 @@ const button: React.CSSProperties = {
 
 function Ready({ spicy, onSpicy, onStart }: { spicy: boolean; onSpicy: (on: boolean) => void; onStart: () => void }) {
   const { t } = useLanguage()
+  const [free, setFree] = useState(false)
+  useEffect(() => {
+    fetch('/api/entitlement').then(r => r.ok ? r.json() : null).then(e => setFree(e?.subscribed === false)).catch(() => {})
+  }, [])
   return (
     <div className="animate-fade-up" style={{ margin: 'auto', maxWidth: 440, width: '100%', textAlign: 'center' }}>
       <BroFace mood={spicy ? 'angry' : 'calm'} size={200} />
@@ -26,7 +30,7 @@ function Ready({ spicy, onSpicy, onStart }: { spicy: boolean; onSpicy: (on: bool
         </span>
       </label>
       <button onClick={onStart} style={{ ...button, width: '100%' }}>{t('bro.start')}</button>
-      <p style={{ fontSize: 13.5, color: 'var(--text-2)', margin: '12px 0 0' }}>{t('bro.micNote')}</p>
+      <p style={{ fontSize: 13.5, color: 'var(--text-2)', margin: '12px 0 0' }}>{t('bro.micNote')}{free && ` ${t('bro.freeNote')}`}</p>
     </div>
   )
 }

@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
-import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
+import { getApiUser, err } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
 import { MODELS } from '@/lib/openai/models'
+import { takeBroRound } from '@/lib/bro/access.server'
 import { broInstructions, LANG_NAME, REACT_TOOL } from '@/lib/bro/persona'
 import type { BroLang } from '@/lib/bro/words'
 
@@ -18,9 +19,8 @@ export async function POST(request: NextRequest) {
   if (typeof body?.sdp !== 'string' || !body.sdp.includes('v=')) return err('Missing SDP offer', 400)
   const lang: BroLang = typeof body.lang === 'string' && Object.hasOwn(LANG_NAME, body.lang) ? body.lang as BroLang : 'en'
 
-  // Counted together with the Strategy coach, the other live voice feature.
-  const gate = await reserveAiUsage(user.id, 'roast')
-  if (gate.error) return gate.error
+  const round = await takeBroRound(user.id)
+  if (round.error) return round.error
 
   try {
     const secret = await openai.realtime.clientSecrets.create({
@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
       body: body.sdp,
     })
     if (!answer.ok) {
-      await gate.release()
+      await round.release()
       await reportError('bro: live voice refused the call', { status: answer.status, message: await answer.text() })
       return err('Could not connect. Please try again.', 502)
     }
@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
       headers: { 'Content-Type': 'application/sdp', 'Cache-Control': 'no-store' },
     })
   } catch (e) {
-    await gate.release()
+    await round.release()
     await reportError('bro: live voice did not start', e)
     return err('Could not connect. Please try again.', 500)
   }
