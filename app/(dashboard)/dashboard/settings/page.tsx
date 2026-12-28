@@ -9,6 +9,7 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { getProfile, updateProfile } from '@/lib/services/user'
 import { getUser, updatePassword, passwordErrorKey, signOut } from '@/lib/services/auth'
+import { openBillingPortal } from '@/lib/paddle/client'
 import { TelegramConnect } from '@/components/agent/TelegramConnect'
 
 const SUPPORT_EMAIL = 'support@ielts.camp'
@@ -78,21 +79,10 @@ export default function SettingsPage() {
     load()
   }, [])
 
-  // Open Paddle's customer portal. If it isn't available (no API key, no Paddle
-  // customer on file, Paddle down) fall back to emailing support so the user is
-  // never left without a way to cancel.
-  async function openBillingPortal() {
+  async function manageBilling() {
     setPortalLoading(true)
-    try {
-      const res = await fetch('/api/paddle/portal', { method: 'POST' })
-      const json = await res.json().catch(() => null)
-      if (res.ok && typeof json?.url === 'string') {
-        window.location.href = json.url
-        return
-      }
-    } catch { /* fall through to support email */ }
+    await openBillingPortal(email)
     setPortalLoading(false)
-    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Cancel subscription')}&body=${encodeURIComponent(`Account email: ${email}\n`)}`
   }
 
   async function handleSave(e: React.FormEvent) {
@@ -258,7 +248,7 @@ export default function SettingsPage() {
             ) : (
               // Paid users go to Paddle's customer portal (cancel, card, invoices),
               // not back to the pricing page.
-              <button type="button" onClick={openBillingPortal} disabled={portalLoading} style={{
+              <button type="button" onClick={manageBilling} disabled={portalLoading} style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 10,
                 fontSize: 14, fontWeight: 600, background: 'none', cursor: portalLoading ? 'wait' : 'pointer',
                 border: '1px solid var(--border-strong)', color: 'var(--text)',

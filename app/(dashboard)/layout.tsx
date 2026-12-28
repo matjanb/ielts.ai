@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback, useSyncExternalStore } from 'react'
 import Link from 'next/link'
+import { takePendingPlan } from '@/lib/pendingPlan'
 import { usePathname, useRouter } from 'next/navigation'
 import { useTheme } from 'next-themes'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
@@ -267,6 +268,11 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!ent) return
     if (!ent.onboardingCompleted) { router.replace('/onboarding'); return }
+    // A guest who picked a period on the pricing page goes on to pay for it.
+    if (pathname === '/dashboard') {
+      const plan = takePendingPlan()
+      if (plan && !ent.subscribed) { router.replace(`/subscription?plan=${plan}`); return }
+    }
     if (ent.subscribed) return
     const area = areaOf(pathname)
     if (area && ent.locked.includes(area)) router.replace('/subscription')

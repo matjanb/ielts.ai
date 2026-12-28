@@ -418,7 +418,13 @@
     "f3": "SI Writing imtihonchisi (Task 1 + 2)",
     "f4": "SI Speaking imtihonchisi (jonli)",
     "f5": "Sizga moslashadigan kunlik reja",
-    "f6": "Natijalarning to‘liq tahlili"
+    "f6": "Natijalarning to‘liq tahlili",
+    "haveTitle": "Sizda Pro bor",
+    "haveSub": "Hammasi ochiq, qayta to‘lash shart emas.",
+    "haveUntil": "Amal qilish muddati: {{date}} gacha",
+    "haveForever": "Muddati cheklanmagan",
+    "haveManage": "Obunani boshqarish",
+    "haveChange": "Boshqa muddat kerakmi? Bizga yozing, ikkinchi obunasiz tarifni almashtiramiz:"
   },
   "common": {
     "aiScoreNote": "Bu — sunʼiy intellektning IELTS mezonlari boʻyicha bahosi, rasmiy natija emas. Imtihondagi ball boshqacha boʻlishi mumkin.",

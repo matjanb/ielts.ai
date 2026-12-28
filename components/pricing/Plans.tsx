@@ -8,6 +8,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { PLANS } from '@/lib/pricing'
+import { savePendingPlan } from '@/lib/pendingPlan'
 import './plans.css'
 
 const money = (n: number) => '$' + n.toFixed(2)
@@ -63,7 +64,7 @@ export function PlanCards({ freeHref, proHref, onPro, initial = '3mo' }: {
           <div className="pp-price"><b>$0</b></div>
           <p className="pp-bill">{t('plans.freeSub')}</p>
           <ul className="pp-list">{FREE.map(k => <li key={k}><Tick />{t(`plans.${k}`)}</li>)}</ul>
-          <Link className="pp-btn" href={freeHref}>{t('plans.freeBtn')}</Link>
+          <Link className="pp-btn" href={freeHref} onClick={() => savePendingPlan(null)}>{t('plans.freeBtn')}</Link>
         </div>
         <div className="pp-card pro">
           <div className="pp-head">
@@ -78,7 +79,7 @@ export function PlanCards({ freeHref, proHref, onPro, initial = '3mo' }: {
           </ul>
           {onPro
             ? <button type="button" className="pp-btn" onClick={() => onPro(plan.id)}>{t('plans.proBtn')}</button>
-            : <Link className="pp-btn" href={proHref === '/subscription' ? `/subscription?plan=${plan.id}` : proHref ?? '/signup'}>{t('plans.proBtn')}</Link>}
+            : <Link className="pp-btn" href={proHref === '/subscription' ? `/subscription?plan=${plan.id}` : proHref ?? '/signup'} onClick={() => savePendingPlan(proHref === '/subscription' ? null : plan.id)}>{t('plans.proBtn')}</Link>}
         </div>
       </div>
       <p className="pp-note">{t('plans.note')}</p>

@@ -6,27 +6,15 @@ import { useRouter } from 'next/navigation'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { LanguageProvider, useLanguage } from '@/lib/i18n/LanguageContext'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { openCheckout } from '@/lib/paddle/client'
+import { openCheckout, openBillingPortal } from '@/lib/paddle/client'
 import { getUser, signOut } from '@/lib/services/auth'
 import { getProfile } from '@/lib/services/user'
 import { isSubscriptionActive } from '@/lib/subscription'
 import { track } from '@/lib/analytics/track'
 import { PLANS } from '@/lib/pricing'
+import type { Profile } from '@/lib/types/database'
 import { PlanCards, PlanTable } from '@/components/pricing/Plans'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
-
-// Open the Paddle overlay checkout for the chosen plan, applying a promo
-// discount when one has been validated.
-async function handleCheckout(planId: string, discountId?: string | null) {
-  try {
-    track('checkout_started', { plan: planId })
-    const { user } = await getUser()
-    const opened = await openCheckout(planId, user, discountId)
-    if (!opened) alert('Checkout is not available yet.')
-  } catch {
-    alert('Network error. Please try again.')
-  }
-}
 
 interface AppliedPromo {
   code: string
@@ -35,11 +23,15 @@ interface AppliedPromo {
 }
 
 function SubscriptionContent() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const router = useRouter()
   const [initialPlan, setInitialPlan] = useState('3mo')
   const [activating, setActivating] = useState(false)
-  const [subscribed, setSubscribed] = useState(false)
+  // undefined until the profile is read: no plans and no checkout before that.
+  const [profile, setProfile] = useState<Profile | null | undefined>(undefined)
+  const [email, setEmail] = useState('')
+  const [portalLoading, setPortalLoading] = useState(false)
+  const subscribed = isSubscriptionActive(profile)
 
   // Promo code: the raw input, the validated discount (if any), and UI state.
   const [promoInput, setPromoInput] = useState('')
@@ -82,15 +74,35 @@ function SubscriptionContent() {
   // Funnel: did the user actually reach the paywall?
   useEffect(() => { track('paywall_viewed') }, [])
 
-  // Know whether the visitor already has an active plan — only then does
-  // "Back to dashboard" make sense (non-subscribers would just bounce back here).
+  // Someone with access sees their plan here instead of the checkout.
   useEffect(() => {
     getUser().then(async ({ user }) => {
-      if (!user) return
-      const profile = await getProfile(user.id)
-      setSubscribed(isSubscriptionActive(profile))
-    })
+      setEmail(user?.email ?? '')
+      setProfile(user ? await getProfile(user.id) : null)
+    }).catch(() => setProfile(null))
   }, [])
+
+  // Open the Paddle overlay checkout for the chosen plan, applying a promo
+  // discount when one has been validated. Paddle would happily sell a second
+  // subscription on top of the first, so read the profile again right before:
+  // the plan may have been bought in another tab since this page was opened.
+  async function handleCheckout(planId: string) {
+    try {
+      const { user } = await getUser()
+      const fresh = user ? await getProfile(user.id) : null
+      if (!user || !fresh) { alert(t('subscription.errNetwork')); return }
+      if (isSubscriptionActive(fresh)) { setProfile(fresh); window.scrollTo(0, 0); return }
+      track('checkout_started', { plan: planId })
+      const opened = await openCheckout(planId, user, promo?.discountId)
+      if (!opened) alert('Checkout is not available yet.')
+    } catch {
+      alert(t('subscription.errNetwork'))
+    }
+  }
+
+  const planName = PLANS.find(p => p.id === profile?.subscription_plan)?.nameKey
+  const until = profile?.lifetime_access || !profile?.subscription_expires_at ? null
+    : new Date(profile.subscription_expires_at).toLocaleDateString(language === 'en' ? 'en-GB' : 'ru-RU', language === 'en' ? { day: 'numeric', month: 'long', year: 'numeric' } : undefined)
 
   // After a successful Paddle checkout we land here with ?checkout=success.
   // Poll the profile until the webhook flips the status to active, then go to
@@ -169,14 +181,42 @@ function SubscriptionContent() {
         {/* Heading */}
         <div style={{ textAlign: 'center', marginBottom: 56 }}>
           <h1 style={{ fontSize: 'clamp(30px, 7vw, 52px)', fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 14px', color: 'var(--text)' }}>
-            {t('subscription.title')}
+            {t(subscribed ? 'subscription.haveTitle' : 'subscription.title')}
           </h1>
           <p style={{ fontSize: 17, color: 'var(--text-2)', margin: 0 }}>
-            {t('subscription.subtitle')}
+            {t(subscribed ? 'subscription.haveSub' : 'subscription.subtitle')}
           </p>
         </div>
 
-        <PlanCards key={initialPlan} initial={initialPlan} freeHref="/dashboard" onPro={planId => handleCheckout(planId, promo?.discountId)} />
+        {subscribed && (
+          <section className="card" style={{ maxWidth: 520, margin: '0 auto', padding: 28 }}>
+            <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--text)' }}>
+              Pro{planName && !profile?.lifetime_access ? ` · ${t(`pricing.${planName}`)}` : ''}
+            </div>
+            <p style={{ fontSize: 16, color: 'var(--text-2)', margin: '6px 0 20px' }}>
+              {until ? t('subscription.haveUntil', { date: until }) : t('subscription.haveForever')}
+            </p>
+            {profile?.stripe_customer_id?.startsWith('ctm_') && (
+              <button
+                type="button"
+                disabled={portalLoading}
+                onClick={async () => { setPortalLoading(true); await openBillingPortal(email); setPortalLoading(false) }}
+                style={{ padding: '12px 22px', borderRadius: 10, border: 'none', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 600, fontSize: 15, cursor: portalLoading ? 'wait' : 'pointer', opacity: portalLoading ? 0.6 : 1 }}
+              >
+                {t('subscription.haveManage')}
+              </button>
+            )}
+            {until && (
+              <p style={{ fontSize: 14, lineHeight: 1.5, color: 'var(--text-2)', margin: '20px 0 0' }}>
+                {t('subscription.haveChange')}{' '}
+                <a href={`mailto:support@ielts.camp?subject=${encodeURIComponent('Change plan')}&body=${encodeURIComponent(`Account email: ${email}\n`)}`} style={{ color: 'var(--text)', fontWeight: 600 }}>support@ielts.camp</a>
+              </p>
+            )}
+          </section>
+        )}
+
+        {profile !== undefined && !subscribed && <>
+        <PlanCards key={initialPlan} initial={initialPlan} freeHref="/dashboard" onPro={handleCheckout} />
 
         {/* Promo code */}
         <div style={{ maxWidth: 420, margin: '36px auto 0' }}>
@@ -226,6 +266,7 @@ function SubscriptionContent() {
           {t('plans.compare')}
         </h2>
         <div style={{ color: 'var(--text)' }}><PlanTable /></div>
+        </>}
 
         {/* Trust row */}
         <div style={{ display: 'flex', justifyContent: 'center', gap: 32, marginTop: 48, color: 'var(--text-2)', fontSize: 13, flexWrap: 'wrap' }}>
