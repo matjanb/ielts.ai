@@ -1,0 +1,57 @@
+/* Plan cards and the comparison table: home page, /pricing and /subscription.
+   Colours are fixed, so they look the same on yellow, white and black. */
+
+.pp { --k: #111; --w: #fff; --y: #ffd400; font-weight: 500 }
+.pp *, .pp *::before { box-sizing: border-box; min-width: 0 }
+.pp ul { list-style: none; margin: 0; padding: 0 }
+.pp p, .pp h3 { margin: 0 }
+
+.pp-tabs { display: flex; width: fit-content; max-width: 100%; margin: 0 auto; padding: 6px; gap: 4px; border-radius: 999px; background: var(--w); border: 2px solid var(--k) }
+.pp .pp-tabs button { display: grid; place-content: center; justify-items: center; min-width: 132px; min-height: 54px; padding: 4px 20px; border: 0; border-radius: 999px; background: none; color: var(--k); font: inherit; font-size: 16px; font-weight: 700; line-height: 1.25; text-align: center; cursor: pointer; transition: background .2s, color .2s }
+.pp .pp-tabs button:hover { background: #f1f1f1 }
+.pp .pp-tabs button[aria-checked=true] { background: var(--k); color: var(--w) }
+.pp-tabs small { font-size: 13px; font-weight: 600; color: #5c5c5c }
+.pp-tabs button[aria-checked=true] small { color: var(--y) }
+
+.pp-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 920px; margin: 40px auto 0; text-align: left }
+.pp-card { display: flex; flex-direction: column; padding: 36px; border-radius: 34px; background: var(--w); color: var(--k); border: 2px solid var(--k) }
+.pp-card.pro { position: relative; background: var(--k); color: var(--w); border-color: var(--y) }
+.pp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px }
+.pp .pp-head h3 { font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2 }
+.pp-tag { padding: 6px 14px; border-radius: 999px; background: var(--y); color: var(--k); font-size: 14px; font-weight: 700; line-height: 1.2 }
+.pp-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; margin-top: 14px; font-size: 18px }
+.pp-price b { font-size: 60px; font-weight: 800; letter-spacing: -.05em; line-height: 1.1; font-variant-numeric: tabular-nums }
+.pp .pp-bill { min-height: 48px; margin-top: 6px; font-size: 16px; line-height: 1.5; color: #5c5c5c }
+.pp .pro .pp-bill { color: #b5b5b5 }
+.pp-list { flex: 1; padding: 22px 0 28px !important }
+.pp-list li { display: flex; gap: 12px; padding: 7px 0; font-size: 17px; line-height: 1.4 }
+.pp-list li:first-child.all { font-weight: 700 }
+.pp-list svg { flex: none; width: 20px; height: 20px; margin-top: 2px }
+.pro .pp-list svg { color: var(--y) }
+.pp .pp-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 8px 24px; border: 2px solid var(--k); border-radius: 28px; background: none; color: var(--k); font: inherit; font-size: 18px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; transition: background .2s, color .2s }
+.pp .pp-btn:hover { background: var(--k); color: var(--w) }
+.pp .pro .pp-btn { background: var(--y); border-color: var(--y) }
+.pp .pro .pp-btn:hover { background: var(--w); border-color: var(--w); color: var(--k) }
+.pp .pp-note { margin-top: 24px; text-align: center; font-size: 16px }
+
+.pp-table { width: 100%; max-width: 920px; margin: 40px auto 0; border-collapse: collapse; table-layout: fixed; font-size: 17px; line-height: 1.4 }
+.pp .pp-table th, .pp .pp-table td { padding: 18px 14px; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); text-align: center; vertical-align: middle; font-size: inherit; font-weight: 500; color: inherit; white-space: normal; overflow-wrap: break-word }
+.pp .pp-table th:first-child { padding-left: 0; text-align: left; font-weight: 700 }
+.pp .pp-table td:last-child { font-weight: 700 }
+.pp-table small { display: block; margin-top: 2px; font-size: 15px; font-weight: 500; opacity: .7 }
+.pp-table col.v { width: 23% }
+.pp-table svg { display: inline-block; width: 22px; height: 22px; vertical-align: middle }
+
+@media (max-width: 760px) {
+  .pp-tabs { width: 100% }
+  .pp .pp-tabs button { flex: 1; min-width: 0; padding: 4px 6px; font-size: 15px }
+  .pp-tabs small { font-size: 12px }
+  .pp-cards { grid-template-columns: 1fr; gap: 14px; margin-top: 28px }
+  .pp-card { padding: 28px 24px; border-radius: 28px }
+  .pp-card.pro { order: -1 }
+  .pp .pp-bill { min-height: 0 }
+  .pp .pp-table { font-size: 15px }
+  .pp .pp-table th, .pp .pp-table td { padding: 14px 6px }
+  .pp-table small { font-size: 13px }
+  .pp-table col.v { width: 27% }
+}

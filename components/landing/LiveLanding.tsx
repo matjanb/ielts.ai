@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
-import { PLANS } from '@/lib/pricing'
+import { PlanCards } from '@/components/pricing/Plans'
 import { DIGIT_H, dotText } from '@/lib/dotDigits'
 import { createClient } from '@/lib/supabase/client'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
@@ -243,7 +243,7 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
         ScrollTrigger.create({ trigger: '#ll-hero', start: 'bottom 40%', end: 99999, onToggle: s => setFloatNav(s.isActive) })
         SECTIONS.forEach(([id]) => ScrollTrigger.create({ trigger: '#' + id, start: 'top 45%', end: 'bottom 45%', onToggle: s => { if (s.isActive) setActive(id); else setActive(a => (a === id ? '' : a)) } }))
 
-        if (FINE) $$('.ll-pl').forEach(c => {
+        if (FINE) $$('.pp-card').forEach(c => {
           const rx = gsap.quickTo(c, 'rotationX', { duration: 0.6, ease: 'power3' }), ry = gsap.quickTo(c, 'rotationY', { duration: 0.6, ease: 'power3' })
           const mv = (e: PointerEvent) => { const b = c.getBoundingClientRect(); gsap.set(c, { transformPerspective: 1100 }); ry(((e.clientX - b.left) / b.width - 0.5) * 9); rx(-((e.clientY - b.top) / b.height - 0.5) * 9) }
           const lv = () => { rx(0); ry(0) }
@@ -255,7 +255,7 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
         gsap.to('#ll-tl3 i b', { scale: 1, stagger: 0.25, duration: 0.5, ease: 'back.out(2)', scrollTrigger: { trigger: '#ll-tl3', start: 'top 78%' } })
         $$('#ll-rv svg').forEach(s => gsap.from(s.querySelectorAll('.f'), { scale: 0, transformOrigin: 'center', duration: 0.5, stagger: { amount: 0.8, from: 'random' }, ease: 'back.out(3)', scrollTrigger: { trigger: s, start: 'top 88%' } }))
 
-        gsap.from('.ll-pl', { rotationX: -40, y: 80, opacity: 0, transformPerspective: 1200, transformOrigin: '50% 100%', stagger: 0.12, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.ll-pr', start: 'top 82%' } })
+        gsap.from('.pp-card', { rotationX: -40, y: 80, opacity: 0, transformPerspective: 1200, transformOrigin: '50% 100%', stagger: 0.12, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.pp-cards', start: 'top 82%' } })
         gsap.from('.ll-ts tbody tr', { x: -30, opacity: 0, stagger: 0.08, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.ll-ts', start: 'top 82%' } })
         gsap.from('.ll-ts td b', { scale: 0, stagger: 0.12, duration: 0.7, ease: 'elastic.out(1,.5)', delay: 0.4, scrollTrigger: { trigger: '.ll-ts', start: 'top 82%' } })
 
@@ -280,8 +280,6 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
 
   const caps = [t('land.hero.cap1'), t('land.hero.cap2'), t('land.hero.cap3')]
   const reviews = [['8.5', 'r1'], ['7.5', 'r2'], ['7.0', 'r3']] as const
-  const durName = (k: string) => t(`pricing.${k}`)
-  const money = (n: number) => '$' + n.toFixed(2)
 
   return (
     <div ref={root} className="ll" style={{ fontFamily }}>
@@ -377,18 +375,8 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
 
       <section className="ll-yel" id="ll-prices"><div className="ll-in">
         <h2 className="ll-sp">{t('land.price.title')}</h2>
-        <div className="ll-pr">{PLANS.map(p => (
-          <div key={p.id} className={'ll-pl' + (p.popular ? ' m' : '')}>
-            <h3>{durName(p.nameKey)}</h3>
-            <div className="ll-p">{money(p.price)}</div>
-            <small>{p.months === 1 ? t('land.price.monthly') : t('land.price.save', { full: money(p.fullPrice), pct: String(p.discountPct), pm: money(p.price / p.months) })}</small>
-            <Link className={'ll-btn' + (p.popular ? '' : ' ll-d')} href="/signup">{t('land.price.choose', { name: durName(p.nameKey) })}</Link>
-          </div>
-        ))}</div>
-        <div className="ll-all">
-          <div><h3>{t('land.price.freeT')}</h3><ul>{(['f1', 'f2', 'f3'] as const).map(k => <li key={k}>{t(`land.price.${k}`)}</li>)}</ul></div>
-          <div><h3>{t('land.price.subT')}</h3><ul>{(['s1', 's2', 's3'] as const).map(k => <li key={k}>{t(`land.price.${k}`)}</li>)}</ul></div>
-        </div>
+        <div style={{ marginTop: 56 }}><PlanCards freeHref={signedIn ? '/dashboard' : '/signup'} proHref={signedIn ? '/subscription' : '/signup'} /></div>
+        <p style={{ textAlign: 'center', marginTop: 20 }}><Link className="ll-btn ll-o" href="/pricing">{t('plans.compare')}</Link></p>
       </div></section>
 
       <section className="ll-blk" id="ll-schools"><div className="ll-in ll-sc">

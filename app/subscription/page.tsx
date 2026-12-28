@@ -12,6 +12,7 @@ import { getProfile } from '@/lib/services/user'
 import { isSubscriptionActive } from '@/lib/subscription'
 import { track } from '@/lib/analytics/track'
 import { PLANS } from '@/lib/pricing'
+import { PlanCards, PlanTable } from '@/components/pricing/Plans'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
 
 // Open the Paddle overlay checkout for the chosen plan, applying a promo
@@ -33,21 +34,10 @@ interface AppliedPromo {
   percentOff: number | null
 }
 
-const FEATURES = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'].map(k => `subscription.${k}`)
-
-
-function CheckIcon() {
-  return (
-    <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 12l5 5L20 7"/>
-    </svg>
-  )
-}
-
 function SubscriptionContent() {
   const { t } = useLanguage()
   const router = useRouter()
-  const [selected, setSelected] = useState('3mo')
+  const [initialPlan, setInitialPlan] = useState('3mo')
   const [activating, setActivating] = useState(false)
   const [subscribed, setSubscribed] = useState(false)
 
@@ -81,6 +71,13 @@ function SubscriptionContent() {
   function clearPromo() {
     setPromo(null); setPromoInput(''); setPromoError('')
   }
+
+  // The pricing page sends the chosen period along: /subscription?plan=12mo
+  useEffect(() => {
+    const plan = new URLSearchParams(window.location.search).get('plan')
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only known in the browser
+    if (PLANS.some(p => p.id === plan)) setInitialPlan(plan!)
+  }, [])
 
   // Funnel: did the user actually reach the paywall?
   useEffect(() => { track('paywall_viewed') }, [])
@@ -179,122 +176,7 @@ function SubscriptionContent() {
           </p>
         </div>
 
-        {/* What's free vs what a plan adds — answers "what am I paying for?" */}
-        <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-          gap: 16, maxWidth: 760, margin: '0 auto 48px',
-        }}>
-          <div className="card" style={{ padding: 24, background: 'var(--bg-elev)' }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-2)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 14 }}>
-              {t('subscription.freeColTitle')}
-            </div>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 11 }}>
-              {['freeCol1', 'freeCol2', 'freeCol3'].map(k => (
-                <li key={k} style={{ display: 'flex', gap: 10, fontSize: 14, alignItems: 'flex-start', color: 'var(--text)' }}>
-                  <CheckIcon /><span>{t(`subscription.${k}`)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="card" style={{ padding: 24, borderColor: 'var(--accent)', background: 'var(--accent-soft)' }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 14 }}>
-              {t('subscription.proColTitle')}
-            </div>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 11 }}>
-              {['proCol1', 'proCol2', 'proCol3', 'proCol4'].map(k => (
-                <li key={k} style={{ display: 'flex', gap: 10, fontSize: 14, alignItems: 'flex-start', color: 'var(--text)' }}>
-                  <CheckIcon /><span>{t(`subscription.${k}`)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Plan cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16, maxWidth: 1000, margin: '0 auto' }}>
-          {PLANS.map(plan => {
-            const isSelected = selected === plan.id
-            const perMonth = (plan.price / plan.months).toFixed(2)
-            const original = plan.fullPrice.toFixed(2)
-            return (
-              <div
-                key={plan.id}
-                onClick={() => setSelected(plan.id)}
-                className="card"
-                style={{
-                  padding: 28, position: 'relative', cursor: 'pointer',
-                  borderColor: isSelected ? 'var(--accent)' : 'var(--border)',
-                  borderWidth: isSelected ? 2 : 1,
-                  background: plan.popular ? 'var(--accent-soft)' : 'var(--bg-elev)',
-                  transform: isSelected ? 'translateY(-4px)' : 'none',
-                  transition: 'all .2s',
-                }}
-              >
-                {plan.popular && (
-                  <div style={{
-                    position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)',
-                    padding: '4px 14px', background: 'var(--accent)', color: 'var(--accent-fg)',
-                    borderRadius: 999, fontSize: 11, fontWeight: 700, whiteSpace: 'nowrap',
-                  }}>
-                    {t('pricing.popular')}
-                  </div>
-                )}
-                {plan.best && (
-                  <div style={{
-                    position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)',
-                    padding: '4px 14px', background: 'var(--warn)', color: 'white',
-                    borderRadius: 999, fontSize: 11, fontWeight: 700, whiteSpace: 'nowrap',
-                  }}>
-                    {t('pricing.bestValue')}
-                  </div>
-                )}
-
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-                  <h3 style={{ fontSize: 20, fontWeight: 700, margin: 0, color: 'var(--text)' }}>{t(`pricing.${plan.nameKey}`)}</h3>
-                  {plan.discountPct > 0 && (
-                    <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)', background: 'var(--accent-soft)', padding: '3px 9px', borderRadius: 999 }}>
-                      −{plan.discountPct}%
-                    </span>
-                  )}
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, marginBottom: 4 }}>
-                  <span style={{ fontSize: 16, color: 'var(--text-2)', marginBottom: 6 }}>$</span>
-                  <span style={{ fontSize: 48, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1, color: 'var(--text)', fontVariantNumeric: 'tabular-nums' }}>{plan.price}</span>
-                  {plan.discountPct > 0 && (
-                    <span style={{ fontSize: 15, color: 'var(--text-3)', textDecoration: 'line-through', marginBottom: 6 }}>${original}</span>
-                  )}
-                </div>
-                <div style={{ fontSize: 13, color: 'var(--text-3)', marginBottom: 20 }}>
-                  {t('pricing.perMo', { p: `$${perMonth}` })}
-                </div>
-
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 24px', display: 'grid', gap: 10 }}>
-                  {FEATURES.map((f, i) => (
-                    <li key={i} style={{ display: 'flex', gap: 10, fontSize: 14, alignItems: 'flex-start', color: 'var(--text)' }}>
-                      <CheckIcon />
-                      <span>{t(f)}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <button
-                  onClick={e => { e.stopPropagation(); handleCheckout(plan.id, promo?.discountId) }}
-                  style={{
-                    width: '100%', padding: '14px 16px', borderRadius: 12, fontSize: 14, fontWeight: 600,
-                    background: plan.popular ? 'var(--accent)' : 'var(--bg-soft)',
-                    color: plan.popular ? 'var(--accent-fg)' : 'var(--text)',
-                    border: plan.popular ? 'none' : '1px solid var(--border-strong)',
-                    cursor: 'pointer', transition: 'background .15s',
-                    justifyContent: 'center', display: 'flex', alignItems: 'center',
-                  }}
-                >
-                  {t('subscription.upgradeBtn')}
-                </button>
-              </div>
-            )
-          })}
-        </div>
+        <PlanCards key={initialPlan} initial={initialPlan} freeHref="/dashboard" onPro={planId => handleCheckout(planId, promo?.discountId)} />
 
         {/* Promo code */}
         <div style={{ maxWidth: 420, margin: '36px auto 0' }}>
@@ -339,6 +221,11 @@ function SubscriptionContent() {
             </form>
           )}
         </div>
+
+        <h2 style={{ textAlign: 'center', fontSize: 'clamp(26px, 5vw, 38px)', fontWeight: 700, letterSpacing: '-0.03em', margin: '72px 0 0', color: 'var(--text)' }}>
+          {t('plans.compare')}
+        </h2>
+        <div style={{ color: 'var(--text)' }}><PlanTable /></div>
 
         {/* Trust row */}
         <div style={{ display: 'flex', justifyContent: 'center', gap: 32, marginTop: 48, color: 'var(--text-2)', fontSize: 13, flexWrap: 'wrap' }}>
