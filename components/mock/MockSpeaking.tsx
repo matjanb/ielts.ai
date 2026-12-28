@@ -295,7 +295,7 @@ function Interview({ mockId, onDone, onFail }: { mockId: string; onDone: (payloa
   return (
     <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: 'var(--bg)', color: 'var(--text)' }}>
       <audio ref={audioRef} autoPlay hidden />
-      <div style={{ flexShrink: 0, background: '#2b2b2b', color: '#fff', padding: '8px 16px', minHeight: 48, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+      <div style={{ flexShrink: 0, background: 'var(--exam-bar)', color: '#fff', padding: '8px 16px', minHeight: 48, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
         <strong style={{ fontSize: 13.5 }}>Speaking · {t('mockExam.part')} {partOf(stage)}</strong>
         {stage === 'prep' && <ExamClock seconds={view.left} warnAt={15} label={t('mockExam.prep')} />}
         {stage === 'talk' && <ExamClock seconds={view.left} warnAt={15} label={t('mockExam.talk')} />}

@@ -1,0 +1,76 @@
+'use client'
+
+// The header and footer shared by the public pages: home and /pricing.
+
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { DotMark, Wordmark } from '@/components/brand/DotMark'
+import { createClient } from '@/lib/supabase/client'
+import './home.css'
+
+export const SCHOOLS_MAIL = 'mailto:schools@ielts.camp?subject=ielts.camp%20for%20schools'
+
+/** Signed-in visitors keep their session here; their links lead to the dashboard. */
+export function useSignedIn() {
+  const [signedIn, setSignedIn] = useState(false)
+  useEffect(() => {
+    createClient().auth.getSession().then(({ data }) => setSignedIn(!!data.session)).catch(() => {})
+  }, [])
+  return signedIn
+}
+
+function Logo() {
+  return <Link className="hm-logo" href="/" aria-label="ielts.camp"><DotMark size={27} /><Wordmark /></Link>
+}
+
+export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pricing' }) {
+  const { t } = useLanguage()
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const account = signedIn ? ['/dashboard', 'nav.dashboard'] : ['/login', 'nav.login']
+  return (
+    <header className="hm-head">
+      <div className="hm-w">
+        <Logo />
+        <nav id="hm-nav" className={open ? 'open' : undefined} aria-label={t('land.nav.label')} onClick={e => { if ((e.target as HTMLElement).closest('a')) setOpen(false) }}>
+          <Link href="/#parts">{t('land.nav.tasks')}</Link>
+          <Link href="/#how">{t('home.navPlan')}</Link>
+          <Link href="/#bro">{t('home.navBro')}</Link>
+          <Link href="/pricing" aria-current={page === 'pricing' ? 'page' : undefined}>{t('nav.pricing')}</Link>
+          <Link className="only-menu" href="/essay-checker">{t('nav.essayChecker')}</Link>
+          <a className="only-menu" href={SCHOOLS_MAIL}>{t('footer.navSchools')}</a>
+          <Link href={account[0]}>{t(account[1])}</Link>
+        </nav>
+        <div className="hm-tools"><LanguageSwitcher /><ThemeToggle /></div>
+        <Link className="hm-btn s hm-start" href={signedIn ? '/dashboard' : '/signup'}>{t(signedIn ? 'nav.dashboard' : 'plans.freeBtn')}</Link>
+        <button type="button" className="hm-burger" aria-expanded={open} aria-controls="hm-nav" aria-label={t('home.menu')} onClick={() => setOpen(o => !o)}><i /><i /></button>
+      </div>
+    </header>
+  )
+}
+
+export function SiteFooter() {
+  const { t } = useLanguage()
+  return (
+    <footer className="hm-foot"><div className="hm-w">
+      <ul>
+        <li><Link href="/essay-checker">{t('nav.essayChecker')}</Link></li>
+        <li><Link href="/pricing">{t('nav.pricing')}</Link></li>
+        <li><a href={SCHOOLS_MAIL}>{t('footer.navSchools')}</a></li>
+        <li><Link href="/privacy">{t('footer.navPrivacy')}</Link></li>
+        <li><Link href="/terms">{t('footer.navTerms')}</Link></li>
+        <li><Link href="/refund">{t('footer.navRefund')}</Link></li>
+      </ul>
+      <div className="hm-leg"><Logo /><p>{t('land.foot')}</p></div>
+    </div></footer>
+  )
+}

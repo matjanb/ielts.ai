@@ -8,7 +8,7 @@ import { DotMark } from '@/components/brand/DotMark'
 // black, yellow and white, with the dotted 9 as the picture.
 export function OopsScreen({ kind, onRetry }: { kind: 'error' | 'notFound'; onRetry?: () => void }) {
   const { t } = useLanguage()
-  const btn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 50, padding: '0 26px', borderRadius: 999, fontWeight: 700, fontSize: 15 }
+  const btn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 50, padding: '0 26px', borderRadius: 'var(--radius)', fontWeight: 700, fontSize: 15 }
   return (
     <main className="page-in" style={{ minHeight: '100svh', display: 'grid', placeItems: 'center', padding: 24, background: 'var(--bg)', color: 'var(--text)' }}>
       <div style={{ textAlign: 'center', maxWidth: 460 }}>
@@ -18,8 +18,8 @@ export function OopsScreen({ kind, onRetry }: { kind: 'error' | 'notFound'; onRe
         </h1>
         <p style={{ color: 'var(--text-2)', fontSize: 16, margin: '0 0 28px' }}>{kind === 'error' ? t('oops.errSub') : t('oops.nfSub')}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
-          {onRetry && <button type="button" onClick={onRetry} style={{ ...btn, background: 'var(--yellow)', color: '#111' }}>{t('oops.retry')}</button>}
-          <Link href="/dashboard" style={{ ...btn, background: onRetry ? 'transparent' : 'var(--yellow)', color: onRetry ? 'var(--text)' : '#111', boxShadow: onRetry ? 'inset 0 0 0 2px var(--border-strong)' : undefined }}>{t('oops.dash')}</Link>
+          {onRetry && <button type="button" onClick={onRetry} style={{ ...btn, background: 'var(--accent)', color: 'var(--accent-fg)' }}>{t('oops.retry')}</button>}
+          <Link href="/dashboard" style={{ ...btn, background: onRetry ? 'transparent' : 'var(--accent)', color: onRetry ? 'var(--text)' : 'var(--accent-fg)', boxShadow: onRetry ? 'inset 0 0 0 2px var(--border-strong)' : undefined }}>{t('oops.dash')}</Link>
           <Link href="/" style={{ ...btn, background: 'transparent', color: 'var(--text)', boxShadow: 'inset 0 0 0 2px var(--border-strong)' }}>{t('oops.home')}</Link>
         </div>
       </div>

@@ -5,50 +5,67 @@
 
 /* ── Design tokens ──────────────────────────────────────── */
 :root {
-  /* Light theme: white pages, black text and buttons, yellow highlights */
-  --bg: #ffffff;
+  /* Light theme (default): cream paper, navy buttons, book headings.
+     The same palette as sathustle.com; only the corners are rounder. */
+  --bg: #faf9f5;
   --bg-elev: #ffffff;
-  --bg-soft: #f4f4f2;
-  --border: #e8e8e4;
-  --border-strong: #d6d6d0;
-  --text: #111111;
-  --text-2: #4d4d4d;
-  --text-3: #7d7d7d;
-  --accent: #111111;
-  --accent-hover: #2d2d2d;
-  --accent-soft: #fff3b3;
-  --accent-fg: #ffffff;
-  --yellow: #ffd400;
-  --warn: #b7791f;
-  --danger: #c2412d;
-  --info: #2f6fd0;
+  --bg-soft: #f3f1ea;
+  --border: #e7e4db;
+  --border-strong: #cfcbbf;
+  --text: #171b26;
+  --text-2: #545b69;
+  --text-3: #6f7583;
+  --accent: #001a55;
+  --accent-hover: #0b2c78;
+  --accent-soft: #e6ebf7;
+  --accent-fg: #faf9f5;
+  --warn: #94600f;
+  --danger: #b3362a;
+  --good: #1f7a4d;
+  --info: #2a5fc4;
+  /* Highlighter strokes behind words, always under dark or light text of the theme */
+  --mark-y: #fde68a; --mark-b: #bfe3ff; --mark-r: #ffc9c9; --mark-g: #bbf7d0;
+  /* Quiet coloured tiles */
+  --tile-v: #e0d9ef; --tile-g: #d9efe3; --tile-r: #f7e0e8; --tile-y: #f9edcc;
+  /* The bubbles of the score board: light, body, shade */
+  --dot-hi: #8ea8ec; --dot: #17398f; --dot-lo: #001a55;
+  /* Top bar of a running test */
+  --exam-bar: #001a55; --exam-btn: #2f62d9; --exam-key: #faf9f5;
   --radius-sm: 10px;
   --radius: 14px;
-  --radius-lg: 22px;
-  --radius-xl: 30px;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.05);
-  --shadow: 0 1px 2px rgba(0,0,0,0.05), 0 10px 28px -10px rgba(0,0,0,0.12);
-  --shadow-lg: 0 1px 2px rgba(0,0,0,0.05), 0 28px 56px -18px rgba(0,0,0,0.18);
-  --font-sans-stack: "Onest", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-display-stack: "Onest", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-mono-stack: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
-  --font-display: var(--font-sans);
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --shadow-sm: 0 1px 2px rgba(0,26,85,0.05), 0 0 0 1px rgba(0,26,85,0.04);
+  --shadow: 0 1px 2px rgba(0,26,85,0.05), 0 12px 30px -14px rgba(0,26,85,0.22);
+  --shadow-lg: 0 24px 50px -28px rgba(0,26,85,0.35);
+  --font-sans-stack: "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display-stack: "Lora", Georgia, "Times New Roman", serif;
+  --font-mono-stack: "Geist Mono", ui-monospace, "SF Mono", monospace;
+  --font-display: var(--font-lora, var(--font-display-stack));
 }
 
-/* Dark theme (default): the black, yellow and white of the home page */
+/* Dark theme, switched on with the button: the same navy at night */
 .dark {
-  --bg: #111111;
-  --bg-elev: #1a1a1a;
-  --bg-soft: #222222;
-  --border: #2a2a2a;
-  --border-strong: #3a3a3a;
-  --text: #ffffff;
-  --text-2: #c9c9c9;
-  --text-3: #8f8f8f;
-  --accent: #ffd400;
-  --accent-hover: #ffe14d;
-  --accent-soft: rgba(255, 212, 0, 0.12);
-  --accent-fg: #111111;
+  --bg: #0f1420;
+  --bg-elev: #171d2c;
+  --bg-soft: #1f2637;
+  --border: #2a3246;
+  --border-strong: #3d4760;
+  --text: #f3f1ea;
+  --text-2: #b9bfcd;
+  --text-3: #939bad;
+  --accent: #a9c1ff;
+  --accent-hover: #c3d4ff;
+  --accent-soft: rgba(169, 193, 255, 0.14);
+  --accent-fg: #0d1530;
+  --warn: #e4b54f;
+  --danger: #f08a7b;
+  --good: #62c594;
+  --info: #8fb4ff;
+  --mark-y: #6b5510; --mark-b: #1f4a70; --mark-r: #6d2c33; --mark-g: #1d5a3a;
+  --tile-v: #2a2540; --tile-g: #17322a; --tile-r: #37222e; --tile-y: #352c17;
+  --dot-hi: #e3ebff; --dot: #a9c1ff; --dot-lo: #6483d8;
+  --exam-bar: #0a1130; --exam-btn: #3a6be0; --exam-key: #faf9f5;
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
   --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 10px 28px -10px rgba(0,0,0,0.6);
   --shadow-lg: 0 1px 2px rgba(0,0,0,0.5), 0 28px 56px -18px rgba(0,0,0,0.75);
@@ -56,14 +73,16 @@
 
 /* The ielts.camp mark: dots jump in a wave on hover */
 .dm circle { transform-box: fill-box; transform-origin: center; transition: fill .3s ease calc(var(--d) * 45ms), stroke .3s ease calc(var(--d) * 45ms) }
-/* Hover on the logo: empty bubbles fill with yellow in a wave, all bubbles hop, then the letters hop one by one */
+/* Hover on the logo: all bubbles turn blue in a wave, all bubbles hop, then the letters hop one by one */
 a:hover .dm circle, .dm-host:hover .dm circle, .dm-host-a:hover .dm circle { animation: dmJump .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) * 45ms) both }
-a:hover .dm circle.off, .dm-host:hover .dm circle.off, .ll-ftlogo:hover .dm circle.off { fill: #ffd400; stroke: #ffd400 }
-.ll-ftlogo:hover .dm circle { animation: dmJump .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) * 45ms) both }
+.dm { --dm: var(--text) }
+.dm circle.on { fill: var(--dm) }
+.dm circle.off { fill: transparent; stroke: var(--dm); stroke-opacity: .42 }
+a:hover .dm circle, .dm-host:hover .dm circle, .dm-host-a:hover .dm circle { fill: #3f74ee; stroke: #3f74ee; stroke-opacity: 1 }
 .dm-word { display: inline-flex; white-space: nowrap }
 .dm-word > span { display: inline-block; transition: color .25s ease calc(200ms + var(--i) * 40ms) }
-a:hover .dm-word > span, .dm-host:hover .dm-word > span, .ll-ftlogo:hover .dm-word > span { color: #ffd400 }
-a:hover .dm-word > span, .dm-host:hover .dm-word > span, .ll-ftlogo:hover .dm-word > span { animation: dmHop .5s cubic-bezier(.3, 1.6, .5, 1) calc(200ms + var(--i) * 40ms) both }
+a:hover .dm-word > span, .dm-host:hover .dm-word > span { color: #3f74ee }
+a:hover .dm-word > span, .dm-host:hover .dm-word > span { animation: dmHop .5s cubic-bezier(.3, 1.6, .5, 1) calc(200ms + var(--i) * 40ms) both }
 @keyframes dmHop { 0%, 100% { transform: none } 40% { transform: translateY(-.28em) } }
 @keyframes dmJump { 0% { transform: none } 35% { transform: translateY(-5px) scale(1.25) } 100% { transform: none } }
 
@@ -87,6 +106,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Headings are set in the book face everywhere; its bold cut looks heavy, so
+   the weight wins over the older inline styles. */
+h1, h2, .font-serif { font-family: var(--font-display); font-weight: 500 !important; }
 
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; padding: 0; }
 a { color: inherit; text-decoration: none; }
@@ -177,8 +200,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .font-serif {
   font-family: var(--font-display, var(--font-display-stack));
   font-style: normal;
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;
 }
 .font-mono-custom {
   font-family: var(--font-mono, var(--font-mono-stack));
@@ -188,7 +210,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .input {
   width: 100%;
   padding: 11px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font: inherit;
   /* ≥16px or iOS Safari zooms into the field on focus */
   font-size: 16px;
@@ -336,7 +358,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .dot-wipe { position: fixed; inset: -6px; z-index: 200; display: grid; pointer-events: all; overflow: hidden }
 /* Each bubble is a glossy sphere: light from the top left, a soft rim below */
 .dot-wipe i { display: block; margin: -11px; border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #fff6b8 0 6%, #ffe14d 22%, #ffd400 48%, #e6b800 78%, #c79c00 100%);
+  background: radial-gradient(circle at 34% 30%, #c9d6fb 0 5%, #7f9be6 20%, #2a4fae 48%, #0b2c78 76%, #001a55 100%);
   box-shadow: 0 6px 14px rgba(0, 0, 0, .18); will-change: transform }
 .dot-wipe.cover i { transform: scale(0); animation: dotFill .34s cubic-bezier(.22, .9, .32, 1) calc(var(--t) * 200ms) both }
 .dot-wipe.reveal { pointer-events: none }
@@ -354,4 +376,4 @@ a:hover > .nav-tile { transform: scale(1.1) }
 .sb-arrow { animation: dotBlink 1.2s ease-in-out infinite }
 @media (prefers-reduced-motion: reduce) { .sb circle.on, .sb-arrow { animation: none !important } }
 .skill-tile .card { transition: transform .25s cubic-bezier(.2, .8, .2, 1), border-color .25s }
-.skill-tile:hover .card { transform: translateY(-3px); border-color: var(--yellow) }
+.skill-tile:hover .card { transform: translateY(-3px); border-color: var(--accent) }

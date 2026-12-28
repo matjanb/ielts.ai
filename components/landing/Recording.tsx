@@ -55,10 +55,10 @@ export function Recording() {
         onEnded={() => { setPlaying(false); seek(0) }}
       />
       {!open ? (
-        <button type="button" className="ll-btn" onClick={toggle}>{t('land.exam.play')}</button>
+        <button type="button" className="hm-btn" onClick={toggle}>{t('land.exam.play')}</button>
       ) : (
-        <div className="ll-rec">
-          <button type="button" autoFocus className="ll-rec-b" onClick={toggle} aria-label={t(playing ? 'land.exam.pause' : 'land.exam.play')}>
+        <div className="hm-rec">
+          <button type="button" autoFocus className="hm-rec-b" onClick={toggle} aria-label={t(playing ? 'land.exam.pause' : 'land.exam.play')}>
             <svg viewBox="0 0 24 24" aria-hidden="true">{playing ? <path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" /> : <path d="M8 4.8v14.4L19.5 12z" />}</svg>
           </button>
           <input
@@ -67,7 +67,7 @@ export function Recording() {
             style={{ '--p': `${length ? (time / length) * 100 : 0}%` } as React.CSSProperties}
             onChange={e => seek(Number(e.target.value))}
           />
-          <span className="ll-rec-t">{clock(time)} / {clock(length)}</span>
+          <span className="hm-rec-t">{clock(time)} / {clock(length)}</span>
         </div>
       )}
     </>

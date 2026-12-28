@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
-import { Onest } from 'next/font/google'
 import { PricingPage } from '@/components/pricing/PricingPage'
 
-const onest = Onest({ subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'], weight: ['500', '600', '700', '800'], display: 'swap' })
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ielts.camp'
 
 export const metadata: Metadata = {
@@ -12,5 +10,5 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  return <main className={onest.className}><PricingPage /></main>
+  return <main><PricingPage /></main>
 }

@@ -89,7 +89,7 @@ export function AnnotatedPassage({ text, marks, onChange }: { text: string; mark
         <div ref={toolRef} role="toolbar" style={{
           position: 'fixed', zIndex: 70, top: Math.min(tool.y + 8, window.innerHeight - (editing ? 190 : 60)),
           left: Math.min(Math.max(tool.x, 130), window.innerWidth - 130), transform: 'translateX(-50%)',
-          background: '#2b2b2b', color: '#fff', borderRadius: 10, padding: 4, boxShadow: 'var(--shadow-lg)',
+          background: 'var(--exam-bar)', color: '#fff', borderRadius: 10, padding: 4, boxShadow: 'var(--shadow-lg)',
         }}>
           {tool.pick ? (
             <div style={{ display: 'flex' }}>

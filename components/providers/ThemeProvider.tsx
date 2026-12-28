@@ -10,7 +10,7 @@ import type { ReactNode } from 'react'
 function ThemeColorMeta() {
   const { resolvedTheme } = useTheme()
   useEffect(() => {
-    const color = resolvedTheme === 'dark' ? '#111111' : '#ffffff'
+    const color = resolvedTheme === 'dark' ? '#0f1420' : '#faf9f5'
     let meta = document.querySelector('meta[name="theme-color"]') as HTMLMetaElement | null
     if (!meta) {
       meta = document.createElement('meta')
@@ -26,7 +26,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
       enableSystem={false}
       disableTransitionOnChange={false}
     >

@@ -156,8 +156,8 @@ function SkillTile({ skill, score, delta, locked }: { skill: string; score?: num
         <div style={{ filter: locked ? 'blur(4px)' : undefined, opacity: locked ? 0.55 : 1, pointerEvents: locked ? 'none' : undefined }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div className="nav-tile" style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--yellow)', display: 'grid', placeItems: 'center', transition: 'transform .3s cubic-bezier(.3,1.6,.5,1)' }}>
-                <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <div className="nav-tile" style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--accent)', display: 'grid', placeItems: 'center', transition: 'transform .3s cubic-bezier(.3,1.6,.5,1)' }}>
+                <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="var(--accent-fg)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   {SKILL_ICONS[skill]}
                 </svg>
               </div>
@@ -182,7 +182,7 @@ function SkillTile({ skill, score, delta, locked }: { skill: string; score?: num
                 {t('dash.proLocked')}
               </span>
               <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>{skillLabel}</span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', minHeight: 40, padding: '0 18px', borderRadius: 999, background: 'var(--yellow)', color: '#111', fontWeight: 700, fontSize: 13 }}>{t('dash.proCta')}</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', minHeight: 40, padding: '0 18px', borderRadius: 'var(--radius)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 13 }}>{t('dash.proCta')}</span>
             </div>
           </div>
         )}

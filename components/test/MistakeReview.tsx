@@ -193,5 +193,5 @@ function Row({ title, children }: { title: string; children: ReactNode }) {
 
 /** The sign says right or wrong too, so colour is not the only clue. */
 function Answer({ right, children }: { right: boolean; children: ReactNode }) {
-  return <div lang="en" style={{ overflowWrap: 'anywhere' }}><span aria-hidden style={{ color: right ? '#2e9e6b' : 'var(--danger)', marginRight: 8 }}>{right ? '✓' : '✕'}</span>{children}</div>
+  return <div lang="en" style={{ overflowWrap: 'anywhere' }}><span aria-hidden style={{ color: right ? 'var(--good)' : 'var(--danger)', marginRight: 8 }}>{right ? '✓' : '✕'}</span>{children}</div>
 }

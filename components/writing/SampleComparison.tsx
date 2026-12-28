@@ -13,7 +13,7 @@ interface Point {
 }
 interface Sample { low: string; high: string; points: Point[] }
 
-const AMBER = '#e4b54f', GREEN = '#3aa278'
+const AMBER = 'var(--warn)', GREEN = 'var(--good)'
 const CRITERION_KEY = { task: 'wtest.critTask', coherence: 'wtest.critCoherence', lexical: 'wtest.critLexical', grammar: 'wtest.critGrammar' } as const
 
 function Badge({ n, color }: { n: number; color: string }) {
@@ -25,11 +25,11 @@ function Badge({ n, color }: { n: number; color: string }) {
 function Answer({ text, quotes, band, color }: { text: string; quotes: string[]; band: string; color: string }) {
   const { t } = useLanguage()
   return (
-    <section style={{ background: '#16191b', borderRadius: 10, padding: 16, borderTop: `3px solid ${color}`, minWidth: 0 }}>
+    <section style={{ background: 'var(--bg-soft)', borderRadius: 10, padding: 16, borderTop: `3px solid ${color}`, minWidth: 0 }}>
       <h4 style={{ margin: '0 0 10px', fontSize: 13, fontWeight: 700, color }}>{t('samples.band', { band })}</h4>
-      <div lang="en" style={{ color: '#d8d8d4', fontSize: 13.5, lineHeight: 1.75, whiteSpace: 'pre-wrap', overflowWrap: 'break-word' }}>
+      <div lang="en" style={{ color: 'var(--text-2)', fontSize: 13.5, lineHeight: 1.75, whiteSpace: 'pre-wrap', overflowWrap: 'break-word' }}>
         {splitByQuotes(text, quotes).map((p, i) => p.quote === undefined ? p.text : (
-          <mark key={i} style={{ background: `color-mix(in srgb, ${color} 24%, transparent)`, color: '#f5f5f3', borderRadius: 3, padding: '1px 3px', WebkitBoxDecorationBreak: 'clone', boxDecorationBreak: 'clone' }}>
+          <mark key={i} style={{ background: `color-mix(in srgb, ${color} 24%, transparent)`, color: 'var(--text)', borderRadius: 3, padding: '1px 3px', WebkitBoxDecorationBreak: 'clone', boxDecorationBreak: 'clone' }}>
             <Badge n={p.quote + 1} color={color} />{p.text}
           </mark>
         ))}
@@ -64,13 +64,13 @@ export function SampleComparison({ submissionId }: { submissionId: string }) {
   if (failed) return (
     <p style={{ margin: 0, fontSize: 12.5, color: 'rgba(245,245,243,0.6)' }}>
       {t('samples.failed')}{' '}
-      <button onClick={() => setAttempt(n => n + 1)} style={{ background: 'none', border: 'none', padding: 0, color: '#f5f5f3', textDecoration: 'underline', cursor: 'pointer', fontSize: 'inherit' }}>{t('common.retry')}</button>
+      <button onClick={() => setAttempt(n => n + 1)} style={{ background: 'none', border: 'none', padding: 0, color: 'var(--text)', textDecoration: 'underline', cursor: 'pointer', fontSize: 'inherit' }}>{t('common.retry')}</button>
     </p>
   )
   if (!sample) return null
 
   return (
-    <div style={{ color: '#f5f5f3' }}>
+    <div style={{ color: 'var(--text)' }}>
       <h3 style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>{t('samples.title')}</h3>
       <p style={{ margin: '6px 0 14px', fontSize: 12.5, lineHeight: 1.55, color: 'rgba(245,245,243,0.7)' }}>{t('samples.sub')}</p>
 
@@ -82,11 +82,11 @@ export function SampleComparison({ submissionId }: { submissionId: string }) {
       <h4 style={{ margin: '20px 0 10px', fontSize: 14, fontWeight: 700 }}>{t('samples.difference')}</h4>
       <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8 }}>
         {sample.points.map((p, i) => (
-          <li key={i} style={{ display: 'flex', gap: 6, background: '#16191b', borderRadius: 10, padding: 14 }}>
-            <Badge n={i + 1} color="#f5f5f3" />
+          <li key={i} style={{ display: 'flex', gap: 6, background: 'var(--bg-soft)', borderRadius: 10, padding: 14 }}>
+            <Badge n={i + 1} color="var(--text)" />
             <div style={{ minWidth: 0 }}>
               <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 3 }}>{t(CRITERION_KEY[p.criterion])}</div>
-              <div style={{ fontSize: 13, lineHeight: 1.6, color: '#d8d8d4' }}>{p.note[language] ?? p.note.en}</div>
+              <div style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--text-2)' }}>{p.note[language] ?? p.note.en}</div>
             </div>
           </li>
         ))}

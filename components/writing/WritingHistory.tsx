@@ -97,14 +97,14 @@ export function WritingHistory() {
       {/* Full breakdown overlay */}
       {open && result && (
         <div onClick={() => setOpen(null)} style={{ position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(0,0,0,0.6)', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', overflow: 'auto', padding: '40px 16px' }}>
-          <div onClick={e => e.stopPropagation()} style={{ width: '100%', maxWidth: 760, background: '#0e1011', borderRadius: 14, overflow: 'hidden', position: 'relative' }}>
-            <button onClick={() => setOpen(null)} style={{ position: 'absolute', top: 14, right: 14, zIndex: 1, width: 30, height: 30, borderRadius: 8, border: 'none', background: 'rgba(255,255,255,0.1)', color: '#f5f5f3', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div onClick={e => e.stopPropagation()} style={{ width: '100%', maxWidth: 760, background: 'var(--bg)', borderRadius: 14, overflow: 'hidden', position: 'relative' }}>
+            <button onClick={() => setOpen(null)} style={{ position: 'absolute', top: 14, right: 14, zIndex: 1, width: 30, height: 30, borderRadius: 8, border: 'none', background: 'rgba(255,255,255,0.1)', color: 'var(--text)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <X size={16} />
             </button>
             <WritingFeedback result={result} taskType={open.task_type === '2' ? '2' : '1'} style={{ background: 'transparent' }} />
             <div style={{ padding: '0 24px 28px' }}>
               <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(245,245,243,0.4)', margin: '4px 0 8px' }}>{t('wtest.yourEssay')}</div>
-              <div style={{ background: '#16191b', borderRadius: 10, padding: 16, color: '#d8d8d4', fontSize: 13, lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{open.content}</div>
+              <div style={{ background: 'var(--bg-soft)', borderRadius: 10, padding: 16, color: 'var(--text-2)', fontSize: 13, lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{open.content}</div>
             </div>
             <div style={{ padding: '0 24px 28px' }}>
               <SampleComparison submissionId={open.id} />

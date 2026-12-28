@@ -156,20 +156,20 @@ function WritingExam({ testId }: { testId: string }) {
       `}</style>
 
       {/* IELTS dark header */}
-      <div style={{ background: '#2b2b2b', color: '#fff', padding: '8px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
+      <div style={{ background: 'var(--exam-bar)', color: '#fff', padding: '8px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 8 : 16, fontWeight: 700, fontSize: 14, minWidth: 0 }}>
           <button onClick={() => router.push('/dashboard/writing')} style={{
             background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', cursor: 'pointer',
             fontSize: 18, lineHeight: 1, padding: '0 4px', display: 'flex', alignItems: 'center', flexShrink: 0,
           }}>←</button>
-          <span style={{ background: '#ffcb05', color: '#000', padding: '3px 8px', borderRadius: 2, fontSize: 11, flexShrink: 0 }}>IELTS</span>
+          <span style={{ background: 'var(--exam-key)', color: '#001a55', padding: '3px 8px', borderRadius: 2, fontSize: 11, flexShrink: 0 }}>IELTS</span>
           {!isMobile && <span style={{ opacity: 0.7, fontWeight: 400, fontSize: 12 }}>{test?.title ?? t('dashboard.writing')}</span>}
           <div style={{ display: 'flex', gap: 4, marginLeft: isMobile ? 0 : 8, flexShrink: 0 }}>
             {(['1', '2'] as const).map(n => (
               <button key={n} onClick={() => handleTaskTypeChange(n)} style={{
                 padding: '4px 12px', fontSize: 12, fontWeight: 700,
-                background: taskType === n ? '#ffcb05' : '#444',
-                color: taskType === n ? '#000' : '#fff',
+                background: taskType === n ? 'var(--exam-key)' : 'rgba(255,255,255,.18)',
+                color: taskType === n ? '#001a55' : '#fff',
                 borderRadius: 2, border: 'none', cursor: 'pointer',
               }}>Task {n}</button>
             ))}
@@ -177,12 +177,12 @@ function WritingExam({ testId }: { testId: string }) {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 12 }}>
           {showResult ? (
-            <button onClick={() => setShowResult(false)} style={{ padding: '5px 14px', background: '#444', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 2, border: 'none', cursor: 'pointer' }}>
+            <button onClick={() => setShowResult(false)} style={{ padding: '5px 14px', background: 'rgba(255,255,255,.18)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 2, border: 'none', cursor: 'pointer' }}>
               ← {t('wtest.backToEssay')}
             </button>
           ) : (
             <>
-              {!isMobile && <span style={{ fontVariantNumeric: 'tabular-nums', color: wordCount >= minWords ? '#3aa278' : 'rgba(255,255,255,0.7)' }}>
+              {!isMobile && <span style={{ fontVariantNumeric: 'tabular-nums', color: wordCount >= minWords ? '#8fe3b5' : 'rgba(255,255,255,0.7)' }}>
                 {wordCount} / {minWords} {t('wtest.words')}
               </span>}
               {result && alreadyGraded && (
@@ -191,7 +191,7 @@ function WritingExam({ testId }: { testId: string }) {
                 </button>
               )}
               <button onClick={handleSubmit} disabled={loading || wordCount < 50 || !currentPrompt || alreadyGraded} style={{
-                padding: '5px 14px', background: '#0066b3', color: '#fff', fontSize: 12, fontWeight: 700,
+                padding: '5px 14px', background: 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700,
                 borderRadius: 2, border: 'none', cursor: (wordCount < 50 || !currentPrompt || alreadyGraded) ? 'not-allowed' : 'pointer',
                 opacity: (loading || wordCount < 50 || !currentPrompt || alreadyGraded) ? 0.6 : 1,
               }}>
@@ -204,11 +204,11 @@ function WritingExam({ testId }: { testId: string }) {
 
       {showResult && result ? (
         /* Full results screen */
-        <div style={{ flex: 1, overflow: 'auto', background: '#0e1011' }}>
+        <div style={{ flex: 1, overflow: 'auto', background: 'var(--bg)' }}>
           <WritingFeedback result={result} taskType={taskType} style={{ background: 'transparent', maxWidth: 760, margin: '0 auto', width: '100%' }} />
           <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 24px 32px' }}>
             <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(245,245,243,0.4)', margin: '4px 0 8px' }}>{t('wtest.yourEssay')}</div>
-            <div style={{ background: '#16191b', borderRadius: 10, padding: 16, color: '#d8d8d4', fontSize: 13, lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{content}</div>
+            <div style={{ background: 'var(--bg-soft)', borderRadius: 10, padding: 16, color: 'var(--text-2)', fontSize: 13, lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{content}</div>
           </div>
           {result.submission_id && (
             <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px 60px' }}>

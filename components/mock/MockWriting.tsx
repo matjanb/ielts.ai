@@ -156,7 +156,7 @@ export function MockWriting({ testId, mockId, onComplete }: { testId: string; mo
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
-      <div style={{ background: '#2b2b2b', color: '#fff', padding: '8px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexShrink: 0 }}>
+      <div style={{ background: 'var(--exam-bar)', color: '#fff', padding: '8px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexShrink: 0 }}>
         <div role="tablist" style={{ display: 'flex', gap: 6 }}>
           {(['1', '2'] as const).map(n => (
             <button key={n} type="button" role="tab" aria-selected={task === n} onClick={() => setTask(n)} className="mw-tab">Task {n}</button>
@@ -243,9 +243,9 @@ function Styles() {
   return (
     <style>{`
       .mw-primary { min-height: 48px; padding: 0 24px; border: none; border-radius: 12px; background: var(--accent); color: var(--accent-fg); font-size: 15px; font-weight: 700; cursor: pointer; }
-      .mw-tab { min-height: 34px; padding: 0 14px; border: none; border-radius: 4px; background: #4a4a4a; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
-      .mw-tab[aria-selected="true"] { background: #ffcb05; color: #111; }
-      .mw-submit { min-height: 34px; padding: 0 14px; border: none; border-radius: 4px; background: #0066b3; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+      .mw-tab { min-height: 34px; padding: 0 14px; border: none; border-radius: 4px; background: rgba(255,255,255,.18); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+      .mw-tab[aria-selected="true"] { background: var(--exam-key); color: #001a55; }
+      .mw-submit { min-height: 34px; padding: 0 14px; border: none; border-radius: 4px; background: var(--exam-btn); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
       .mw-submit:disabled { opacity: 0.6; cursor: default; }
       .mw-notice { flex-shrink: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; background: var(--accent-soft); border-bottom: 1px solid var(--accent); color: var(--text); font-size: 13.5px; line-height: 1.5; }
       .mw-notice button { min-height: 36px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-elev); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; }

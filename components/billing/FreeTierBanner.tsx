@@ -61,7 +61,7 @@ export function FreeTierBanner() {
           </div>
         </div>
         <span style={{
-          flexShrink: 0, padding: '10px 18px', borderRadius: 999, fontSize: 13, fontWeight: 700,
+          flexShrink: 0, padding: '10px 18px', borderRadius: 'var(--radius)', fontSize: 13, fontWeight: 700,
           background: accent, color: used ? 'white' : 'var(--accent-fg)',
           display: 'inline-flex', alignItems: 'center', gap: 6,
         }}>

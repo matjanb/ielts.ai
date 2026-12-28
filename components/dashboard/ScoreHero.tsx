@@ -50,10 +50,10 @@ export function Board({ text, label, dim, minCols = 26 }: { text: string; label:
         style={{ width: '100%', height: 'auto', maxHeight: 210, display: 'block', overflow: 'visible', cursor: 'default' }}>
         <defs>
           <radialGradient id={gid + "l"} cx="35%" cy="30%" r="75%">
-            <stop offset="0" stopColor="#fff4a8" /><stop offset=".35" stopColor="#ffd400" /><stop offset="1" stopColor="#d9ad00" />
+            <stop offset="0" stopColor="var(--dot-hi)" /><stop offset=".35" stopColor="var(--dot)" /><stop offset="1" stopColor="var(--dot-lo)" />
           </radialGradient>
           <radialGradient id={gid + "d"} cx="35%" cy="30%" r="75%">
-            <stop offset="0" stopColor="#fff4a8" /><stop offset=".35" stopColor="#ffd400" /><stop offset="1" stopColor="#d9ad00" />
+            <stop offset="0" stopColor="var(--dot-hi)" /><stop offset=".35" stopColor="var(--dot)" /><stop offset="1" stopColor="var(--dot-lo)" />
           </radialGradient>
         </defs>
         {Array.from({ length: cols * ROWS }, (_, i) => {
@@ -75,7 +75,7 @@ export function ScoreHero({ current, target, startHref, startLabel }: { current:
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'clamp(12px, 3vw, 40px)' }}>
         <Board text={current != null ? current.toFixed(1) : '–'} label={t('dash.heroNow')} dim minCols={30} />
         <svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true" style={{ flexShrink: 0, marginBottom: 28 }}>
-          {[0, 1, 2].map(i => <circle key={i} className="sb-arrow" cx={6 + i * 12} cy={10} r={4} fill="var(--yellow)" style={{ animationDelay: `${i * 0.18}s` }} />)}
+          {[0, 1, 2].map(i => <circle key={i} className="sb-arrow" cx={6 + i * 12} cy={10} r={4} fill="var(--accent)" style={{ animationDelay: `${i * 0.18}s` }} />)}
         </svg>
         <Board text={target.toFixed(1)} label={t('dash.heroGoal')} minCols={30} />
       </div>
@@ -84,7 +84,7 @@ export function ScoreHero({ current, target, startHref, startLabel }: { current:
           <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--text)' }}>{t('dash.startHere')}</div>
           <div style={{ fontSize: 14, color: 'var(--text-2)', marginTop: 2 }}>{startLabel}</div>
         </div>
-        <Link href={startHref} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 48, padding: '0 26px', borderRadius: 999, background: 'var(--yellow)', color: '#111', fontWeight: 700, fontSize: 15 }}>
+        <Link href={startHref} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 48, padding: '0 26px', borderRadius: 'var(--radius)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 15 }}>
           {t('dash.startBtn')} →
         </Link>
       </div>

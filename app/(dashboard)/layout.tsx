@@ -380,11 +380,11 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
               >
                 <span className="nav-tile" style={{
                   width: 32, height: 32, flexShrink: 0, borderRadius: '50%', display: 'grid', placeItems: 'center',
-                  background: active ? 'var(--yellow)' : 'var(--bg-soft)',
+                  background: active ? 'var(--accent)' : 'var(--bg-soft)',
                   boxShadow: active ? 'none' : 'inset 0 0 0 1.5px var(--border-strong)',
                   transition: 'background .2s, box-shadow .2s, transform .3s cubic-bezier(.3,1.6,.5,1)',
                 }}>
-                  <NavIcon name={icon} size={16} color={active ? '#111' : 'var(--text-2)'} strokeWidth={active ? 2.2 : 1.8} />
+                  <NavIcon name={icon} size={16} color={active ? 'var(--accent-fg)' : 'var(--text-2)'} strokeWidth={active ? 2.2 : 1.8} />
                 </span>
                 <span style={{
                   fontSize: 14, fontWeight: active ? 600 : 500,

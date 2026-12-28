@@ -119,14 +119,14 @@ export function MockAudio({ urls, initial, onProgress, onEnded }: {
       <audio ref={audioRef} preload="auto"
         onEnded={() => playFrom(track + 1, 0)}
         onError={() => { if (wantsToPlay.current) setStatus('error') }} />
-      <div style={{ background: '#dcdcdc', color: '#222', borderBottom: '1px solid #aaa', padding: '8px 16px', display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0, fontSize: 13 }}>
+      <div style={{ background: 'var(--bg-soft)', color: 'var(--text)', borderBottom: '1px solid var(--border-strong)', padding: '8px 16px', display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0, fontSize: 13 }}>
         <span style={{ fontWeight: 600 }}>{t('mockExam.recording', { n: String(track + 1), m: String(urls.length) })}</span>
         {volumeWorks && (
           <label style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8 }}>
             <Volume2 size={16} aria-hidden />
             <span className="sr-only">{t('mockExam.volume')}</span>
             <input type="range" min={0} max={1} step={0.05} value={volume} onChange={e => changeVolume(Number(e.target.value))}
-              style={{ width: 'min(160px, 32vw)', accentColor: '#0066b3', cursor: 'pointer' }} />
+              style={{ width: 'min(160px, 32vw)', accentColor: 'var(--exam-btn)', cursor: 'pointer' }} />
           </label>
         )}
       </div>
@@ -135,7 +135,7 @@ export function MockAudio({ urls, initial, onProgress, onEnded }: {
           <p style={{ margin: 0, maxWidth: 460, fontSize: 16, lineHeight: 1.55 }}>
             {t(status === 'error' ? 'mockExam.audioError' : 'mockExam.audioRule')}
           </p>
-          <button type="button" autoFocus onClick={start} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, minHeight: 48, padding: '0 26px', borderRadius: 10, border: 'none', background: '#ffcb05', color: '#111', fontSize: 15, fontWeight: 700, cursor: 'pointer' }}>
+          <button type="button" autoFocus onClick={start} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, minHeight: 48, padding: '0 26px', borderRadius: 10, border: 'none', background: 'var(--exam-key)', color: '#001a55', fontSize: 15, fontWeight: 700, cursor: 'pointer' }}>
             <Play size={16} fill="currentColor" /> {t(status === 'error' ? 'common.retry' : 'mockExam.startAudio')}
           </button>
         </div>

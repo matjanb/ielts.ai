@@ -13,7 +13,7 @@ export function PassageText({ text, marks = [], onMarkClick }: {
         const content = own.length === 0 ? line.text : splitByMarks(line.text, own).map(({ text: piece, mark }, k) => mark ? (
           <mark key={k} data-mark={mark.id} title={mark.note || undefined}
             onClick={onMarkClick && (e => onMarkClick(mark, e.currentTarget))}
-            style={{ background: '#ffe066', color: '#111', cursor: onMarkClick ? 'pointer' : undefined, borderBottom: mark.note ? '2px solid #b3261e' : undefined }}>
+            style={{ background: '#fde68a', color: '#111', cursor: onMarkClick ? 'pointer' : undefined, borderBottom: mark.note ? '2px solid #b3261e' : undefined }}>
             {piece}
           </mark>
         ) : piece)
