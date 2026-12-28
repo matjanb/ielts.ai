@@ -10,6 +10,7 @@ import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { PLANS } from '@/lib/pricing'
+import { DIGIT_H, dotText } from '@/lib/dotDigits'
 import { createClient } from '@/lib/supabase/client'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
 import './live-landing.css'
@@ -27,24 +28,16 @@ function Logo({ h = 34 }: { h?: number }) {
 }
 
 // 5x7 digits for the review scores
-const DG: Record<string, string> = {
-  0: '01110 10001 10011 10101 11001 10001 01110', 5: '11111 10000 11110 00001 00001 10001 01110',
-  7: '11111 00001 00010 00100 01000 01000 01000', 8: '01110 10001 10001 01110 10001 10001 01110', '.': '0 0 0 0 0 0 1',
-}
 function MiniScore({ s }: { s: string }) {
-  const on = new Set<string>()
-  let x = 0
-  for (const ch of s) {
-    const g = DG[ch].split(' ')
-    g.forEach((l, j) => [...l].forEach((b, i) => { if (b === '1') on.add(`${x + i},${j}`) }))
-    x += g[0].length + 1
-  }
-  const dots = []
-  for (let y = 0; y < 7; y++) for (let i = 0; i < 13; i++) {
-    const f = on.has(`${i},${y}`)
-    dots.push(<circle key={`${i}-${y}`} cx={i * 10 + 5} cy={y * 10 + 5} r={4.3} fill={f ? '#111' : '#ececec'} className={f ? 'f' : undefined} />)
-  }
-  return <svg viewBox="0 0 130 70" aria-hidden="true">{dots}</svg>
+  const { width, dots } = dotText(s)
+  const on = new Set(dots.map(([x, y]) => y * width + x))
+  return (
+    <svg viewBox={`0 0 ${width * 10} ${DIGIT_H * 10}`} aria-hidden="true">
+      {Array.from({ length: width * DIGIT_H }, (_, i) => (
+        <circle key={i} cx={(i % width) * 10 + 5} cy={((i / width) | 0) * 10 + 5} r={4.3} fill={on.has(i) ? '#111' : '#ececec'} className={on.has(i) ? 'f' : undefined} />
+      ))}
+    </svg>
+  )
 }
 
 const UNIS = ['Oxford', 'MIT', 'Stanford', 'ETH Zürich', 'Toronto', 'TUM', 'Edinburgh', 'UCL', 'Imperial College', 'NYU']
@@ -60,21 +53,10 @@ const SECTIONS = [['ll-hz', 'land.nav.tasks'], ['ll-prices', 'nav.pricing'], ['l
 
 // Text split into animated lines (SplitText) belongs to the language it was
 // split in, so a language switch remounts the page and rebuilds the scenes.
-// The band on the hero board, drawn bubble by bubble: a real font sampled at this size comes out ragged.
-const DIGITS: Record<string, string[]> = {
-  '5': ['1111111111', '1111111111', '1111111111', '1110000000', '1110000000', '1111111100', '1111111110', '1111111111', '0000000111', '0000000111', '1110000111', '1111111111', '0111111110', '0011111100'],
-  '6': ['0011111100', '0111111110', '1111111111', '1110000111', '1110000000', '1111111100', '1111111110', '1111111111', '1110000111', '1110000111', '1110000111', '1111111111', '0111111110', '0011111100'],
-  '7': ['1111111111', '1111111111', '1111111111', '0000000111', '0000001110', '0000001110', '0000011100', '0000011100', '0000111000', '0000111000', '0001110000', '0001110000', '0001110000', '0001110000'],
-  '.': [...Array<string>(11).fill('000'), '111', '111', '111'],
-}
 function bandMask(text: string, cols: number, rows: number) {
-  const GAP = 2, H = 14, out = new Float32Array(cols * rows), glyphs = [...text].map(ch => DIGITS[ch])
-  const width = glyphs.reduce((w, g) => w + g[0].length, GAP * (glyphs.length - 1)), top = (rows - H) >> 1
-  let left = (cols - width) >> 1
-  for (const g of glyphs) {
-    g.forEach((row, y) => [...row].forEach((v, x) => { if (v === '1') out[(top + y) * cols + left + x] = 1 }))
-    left += g[0].length + GAP
-  }
+  const { width, dots } = dotText(text), out = new Float32Array(cols * rows)
+  const left = (cols - width) >> 1, top = (rows - DIGIT_H) >> 1
+  for (const [x, y] of dots) out[(top + y) * cols + left + x] = 1
   return out
 }
 
@@ -137,8 +119,8 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
       for (let i = 0; i < cols * rows; i++) s += `<circle cx="${(i % cols) * 10 + 5}" cy="${((i / cols) | 0) * 10 + 5}" r="4.3" fill="${mask[i] ? on : off}"/>`
       box.innerHTML = `<svg viewBox="0 0 ${cols * 10} ${rows * 10}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s}</svg>`
     }
-    // The digits are 27×14 bubbles: an odd width and an even height keep them exactly centred.
-    const heroGrid = (w: number, h: number): [number, number] => { const r = w < 700 ? 16 : 18; return [Math.max(29, Math.round((r * w) / h) | 1), r] }
+    // The digits are an even number of bubbles wide and high, so an even grid centres them exactly.
+    const heroGrid = (w: number, h: number): [number, number] => { const r = w < 700 ? 16 : 18; return [Math.max(26, 2 * Math.round((r * w) / h / 2)), r] }
     const heroMasks = (c: number, r: number) => ['5.5', '6.5', '7.5'].map(s => bandMask(s, c, r))
     const nineMask = () => [Float32Array.from(M9.join('').split('').map(Number))]
 
@@ -221,7 +203,7 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
       const REST = 0.3
       const hb = $('#ll-board')!, nineBox = $('#ll-nine')!
       const H = Dots(hb, { grid: heroGrid, masks: heroMasks, on: '#ffd400', off: '#2a2a2a', glow: 0xffd400, amb: 1.4, lift: 1.2, min: 0.62, radius: 6, push: 2.4, tint: 0.45, pad: 1, wave: true, rest: REST })
-      if (!H) { const c = innerWidth < 700 ? 29 : 51, r = innerWidth < 700 ? 16 : 18; svgBoard(hb, c, r, bandMask('6.5', c, r), '#ffd400', '#262626') }
+      if (!H) { const c = innerWidth < 700 ? 26 : 50, r = innerWidth < 700 ? 16 : 18; svgBoard(hb, c, r, bandMask('6.5', c, r), '#ffd400', '#262626') }
       const NI = Dots(nineBox, {
         grid: () => [3, 5], masks: nineMask, on: '#111111', off: '#e8c200', glow: 0xffffff, amb: 1.8, lift: 0.9, min: 0.72, radius: 2.2, push: 1.6, tint: 0.2, pad: 1.6, pointerEl: $('#ll-end')!,
         frame: (g, tm, nd, ptr) => { if (RM) return; const tx = ptr ? nd.x * 0.6 : 0, ty = ptr ? -nd.y * 0.4 : 0; g.rotation.y += (tx + Math.sin(tm * 0.6) * 0.25 - g.rotation.y) * 0.06; g.rotation.x += (ty + Math.cos(tm * 0.5) * 0.08 - g.rotation.x) * 0.06; g.position.y = Math.sin(tm * 1.1) * 0.15 },
@@ -278,7 +260,7 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
 
         gsap.to('#ll-mon i b', { scale: 1, ease: 'back.out(2)', stagger: 0.04, scrollTrigger: { trigger: '#ll-mon', start: 'top 80%', end: 'bottom 45%', scrub: 0.6 } })
         gsap.to('#ll-tl3 i b', { scale: 1, stagger: 0.25, duration: 0.5, ease: 'back.out(2)', scrollTrigger: { trigger: '#ll-tl3', start: 'top 78%' } })
-        $$('#ll-rv svg').forEach(s => gsap.from(s.querySelectorAll('.f'), { scale: 0, transformOrigin: 'center', duration: 0.5, stagger: { each: 0.025, from: 'random' }, ease: 'back.out(3)', scrollTrigger: { trigger: s, start: 'top 88%' } }))
+        $$('#ll-rv svg').forEach(s => gsap.from(s.querySelectorAll('.f'), { scale: 0, transformOrigin: 'center', duration: 0.5, stagger: { amount: 0.8, from: 'random' }, ease: 'back.out(3)', scrollTrigger: { trigger: s, start: 'top 88%' } }))
 
         gsap.from('.ll-pl', { rotationX: -40, y: 80, opacity: 0, transformPerspective: 1200, transformOrigin: '50% 100%', stagger: 0.12, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.ll-pr', start: 'top 82%' } })
         gsap.from('.ll-ts tbody tr', { x: -30, opacity: 0, stagger: 0.08, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.ll-ts', start: 'top 82%' } })

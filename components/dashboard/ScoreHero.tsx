@@ -3,46 +3,20 @@
 import { useEffect, useId, useRef } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { DIGIT_H, dotText } from '@/lib/dotDigits'
 
 // Top of the overview: your band now and your goal, drawn as live dot boards
 // (the same answer-sheet bubbles as the logo), and one "Start here" button.
-// A hand-drawn 5×7 dot font, like a stadium scoreboard, so every digit is
-// even and sharp at any size (sampling a real font at this size looks ragged).
-const GLYPHS: Record<string, string[]> = {
-  '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
-  '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
-  '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
-  '3': ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
-  '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
-  '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
-  '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'],
-  '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
-  '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
-  '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
-  '.': ['0', '0', '0', '0', '0', '0', '1'],
-  '–': ['000', '000', '000', '111', '000', '000', '000'],
-}
-// Every font pixel is drawn as a 2×2 block of bubbles, so digits read bold and solid.
-const K = 2, ROWS = 7 * K + 4, PAD_X = 2
+const ROWS = DIGIT_H + 4, PAD_X = 2
 
 function layout(text: string, minCols: number) {
-  const glyphs = [...text].map(ch => GLYPHS[ch] ?? GLYPHS['–'])
-  const inner = (glyphs.reduce((w, g) => w + g[0].length, 0) + Math.max(0, glyphs.length - 1)) * K
-  const cols = Math.max(inner + PAD_X * 2, minCols)
-  const on = new Set<number>()
-  let cx = Math.floor((cols - inner) / 2)
-  const top = Math.floor((ROWS - 7 * K) / 2)
-  for (const g of glyphs) {
-    g.forEach((row, y) => [...row].forEach((c, x) => {
-      if (c !== '1') return
-      for (let dy = 0; dy < K; dy++) for (let dx = 0; dx < K; dx++) on.add((top + y * K + dy) * cols + cx + x * K + dx)
-    }))
-    cx += (g[0].length + 1) * K
-  }
-  return { cols, on }
+  const { width, dots } = dotText(text)
+  const cols = Math.max(width + PAD_X * 2, minCols)
+  const left = Math.floor((cols - width) / 2), top = (ROWS - DIGIT_H) / 2
+  return { cols, on: new Set(dots.map(([x, y]) => (top + y) * cols + left + x)) }
 }
 
-export function Board({ text, label, dim, minCols = 22 }: { text: string; label: string; dim?: boolean; minCols?: number }) {
+export function Board({ text, label, dim, minCols = 26 }: { text: string; label: string; dim?: boolean; minCols?: number }) {
   const { cols, on } = layout(text, minCols)
   const svg = useRef<SVGSVGElement>(null)
   const frame = useRef(0)

@@ -142,7 +142,6 @@ html.lenis, html.lenis body { height: auto }
 .ll-mq span::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--y); box-shadow: 0 0 0 2px var(--k) }
 .ll-rv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 72px }
 .ll-rv svg { display: block; height: 118px; width: auto; overflow: visible }
-.ll-rv circle { transform-box: fill-box; transform-origin: center }
 .ll-rv blockquote { font-size: 22px; line-height: 1.4; font-weight: 600; margin: 28px 0 16px }
 .ll-rv figcaption { color: #5c5c5c; font-size: 16px }
 .ll-un { margin-top: 24px !important; color: #5c5c5c; font-size: 16px }
