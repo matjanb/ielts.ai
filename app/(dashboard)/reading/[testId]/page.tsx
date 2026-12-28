@@ -508,7 +508,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
       {/* IELTS dark header */}
       <div style={{ background: 'var(--exam-bar)', color: '#fff', padding: '8px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 13, fontWeight: 700, minWidth: 0 }}>
-          <span style={{ background: 'var(--exam-key)', color: '#001a55', padding: '3px 8px', borderRadius: 2, fontSize: 11, flexShrink: 0 }}>IELTS</span>
+          <span style={{ background: 'var(--exam-key)', color: '#001a55', padding: '3px 8px', borderRadius: 7, fontSize: 11, flexShrink: 0 }}>IELTS</span>
           {!isMobile && <>ielts.camp · {t('reading.practiceTag')}
           <span style={{ fontSize: 11, opacity: 0.7, fontWeight: 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{test?.title ?? ''}</span></>}
         </div>
@@ -516,7 +516,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
           {!isMobile && <span style={{ fontSize: 11, opacity: 0.7 }}>{answeredCount}/{totalQuestions} {t('reading.answered')}</span>}
           {mockId ? <ExamClock seconds={examLeft} /> : <Timer totalSeconds={READING_SECONDS} onExpire={handleTimeExpire} />}
           <button onClick={() => requestSubmit(totalQuestions - answeredCount)} disabled={submitting}
-            style={{ padding: '5px 14px', background: confirmBlank ? '#c0392b' : 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 2, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
+            style={{ padding: '5px 14px', background: confirmBlank ? '#c0392b' : 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
             {submitting ? t('reading.submitting') : confirmBlank ? t('common.submitBlankConfirm', { n: String(totalQuestions - answeredCount) }) : t('reading.reviewSubmit')}
           </button>
         </div>

@@ -107,11 +107,14 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   // Read from localStorage AFTER mount: reading it in the useState initializer
   // makes the first client render differ from the server HTML (hydration
   // mismatch — React 19 throws away the tree or crashes in dev).
-  const [pinned, setPinned] = useState(false)
+  // Open by default; a test needs the width, so there it folds to the icon rail.
+  const [pinnedPref, setPinned] = useState(true)
+  const pinned = pinnedPref && !isExam
   useEffect(() => {
     try {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time post-hydration read
-      if (localStorage.getItem('sidebar-pinned') === 'true') setPinned(true)
+      const saved = localStorage.getItem('sidebar-pinned')
+      if (saved ? saved === 'false' : window.innerWidth < 1100) setPinned(false)
     } catch { /* storage unavailable (private mode / webview) */ }
   }, [])
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -331,7 +334,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
           borderBottom: expanded ? '1px solid var(--border)' : 'none',
           gap: 8, flexShrink: 0,
         }}>
-          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 0, fontWeight: 700, letterSpacing: '-0.02em', fontSize: 15 }}>
+          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 0, fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '-0.025em', fontSize: 19 }}>
             <DotMark size={24} />
             {expanded && (
               <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', color: 'var(--text)' }}>
@@ -367,8 +370,8 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
                 }}
                 title={locked ? t('freeTier.navLock') : undefined}
                 style={{
-                display: 'flex', alignItems: 'center', gap: 12,
-                height: 44, padding: '0 4px', borderRadius: 999,
+                display: 'flex', alignItems: 'center', gap: 8,
+                height: 42, padding: '0 4px', borderRadius: 'var(--radius-sm)',
                 background: active ? 'var(--accent-soft)' : 'transparent',
                 color: active ? 'var(--accent)' : 'var(--text-2)',
                 position: 'relative', textDecoration: 'none',
@@ -379,12 +382,10 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
               onMouseLeave={e => { if (!active) e.currentTarget.style.background = 'transparent' }}
               >
                 <span className="nav-tile" style={{
-                  width: 32, height: 32, flexShrink: 0, borderRadius: '50%', display: 'grid', placeItems: 'center',
-                  background: active ? 'var(--accent)' : 'var(--bg-soft)',
-                  boxShadow: active ? 'none' : 'inset 0 0 0 1.5px var(--border-strong)',
-                  transition: 'background .2s, box-shadow .2s, transform .3s cubic-bezier(.3,1.6,.5,1)',
+                  width: 32, height: 32, flexShrink: 0, display: 'grid', placeItems: 'center',
+                  transition: 'transform .3s cubic-bezier(.3,1.6,.5,1)',
                 }}>
-                  <NavIcon name={icon} size={16} color={active ? 'var(--accent-fg)' : 'var(--text-2)'} strokeWidth={active ? 2.2 : 1.8} />
+                  <NavIcon name={icon} size={18} color={active ? 'var(--accent)' : 'var(--text-2)'} strokeWidth={active ? 2.1 : 1.7} />
                 </span>
                 <span style={{
                   fontSize: 14, fontWeight: active ? 600 : 500,

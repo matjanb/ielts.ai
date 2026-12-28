@@ -155,12 +155,12 @@ function AudioPlayer({
           </span>
           <button onClick={cycleSpeed} style={{
             fontSize: 12, fontWeight: 700, color: 'var(--exam-btn)', background: '#fff', border: '1px solid var(--border-strong)',
-            padding: '2px 8px', borderRadius: 2, cursor: 'pointer', fontVariantNumeric: 'tabular-nums', flexShrink: 0,
+            padding: '2px 8px', borderRadius: 7, cursor: 'pointer', fontVariantNumeric: 'tabular-nums', flexShrink: 0,
           }}>
             {speed}x
           </button>
           {sectionLabel && !isMobile && (
-            <span style={{ fontSize: 12, color: '#333', padding: '2px 8px', background: '#fff2a8', borderRadius: 2, fontWeight: 600, flexShrink: 0 }}>
+            <span style={{ fontSize: 12, color: '#333', padding: '2px 8px', background: '#fff2a8', borderRadius: 7, fontWeight: 600, flexShrink: 0 }}>
               {sectionLabel}
             </span>
           )}
@@ -2326,7 +2326,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
       <div style={{ position: 'sticky', top: 0, zIndex: 40, background: 'var(--exam-bar)', color: '#fff', padding: '8px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontWeight: 700, fontSize: 14 }}>
-            <span style={{ background: 'var(--exam-key)', color: '#001a55', padding: '3px 8px', borderRadius: 2, fontSize: 11, flexShrink: 0 }}>IELTS</span>
+            <span style={{ background: 'var(--exam-key)', color: '#001a55', padding: '3px 8px', borderRadius: 7, fontSize: 11, flexShrink: 0 }}>IELTS</span>
             {!isMobile && <>ielts.camp · {t('listening.practiceTag')}</>}
           </div>
           {!isMobile && <span style={{ fontSize: 11, opacity: 0.6 }}>{test?.title ?? ''}</span>}
@@ -2337,7 +2337,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
             : checkStartedAt != null ? <ExamClock seconds={checkLeft} warnAt={30} label={isMobile ? undefined : t('mockExam.check')} />
             : audioLeft != null && <ExamClock seconds={audioLeft + LISTENING_CHECK_SECONDS} />}
           <button onClick={() => requestSubmit(questions.length - answeredCount)} disabled={submitting}
-            style={{ padding: '5px 14px', background: confirmBlank ? '#c0392b' : 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 2, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
+            style={{ padding: '5px 14px', background: confirmBlank ? '#c0392b' : 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
             {submitting ? t('listening.submitting') : confirmBlank ? t('common.submitBlankConfirm', { n: String(questions.length - answeredCount) }) : t('listening.submitTest')}
           </button>
         </div>

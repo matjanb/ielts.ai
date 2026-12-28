@@ -161,7 +161,7 @@ function SubscriptionContent() {
             {t('subscription.back')}
           </Link>
         ) : (
-          <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, letterSpacing: '-0.02em', fontSize: 16, color: 'var(--text)', textDecoration: 'none' }}>
+          <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '-0.025em', fontSize: 20, color: 'var(--text)', textDecoration: 'none' }}>
             <DotMark size={22} />
             <Wordmark />
           </Link>

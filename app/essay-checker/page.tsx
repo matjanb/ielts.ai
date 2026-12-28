@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { PublicFooter, PublicHeader } from '@/components/landing/SiteChrome'
 import { CheckerHeader } from '@/components/checker/CheckerHeader'
 import { EssayCheckerForm } from '@/components/checker/EssayCheckerForm'
 
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
 export default function EssayCheckerPage() {
   return (
     <main style={{ minHeight: 'var(--full-h)', background: 'var(--bg)', color: 'var(--text)' }}>
+      <PublicHeader />
       <section style={{ maxWidth: 760, margin: '0 auto', padding: 'clamp(32px, 7vw, 64px) 20px 80px' }}>
         <CheckerHeader />
 
@@ -47,6 +49,7 @@ export default function EssayCheckerPage() {
           </div>
         </section>
       </section>
+      <PublicFooter />
 
       <script
         type="application/ld+json"

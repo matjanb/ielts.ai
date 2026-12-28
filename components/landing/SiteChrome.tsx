@@ -74,3 +74,11 @@ export function SiteFooter() {
     </div></footer>
   )
 }
+
+/** The same header and footer for pages with their own body: essay checker, terms. */
+export function PublicHeader() {
+  return <div className="hm" style={{ display: 'contents' }}><SiteHeader signedIn={useSignedIn()} /></div>
+}
+export function PublicFooter() {
+  return <div className="hm hm-navy"><SiteFooter /></div>
+}

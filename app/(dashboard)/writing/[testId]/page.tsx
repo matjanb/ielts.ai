@@ -162,7 +162,7 @@ function WritingExam({ testId }: { testId: string }) {
             background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', cursor: 'pointer',
             fontSize: 18, lineHeight: 1, padding: '0 4px', display: 'flex', alignItems: 'center', flexShrink: 0,
           }}>←</button>
-          <span style={{ background: 'var(--exam-key)', color: '#001a55', padding: '3px 8px', borderRadius: 2, fontSize: 11, flexShrink: 0 }}>IELTS</span>
+          <span style={{ background: 'var(--exam-key)', color: '#001a55', padding: '3px 8px', borderRadius: 7, fontSize: 11, flexShrink: 0 }}>IELTS</span>
           {!isMobile && <span style={{ opacity: 0.7, fontWeight: 400, fontSize: 12 }}>{test?.title ?? t('dashboard.writing')}</span>}
           <div style={{ display: 'flex', gap: 4, marginLeft: isMobile ? 0 : 8, flexShrink: 0 }}>
             {(['1', '2'] as const).map(n => (
@@ -170,14 +170,14 @@ function WritingExam({ testId }: { testId: string }) {
                 padding: '4px 12px', fontSize: 12, fontWeight: 700,
                 background: taskType === n ? 'var(--exam-key)' : 'rgba(255,255,255,.18)',
                 color: taskType === n ? '#001a55' : '#fff',
-                borderRadius: 2, border: 'none', cursor: 'pointer',
+                borderRadius: 7, border: 'none', cursor: 'pointer',
               }}>Task {n}</button>
             ))}
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 12 }}>
           {showResult ? (
-            <button onClick={() => setShowResult(false)} style={{ padding: '5px 14px', background: 'rgba(255,255,255,.18)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 2, border: 'none', cursor: 'pointer' }}>
+            <button onClick={() => setShowResult(false)} style={{ padding: '5px 14px', background: 'rgba(255,255,255,.18)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer' }}>
               ← {t('wtest.backToEssay')}
             </button>
           ) : (
@@ -186,13 +186,13 @@ function WritingExam({ testId }: { testId: string }) {
                 {wordCount} / {minWords} {t('wtest.words')}
               </span>}
               {result && alreadyGraded && (
-                <button onClick={() => { setShowResult(true); window.scrollTo({ top: 0 }) }} style={{ padding: '5px 14px', background: '#2f6b4f', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 2, border: 'none', cursor: 'pointer' }}>
+                <button onClick={() => { setShowResult(true); window.scrollTo({ top: 0 }) }} style={{ padding: '5px 14px', background: '#2f6b4f', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer' }}>
                   {t('wtest.viewResult')}
                 </button>
               )}
               <button onClick={handleSubmit} disabled={loading || wordCount < 50 || !currentPrompt || alreadyGraded} style={{
                 padding: '5px 14px', background: 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700,
-                borderRadius: 2, border: 'none', cursor: (wordCount < 50 || !currentPrompt || alreadyGraded) ? 'not-allowed' : 'pointer',
+                borderRadius: 7, border: 'none', cursor: (wordCount < 50 || !currentPrompt || alreadyGraded) ? 'not-allowed' : 'pointer',
                 opacity: (loading || wordCount < 50 || !currentPrompt || alreadyGraded) ? 0.6 : 1,
               }}>
                 {loading ? t('wtest.analysing') : alreadyGraded ? `✓ ${t('wtest.graded')}` : t('wtest.submit')}

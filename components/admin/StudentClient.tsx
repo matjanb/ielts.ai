@@ -123,7 +123,7 @@ export function StudentClient({ id }: { id: string }) {
             <ul className="tl">
               {timeline.map((it, i) => (
                 <li key={i}>
-                  <span className="ico" style={it.kind === 'payment' ? { background: '#ffd400', color: '#111', fontWeight: 700 } : undefined}>{ICON[it.kind]}</span>
+                  <span className="ico" style={it.kind === 'payment' ? { background: 'var(--mark-y)', color: 'var(--text)', fontWeight: 700 } : undefined}>{ICON[it.kind]}</span>
                   <div style={{ minWidth: 0 }}>
                     <div className="t">{it.title}</div>
                     {it.detail && <div className="d">{it.detail}</div>}
