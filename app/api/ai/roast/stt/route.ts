@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
+import { MODELS } from '@/lib/openai/models'
 import { gateAiRequest, err } from '@/lib/api/helpers'
 
-// Whisper transcription for roast — auto-detects language (no lang pin)
+// Transcription for roast: auto-detects language (no lang pin)
 export async function POST(req: NextRequest) {
   const { error: gate } = await gateAiRequest('roast')
   if (gate) return gate
@@ -16,9 +17,9 @@ export async function POST(req: NextRequest) {
 
   try {
     const result = await openai.audio.transcriptions.create({
-      model: 'whisper-1',
+      model: MODELS.transcribe,
       file: audio,
-      // no language pin — Whisper auto-detects
+      // no language pin: the model detects it
     })
     return NextResponse.json({ transcript: result.text })
   } catch (e: unknown) {

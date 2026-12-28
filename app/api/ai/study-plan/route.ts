@@ -1,8 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
+import { carefulText } from '@/lib/openai/models'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { getApiUser, canUseAiFeature, recordUsage, enforceAiLimits, err } from '@/lib/api/helpers'
+
+export const maxDuration = 300
 
 /* Strict JSON schema — keeps the model's output in lockstep with what the page
  * renders. `qtype` lets a reading/listening task deep-link straight into the
@@ -177,9 +180,7 @@ export async function POST() {
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o',
-      temperature: 0.4,
-      max_tokens: 4000,
+      ...carefulText(12000),
       response_format: {
         type: 'json_schema',
         json_schema: { name: 'ielts_study_plan', strict: true, schema: PLAN_SCHEMA },

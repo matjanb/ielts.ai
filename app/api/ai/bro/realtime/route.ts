@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
+import { MODELS } from '@/lib/openai/models'
 import { getApiUser, err } from '@/lib/api/helpers'
 import { takeBroRound } from '@/lib/bro/access.server'
 import { broInstructions, LANG_NAME, REACT_TOOL } from '@/lib/bro/persona'
@@ -32,7 +33,7 @@ export async function POST(request: NextRequest) {
         tools: [REACT_TOOL],
         audio: {
           input: {
-            transcription: { model: 'gpt-live-transcribe' },
+            transcription: { model: MODELS.liveTranscribe },
             noise_reduction: { type: 'near_field' },
             // The page asks for every reply itself: first the verdict, then the line.
             turn_detection: {

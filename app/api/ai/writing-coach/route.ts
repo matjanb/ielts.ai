@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
+import { fastText } from '@/lib/openai/models'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { getApiUser, canUseAiFeature, recordUsage, enforceAiLimits, err } from '@/lib/api/helpers'
 
@@ -65,9 +66,7 @@ ${improvements.map(s => '- ' + s).join('\n') || '- none'}`
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
-      temperature: 0.3,
-      max_tokens: 700,
+      ...fastText(900, 0.3),
       response_format: { type: 'json_schema', json_schema: { name: 'writing_coach', strict: true, schema: SCHEMA } },
       messages: [
         {

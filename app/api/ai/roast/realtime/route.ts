@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
+import { MODELS } from '@/lib/openai/models'
 import { gateAiRequest, recordUsage, err } from '@/lib/api/helpers'
 import type { RoastMode } from '../route'
-
-const MODEL = 'gpt-realtime-mini'
 
 type Lang = 'en' | 'ru' | 'kz' | 'ky' | 'uz'
 const LANG_NAME: Record<Lang, string> = { en: 'English', ru: 'Russian', kz: 'Kazakh', ky: 'Kyrgyz', uz: 'Uzbek' }
@@ -101,13 +100,14 @@ export async function POST(request: NextRequest) {
       expires_after: { anchor: 'created_at', seconds: 600 },
       session: {
         type: 'realtime',
-        model: MODEL,
+        model: MODELS.realtime,
+        reasoning: { effort: 'low' },
         instructions,
         output_modalities: ['audio'],
         audio: {
           input: {
-            // No language pin — Whisper auto-detects RU/KZ/KY/UZ/EN
-            transcription: { model: 'whisper-1' },
+            // No language pin: the student may speak RU/KZ/KY/UZ/EN.
+            transcription: { model: MODELS.liveTranscribe },
             noise_reduction: { type: 'near_field' },
             turn_detection: {
               type: 'server_vad',
@@ -125,7 +125,7 @@ export async function POST(request: NextRequest) {
       },
     })
 
-    const sdpRes = await fetch(`https://api.openai.com/v1/realtime/calls?model=${encodeURIComponent(MODEL)}`, {
+    const sdpRes = await fetch(`https://api.openai.com/v1/realtime/calls?model=${encodeURIComponent(MODELS.realtime)}`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${secret.value}`, 'Content-Type': 'application/sdp' },
       body: offerSdp,

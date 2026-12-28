@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
+import { fastText } from '@/lib/openai/models'
 import { gateAiRequest, err } from '@/lib/api/helpers'
 
 export type RoastMode = 'polite' | 'roast' | 'savage'
@@ -67,13 +68,11 @@ export async function POST(req: NextRequest) {
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
+      ...fastText(500, mode === 'savage' ? 1.0 : mode === 'roast' ? 0.9 : 0.7),
       messages: [
         { role: 'system', content: systemPrompt },
         ...messages.slice(-10),
       ],
-      max_tokens: 400,
-      temperature: mode === 'savage' ? 1.0 : mode === 'roast' ? 0.9 : 0.7,
     })
 
     const reply = completion.choices[0]?.message?.content ?? ''

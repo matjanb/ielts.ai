@@ -5,6 +5,8 @@ import { err, getApiUser, recordUsage } from '@/lib/api/helpers'
 import { gradeWriting } from '@/lib/ielts/writingGrader.server'
 import { sendUpsell } from '@/lib/agent/upsell.server'
 
+export const maxDuration = 150
+
 export const runtime = 'nodejs'
 
 // Anonymous essay checks allowed per IP per day before we push them to sign up.
@@ -139,8 +141,7 @@ export async function POST(request: NextRequest) {
       content,
       taskType,
       prompt: taskPrompt,
-      // Teaser tier: cheap model + trimmed output (~15–20× cheaper than gpt-4o).
-      model: 'gpt-4o-mini',
+      // Teaser tier: trimmed output.
       lean: true,
       diagnostic: mode === 'mini',
     })

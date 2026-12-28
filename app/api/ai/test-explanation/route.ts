@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
+import { fastText } from '@/lib/openai/models'
 import { getApiUser, canUseAiFeature, recordUsage, enforceAiLimits, err } from '@/lib/api/helpers'
 
 export async function POST(request: NextRequest) {
@@ -40,7 +41,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
+      ...fastText(400, 0.3),
       response_format: { type: 'json_object' },
       messages: [
         {
@@ -62,8 +63,6 @@ Return JSON:
 }`,
         },
       ],
-      max_tokens: 300,
-      temperature: 0.3,
     })
 
     const raw = completion.choices[0]?.message?.content ?? '{}'

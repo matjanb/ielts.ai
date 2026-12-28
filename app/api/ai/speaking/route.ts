@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
+import { MODELS, carefulText } from '@/lib/openai/models'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { gateAiRequest, recordUsage, err } from '@/lib/api/helpers'
 import { downloadSpeakingAudioBase64 } from '@/lib/services/speakingAudio.server'
@@ -7,13 +8,15 @@ import { SPEAKING_RUBRIC, EXAMINER_PERSONA } from '@/lib/ielts/rubrics'
 import { clampBand, overallBand } from '@/lib/ielts/band'
 import { describeFluency, sanitizeFluencyMetrics, type FluencyMetrics } from '@/lib/ielts/fluency'
 
+export const maxDuration = 300
+
 // Grades a full IELTS Speaking session. Unlike the old text-only grader, this
 // judges the four criteria honestly:
 //   • Fluency      — from objective pause/speech-rate metrics derived from the
 //                    recording (see lib/ielts/fluency.ts), not guessed from text.
 //   • Lexical/Grammar — from the full transcript across all parts.
 //   • Pronunciation — from the actual AUDIO of the Part 2 long turn, sent to the
-//                    audio-capable gpt-audio model. Sending only the ~2-min clip
+//                    audio-capable model. Sending only the ~2-min clip
 //                    (a representative sample) keeps audio token cost bounded
 //                    while still grounding pronunciation in real sound.
 // When no Part 2 audio is available it degrades gracefully to a text-only grade
@@ -88,7 +91,7 @@ ${JSON_SHAPE}
 Output the JSON object ONLY — no preamble, no commentary, no code fences.`
 }
 
-// gpt-audio doesn't support response_format:json_object and may wrap its JSON in
+// The audio model doesn't support response_format:json_object and may wrap its JSON in
 // prose or a ```json fence, so pull out the first {...} block before parsing.
 function extractJson(raw: string): string {
   const fenced = raw.match(/```(?:json)?\s*([\s\S]*?)```/i)
@@ -207,13 +210,11 @@ export async function POST(request: NextRequest) {
         content.push({ type: 'input_audio', input_audio: { data: audioBase64, format: audioFormat } })
       }
       const completion = await openai.chat.completions.create({
-        model: useAudio ? 'gpt-audio' : 'gpt-4o',
-        modalities: ['text'], // text output only (the audio model can speak; we don't want that)
-        temperature: 0.2,
-        max_tokens: 1300,
-        // gpt-audio rejects response_format:json_object, so only the text model
-        // gets the strict JSON mode; the audio model is parsed leniently.
-        ...(useAudio ? {} : { response_format: { type: 'json_object' as const } }),
+        // The audio model can speak (we only want text) and rejects JSON mode, so
+        // its answer is parsed leniently; the text model gets strict JSON mode.
+        ...(useAudio
+          ? { model: MODELS.audio, modalities: ['text' as const], temperature: 0.2, max_tokens: 1600 }
+          : { ...carefulText(1600), response_format: { type: 'json_object' as const } }),
         messages: [
           { role: 'system', content: buildSystemPrompt(useAudio, fluencySummary) },
           { role: 'user', content },

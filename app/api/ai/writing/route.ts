@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
+import { carefulText } from '@/lib/openai/models'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { getApiUser, canUseAiFeature, recordUsage, enforceAiLimits, err } from '@/lib/api/helpers'
 import { WRITING_TASK1_RUBRIC, WRITING_TASK2_RUBRIC, EXAMINER_PERSONA } from '@/lib/ielts/rubrics'
 import { clampBand, overallBand } from '@/lib/ielts/band'
+
+export const maxDuration = 300
 
 // Structured per-criterion assessment — the model must cite evidence for each
 // band it awards, which calibrates scoring far better than "return a number".
@@ -131,9 +134,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o',
-      temperature: 0.2,
-      max_tokens: 2600,
+      ...carefulText(3400),
       response_format: {
         type: 'json_schema',
         json_schema: { name: 'ielts_writing_assessment', strict: true, schema: WRITING_SCHEMA },

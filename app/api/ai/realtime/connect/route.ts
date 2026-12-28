@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
+import { MODELS } from '@/lib/openai/models'
 import { gateAiRequest, recordUsage, err } from '@/lib/api/helpers'
 
 // Establishes the browser's Realtime WebRTC connection to the examiner. The
@@ -8,8 +9,6 @@ import { gateAiRequest, recordUsage, err } from '@/lib/api/helpers'
 // server-side, returning the SDP answer. Proxying the handshake keeps the API
 // key off the client AND avoids the browser ever calling api.openai.com
 // directly (no cross-origin/preflight failures).
-
-const MODEL = 'gpt-realtime-mini'
 
 const EXAMINER_INSTRUCTIONS = `You are Sarah, a warm but professional IELTS Speaking examiner running a live, spoken mock test. Speak naturally and conversationally, at a calm, clear pace.
 
@@ -39,18 +38,17 @@ export async function POST(request: NextRequest) {
       expires_after: { anchor: 'created_at', seconds: 600 },
       session: {
         type: 'realtime',
-        model: MODEL,
+        model: MODELS.realtime,
+        reasoning: { effort: 'low' },
         instructions: EXAMINER_INSTRUCTIONS,
         output_modalities: ['audio'],
         audio: {
           input: {
-            // gpt-4o-transcribe is far more accurate on accents and barely
-            // hallucinates on silence/noise (whisper-1 notoriously emits
-            // "thank you"/"bye" on near-silent clips). A short prompt biases it
-            // toward natural IELTS English.
+            // A short prompt biases the transcript toward natural IELTS English.
             transcription: {
-              model: 'gpt-4o-transcribe',
-              language: 'en',
+              model: MODELS.liveTranscribe,
+              // Newer than the types of our openai package version.
+              ...({ languages: ['en'] } as object),
               prompt: 'A candidate answering IELTS Speaking questions in natural English.',
             },
             // Filter background/transient noise before it reaches the VAD, so a
@@ -71,7 +69,7 @@ export async function POST(request: NextRequest) {
       },
     })
 
-    const sdpRes = await fetch(`https://api.openai.com/v1/realtime/calls?model=${encodeURIComponent(MODEL)}`, {
+    const sdpRes = await fetch(`https://api.openai.com/v1/realtime/calls?model=${encodeURIComponent(MODELS.realtime)}`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${secret.value}`, 'Content-Type': 'application/sdp' },
       body: offerSdp,
