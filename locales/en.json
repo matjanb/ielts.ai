@@ -358,7 +358,14 @@
     "proCol1": "Unlimited mock tests & practice",
     "proCol2": "Unlimited AI Writing & Speaking grading",
     "proCol3": "Your personal strategy coach",
-    "proCol4": "Adaptive study plan & full analytics"
+    "proCol4": "Adaptive study plan & full analytics",
+    "errNetwork": "No connection. Please try again.",
+    "haveTitle": "You already have Pro",
+    "haveSub": "Everything is open. There is no need to pay again.",
+    "haveUntil": "Access until {{date}}",
+    "haveForever": "Access with no end date",
+    "haveManage": "Manage subscription",
+    "haveChange": "Want another period? Write to us and we will change your plan without a second subscription:"
   },
   "mockTest": {
     "startTest": "Start Test",

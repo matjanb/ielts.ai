@@ -67,3 +67,18 @@ export async function openCheckout(
   })
   return true
 }
+
+/* Open Paddle's customer portal (cancel, card, invoices). If it isn't available
+ * (no API key, no Paddle customer on file, Paddle down) fall back to emailing
+ * support so the user is never left without a way to cancel. */
+export async function openBillingPortal(email: string) {
+  try {
+    const res = await fetch('/api/paddle/portal', { method: 'POST' })
+    const json = await res.json().catch(() => null)
+    if (res.ok && typeof json?.url === 'string') {
+      window.location.href = json.url
+      return
+    }
+  } catch { /* fall through to support email */ }
+  window.location.href = `mailto:support@ielts.camp?subject=${encodeURIComponent('Cancel subscription')}&body=${encodeURIComponent(`Account email: ${email}\n`)}`
+}

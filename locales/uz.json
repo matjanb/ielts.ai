@@ -402,7 +402,14 @@
     "proCol1": "Cheksiz mock-testlar va mashq",
     "proCol2": "Cheksiz Writing va Speaking AI-baholash",
     "proCol3": "Shaxsiy strateg-murabbiy",
-    "proCol4": "Moslashuvchan o'quv rejasi va to'liq tahlil"
+    "proCol4": "Moslashuvchan o'quv rejasi va to'liq tahlil",
+    "errNetwork": "Aloqa yo‘q. Qaytadan urinib ko‘ring.",
+    "haveTitle": "Sizda Pro bor",
+    "haveSub": "Hammasi ochiq, qayta to‘lash shart emas.",
+    "haveUntil": "Amal qilish muddati: {{date}} gacha",
+    "haveForever": "Muddati cheklanmagan",
+    "haveManage": "Obunani boshqarish",
+    "haveChange": "Boshqa muddat kerakmi? Bizga yozing, ikkinchi obunasiz tarifni almashtiramiz:"
   },
   "common": {
     "loading": "Yuklanmoqda…",
