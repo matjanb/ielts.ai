@@ -1334,6 +1334,8 @@
     "exam": {
       "title": "Try each part of the exam",
       "play": "Play the recording",
+      "pause": "Pause",
+      "seek": "Position in the recording",
       "listeningLen": "30 minutes, 40 questions.",
       "listeningDesc": "Four recordings, each played once.",
       "listeningYes": "Correct. The speaker says quarter past nine, which is 9:15.",

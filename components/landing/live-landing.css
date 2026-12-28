@@ -106,6 +106,18 @@
 .ll-next { margin-top: 18px; align-self: flex-start; color: var(--y) !important; font-weight: 700; min-height: 44px }
 .ll-task { background: var(--k); color: var(--w); border-radius: 34px; padding: 44px; min-height: 440px; display: flex; flex-direction: column; will-change: transform }
 .ll-src { color: var(--g) }
+.ll-rec { display: flex; align-items: center; gap: 18px; min-height: 58px; color: var(--w) }
+.ll button.ll-rec-b { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--y); color: var(--k); transition: background .2s, transform .2s }
+.ll button.ll-rec-b:hover { background: var(--w) }
+.ll button.ll-rec-b:active { transform: scale(.94) }
+.ll-rec-b svg { width: 26px; height: 26px; fill: currentColor }
+.ll-rec input { flex: 1; min-width: 0; height: 44px; margin: 0; background: none; cursor: pointer; appearance: none; -webkit-appearance: none }
+.ll-rec input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--y) var(--p), #4a4a4a var(--p)) }
+.ll-rec input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--y) var(--p), #4a4a4a var(--p)) }
+.ll-rec input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--y) }
+.ll-rec input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--y) }
+.ll-rec input:focus-visible { outline: 2px solid var(--y); outline-offset: 2px; border-radius: 8px }
+.ll-rec-t { flex: none; font-size: 16px; font-variant-numeric: tabular-nums }
 .ll-q { font-size: 26px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; margin: 18px 0 26px !important }
 .ll-op { display: grid; gap: 6px }
 .ll-op button { display: flex; align-items: center; gap: 16px; min-height: 54px; font-size: 19px }
@@ -217,6 +229,9 @@
   .ll-cap ol { flex-wrap: wrap }
   .ll-cap li { padding: 0 12px; font-size: 14px }
   .ll-cap > span { margin: 0; width: 100%; font-size: 15px }
+  .ll-rec { gap: 12px }
+  .ll button.ll-rec-b { width: 50px; height: 50px }
+  .ll-rec-t { font-size: 14px }
   .ll-task { padding: 26px 22px; border-radius: 28px; min-height: 0 }
   .ll-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
   .ll-tabs button { font-size: 16px; padding-right: 14px; min-height: 52px; gap: 8px }

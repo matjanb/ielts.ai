@@ -13,6 +13,7 @@ import { PLANS } from '@/lib/pricing'
 import { DIGIT_H, dotText } from '@/lib/dotDigits'
 import { createClient } from '@/lib/supabase/client'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
+import { Recording } from './Recording'
 import './live-landing.css'
 
 const M9 = ['111', '101', '111', '001', '111']
@@ -94,14 +95,6 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
     if (fixed[i]) return
     setLastFix(i)
     setFixed(f => f.map((v, j) => v || j === i))
-  }
-
-  const play = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
-    speechSynthesis.cancel()
-    const u = new SpeechSynthesisUtterance('Good morning. The library opens at quarter past nine, and closes at six.')
-    u.lang = 'en-GB'; u.rate = 0.9
-    speechSynthesis.speak(u)
   }
 
   useEffect(() => {
@@ -349,7 +342,7 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
             <div className="ll-stage" id="ll-stage" role="tabpanel" aria-labelledby={`ll-tab-${part}`} key={part}>
               <div className="ll-about"><h3 lang="en">{tk.part[0].toUpperCase() + tk.part.slice(1)}</h3><p className="ll-meta"><b>{t(`land.exam.${tk.part}Len`)}</b> {t(`land.exam.${tk.part}Desc`)}</p></div>
               <div className="ll-task">
-                <div className="ll-src" lang={tk.src ? 'en' : undefined}>{tk.src ?? <button type="button" className="ll-btn" onClick={play}>{t('land.exam.play')}</button>}</div>
+                <div className="ll-src" lang={tk.src ? 'en' : undefined}>{tk.src ?? <Recording />}</div>
                 <p className="ll-q" lang={tk.qEn ? 'en' : undefined}>{tk.q}</p>
                 <div className="ll-op">{tk.o.map((o, j) => (
                   <button type="button" key={j} lang={tk.oEn ? 'en' : undefined} aria-pressed={sel === j} className={sel === null ? undefined : j === tk.r ? 'r' : j === sel ? 'x' : undefined} onClick={() => setPicked(p => p.map((v, m) => (m === part ? j : v)))}><i />{o}</button>

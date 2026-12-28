@@ -1324,6 +1324,8 @@
     "exam": {
       "title": "Imtihonning har bir qismini sinab koʻring",
       "play": "Yozuvni tinglash",
+      "pause": "Pauza",
+      "seek": "Yozuvdagi joy",
       "listeningLen": "30 daqiqa, 40 savol.",
       "listeningDesc": "Toʻrtta yozuv, har biri bir marta eshittiriladi.",
       "listeningYes": "Toʻgʻri. Yozuvda quarter past nine deyiladi, bu 9:15.",
