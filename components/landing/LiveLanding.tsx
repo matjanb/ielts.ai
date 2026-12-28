@@ -60,6 +60,24 @@ const SECTIONS = [['ll-hz', 'land.nav.tasks'], ['ll-prices', 'nav.pricing'], ['l
 
 // Text split into animated lines (SplitText) belongs to the language it was
 // split in, so a language switch remounts the page and rebuilds the scenes.
+// The band on the hero board, drawn bubble by bubble: a real font sampled at this size comes out ragged.
+const DIGITS: Record<string, string[]> = {
+  '5': ['1111111111', '1111111111', '1111111111', '1110000000', '1110000000', '1111111100', '1111111110', '1111111111', '0000000111', '0000000111', '1110000111', '1111111111', '0111111110', '0011111100'],
+  '6': ['0011111100', '0111111110', '1111111111', '1110000111', '1110000000', '1111111100', '1111111110', '1111111111', '1110000111', '1110000111', '1110000111', '1111111111', '0111111110', '0011111100'],
+  '7': ['1111111111', '1111111111', '1111111111', '0000000111', '0000001110', '0000001110', '0000011100', '0000011100', '0000111000', '0000111000', '0001110000', '0001110000', '0001110000', '0001110000'],
+  '.': [...Array<string>(11).fill('000'), '111', '111', '111'],
+}
+function bandMask(text: string, cols: number, rows: number) {
+  const GAP = 2, H = 14, out = new Float32Array(cols * rows), glyphs = [...text].map(ch => DIGITS[ch])
+  const width = glyphs.reduce((w, g) => w + g[0].length, GAP * (glyphs.length - 1)), top = (rows - H) >> 1
+  let left = (cols - width) >> 1
+  for (const g of glyphs) {
+    g.forEach((row, y) => [...row].forEach((v, x) => { if (v === '1') out[(top + y) * cols + left + x] = 1 }))
+    left += g[0].length + GAP
+  }
+  return out
+}
+
 export function LiveLanding({ fontFamily }: { fontFamily: string }) {
   const { language } = useLanguage()
   // Signed-in visitors (e.g. after clicking the logo in their dashboard) stay
@@ -114,26 +132,14 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
     const $ = <T extends HTMLElement = HTMLElement>(s: string) => el.querySelector<T>(s)
     const $$ = <T extends Element = HTMLElement>(s: string) => [...el.querySelectorAll<T>(s)]
 
-    const sample = (txt: string, c: number, r: number) => {
-      const cv = document.createElement('canvas'); cv.width = c; cv.height = r
-      const x = cv.getContext('2d')!
-      x.fillStyle = '#000'; x.fillRect(0, 0, c, r); x.fillStyle = '#fff'
-      let fs = r * 1.12
-      x.font = `800 ${fs}px ${fontFamily}`
-      const w = x.measureText(txt).width
-      if (w > c * 0.9) { fs *= (c * 0.9) / w; x.font = `800 ${fs}px ${fontFamily}` }
-      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, c / 2, r / 2 + fs * 0.05)
-      const d = x.getImageData(0, 0, c, r).data, o = new Float32Array(c * r)
-      for (let i = 0; i < o.length; i++) o[i] = d[i * 4] > 118 ? 1 : 0
-      return o
-    }
     const svgBoard = (box: HTMLElement, cols: number, rows: number, mask: Float32Array, on: string, off: string) => {
       let s = ''
       for (let i = 0; i < cols * rows; i++) s += `<circle cx="${(i % cols) * 10 + 5}" cy="${((i / cols) | 0) * 10 + 5}" r="4.3" fill="${mask[i] ? on : off}"/>`
       box.innerHTML = `<svg viewBox="0 0 ${cols * 10} ${rows * 10}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s}</svg>`
     }
-    const heroGrid = (w: number, h: number): [number, number] => { const r = w < 700 ? 15 : Math.min(26, Math.max(15, Math.round(h / 24))); return [Math.max(20, Math.round((r * w) / h)), r] }
-    const heroMasks = (c: number, r: number) => ['5.5', '6.5', '7.5'].map(s => sample(s, c, r))
+    // The digits are 27×14 bubbles: an odd width and an even height keep them exactly centred.
+    const heroGrid = (w: number, h: number): [number, number] => { const r = w < 700 ? 16 : 18; return [Math.max(29, Math.round((r * w) / h) | 1), r] }
+    const heroMasks = (c: number, r: number) => ['5.5', '6.5', '7.5'].map(s => bandMask(s, c, r))
     const nineMask = () => [Float32Array.from(M9.join('').split('').map(Number))]
 
     ;(async () => {
@@ -147,7 +153,7 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
 
       type V2 = InstanceType<typeof THREE.Vector2>
       type Grp = InstanceType<typeof THREE.Group>
-      type Opts = { grid: (w: number, h: number) => [number, number]; masks: (c: number, r: number) => Float32Array[]; on: string; off: string; glow: number; amb: number; lift: number; min: number; radius: number; push: number; tint: number; pad: number; wave?: boolean; pointerEl?: HTMLElement; frame?: (g: Grp, t: number, nd: V2, ptr: boolean) => void }
+      type Opts = { grid: (w: number, h: number) => [number, number]; masks: (c: number, r: number) => Float32Array[]; on: string; off: string; glow: number; amb: number; lift: number; min: number; radius: number; push: number; tint: number; pad: number; wave?: boolean; rest?: number; pointerEl?: HTMLElement; frame?: (g: Grp, t: number, nd: V2, ptr: boolean) => void }
       const Dots = (box: HTMLElement, o: Opts) => {
         let R: InstanceType<typeof THREE.WebGLRenderer>
         try { R = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }) } catch { return null }
@@ -159,7 +165,7 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
         const geo = new THREE.SphereGeometry(0.43, 28, 18), mat = new THREE.MeshStandardMaterial({ roughness: 0.28, metalness: 0.12 })
         const on = new THREE.Color(o.on), off = new THREE.Color(o.off), tc = new THREE.Color(), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3()
         const rc = new THREE.Raycaster(), pl = new THREE.Plane(), nz = new THREE.Vector3(), hit = new THREE.Vector3(), nd = new THREE.Vector2()
-        const st = { intro: 1, morph: 0, lift: 1 }
+        const st = { intro: 1, morph: 0, lift: o.rest ?? 1 }
         let mesh: InstanceType<typeof THREE.InstancedMesh> | null = null, N = 0, cols = 0, rows = 0, masks: Float32Array[] = [], sc = new Float32Array(0), hov = new Float32Array(0), ptr = false, vis = true, raf = 0
         const t0 = performance.now()
         const draw = () => {
@@ -211,9 +217,11 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
         return { st, group: Gp, draw }
       }
 
+      // Facing the viewer, the lit bubbles stay close to the board: lifted higher, perspective shifts them off the grid.
+      const REST = 0.3
       const hb = $('#ll-board')!, nineBox = $('#ll-nine')!
-      const H = Dots(hb, { grid: heroGrid, masks: heroMasks, on: '#ffd400', off: '#2a2a2a', glow: 0xffd400, amb: 1.4, lift: 1.2, min: 0.62, radius: 6, push: 2.4, tint: 0.45, pad: 1, wave: true })
-      if (!H) { const c = innerWidth < 700 ? 24 : 52, r = innerWidth < 700 ? 15 : 20; svgBoard(hb, c, r, sample('6.5', c, r), '#ffd400', '#262626') }
+      const H = Dots(hb, { grid: heroGrid, masks: heroMasks, on: '#ffd400', off: '#2a2a2a', glow: 0xffd400, amb: 1.4, lift: 1.2, min: 0.62, radius: 6, push: 2.4, tint: 0.45, pad: 1, wave: true, rest: REST })
+      if (!H) { const c = innerWidth < 700 ? 29 : 51, r = innerWidth < 700 ? 16 : 18; svgBoard(hb, c, r, bandMask('6.5', c, r), '#ffd400', '#262626') }
       const NI = Dots(nineBox, {
         grid: () => [3, 5], masks: nineMask, on: '#111111', off: '#e8c200', glow: 0xffffff, amb: 1.8, lift: 0.9, min: 0.72, radius: 2.2, push: 1.6, tint: 0.2, pad: 1.6, pointerEl: $('#ll-end')!,
         frame: (g, tm, nd, ptr) => { if (RM) return; const tx = ptr ? nd.x * 0.6 : 0, ty = ptr ? -nd.y * 0.4 : 0; g.rotation.y += (tx + Math.sin(tm * 0.6) * 0.25 - g.rotation.y) * 0.06; g.rotation.x += (ty + Math.cos(tm * 0.5) * 0.08 - g.rotation.x) * 0.06; g.position.y = Math.sin(tm * 1.1) * 0.15 },
@@ -241,7 +249,7 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
         const ht = gsap.timeline({ scrollTrigger: { trigger: '#ll-hero', start: 'top top', end: '+=110%', pin: true, scrub: 0.6, onUpdate: s => setStep(s.progress < 0.3 ? 0 : s.progress < 0.72 ? 1 : 2) } })
         if (H) {
           ht.to(H.st, { morph: 1, duration: 1, ease: 'power2.inOut' }).to(H.group.rotation, { x: -0.62, y: 0.38, duration: 1, ease: 'power2.inOut' }, 0).to(H.st, { lift: 3.2, duration: 1 }, 0)
-            .to(H.st, { morph: 2, duration: 1, ease: 'power2.inOut' }).to(H.group.rotation, { x: 0, y: 0, duration: 1, ease: 'power2.inOut' }, 1).to(H.st, { lift: 1.2, duration: 1 }, 1)
+            .to(H.st, { morph: 2, duration: 1, ease: 'power2.inOut' }).to(H.group.rotation, { x: 0, y: 0, duration: 1, ease: 'power2.inOut' }, 1).to(H.st, { lift: REST, duration: 1 }, 1)
         } else ht.to({}, { duration: 2 })
 
         gsap.set('.ll-fab', { y: '160%' })

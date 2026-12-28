@@ -17,6 +17,10 @@ html.lenis, html.lenis body { height: auto }
 .ll :focus-visible { outline: 3px solid var(--y); outline-offset: 3px }
 .ll .ll-yel :focus-visible, .ll .ll-wht :focus-visible { outline-color: var(--k) }
 
+/* Large monitors zoom the body (globals.css), but ScrollTrigger pins the hero in
+   unzoomed pixels and pushes it off the screen: this page sizes itself instead. */
+.ll { zoom: calc(1 / var(--ui-zoom)) }
+
 .ll-in { width: min(100% - 64px, 1280px); margin: auto }
 .ll-blk { background: var(--k); color: var(--w) }
 .ll-yel { background: var(--y); color: var(--k) }
