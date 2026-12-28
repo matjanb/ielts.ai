@@ -273,6 +273,9 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
       anchors.forEach(a => a.addEventListener('click', jump))
       cleanups.push(() => anchors.forEach(a => a.removeEventListener('click', jump)))
       ScrollTrigger.refresh()
+      // Opened from another page as /#ll-schools: the pinned hero has just made
+      // the page longer, so the browser's own jump ended too high.
+      if (/^#ll-[a-z]+$/.test(location.hash) && location.hash !== '#ll-hero') el.querySelector(location.hash)?.scrollIntoView()
     })()
 
     return () => { dead = true; cleanups.reverse().forEach(f => { try { f() } catch { /* already gone */ } }) }
@@ -290,7 +293,7 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
           <a href="#ll-hero" aria-label="ielts.camp"><Logo /></a>
           <nav className="ll-cap-nav" aria-label={t('land.nav.label')}>
             <Link href="/essay-checker">{t('nav.essayChecker')}</Link>
-            {SECTIONS.map(([id, k]) => <a key={id} href={'#' + id}>{t(k)}</a>)}
+            {SECTIONS.map(([id, k]) => id === 'll-prices' ? <Link key={id} href="/pricing">{t(k)}</Link> : <a key={id} href={'#' + id}>{t(k)}</a>)}
           </nav>
           <div className="ll-lang"><LanguageSwitcher /></div>
           {signedIn
@@ -400,6 +403,7 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
       <footer className="ll-blk"><div className="ll-in ll-ft">
         <span className="ll-ftlogo"><Logo h={30} /></span>
         <Link href="/essay-checker">{t('nav.essayChecker')}</Link>
+        <Link href="/pricing">{t('nav.pricing')}</Link>
         <Link href="/privacy">{t('footer.navPrivacy')}</Link>
         <Link href="/terms">{t('footer.navTerms')}</Link>
         <Link href="/refund">{t('footer.navRefund')}</Link>
@@ -407,7 +411,10 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
       </div></footer>
       <nav className={'ll-cap-nav ll-fnav' + (floatNav ? ' show' : '')} aria-label={t('land.nav.label')} aria-hidden={!floatNav} inert={!floatNav}>
         <a href="#ll-hero" className="ll-fnav-logo" aria-label="ielts.camp"><Logo h={22} /></a>
-        {SECTIONS.map(([id, k]) => <a key={id} href={'#' + id} className={active === id ? 'on' : undefined}>{t(k)}</a>)}
+        {SECTIONS.map(([id, k]) => {
+          const on = active === id ? 'on' : undefined
+          return id === 'll-prices' ? <Link key={id} href="/pricing" className={on}>{t(k)}</Link> : <a key={id} href={'#' + id} className={on}>{t(k)}</a>
+        })}
         <Link href={signedIn ? '/dashboard' : '/login'}>{t(signedIn ? 'nav.dashboard' : 'nav.login')}</Link>
       </nav>
       <Link className="ll-btn ll-fab" href={signedIn ? "/dashboard" : "/signup"}>{signedIn ? t("nav.dashboard") : t("land.cta")}</Link>

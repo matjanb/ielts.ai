@@ -1590,7 +1590,11 @@
       "plan": "Shaxsiy reja",
       "planSub": "Imtihon kunigacha har kunlik vazifalar",
       "strategy": "Strategiya",
-      "strategySub": "Siz bilan birga reja tuzadigan ovozli murabbiy"
+      "strategySub": "Siz bilan birga reja tuzadigan ovozli murabbiy",
+      "mistakes": "Xatolar ustida ishlash",
+      "mistakesSub": "Testdan keyin notoʻgʻri javoblarni tahlil qilish",
+      "progress": "Natijalar",
+      "progressSub": "Ballaringiz va ularning oʻzgarishi"
     },
     "q1": "Saytni sinab koʻrishga bepul variant yetadimi?",
     "a1": "Ha. Bitta toʻliq sinov testini topshirasiz, Writing va Speakingni sunʼiy intellekt tekshiradi. Karta kerak emas.",
@@ -1599,6 +1603,14 @@
     "q3": "Obuna oʻzi uzayadimi?",
     "a3": "Ha, xuddi shu muddatga. Sozlamalarda istalgan vaqtda bekor qilish mumkin, foydalanish toʻlangan muddat oxirigacha saqlanadi.",
     "q4": "Pulni qaytarib olsa boʻladimi?",
-    "a4": "Ha, birinchi toʻlovdan keyin 7 kun ichida yozsangiz, toʻliq summa qaytariladi. Uzaytirish toʻlovlari qaytarilmaydi."
+    "a4": "Ha, birinchi toʻlovdan keyin 7 kun ichida yozsangiz, toʻliq summa qaytariladi. Uzaytirish toʻlovlari qaytarilmaydi.",
+    "side": "Hammasi yonma-yon",
+    "endSub": "Brauzerda darhol boshlang, karta kerak emas. Koʻproq test kerak boʻlganda Proga oʻting.",
+    "q5": "AQSHda yashamasam, qanday toʻlayman?",
+    "a5": "Toʻlovni Paddle qabul qiladi. Toʻlov usullari mamlakatga bogʻliq, ularni pul yechilishidan oldin toʻlov oynasida koʻrasiz. Narxlar AQSH dollarida.",
+    "q6": "Muddatni keyin almashtirsa boʻladimi?",
+    "a6": "Ha. support@ielts.camp manziliga yozing, ikkinchi obunasiz almashtiramiz.",
+    "q7": "Men oʻqituvchiman. Sinfim uchun nima bor?",
+    "a7": "support@ielts.camp manziliga nechta oʻquvchingiz borligini yozing. Sinf uchun foydalanish haqida javob beramiz."
   }
 }

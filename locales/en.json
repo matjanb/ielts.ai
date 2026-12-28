@@ -1590,7 +1590,11 @@
       "plan": "Study plan",
       "planSub": "Daily tasks for your exam date",
       "strategy": "Strategy",
-      "strategySub": "A voice coach who builds a plan with you"
+      "strategySub": "A voice coach who builds a plan with you",
+      "mistakes": "Work on mistakes",
+      "mistakesSub": "A review of your wrong answers after a test",
+      "progress": "Progress",
+      "progressSub": "Your scores and how they change"
     },
     "q1": "Is Free enough to try the site?",
     "a1": "Yes. You take one full mock test, and the AI marks your Writing and Speaking. No card needed.",
@@ -1599,6 +1603,14 @@
     "q3": "Does the subscription renew by itself?",
     "a3": "Yes, for the same period. You can cancel in settings at any time and keep access until the end of the paid period.",
     "q4": "Can I get my money back?",
-    "a4": "Yes, in full, if you ask within 7 days of your first payment. Renewals are not refunded."
+    "a4": "Yes, in full, if you ask within 7 days of your first payment. Renewals are not refunded.",
+    "side": "Everything, side by side",
+    "endSub": "Start in your browser, no card needed. Move to Pro when you want more tests.",
+    "q5": "How can I pay? I am not in the US.",
+    "a5": "Paddle takes the payment. The ways to pay depend on your country, and you see them in the payment window before anything is charged. Prices are in US dollars.",
+    "q6": "Can I change the period later?",
+    "a6": "Yes. Write to support@ielts.camp and we will change it without a second subscription.",
+    "q7": "I am a teacher. What about my class?",
+    "a7": "Write to support@ielts.camp and tell us how many students you have. We will reply about access for a class."
   }
 }

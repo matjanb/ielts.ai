@@ -21,6 +21,8 @@ const ROWS: [string, string | boolean, string | boolean][] = [
   ['listening', 'first3', 'all'],
   ['marking', 'inMock', 'every'],
   ['bro', 'oneRound', 'unlimited'],
+  ['mistakes', true, true],
+  ['progress', true, true],
   ['practice', false, true],
   ['vocab', false, true],
   ['plan', false, true],
@@ -93,7 +95,7 @@ export function PlanTable() {
     : v ? <span role="img" aria-label={t('plans.v.yes')}><Tick /></span>
     : <span role="img" aria-label={t('plans.v.no')}>—</span>
   return (
-    <div className="pp">
+    <div className="pp pp-box">
       <table className="pp-table">
         <colgroup><col /><col className="v" /><col className="v" /></colgroup>
         <thead><tr><th scope="col">{t('plans.what')}</th><th scope="col">{t('plans.free')}</th><th scope="col"><span className="pp-tag">Pro</span></th></tr></thead>
