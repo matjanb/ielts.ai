@@ -42,10 +42,6 @@ export function resumeAudio(saved: AudioPosition, durations: (number | null)[], 
   return { ended: true, endedAt: now - seconds * 1000 }
 }
 
-export function countWords(text: string): number {
-  return text.trim().split(/\s+/).filter(Boolean).length
-}
-
 /**
  * The band of an answer too short for the examiner, or null when it should be
  * graded. IELTS rule: nothing written is band 0, twenty words or fewer is band 1.

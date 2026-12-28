@@ -10,7 +10,7 @@ import { CUE_CARDS, type CueCard } from '@/lib/ielts/cueCards'
 import { metricsFromSegments, type FluencyMetrics } from '@/lib/ielts/fluency'
 import type { SpeechSegment } from '@/lib/utils/wavEncode'
 import { loadSection, saveSection } from '@/lib/mock/section'
-import { countWords } from '@/lib/mock/timing'
+import { countWords } from '@/lib/ielts/wordCount'
 import {
   MIN_SPEAKING_WORDS, PREP_SECONDS, SILENT_BAND, TALK_SECONDS, direction, micIsOn, nextStep, partOf, resumeDirection, type SpeakingStage,
 } from '@/lib/mock/speaking'

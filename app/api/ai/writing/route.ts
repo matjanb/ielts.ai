@@ -3,6 +3,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
 import { gradeWriting } from '@/lib/ielts/writingGrader.server'
 import { reportError } from '@/lib/monitoring/report.server'
+import { countWords } from '@/lib/ielts/wordCount'
 
 export const maxDuration = 300
 
@@ -27,7 +28,7 @@ export async function POST(request: NextRequest) {
   if (prompt.length > 3000)  return err('Prompt is too long (max 3000 characters).', 413)
 
   if (task_type !== '1' && task_type !== '2') return err('Invalid task_type', 400)
-  const wordCount = content.trim().split(/\s+/).filter(Boolean).length
+  const wordCount = countWords(content)
   // In a mock a short essay is still marked: the exam doesn't send it back. Twenty
   // words or fewer is band 1 by the IELTS rules, so it never gets here.
   if (wordCount < (body.mock === true ? 21 : 50)) {

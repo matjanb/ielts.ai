@@ -108,3 +108,13 @@ test('highlights cut the text without losing a character', () => {
   assert.deepEqual(parts.map(p => p.mark?.id), [undefined, 'a', 'b', 'b', undefined])
   assert.deepEqual(passageLines('Title\nA short subtitle\nA  First paragraph here.\nB  Second one.').map(l => l.letter), [undefined, undefined, 'A', 'B'])
 })
+
+test('only real words count in an essay, not punctuation or rows of digits', async () => {
+  const { countWords } = await import('../lib/ielts/wordCount.ts')
+  assert.equal(countWords(''), 0)
+  assert.equal(countWords(' , . ,, ; - — ... !!! '), 0)
+  assert.equal(countWords('1 1 1 1 11111'), 0)
+  assert.equal(countWords('hello my namesiss.    , ., , , , ,, , ,   , , ,, ,, , , ,, , dsd,  dsd ,  , , , , ,, , , 1 1 1 1 11111'), 6)
+  assert.equal(countWords("I don't like well-known brands , but it's 25% cheaper."), 9)
+  assert.equal(countWords('In 1990, 2000 and 2010 sales rose to $30,000 — a record.'), 11)
+})

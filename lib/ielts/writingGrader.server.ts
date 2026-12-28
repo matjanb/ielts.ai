@@ -3,6 +3,7 @@ import openai from '@/lib/openai/client'
 import { carefulText } from '@/lib/openai/models'
 import { WRITING_TASK1_RUBRIC, WRITING_TASK2_RUBRIC, EXAMINER_PERSONA } from '@/lib/ielts/rubrics'
 import { clampBand, overallBand } from '@/lib/ielts/band'
+import { countWords } from '@/lib/ielts/wordCount'
 
 // Single source of truth for IELTS Writing grading, shared by the authenticated
 // Writing route and the public essay checker. Pure grading: callers handle auth,
@@ -144,7 +145,7 @@ export async function gradeWriting(params: {
   const rubric = taskType === '1' ? WRITING_TASK1_RUBRIC : WRITING_TASK2_RUBRIC
   const taskCriterionName = taskType === '1' ? 'Task Achievement' : 'Task Response'
   const minWords = diagnostic ? 30 : taskType === '1' ? 150 : 250
-  const wordCount = content.trim().split(/\s+/).filter(Boolean).length
+  const wordCount = countWords(content)
 
   const TASK_CHECKS = taskType === '1'
     ? `- A clear OVERVIEW of the main trends/stages is present (its absence caps Task Achievement at 5).

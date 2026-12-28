@@ -5,6 +5,7 @@ import { gradeWriting } from '@/lib/ielts/writingGrader.server'
 import { sendUpsell } from '@/lib/agent/upsell.server'
 import { claimCheck, clientIp, hashKey, type Claim } from '@/lib/services/checkerQuota.server'
 import { reportError } from '@/lib/monitoring/report.server'
+import { countWords } from '@/lib/ielts/wordCount'
 
 export const runtime = 'nodejs'
 export const maxDuration = 150
@@ -62,11 +63,13 @@ export async function POST(request: NextRequest) {
   if (!content || !taskType) return err('content and taskType are required', 400)
 
   const minWords = mode === 'mini' ? MIN_WORDS_MINI : MIN_WORDS_ESSAY
-  const wordCount = content.split(/\s+/).filter(Boolean).length
+  const wordCount = countWords(content)
   if (wordCount < minWords) return err(`Please write at least ${minWords} words.`, 400)
 
   // Hard truncate server-side (defense in depth) before the model sees it.
-  if (wordCount > MAX_WORDS) content = content.split(/\s+/).slice(0, MAX_WORDS).join(' ')
+  // Every piece of text counts here, not only real words, so filler can't get around it.
+  const pieces = content.split(/\s+/)
+  if (pieces.length > MAX_WORDS) content = pieces.slice(0, MAX_WORDS).join(' ')
   if (content.length > MAX_CHARS) content = content.slice(0, MAX_CHARS)
 
   const ip = clientIp(request.headers)

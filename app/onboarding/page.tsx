@@ -12,6 +12,7 @@ import { saveOnboardingData, completeOnboarding } from '@/lib/services/user'
 import { track } from '@/lib/analytics/track'
 import type { CurrentLevel, Timeline } from '@/lib/types/database'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
+import { countWords } from '@/lib/ielts/wordCount'
 
 const TOTAL_STEPS = 3
 const BAND_MIN = 4
@@ -69,7 +70,7 @@ function OnboardingContent() {
   }, [router])
 
   const minWords = mode === 'mini' ? MIN_WORDS_MINI : MIN_WORDS_ESSAY
-  const words = content.trim() ? content.trim().split(/\s+/).filter(Boolean).length : 0
+  const words = countWords(content)
   const canCheck = words >= minWords && !checking
 
   async function check() {

@@ -8,6 +8,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { AiScoreNote } from '@/components/ui/AiScoreNote'
 import { getUser } from '@/lib/services/auth'
 import { getEntitlement } from '@/lib/services/entitlement'
+import { countWords } from '@/lib/ielts/wordCount'
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
 const MIN_WORDS_ESSAY = 50
@@ -80,7 +81,7 @@ export function EssayCheckerForm() {
   }, [])
 
   const minWords = mode === 'mini' ? MIN_WORDS_MINI : MIN_WORDS_ESSAY
-  const words = content.trim() ? content.trim().split(/\s+/).filter(Boolean).length : 0
+  const words = countWords(content)
   const tooShort = words > 0 && words < minWords
   // Captcha never blocks the button — it's verified server-side only if a token
   // is present (soft). The button lights as soon as there are enough words.

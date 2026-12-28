@@ -10,6 +10,7 @@ import { redirectToPaywallOn403 } from '@/lib/paywall'
 import { WritingFeedback, type FeedbackResult } from '@/components/writing/WritingFeedback'
 import { SampleComparison } from '@/components/writing/SampleComparison'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
+import { countWords } from '@/lib/ielts/wordCount'
 
 // Writing practice: each task is graded on its own, with feedback on the spot.
 // The mock has its own screen (components/mock/MockWriting.tsx).
@@ -87,7 +88,7 @@ function WritingExam({ testId }: { testId: string }) {
 
   const prompts = useMemo(() => allPrompts.filter(p => p.taskType === taskType), [allPrompts, taskType])
   const currentPrompt = prompts[0] ?? null
-  const wordCount = content.trim() ? content.trim().split(/\s+/).filter(Boolean).length : 0
+  const wordCount = countWords(content)
   const minWords  = currentPrompt?.minWords ?? (taskType === '1' ? 150 : 250)
   const minutes   = currentPrompt?.minutes  ?? (taskType === '1' ? 20  : 40)
 

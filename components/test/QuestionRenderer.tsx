@@ -2,6 +2,7 @@
 
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import type { SampleQuestion } from '@/lib/data/sampleTest'
+import { countWords } from '@/lib/ielts/wordCount'
 
 interface QuestionRendererProps {
   question: SampleQuestion
@@ -105,7 +106,7 @@ export function QuestionRenderer({ question, answer, onChange }: QuestionRendere
             className="w-full px-5 py-4 rounded-xl border border-[var(--border)]/60 bg-[var(--bg-elev)]/30 text-sm text-[var(--text)] placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-[var(--accent)] resize-none transition-all leading-7"
           />
           <div className="flex items-center justify-between mt-2 text-xs text-[var(--text-3)]">
-            <span>{t('mockTest.wordCount')}: <span className="font-medium text-[var(--text-2)]">{(ans as string).split(/\s+/).filter(Boolean).length}</span></span>
+            <span>{t('mockTest.wordCount')}: <span className="font-medium text-[var(--text-2)]">{countWords(ans as string)}</span></span>
             <span style={{ color: "var(--accent)" }}>
               {question.id.startsWith('w1') ? t('mockTest.minWords').replace('{{min}}', '150') : ''}
               {question.id.startsWith('w2') ? t('mockTest.minWords').replace('{{min}}', '250') : ''}
