@@ -1,8 +1,5 @@
 /* Home page in black, yellow and white. Everything is scoped to .ll so the
    rest of the app (dashboard, tests) keeps its own styles. */
-html.lenis, html.lenis body { height: auto }
-.lenis.lenis-smooth { scroll-behavior: auto !important }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain }
 
 .ll { --k: #111; --k3: #2d2d2d; --w: #fff; --y: #ffd400; --g: #b5b5b5; color: var(--k); background: var(--k); font-weight: 500; font-size: 18px; line-height: 1.5; overflow-x: clip; -webkit-font-smoothing: antialiased }
 .ll *, .ll *::before, .ll *::after { box-sizing: border-box; min-width: 0 }

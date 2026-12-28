@@ -1,7 +1,7 @@
 'use client'
 
 // The home page: a dot-matrix score board in 3D (Three.js), scroll scenes
-// (GSAP + ScrollTrigger) and smooth scrolling (Lenis). Everything heavy loads
+// (GSAP + ScrollTrigger) on the browser's own scrolling. Everything heavy loads
 // after the first paint; without WebGL the board falls back to SVG, and with
 // reduced motion the page stays still and fully readable.
 
@@ -126,8 +126,8 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
 
     ;(async () => {
       await Promise.race([document.fonts?.load(`800 60px ${fontFamily}`), new Promise(r => setTimeout(r, 2500))]).catch(() => {})
-      const [THREE, gsapMod, stMod, splitMod, lenisMod] = await Promise.all([
-        import('three'), import('gsap'), import('gsap/ScrollTrigger'), import('gsap/SplitText'), RM ? Promise.resolve(null) : import('lenis'),
+      const [THREE, gsapMod, stMod, splitMod] = await Promise.all([
+        import('three'), import('gsap'), import('gsap/ScrollTrigger'), import('gsap/SplitText'),
       ])
       if (dead) return
       const gsap = gsapMod.gsap, ScrollTrigger = stMod.ScrollTrigger, SplitText = splitMod.SplitText
@@ -228,7 +228,7 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
         if (H) { H.st.intro = 0; gsap.to(H.st, { intro: 1, duration: 2.2, ease: 'expo.out', delay: 0.15 }) }
         gsap.from('.ll-hh p, .ll-hh .ll-btn, .ll-cap', { y: 24, opacity: 0, duration: 0.8, stagger: 0.06, ease: 'power3.out', delay: 0.1 })
 
-        const ht = gsap.timeline({ scrollTrigger: { trigger: '#ll-hero', start: 'top top', end: '+=110%', pin: true, scrub: 0.6, onUpdate: s => setStep(s.progress < 0.3 ? 0 : s.progress < 0.72 ? 1 : 2) } })
+        const ht = gsap.timeline({ scrollTrigger: { trigger: '#ll-hero', start: 'top top', end: '+=110%', pin: true, scrub: true, onUpdate: s => setStep(s.progress < 0.3 ? 0 : s.progress < 0.72 ? 1 : 2) } })
         if (H) {
           ht.to(H.st, { morph: 1, duration: 1, ease: 'power2.inOut' }).to(H.group.rotation, { x: -0.62, y: 0.38, duration: 1, ease: 'power2.inOut' }, 0).to(H.st, { lift: 3.2, duration: 1 }, 0)
             .to(H.st, { morph: 2, duration: 1, ease: 'power2.inOut' }).to(H.group.rotation, { x: 0, y: 0, duration: 1, ease: 'power2.inOut' }, 1).to(H.st, { lift: REST, duration: 1 }, 1)
@@ -258,7 +258,7 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
           cleanups.push(() => { c.removeEventListener('pointermove', mv); c.removeEventListener('pointerleave', lv) })
         })
 
-        gsap.to('#ll-mon i b', { scale: 1, ease: 'back.out(2)', stagger: 0.04, scrollTrigger: { trigger: '#ll-mon', start: 'top 80%', end: 'bottom 45%', scrub: 0.6 } })
+        gsap.to('#ll-mon i b', { scale: 1, ease: 'back.out(2)', stagger: 0.04, scrollTrigger: { trigger: '#ll-mon', start: 'top 80%', end: 'bottom 45%', scrub: true } })
         gsap.to('#ll-tl3 i b', { scale: 1, stagger: 0.25, duration: 0.5, ease: 'back.out(2)', scrollTrigger: { trigger: '#ll-tl3', start: 'top 78%' } })
         $$('#ll-rv svg').forEach(s => gsap.from(s.querySelectorAll('.f'), { scale: 0, transformOrigin: 'center', duration: 0.5, stagger: { amount: 0.8, from: 'random' }, ease: 'back.out(3)', scrollTrigger: { trigger: s, start: 'top 88%' } }))
 
@@ -270,21 +270,13 @@ function Landing({ fontFamily, signedIn }: { fontFamily: string; signedIn: boole
       }, el)
       cleanups.push(() => ctx.revert())
 
-      let lenis: InstanceType<NonNullable<typeof lenisMod>['default']> | null = null
-      if (lenisMod) {
-        lenis = new lenisMod.default({ lerp: 0.1, smoothWheel: true })
-        lenis.on('scroll', ScrollTrigger.update)
-        const tick = (tm: number) => lenis!.raf(tm * 1000)
-        gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0)
-        cleanups.push(() => { gsap.ticker.remove(tick); lenis!.destroy() })
-      }
       const mq = $('#ll-mq')!
-      let mx = 0, boost = 0
-      const mqTick = () => { const w = mq.scrollWidth / 2; if (!w) return; const v = lenis ? Math.abs(lenis.velocity) : 0; boost += (Math.min(v * 0.5, 12) - boost) * 0.08; mx -= 0.7 + boost; if (-mx >= w) mx += w; mq.style.transform = `translate3d(${mx}px,0,0)` }
+      let mx = 0
+      const mqTick = () => { const w = mq.scrollWidth / 2; if (!w) return; mx -= 0.7; if (-mx >= w) mx += w; mq.style.transform = `translate3d(${mx}px,0,0)` }
       gsap.ticker.add(mqTick); cleanups.push(() => gsap.ticker.remove(mqTick))
 
       const anchors = $$<HTMLAnchorElement>('a[href^="#"]')
-      const jump = (e: MouseEvent) => { const target = el.querySelector<HTMLElement>((e.currentTarget as HTMLAnchorElement).getAttribute('href')!); if (!target) return; e.preventDefault(); if (lenis) lenis.scrollTo(target, { duration: 1.4 }); else target.scrollIntoView({ behavior: 'smooth' }) }
+      const jump = (e: MouseEvent) => { const target = el.querySelector<HTMLElement>((e.currentTarget as HTMLAnchorElement).getAttribute('href')!); if (!target) return; e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }) }
       anchors.forEach(a => a.addEventListener('click', jump))
       cleanups.push(() => anchors.forEach(a => a.removeEventListener('click', jump)))
       ScrollTrigger.refresh()
