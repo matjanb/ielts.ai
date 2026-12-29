@@ -284,7 +284,7 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
           return (
             <g key={v}>
               <line x1={padL} x2={W - padR} y1={y} y2={y} stroke="var(--border)" strokeDasharray="2 4"/>
-              <text x={padL - 8} y={y + 3} textAnchor="end" className="chart-t" fill="var(--text-3)">{v}.0</text>
+              <text x={padL - 8} y={y + 3} textAnchor="end" className={max - min > 5 && (max - v) % 2 ? 'chart-t skip' : 'chart-t'} fill="var(--text-3)">{v}.0</text>
             </g>
           )
         })}
@@ -492,12 +492,12 @@ function ActivityLog({ data }: { data: PageData }) {
           <span style={{ fontSize: 12 }}>{t('progress.noActivitySub')}</span>
         </div>
       ) : (
-      <div style={{ display: 'grid', gap: 4 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 4 }}>
         {events.map((e, i) => (
           <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px', borderRadius: 10, transition: 'background .15s' }}
             onMouseEnter={el => (el.currentTarget.style.background = 'var(--bg-soft)')}
             onMouseLeave={el => (el.currentTarget.style.background = 'transparent')}>
-            <div style={{ fontSize: 11, width: 130, flexShrink: 0, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{e.date}</div>
+            <div style={{ fontSize: 11, width: 'clamp(62px, 18vw, 130px)', flexShrink: 0, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{e.date}</div>
             <div style={{ width: 32, height: 32, borderRadius: 8, background: `color-mix(in srgb, ${e.color} 14%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Icon name={e.icon} size={14} color={e.color} />
             </div>
