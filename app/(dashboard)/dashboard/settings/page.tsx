@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Loader2, Save, CreditCard, ExternalLink, Lock, Trash2 } from 'lucide-react'
+import { Save, CreditCard, ExternalLink, Lock, Trash2 } from 'lucide-react'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
@@ -11,6 +11,7 @@ import { getProfile, updateProfile } from '@/lib/services/user'
 import { getUser, updatePassword, passwordErrorKey, signOut } from '@/lib/services/auth'
 import { openBillingPortal } from '@/lib/paddle/client'
 import { TelegramConnect } from '@/components/agent/TelegramConnect'
+import { SkPage } from '@/components/ui/Skeleton'
 
 const SUPPORT_EMAIL = 'support@ielts.camp'
 
@@ -140,12 +141,7 @@ export default function SettingsPage() {
   }
 
   if (loading) {
-    return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 320 }}>
-        <div style={{ width: 22, height: 22, borderRadius: '50%', border: '2px solid var(--accent)', borderTopColor: 'transparent', animation: 'spin .8s linear infinite' }}/>
-        <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
-      </div>
-    )
+    return <SkPage />
   }
 
   return (
@@ -186,7 +182,7 @@ export default function SettingsPage() {
 
             <div style={{ paddingTop: 4 }}>
               <button type="submit" disabled={saving} className="btn-primary text-white disabled:opacity-60" style={primaryBtn}>
-                {saving ? <><Loader2 size={14} className="animate-spin" /> {t('settings.saving')}</>
+                {saving ? <span className="is-wait">{t('settings.saving')}</span>
                   : saved ? t('settings.saved')
                   : <><Save size={14} /> {t('common.save')}</>}
               </button>
@@ -211,7 +207,7 @@ export default function SettingsPage() {
 
             <div style={{ paddingTop: 4 }}>
               <button type="submit" disabled={pwSaving || !newPassword} className="btn-primary text-white disabled:opacity-60" style={primaryBtn}>
-                {pwSaving ? <><Loader2 size={14} className="animate-spin" /> {t('settings.updating')}</>
+                {pwSaving ? <span className="is-wait">{t('settings.updating')}</span>
                   : pwSaved ? t('settings.passwordUpdated')
                   : <><Lock size={14} /> {t('settings.updatePassword')}</>}
               </button>
@@ -253,7 +249,7 @@ export default function SettingsPage() {
                 fontSize: 14, fontWeight: 600, background: 'none', cursor: portalLoading ? 'wait' : 'pointer',
                 border: '1px solid var(--border-strong)', color: 'var(--text)',
               }}>
-                {portalLoading ? <Loader2 size={13} className="animate-spin" /> : null}
+                
                 {t('settings.manage')}
                 <ExternalLink size={13} />
               </button>
@@ -314,7 +310,7 @@ export default function SettingsPage() {
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
               <span style={{ fontSize: 14, color: 'var(--text)' }}>{t('settings.deleteConfirm')}</span>
               <button onClick={handleDelete} disabled={deleting} style={{ ...primaryBtn, background: 'var(--danger)', color: 'var(--accent-fg)', opacity: deleting ? 0.6 : 1 }}>
-                {deleting ? <><Loader2 size={14} className="animate-spin" /> {t('settings.deleting')}</> : t('settings.deleteForever')}
+                {deleting ? <span className="is-wait">{t('settings.deleting')}</span> : t('settings.deleteForever')}
               </button>
               <button onClick={() => setConfirmingDelete(false)} disabled={deleting} style={{ ...primaryBtn, background: 'var(--bg-soft)', color: 'var(--text)', border: '1px solid var(--border-strong)' }}>
                 {t('common.cancel')}

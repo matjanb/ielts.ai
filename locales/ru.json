@@ -440,6 +440,7 @@
     }
   },
   "dashboard": {
+    "quickFind": "Поиск",
     "greeting": "Доброе утро",
     "greetingEvening": "Добрый вечер",
     "targetBand": "Целевой балл",

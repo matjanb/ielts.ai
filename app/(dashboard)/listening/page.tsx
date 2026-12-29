@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getListeningTests } from '@/lib/services/tests'
 import { getEntitlement } from '@/lib/services/entitlement'
-import { SkillHubHeader, TestCard, HubSpinner } from '@/components/dashboard/SkillHub'
+import { SkillHubHeader, TestCard } from '@/components/dashboard/SkillHub'
 import { FocusPractice } from '@/components/practice/FocusPractice'
 import type { IeltsTest } from '@/lib/types/database'
+import { SkRows } from '@/components/ui/Skeleton'
 
 export default function ListeningIndexPage() {
   const { t } = useLanguage()
@@ -45,7 +46,7 @@ export default function ListeningIndexPage() {
         <h3 style={{ margin: '0 0 18px', fontSize: 18, fontWeight: 600, color: 'var(--text)' }}>{t('listeningHub.library')}</h3>
 
         {loading ? (
-          <HubSpinner />
+          <SkRows />
         ) : tests.length === 0 ? (
           <div style={{ padding: '32px 0', textAlign: 'center', color: 'var(--text-3)', fontSize: 14 }}>
             {t('listening.noTests')}

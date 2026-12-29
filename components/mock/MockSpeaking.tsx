@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Loader2, Mic } from 'lucide-react'
+import { Mic } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
@@ -17,6 +17,7 @@ import {
 import { ExaminerOrb, type OrbMode } from '@/components/speaking/ExaminerOrb'
 import { useExaminerCall, type ExaminerEvent } from '@/lib/speaking/useExaminerCall'
 import { ExamClock } from './ExamClock'
+import { Sk, SkLines } from '@/components/ui/Skeleton'
 
 /** One line of the interview. Speech segments give the pauses inside an answer. */
 interface Line { role: 'examiner' | 'candidate'; part: 1 | 2 | 3; text: string; id?: string; segments?: SpeechSegment[] }
@@ -115,9 +116,10 @@ export function MockSpeaking({ mockId, onComplete }: { mockId: string; onComplet
             <button type="button" style={button} onClick={() => { const p = loadSection<SpeakingState>(mockId, 'speaking').payload; if (p) grade(p, false) }}>{t('common.retry')}</button>
           </>
         ) : (
-          <p role="status" style={{ margin: 0, display: 'flex', gap: 10, alignItems: 'center', justifyContent: 'center', color: 'var(--text)' }}>
-            <Loader2 size={18} className="animate-spin" /> {t('speak.scoring')}
-          </p>
+          <div role="status" style={{ color: 'var(--text)' }}>
+            <p style={{ margin: '0 0 22px' }}>{t('speak.scoring')}</p>
+            <Sk w={96} h={56} r={14} style={{ margin: '0 auto 22px' }} /><SkLines n={3} />
+          </div>
         )}
       </div>
     )

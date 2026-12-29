@@ -440,6 +440,7 @@
     }
   },
   "dashboard": {
+    "quickFind": "Іздеу",
     "greeting": "Қайырлы таң",
     "greetingEvening": "Қайырлы кеш",
     "targetBand": "Мақсатты балл",

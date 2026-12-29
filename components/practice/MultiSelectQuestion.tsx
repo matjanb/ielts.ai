@@ -5,6 +5,7 @@ import { isAnswerCorrect } from '@/lib/utils/answerChecking'
 import { parseMcOptions, mcQuestionText, parseImageUrl } from '@/lib/utils/mcOptions'
 import { distributeSelection } from '@/lib/utils/multiSelect'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { TestImage } from '@/components/ui/TestImage'
 
 type OptState = 'idle' | 'selected' | 'correct' | 'wrong'
 function optColors(state: OptState): { border: string; bg: string; fg: string } {
@@ -82,8 +83,7 @@ export function MultiSelectQuestion({
       {stem && <p style={{ margin: '0 0 10px', fontSize: 14, lineHeight: 1.55, color: 'var(--text)', fontWeight: 500 }}>{stem}</p>}
 
       {singleImage && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={singleImage} alt="Question image" style={{ width: '100%', borderRadius: 10, border: '1px solid var(--border)', marginBottom: 10 }} />
+        <TestImage src={singleImage} alt="Question image" style={{ borderRadius: 10, border: '1px solid var(--border)', marginBottom: 10 }} />
       )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

@@ -6,6 +6,7 @@ import { Target, ArrowRight, AlertTriangle } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { createClient } from '@/lib/supabase/client'
 import { getUser } from '@/lib/services/auth'
+import { SkRows } from '@/components/ui/Skeleton'
 
 // The four official IELTS writing criteria — these are the "weak spots".
 const CRITERIA = [
@@ -71,7 +72,7 @@ export function WritingFocus({ startHref }: { startHref: string }) {
       </div>
 
       {loading ? (
-        <div style={{ padding: '20px 0', textAlign: 'center', color: 'var(--text-3)', fontSize: 13 }}>…</div>
+        <div style={{ marginTop: 16 }}><SkRows n={3} h={48} /></div>
       ) : count === 0 ? (
         <div style={{ marginTop: 16, padding: 16, background: 'var(--bg-soft)', borderRadius: 12 }}>
           <p style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.5, margin: '0 0 12px' }}>{t('writingFocus.empty')}</p>

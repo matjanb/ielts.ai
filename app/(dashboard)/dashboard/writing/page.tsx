@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react'
 import { getWritingTests } from '@/lib/services/tests'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
-import { SkillHubHeader, TestCard, HubSpinner } from '@/components/dashboard/SkillHub'
+import { SkillHubHeader, TestCard } from '@/components/dashboard/SkillHub'
 import { WritingFocus } from '@/components/writing/WritingFocus'
 import { WritingCoach } from '@/components/writing/WritingCoach'
 import { WritingHistory } from '@/components/writing/WritingHistory'
 import type { IeltsTest } from '@/lib/types/database'
+import { SkRows } from '@/components/ui/Skeleton'
 
 export default function WritingIndexPage() {
   const { t } = useLanguage()
@@ -49,7 +50,7 @@ export default function WritingIndexPage() {
         </div>
 
         {loading ? (
-          <HubSpinner />
+          <SkRows />
         ) : tests.length === 0 ? (
           <div style={{ padding: '32px 0', textAlign: 'center', color: 'var(--text-3)', fontSize: 14 }}>
             {t('writingHub.empty')}

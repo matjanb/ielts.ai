@@ -1,9 +1,10 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Sparkles, Loader2, RefreshCw } from 'lucide-react'
+import { Sparkles, RefreshCw } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
+import { Sk, SkLines } from '@/components/ui/Skeleton'
 
 interface Coach { focus: string; tips: string[] }
 
@@ -60,8 +61,9 @@ export function WritingCoach() {
       {empty && <div style={{ marginTop: 14, fontSize: 13, color: 'var(--text-3)', lineHeight: 1.5 }}>{t('writingCoach.empty')}</div>}
 
       {loading ? (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 16, fontSize: 13, color: 'var(--text-3)' }}>
-          <Loader2 size={15} className="animate-spin" /> {t('writingCoach.loading')}
+        <div role="status" style={{ marginTop: 16 }}>
+          <p style={{ margin: '0 0 14px', fontSize: 13, color: 'var(--text-3)' }}>{t('writingCoach.loading')}</p>
+          <Sk h={72} r={10} style={{ marginBottom: 12 }} /><SkLines n={3} />
         </div>
       ) : data ? (
         <div style={{ marginTop: 16 }}>

@@ -7,13 +7,14 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getStreakInfo, type StreakInfo } from '@/lib/services/streak'
 import { getDashboardData } from '@/lib/services/progress'
 import { getDailyPlan } from '@/lib/services/dailyPlan'
-import type { DailySummary, TaskReason } from '@/lib/dailyPlan'
+import type { DailySummary, DailyTask, TaskReason } from '@/lib/dailyPlan'
 import { getUser } from '@/lib/services/auth'
 import type { Profile } from '@/lib/types/database'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { FreeTierBanner } from '@/components/billing/FreeTierBanner'
 import { ScoreHero, Board } from '@/components/dashboard/ScoreHero'
 import { getEntitlement } from '@/lib/services/entitlement'
+import { SkDashboard } from '@/components/ui/Skeleton'
 
 // ── Sparkline (mini SVG line chart) ───────────────────────────────────────────
 function Sparkline({ data, width = 120, height = 28 }: { data: number[]; width?: number; height?: number }) {
@@ -427,8 +428,8 @@ export default function DashboardPage() {
   const [deltas, setDeltas]           = useState<Record<string, number>>({})
   const [sparklines, setSparklines]   = useState<Record<string, number[]>>({})
   const [heatmap, setHeatmap]         = useState<number[]>([])
-  const [recentItems, setRecentItems] = useState<Array<{ label: string; score: number | null; href: string; skill: string }>>([])
-  const [dailyTasks, setDailyTasks]   = useState<Session[] | null>(null)
+  const [recentItems, setRecentItems] = useState<Array<{ labelKey: string; n: string | number; score: number | null; href: string; skill: string }>>([])
+  const [dailyTasks, setDailyTasks]   = useState<Array<{ task: DailyTask; done: boolean }> | null>(null)
   const [dailySummary, setDailySummary] = useState<DailySummary | null>(null)
   const [dailyKey, setDailyKey]       = useState<string>('')
   const [streakInfo, setStreakInfo]   = useState<StreakInfo | null>(null)
@@ -487,13 +488,13 @@ export default function DashboardPage() {
       // Recent items from writing + speaking submissions
       const items = [
         ...dashData.writingSubmissions.slice(0, 2).map((w) => ({
-          label: `${t('dash.writingTask')} ${w.task_type === '1' ? '1' : '2'}`,
+          labelKey: 'dash.writingTask', n: w.task_type === '1' ? '1' : '2',
           score: w.band_score,
           href: '/dashboard/writing',
           skill: 'writing',
         })),
         ...dashData.speakingSubmissions.slice(0, 1).map((s) => ({
-          label: `${t('dash.speakingPart')} ${s.part}`,
+          labelKey: 'dash.speakingPart', n: s.part,
           score: s.band_score,
           href: '/dashboard/speaking',
           skill: 'speaking',
@@ -509,16 +510,7 @@ export default function DashboardPage() {
         setDailySummary(summary)
         let done: boolean[] = []
         try { done = JSON.parse(localStorage.getItem(doneKey) ?? '[]') } catch { /* ignore */ }
-        setDailyTasks(tasks.map((tk, i) => ({
-          label: tk.qtype
-            ? t('daily.typedDrill', { type: qtLabel(t, tk.qtype), skill: t('dashboard.' + tk.skill) })
-            : t(`daily.${tk.skill}${tk.variant}`),
-          href: tk.route,
-          skill: tk.skill === 'vocabulary' || tk.skill === 'mock' ? 'overall' : tk.skill,
-          meta: `${tk.minutes} ${t('plan.min')}`,
-          reason: reasonText(t, tk.reason),
-          done: !!done[i],
-        })))
+        setDailyTasks(tasks.map((task, i) => ({ task, done: !!done[i] })))
       }
 
       setStreakInfo(streak)
@@ -529,12 +521,7 @@ export default function DashboardPage() {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (loading) {
-    return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 260 }}>
-        <div style={{ width: 20, height: 20, borderRadius: '50%', border: '2px solid var(--accent)', borderTopColor: 'transparent', animation: 'spin 0.8s linear infinite' }}/>
-        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-      </div>
-    )
+    return <SkDashboard />
   }
 
   const name = profile?.full_name?.split(' ')[0] ?? t('dash.there')
@@ -549,13 +536,24 @@ export default function DashboardPage() {
     : 0)
 
   // Today card: a freshly generated daily plan; else recent items; else defaults.
-  const fallbackSessions: Session[] = recentItems.length > 0 ? recentItems : [
+  const fallbackSessions: Session[] = recentItems.length > 0 ? recentItems.map(({ labelKey, n, ...r }) => ({ ...r, label: `${t(labelKey)} ${n}` })) : [
     { label: t('dash.listeningPractice'), href: '/listening', skill: 'listening' },
     { label: t('dash.writingTask2'), href: '/dashboard/writing', skill: 'writing' },
     { label: t('dash.vocabReview'), href: '/vocabulary', skill: 'overall' },
   ]
   const dailyMode = dailyTasks !== null && dailyTasks.length > 0
-  const todaySessions: Session[] = dailyMode ? dailyTasks! : fallbackSessions
+  // The wording is made here, not when the data arrives: at that moment the
+  // student's language may not be known yet, and the list would stay in English.
+  const todaySessions: Session[] = dailyMode ? dailyTasks!.map(({ task: tk, done }) => ({
+    label: tk.qtype
+      ? t('daily.typedDrill', { type: qtLabel(t, tk.qtype), skill: t('dashboard.' + tk.skill) })
+      : t(`daily.${tk.skill}${tk.variant}`),
+    href: tk.route,
+    skill: tk.skill === 'vocabulary' || tk.skill === 'mock' ? 'overall' : tk.skill,
+    meta: `${tk.minutes} ${t('plan.min')}`,
+    reason: reasonText(t, tk.reason),
+    done,
+  })) : fallbackSessions
 
   function toggleDaily(i: number) {
     setDailyTasks(prev => {

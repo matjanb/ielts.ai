@@ -22,6 +22,8 @@ import { loadSection, saveSection } from '@/lib/mock/section'
 import { READING_SECONDS } from '@/lib/mock/timing'
 import { useDeadline } from '@/lib/mock/useDeadline'
 import type { Mark } from '@/lib/utils/passage'
+import { SkTestStart } from '@/components/ui/Skeleton'
+import { TestImage } from '@/components/ui/TestImage'
 
 type QuestionWithSection = Question & { sectionNumber: number; sectionTitle: string; passageText: string }
 
@@ -153,8 +155,7 @@ function ReadingQuestion({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       {question.image_url && (
-        <img src={question.image_url} alt="Question diagram"
-          style={{ width: '100%', borderRadius: 10, border: '1px solid var(--border)' }} />
+        <TestImage src={question.image_url} alt="Question diagram" style={{ borderRadius: 10, border: '1px solid var(--border)' }} />
       )}
       <p style={{ fontSize: 14, color: 'var(--text)', lineHeight: 1.55, margin: 0 }}>{qText}</p>
       <input type="text" value={answer} onChange={e => onChange(e.target.value)}
@@ -434,12 +435,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
     router.push(`/reading/${testId}/results?score=${score}&band=${band}&sections=${encodeURIComponent(JSON.stringify(sections))}&attempt=${finalAttempt ?? ''}`)
   }
 
-  if (loading) return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 260 }}>
-      <div style={{ width: 20, height: 20, borderRadius: '50%', border: '2px solid var(--accent)', borderTopColor: 'transparent', animation: 'spin .8s linear infinite' }}/>
-      <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
-    </div>
-  )
+  if (loading) return <SkTestStart />
   if (error || !test) return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: 260, gap: 12 }}>
       <div style={{ fontSize: 14, color: 'var(--danger)' }}>{error ?? t('reading.testNotFound')}</div>

@@ -15,6 +15,7 @@ import { PLANS } from '@/lib/pricing'
 import type { Profile } from '@/lib/types/database'
 import { PlanCards, PlanTable } from '@/components/pricing/Plans'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
+import { Sk } from '@/components/ui/Skeleton'
 
 interface AppliedPromo {
   code: string
@@ -137,10 +138,9 @@ function SubscriptionContent() {
   if (activating) {
     return (
       <div style={{ minHeight: 'var(--full-h)', background: 'var(--bg)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, textAlign: 'center' }}>
-        <div style={{ width: 36, height: 36, border: '3px solid var(--border)', borderTopColor: 'var(--accent)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+        <Sk w={220} h={8} r={4} />
         <div style={{ fontSize: 18, fontWeight: 600, color: 'var(--text)' }}>{t('subscription.activating')}</div>
         <div style={{ fontSize: 14, color: 'var(--text-2)' }}>{t('subscription.activatingSub')}</div>
-        <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
       </div>
     )
   }

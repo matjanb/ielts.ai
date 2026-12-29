@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
-import { Loader2 } from 'lucide-react'
 import { getTestById, getWritingPromptsForTest, type WritingPrompt } from '@/lib/services/tests'
 import type { IeltsTest } from '@/lib/types/database'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
@@ -11,6 +10,8 @@ import { WritingFeedback, type FeedbackResult } from '@/components/writing/Writi
 import { SampleComparison } from '@/components/writing/SampleComparison'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { countWords } from '@/lib/ielts/wordCount'
+import { Sk, SkLines } from '@/components/ui/Skeleton'
+import { TestImage } from '@/components/ui/TestImage'
 
 // Writing practice: each task is graded on its own, with feedback on the spot.
 // The mock has its own screen (components/mock/MockWriting.tsx).
@@ -250,9 +251,7 @@ function WritingExam({ testId }: { testId: string }) {
           <div style={{ height: 1, background: 'var(--border)', marginBottom: 16 }}/>
 
           {promptsLoading ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-3)', fontSize: 13, padding: '20px 0' }}>
-              <Loader2 size={14} className="animate-spin" /> {t('wtest.loadingTask')}
-            </div>
+            <div role="status" aria-label={t('wtest.loadingTask')} style={{ padding: '8px 0' }}><SkLines n={5} /><Sk h="auto" r={8} style={{ marginTop: 20, aspectRatio: '16 / 10' }} /></div>
           ) : !currentPrompt ? (
             <div style={{ padding: '20px 0', color: 'var(--text-3)', fontSize: 13, lineHeight: 1.55 }}>
               {t('wtest.noPrompt', { n: taskType })}
@@ -268,12 +267,7 @@ function WritingExam({ testId }: { testId: string }) {
               {currentPrompt.imageUrl && (
                 <a href={currentPrompt.imageUrl} target="_blank" rel="noopener noreferrer" title={t('wtest.openFigure')}
                   style={{ display: 'block', marginTop: 16, cursor: 'zoom-in' }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={currentPrompt.imageUrl}
-                    alt={`Writing Task ${taskType} chart`}
-                    style={{ display: 'block', width: '100%', borderRadius: 8, border: '1px solid var(--border)', background: '#fff' }}
-                  />
+                  <TestImage src={currentPrompt.imageUrl} alt={`Writing Task ${taskType} chart`} style={{ borderRadius: 8, border: '1px solid var(--border)' }} />
                   <span style={{ display: 'block', marginTop: 6, fontSize: 12, color: 'var(--text-3)' }}>{t('wtest.openFigure')}</span>
                 </a>
               )}
@@ -332,7 +326,7 @@ function WritingExam({ testId }: { testId: string }) {
           <div style={{ padding: '10px 16px', borderTop: '1px solid var(--border)', background: 'var(--bg-soft)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
             <span style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{t('wtest.autoSaved')}</span>
             {error && <span style={{ fontSize: 12, color: 'var(--danger)' }}>{error}</span>}
-            {loading && <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-2)' }}><Loader2 size={12} className="animate-spin"/> {t('wtest.analysingEssay')}</div>}
+            {loading && <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-2)' }}><span className="is-wait">{t('wtest.analysingEssay')}</span></div>}
           </div>
         </div>
       </div>

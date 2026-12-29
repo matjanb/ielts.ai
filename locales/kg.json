@@ -441,6 +441,7 @@
     }
   },
   "dashboard": {
+    "quickFind": "Издөө",
     "greeting": "Кутмандуу таң",
     "greetingEvening": "Кутмандуу кеч",
     "targetBand": "Максаттуу балл",

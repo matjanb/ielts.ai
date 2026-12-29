@@ -7,6 +7,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { loadAttemptReview, type AttemptReview } from '@/lib/services/review'
 import { findMistakes, type Mistake } from '@/lib/utils/mistakes'
 import { marksForQuotes } from '@/lib/utils/passage'
+import { TestImage } from '@/components/ui/TestImage'
 
 type Skill = 'reading' | 'listening'
 
@@ -147,8 +148,7 @@ function Question({ mistake, review, place }: { mistake: Mistake; review: Attemp
         {mistake.instruction && <p style={{ margin: '10px 0 0', fontSize: 13, lineHeight: 1.5, color: 'var(--text-3)' }}>{mistake.instruction}</p>}
         <p style={{ margin: '10px 0 0', fontSize: 16.5, fontWeight: 600, lineHeight: 1.5 }}>{mistake.text}</p>
         {mistake.image && (
-          // eslint-disable-next-line @next/next/no-img-element -- pictures of any size from storage
-          <img src={mistake.image} alt="" style={{ display: 'block', maxWidth: '100%', maxHeight: '44dvh', marginTop: 14, borderRadius: 10, background: '#fff' }} />
+          <TestImage src={mistake.image} alt="" maxHeight="44dvh" style={{ marginTop: 14, borderRadius: 10 }} />
         )}
         {mistake.choices.length > 0 && (
           <ul style={{ listStyle: 'none', margin: '12px 0 0', padding: 0, display: 'grid', gap: 6 }}>

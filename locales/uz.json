@@ -270,6 +270,7 @@
     }
   },
   "dashboard": {
+    "quickFind": "Qidiruv",
     "greeting": "Xayrli tong",
     "greetingEvening": "Xayrli kech",
     "targetBand": "Maqsadli ball",

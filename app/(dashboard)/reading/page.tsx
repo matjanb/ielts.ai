@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react'
 import { getReadingTests } from '@/lib/services/tests'
 import { getEntitlement } from '@/lib/services/entitlement'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
-import { SkillHubHeader, TestCard, HubSpinner } from '@/components/dashboard/SkillHub'
+import { SkillHubHeader, TestCard } from '@/components/dashboard/SkillHub'
 import { FocusPractice } from '@/components/practice/FocusPractice'
 import type { IeltsTest } from '@/lib/types/database'
+import { SkRows } from '@/components/ui/Skeleton'
 
 export default function ReadingIndexPage() {
   const { t } = useLanguage()
@@ -60,7 +61,7 @@ export default function ReadingIndexPage() {
         </div>
 
         {loading ? (
-          <HubSpinner />
+          <SkRows />
         ) : tests.length === 0 ? (
           <div style={{ padding: '32px 0', textAlign: 'center', color: 'var(--text-3)', fontSize: 14 }}>
             {t('readingHub.empty')}

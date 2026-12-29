@@ -11,6 +11,7 @@ import { questionTypeLabel, type PracticeGroup } from '@/lib/services/tests'
 import { QuestionRenderer } from './QuestionRenderer'
 import { MultiSelectQuestion } from './MultiSelectQuestion'
 import { groupQuestions } from '@/lib/utils/multiSelect'
+import { SkQuestions } from '@/components/ui/Skeleton'
 
 // Each focused drill is a fixed, fast 10-question set of one type. The type is
 // chosen on the Reading/Listening hub (weak-spot list) and passed as ?type=…;
@@ -84,13 +85,7 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
   const skillLabel = t(skill === 'reading' ? 'dashboard.reading' : 'dashboard.listening')
 
   if (loading) {
-    return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, height: '60vh', color: 'var(--text-3)' }}>
-        <div style={{ width: 26, height: 26, borderRadius: '50%', border: '2.5px solid var(--accent)', borderTopColor: 'transparent', animation: 'spin .8s linear infinite' }} />
-        <span style={{ fontSize: 13 }}>{t('practice.building')}</span>
-        <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
-      </div>
-    )
+    return <SkQuestions note={t('practice.building')} />
   }
 
   if (groups.length === 0) {

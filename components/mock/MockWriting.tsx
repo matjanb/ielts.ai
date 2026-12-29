@@ -1,7 +1,6 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
@@ -12,6 +11,8 @@ import { WRITING_SECONDS, shortAnswerBand, writingSectionBand } from '@/lib/mock
 import { countWords } from '@/lib/ielts/wordCount'
 import { useDeadline } from '@/lib/mock/useDeadline'
 import { ExamClock } from './ExamClock'
+import { SkQuestions } from '@/components/ui/Skeleton'
+import { TestImage } from '@/components/ui/TestImage'
 
 type Task = '1' | '2'
 interface WritingState { startedAt: number; task: Task; texts: Record<Task, string>; submittedAt: number; bands: Partial<Record<Task, number>> }
@@ -136,7 +137,7 @@ export function MockWriting({ testId, mockId, onComplete }: { testId: string; mo
       </div>
     )
   }
-  if (!prompts) return <div style={{ margin: 'auto', padding: 40 }}><Loader2 size={20} className="animate-spin" /></div>
+  if (!prompts) return <SkQuestions />
 
   if (startedAt == null) {
     return (
@@ -187,7 +188,7 @@ export function MockWriting({ testId, mockId, onComplete }: { testId: string; mo
           <button type="button" onClick={submit}>{t('common.retry')}</button>
         </div>
       )}
-      {submitting && <div role="status" className="mw-notice"><span style={{ display: 'flex', gap: 8, alignItems: 'center' }}><Loader2 size={14} className="animate-spin" /> {t('mockExam.writingGrading')}</span></div>}
+      {submitting && <div role="status" className="mw-notice"><span style={{ display: 'flex', gap: 8, alignItems: 'center' }}><span className="is-wait">{t('mockExam.writingGrading')}</span></span></div>}
 
       <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', flex: 1, minHeight: 0 }}>
         <section style={{ width: isMobile ? '100%' : '44%', flexShrink: 0, maxHeight: isMobile ? (promptOpen ? '38vh' : 48) : undefined, overflow: 'auto', background: 'var(--bg-elev)', borderRight: isMobile ? 'none' : '1px solid var(--border-strong)', borderBottom: isMobile ? '1px solid var(--border-strong)' : 'none', padding: isMobile ? '0 16px 12px' : '20px 24px' }}>
@@ -202,8 +203,7 @@ export function MockWriting({ testId, mockId, onComplete }: { testId: string; mo
           <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--text)', whiteSpace: 'pre-wrap', margin: 0 }}>{prompt?.text}</p>
           {prompt?.imageUrl && (
             <a href={prompt.imageUrl} target="_blank" rel="noopener noreferrer" title={t('wtest.openFigure')} style={{ display: 'block', marginTop: 16 }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={prompt.imageUrl} alt={`Writing Task ${task}`} style={{ display: 'block', width: '100%', borderRadius: 8, border: '1px solid var(--border)', background: '#fff' }} />
+              <TestImage src={prompt.imageUrl} alt={`Writing Task ${task}`} style={{ borderRadius: 8, border: '1px solid var(--border)' }} />
             </a>
           )}
         </section>

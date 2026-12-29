@@ -170,13 +170,3 @@ export function TestCard({ test, href, icon, questionsLabel = '40 questions', ti
     </Link>
   )
 }
-
-// ── Loading spinner ────────────────────────────────────────────────────────────
-export function HubSpinner() {
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 160 }}>
-      <div style={{ width: 20, height: 20, borderRadius: '50%', border: '2px solid var(--accent)', borderTopColor: 'transparent', animation: 'spin 0.8s linear infinite' }}/>
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-    </div>
-  )
-}

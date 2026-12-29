@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { SkRows } from '@/components/ui/Skeleton'
 import { X } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { createClient } from '@/lib/supabase/client'
@@ -75,6 +76,7 @@ export function WritingHistory() {
       <p style={{ margin: '2px 0 16px', fontSize: 12.5, color: 'var(--text-3)' }}>{t('writingHistory.sub')}</p>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        {loading && <SkRows n={3} h={47} />}
         {rows.map(s => (
           <button key={s.id} onClick={() => setOpen(s)} style={{
             display: 'flex', alignItems: 'center', gap: 14, textAlign: 'left', width: '100%',

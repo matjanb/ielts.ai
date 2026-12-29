@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { getUser } from '@/lib/services/auth'
+import { SkPage } from '@/components/ui/Skeleton'
 import {
   getDecksWithStats, getStats, getRecentlyLearned, getStudyQueue, getDueQueue, reviewWord,
   type DeckWithStats, type VocabStats, type VocabWord, type SrsResult,
@@ -235,19 +236,13 @@ export default function VocabularyPage() {
 
   function endSession() {
     setSession(null)
-    setLoading(true)
-    load(userId)
+    load(userId) // the page stays; only its numbers and lists change
   }
 
   if (session) return <FlashcardSession words={session.words} title={session.title} userId={userId} onClose={endSession} />
 
   if (loading) {
-    return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 260 }}>
-        <div style={{ width: 20, height: 20, borderRadius: '50%', border: '2px solid var(--accent)', borderTopColor: 'transparent', animation: 'spin .8s linear infinite' }}/>
-        <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
-      </div>
-    )
+    return <SkPage />
   }
 
   const due = stats?.dueToday ?? 0

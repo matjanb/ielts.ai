@@ -440,6 +440,7 @@
     }
   },
   "dashboard": {
+    "quickFind": "Quick find",
     "greeting": "Good morning",
     "greetingEvening": "Good evening",
     "targetBand": "Target Band",

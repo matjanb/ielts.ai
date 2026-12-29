@@ -8,6 +8,7 @@ import { groupQuestions } from '@/lib/utils/multiSelect'
 import { splitInstruction } from '@/lib/utils/readingInstruction'
 import { MistakeReview, MistakesFailed } from '@/components/test/MistakeReview'
 import { ReactionBanner } from '@/components/agent/ReactionBanner'
+import { SkQuestions } from '@/components/ui/Skeleton'
 
 export default function ReadingResultsPage() {
   const { t } = useLanguage()
@@ -49,12 +50,7 @@ export default function ReadingResultsPage() {
   }))
 
   if (loading) {
-    return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 260 }}>
-        <div style={{ width: 20, height: 20, borderRadius: '50%', border: '2px solid var(--accent)', borderTopColor: 'transparent', animation: 'spin .8s linear infinite' }}/>
-        <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
-      </div>
-    )
+    return <SkQuestions />
   }
 
   return (

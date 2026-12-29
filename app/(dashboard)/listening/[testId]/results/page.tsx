@@ -6,6 +6,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { loadAttemptReview, type AttemptReview } from '@/lib/services/review'
 import { MistakeReview, MistakesFailed } from '@/components/test/MistakeReview'
 import { ReactionBanner } from '@/components/agent/ReactionBanner'
+import { SkRows } from '@/components/ui/Skeleton'
 
 interface SectionScore { correct: number; total: number }
 
@@ -109,11 +110,7 @@ export default function ListeningResultsPage() {
 
       {/* Answer review */}
       {reviewLoading ? (
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '32px 0', fontSize: 13, color: 'var(--text-3)' }}>
-          <div style={{ width: 16, height: 16, borderRadius: '50%', border: '2px solid var(--accent)', borderTopColor: 'transparent', animation: 'spin .8s linear infinite' }}/>
-          <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
-          {t('common.loading')}
-        </div>
+        <SkRows n={5} h={96} />
       ) : questions.length > 0 ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <h2 style={{ fontSize: 17, fontWeight: 600, margin: 0, color: 'var(--text)' }}>{t('listening.allQuestions')}</h2>

@@ -6,6 +6,7 @@ import { isAnswerCorrect } from '@/lib/utils/answerChecking'
 import { parseMcOptions, mcQuestionText, parseImageUrl } from '@/lib/utils/mcOptions'
 import { splitInstruction } from '@/lib/utils/readingInstruction'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { TestImage } from '@/components/ui/TestImage'
 
 /* Strip a leading "[...]" instruction block from the question text. */
 function stripPrefix(text: string): string {
@@ -128,8 +129,7 @@ export function QuestionRenderer({
                 style={{ display: 'flex', flexDirection: 'column', padding: 0, overflow: 'hidden', borderRadius: 12,
                   border: `2px solid ${c.border}`, background: c.bg, cursor: revealed ? 'default' : 'pointer', transition: 'all .15s' }}>
                 {optionImages[i] && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={optionImages[i]} alt={`Option ${opt.letter}`} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block' }} />
+                  <TestImage src={optionImages[i]} alt={`Option ${opt.letter}`} cover />
                 )}
                 <span style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', fontSize: 13, fontWeight: 700, color: c.fg }}>
                   <Chip letter={opt.letter} state={stateOf(opt.value)} /> {opt.text !== opt.letter ? opt.text : ''}
@@ -145,8 +145,7 @@ export function QuestionRenderer({
       input = (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {singleImage && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={singleImage} alt="Question image" style={{ width: '100%', borderRadius: 10, border: '1px solid var(--border)' }} />
+            <TestImage src={singleImage} alt="Question image" style={{ borderRadius: 10, border: '1px solid var(--border)' }} />
           )}
           {options.map(opt => {
             const c = optColors(stateOf(opt.value))
@@ -193,8 +192,7 @@ export function QuestionRenderer({
     input = (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {question.image_url && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={question.image_url} alt="Question diagram" style={{ width: '100%', borderRadius: 10, border: '1px solid var(--border)' }} />
+          <TestImage src={question.image_url} alt="Question diagram" style={{ borderRadius: 10, border: '1px solid var(--border)' }} />
         )}
         <input value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={inputStyle} placeholder={t('practice.qrType')} />
       </div>

@@ -344,11 +344,22 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .chart-t.skip { display: none; }
 }
 
-/* Placeholder while a page of the cabinet loads. It stays hidden for a moment,
-   so a quick change of page shows nothing in between. */
-.page-wait { opacity: 0; animation: pageWait .2s ease .35s forwards }
-.page-wait i { display: block; border-radius: var(--radius-lg); background: var(--bg-soft) }
-@keyframes pageWait { to { opacity: 1 } }
+/* Skeleton: grey shapes of the page that is loading, with a light passing over them */
+.sk { display: block; max-width: 100%; background: linear-gradient(100deg, var(--sk) 35%, var(--sk-hi) 50%, var(--sk) 65%) 100% 0 / 300% 100%; animation: skSweep 1.5s linear infinite }
+:root { --sk: #eceae2; --sk-hi: #f8f7f2 }
+.dark { --sk: #232b3d; --sk-hi: #2f3950 }
+@keyframes skSweep { to { background-position: 0 0 } }
+/* A button or a line of text that is waiting for an answer */
+.is-wait { animation: isWait 1.1s ease-in-out infinite alternate }
+@keyframes isWait { to { opacity: .55 } }
+/* Buttons answer the finger at once, before anything is sent */
+button:not(:disabled):active, a[class*="btn"]:active { transform: scale(.97) }
+/* Pictures in tests: held space, blurred preview, then the picture */
+.ti { position: relative; display: block; overflow: hidden; background: #fff }
+.ti.wait { background: var(--sk) }
+.ti img { display: block; transition: opacity .3s ease }
+.ti-blur { position: absolute; inset: -8px; background-size: cover; filter: blur(8px) }
+@media (prefers-reduced-motion: reduce) { .sk, .is-wait { animation: none } .ti img { transition: none } }
 
 /* Sidebar: the icon bubble bounces a little on hover */
 a:hover > .nav-tile { transform: scale(1.1) }

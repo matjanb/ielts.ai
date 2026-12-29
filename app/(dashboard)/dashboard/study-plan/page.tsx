@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { BrainCircuit, Loader2, RefreshCw, AlertCircle, Calendar, Target, Clock, Layers, ArrowRight, Info } from 'lucide-react'
+import { BrainCircuit, RefreshCw, AlertCircle, Calendar, Target, Clock, Layers, ArrowRight, Info } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getDailyPlan } from '@/lib/services/dailyPlan'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
-import type { DailySummary, TaskReason } from '@/lib/dailyPlan'
+import type { DailySummary, DailyTask, TaskReason } from '@/lib/dailyPlan'
+import { SkPage } from '@/components/ui/Skeleton'
 
 interface Task { day: string; skill: string; activity: string; minutes: number; qtype?: string }
 interface WeekPlan {
@@ -80,7 +81,7 @@ export default function StudyPlanPage() {
   // this page stays in sync instead of showing the plan's frozen snapshot.
   const [liveTarget, setLiveTarget] = useState<number | null>(null)
   // Adaptive "today" — same engine, day-seed and localStorage key as the Overview.
-  const [dailyTasks, setDailyTasks]     = useState<DailyView[] | null>(null)
+  const [dailyRaw, setDailyRaw]         = useState<DailyTask[] | null>(null)
   const [dailySummary, setDailySummary] = useState<DailySummary | null>(null)
   const [dailyDone, setDailyDone]       = useState<boolean[]>([])
   const [dailyKey, setDailyKey]         = useState('')
@@ -138,15 +139,7 @@ export default function StudyPlanPage() {
           let done: boolean[] = []
           try { done = JSON.parse(localStorage.getItem(dp.doneKey) ?? '[]') } catch { /* ignore */ }
           setDailyDone(done)
-          setDailyTasks(dp.tasks.map(tk => ({
-            skill: tk.skill,
-            label: tk.qtype
-              ? t('daily.typedDrill', { type: qtLabel(tk.qtype), skill: t('dashboard.' + tk.skill) })
-              : t(`daily.${tk.skill}${tk.variant}`),
-            minutes: tk.minutes,
-            route: tk.route,
-            reason: reasonText(tk.reason),
-          })))
+          setDailyRaw(dp.tasks)
         } catch { /* daily plan optional */ }
 
         const data = await getStudyPlan(user.id)
@@ -192,17 +185,14 @@ export default function StudyPlanPage() {
     setProgress(next)
     if (userId) {
       const { updateStudyPlanProgress } = await import('@/lib/services/user')
-      updateStudyPlanProgress(userId, next).catch(() => {})
+      // The tick is shown before the server answers; if saving fails, it goes back.
+      const { error } = await updateStudyPlanProgress(userId, next).catch(e => ({ error: e }))
+      if (error) { setProgress(progress); setError(t('plan.networkError')) }
     }
   }
 
   if (loading) {
-    return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 260 }}>
-        <div style={{ width: 20, height: 20, borderRadius: '50%', border: '2px solid var(--accent)', borderTopColor: 'transparent', animation: 'spin .8s linear infinite' }}/>
-        <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
-      </div>
-    )
+    return <SkPage />
   }
 
   const weeks: WeekPlan[] = plan?.plan_data?.weeks ?? []
@@ -211,6 +201,16 @@ export default function StudyPlanPage() {
   const overview = plan?.plan_data?.overview
 
   const curWeek = plan ? currentWeekOf(plan) : 1
+  // Worded on each render, so the list follows the student's language.
+  const dailyTasks: DailyView[] | null = dailyRaw && dailyRaw.map(tk => ({
+    skill: tk.skill,
+    label: tk.qtype
+      ? t('daily.typedDrill', { type: qtLabel(tk.qtype), skill: t('dashboard.' + tk.skill) })
+      : t(`daily.${tk.skill}${tk.variant}`),
+    minutes: tk.minutes,
+    route: tk.route,
+    reason: reasonText(tk.reason),
+  }))
   const doneToday = dailyTasks ? dailyTasks.filter((_, i) => dailyDone[i]).length : 0
   const allDoneToday = !!dailyTasks && dailyTasks.length > 0 && doneToday === dailyTasks.length
 
@@ -315,7 +315,7 @@ export default function StudyPlanPage() {
           cursor: generating ? 'not-allowed' : 'pointer', opacity: generating ? 0.6 : 1,
         }}>
           {generating
-            ? <><Loader2 size={15} className="animate-spin" /> {t('plan.generating')}</>
+            ? <span className="is-wait">{t('plan.generating')}</span>
             : plan ? <><RefreshCw size={15} /> {t('plan.regenerate')}</> : <><BrainCircuit size={15} /> {t('plan.generatePlan')}</>}
         </button>
       </div>
@@ -340,7 +340,7 @@ export default function StudyPlanPage() {
             background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none',
             cursor: generating ? 'not-allowed' : 'pointer', opacity: generating ? 0.6 : 1,
           }}>
-            {generating ? <><Loader2 size={14} className="animate-spin" /> {t('plan.generating')}</> : <><RefreshCw size={14} /> {t('plan.regenerate')}</>}
+            {generating ? <span className="is-wait">{t('plan.generating')}</span> : <><RefreshCw size={14} /> {t('plan.regenerate')}</>}
           </button>
         </div>
       )}
@@ -491,7 +491,7 @@ export default function StudyPlanPage() {
             background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none',
             cursor: generating ? 'not-allowed' : 'pointer', opacity: generating ? 0.6 : 1,
           }}>
-            {generating ? <><Loader2 size={15} className="animate-spin" /> {t('plan.generating')}</> : <><BrainCircuit size={15} /> {t('plan.generateMyPlan')}</>}
+            {generating ? <span className="is-wait">{t('plan.generating')}</span> : <><BrainCircuit size={15} /> {t('plan.generateMyPlan')}</>}
           </button>
         </div>
       ) : null}

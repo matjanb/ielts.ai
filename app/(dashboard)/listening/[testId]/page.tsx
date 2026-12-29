@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useRouter, useParams } from 'next/navigation'
-import { Play, Pause, Volume2, VolumeX, AlertCircle, Loader2 } from 'lucide-react'
-import Image from 'next/image'
+import { Play, Pause, Volume2, VolumeX, AlertCircle } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { TestTimer } from '@/components/test/TestTimer'
 import type { IeltsTest, TestSection, Question } from '@/lib/types/database'
@@ -19,6 +18,8 @@ import { MockAudio } from '@/components/mock/MockAudio'
 import { loadSection, saveSection } from '@/lib/mock/section'
 import { LISTENING_CHECK_SECONDS, type AudioPosition } from '@/lib/mock/timing'
 import { useDeadline } from '@/lib/mock/useDeadline'
+import { SkTestStart } from '@/components/ui/Skeleton'
+import { TestImage } from '@/components/ui/TestImage'
 
 type QuestionWithSection = Question & { sectionNumber: number; sectionTitle: string }
 
@@ -206,14 +207,7 @@ function RadioQuestion({
 
       {singleImage && (
         <div className="w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-soft)]">
-          <Image
-            src={singleImage}
-            alt="Question image"
-            width={800}
-            height={200}
-            className="w-full h-auto object-contain"
-            unoptimized
-          />
+          <TestImage src={singleImage} alt="Question image" />
         </div>
       )}
 
@@ -234,12 +228,7 @@ function RadioQuestion({
               >
                 <div className="relative w-full aspect-[4/3] bg-[var(--bg-soft)]">
                   {imgUrl && (
-                    <Image
-                      src={imgUrl}
-                      alt={`Option ${opt.letter}`}
-                      fill
-                      className="object-cover"
-                    />
+                    <TestImage src={imgUrl} alt={`Option ${opt.letter}`} cover />
                   )}
                   {selected && <div className="absolute inset-0 bg-[var(--accent-soft)]" />}
                 </div>
@@ -917,14 +906,7 @@ function BoxCard({
         </div>
         {imageUrl && imageRight && (
           <div className="shrink-0 w-36 sm:w-48 self-start">
-            <Image
-              src={imageUrl}
-              alt="Question diagram"
-              width={200}
-              height={220}
-              className="w-full h-auto object-contain"
-              unoptimized
-            />
+            <TestImage src={imageUrl} alt="Question diagram" />
           </div>
         )}
       </div>
@@ -1448,14 +1430,7 @@ function MultiBoxCard({
       <div className="flex gap-4 p-4">
         {mainQ.image_url && (
           <div className="shrink-0 w-32 sm:w-44 self-center">
-            <Image
-              src={mainQ.image_url}
-              alt="Map"
-              width={180}
-              height={150}
-              className="w-full h-auto object-contain"
-              unoptimized
-            />
+            <TestImage src={mainQ.image_url} alt="Map" />
           </div>
         )}
         <div className="flex-1 flex flex-col gap-2">
@@ -1526,14 +1501,7 @@ function DiagramLabelsCard({
         {/* Left: diagram image at 60% */}
         <div className="w-[60%] border-r-2 border-[var(--border-strong)] p-3 flex items-start justify-center bg-[var(--bg-soft)]/40">
           {imageUrl ? (
-            <Image
-              src={imageUrl}
-              alt={title}
-              width={500}
-              height={600}
-              className="w-full h-auto object-contain"
-              unoptimized
-            />
+            <TestImage src={imageUrl} alt={title} />
           ) : (
             <div className="w-full h-40 flex items-center justify-center text-xs text-[var(--text-3)]">No image</div>
           )}
@@ -1631,7 +1599,7 @@ function DiagramCard({
         {questions[0] && <DiagramBox q={questions[0]} answers={answers} onAnswer={onAnswer} />}
         {imageUrl && (
           <div className="shrink-0 w-28 sm:w-40">
-            <Image src={imageUrl} alt="Diagram" width={160} height={200} className="w-full h-auto object-contain" unoptimized />
+            <TestImage src={imageUrl} alt="Diagram" />
           </div>
         )}
         {questions[1] && <DiagramBox q={questions[1]} answers={answers} onAnswer={onAnswer} />}
@@ -1780,14 +1748,7 @@ function MapMatchingCard({
       </div>
       {imageUrl && (
         <div className="p-3 border-b border-[var(--border)] bg-[var(--bg-soft)]/40">
-          <Image
-            src={imageUrl}
-            alt={mapTitle}
-            width={700}
-            height={500}
-            className="w-full h-auto object-contain"
-            unoptimized
-          />
+          <TestImage src={imageUrl} alt={mapTitle} />
         </div>
       )}
       <div className="divide-y divide-[var(--border)]">
@@ -2213,12 +2174,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
   // ── Render ──────────────────────────────────────────────────────────────────
 
   if (loading) {
-    return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 260 }}>
-        <div style={{ width: 20, height: 20, borderRadius: '50%', border: '2px solid var(--accent)', borderTopColor: 'transparent', animation: 'spin .8s linear infinite' }}/>
-        <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
-      </div>
-    )
+    return <SkTestStart />
   }
 
   if (loadError || !test) {
@@ -2270,8 +2226,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
             cursor: starting ? 'not-allowed' : 'pointer', opacity: starting ? 0.6 : 1,
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
           }}>
-            {starting && <Loader2 size={15} className="animate-spin"/>}
-            {starting ? t('listening.starting') : t('listening.startTest')}
+            {starting ? <span className="is-wait">{t('listening.starting')}</span> : t('listening.startTest')}
           </button>
         </div>
       </div>

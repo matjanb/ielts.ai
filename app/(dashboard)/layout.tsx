@@ -453,9 +453,9 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
               </div>
               {([
                 ...(subscribed ? [] : [{ icon: 'lock', label: t('freeTier.upgrade'), action: () => { router.push('/subscription'); setUserMenuOpen(false) }, accent: true }]),
-                { icon: 'settings', label: 'Settings', action: () => { router.push('/dashboard/settings'); setUserMenuOpen(false) } },
+                { icon: 'settings', label: t('dashboard.settings'), action: () => { router.push('/dashboard/settings'); setUserMenuOpen(false) } },
                 null,
-                { icon: 'logout', label: 'Sign out', action: handleSignOut, danger: true },
+                { icon: 'logout', label: t('nav.logout'), action: handleSignOut, danger: true },
               ] as Array<{ icon: string; label: string; action: () => void; danger?: boolean; accent?: boolean } | null>).map((item, i) => {
                 if (!item) return <div key={i} style={{ height: 1, background: 'var(--border)', margin: '4px 0' }}/>
                 const tone = item.danger ? 'var(--danger)' : item.accent ? 'var(--accent)' : 'var(--text)'
@@ -508,7 +508,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
               </button>
             )}
             {/* A phone has room for the page's own name only. */}
-            {!(isMobile && currentNav && currentNav.href !== '/dashboard') && <span style={{ color: 'var(--text-3)' }}>Dashboard</span>}
+            {!(isMobile && currentNav && currentNav.href !== '/dashboard') && <span style={{ color: 'var(--text-3)' }}>{t('nav.dashboard')}</span>}
             {currentNav && currentNav.href !== '/dashboard' && (
               <>
                 {!isMobile && <span style={{ color: 'var(--text-3)', fontSize: 13 }}>›</span>}
@@ -533,7 +533,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
             >
               <NavIcon name="search" size={13} color="var(--text-3)" />
               {!isMobile && <>
-                <span>Quick find</span>
+                <span>{t('dashboard.quickFind')}</span>
                 <kbd style={{ fontFamily: 'var(--font-mono)', fontSize: 10, padding: '1px 5px', borderRadius: 5, background: 'var(--bg-elev)', border: '1px solid var(--border)', color: 'var(--text-3)' }}>⌘K</kbd>
               </>}
             </button>

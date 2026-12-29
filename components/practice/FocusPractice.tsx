@@ -7,6 +7,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getPracticeFilters, getSubskillAccuracy, type PracticeFilters, type SubskillStat } from '@/lib/services/tests'
 import { getUser } from '@/lib/services/auth'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
+import { SkRows } from '@/components/ui/Skeleton'
 
 // A type needs at least this many answered questions before we trust its accuracy
 // enough to rank it (and badge the weakest as "Focus").
@@ -84,7 +85,7 @@ export function FocusPractice({ skill }: { skill: 'reading' | 'listening' }) {
       {/* Rows */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 18 }}>
         {loading ? (
-          <div style={{ padding: '24px 0', textAlign: 'center', color: 'var(--text-3)', fontSize: 13 }}>…</div>
+          <SkRows n={4} h={56} />
         ) : ordered.length === 0 ? (
           <div style={{ padding: '24px 0', textAlign: 'center', color: 'var(--text-3)', fontSize: 13 }}>{t('practice.noQuestions')}</div>
         ) : ordered.map(r => {

@@ -6,6 +6,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getProgressData } from '@/lib/services/progress'
 import { getStreakInfo } from '@/lib/services/streak'
 import { getUser } from '@/lib/services/auth'
+import { SkPage } from '@/components/ui/Skeleton'
 
 /* ── Types ────────────────────────────────────────────────────────────────── */
 interface SkillRow { key: string; label: string; band: number; start: number; target: number; delta: number; sparkline: number[] }
@@ -625,12 +626,7 @@ export default function ProgressPage() {
   const data = useMemo(() => (raw ? buildPageData(raw, period) : null), [raw, period])
 
   if (loading) {
-    return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 260 }}>
-        <div style={{ width: 20, height: 20, borderRadius: '50%', border: '2px solid var(--accent)', borderTopColor: 'transparent', animation: 'spin .8s linear infinite' }}/>
-        <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
-      </div>
-    )
+    return <SkPage />
   }
 
   if (!data) {
