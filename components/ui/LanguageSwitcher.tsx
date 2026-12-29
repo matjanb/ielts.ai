@@ -12,7 +12,7 @@ const LANGS: { code: Language; label: string; short: string }[] = [
 ]
 
 export function LanguageSwitcher() {
-  const { language, setLanguage } = useLanguage()
+  const { language, setLanguage, t } = useLanguage()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -42,7 +42,7 @@ export function LanguageSwitcher() {
         }}
         onMouseEnter={e => (e.currentTarget.style.background = 'var(--bg-soft)')}
         onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-        aria-label="Switch language"
+        aria-label={t('nav.language')}
       >
         <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>

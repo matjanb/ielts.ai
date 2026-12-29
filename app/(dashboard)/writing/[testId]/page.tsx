@@ -163,7 +163,7 @@ function WritingExam({ testId }: { testId: string }) {
             background: 'none', border: 'none', color: 'rgba(255,255,255,0.5)', cursor: 'pointer',
             fontSize: 18, lineHeight: 1, padding: '0 4px', display: 'flex', alignItems: 'center', flexShrink: 0,
           }}>←</button>
-          <span style={{ background: 'var(--exam-key)', color: '#001a55', padding: '3px 8px', borderRadius: 7, fontSize: 11, flexShrink: 0 }}>IELTS</span>
+          {!isMobile && <span style={{ background: 'var(--exam-key)', color: '#001a55', padding: '3px 8px', borderRadius: 7, fontSize: 11, flexShrink: 0 }}>IELTS</span>}
           {!isMobile && <span style={{ opacity: 0.7, fontWeight: 400, fontSize: 12 }}>{test?.title ?? t('dashboard.writing')}</span>}
           <div style={{ display: 'flex', gap: 4, marginLeft: isMobile ? 0 : 8, flexShrink: 0 }}>
             {(['1', '2'] as const).map(n => (
@@ -176,7 +176,7 @@ function WritingExam({ testId }: { testId: string }) {
             ))}
           </div>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 12, flexShrink: 0, marginLeft: 12 }}>
           {showResult ? (
             <button onClick={() => setShowResult(false)} style={{ padding: '5px 14px', background: 'rgba(255,255,255,.18)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer' }}>
               ← {t('wtest.backToEssay')}
@@ -191,13 +191,13 @@ function WritingExam({ testId }: { testId: string }) {
                   {t('wtest.viewResult')}
                 </button>
               )}
-              <button onClick={handleSubmit} disabled={loading || wordCount < 50 || !currentPrompt || alreadyGraded} style={{
+              {!(isMobile && result && alreadyGraded) && <button onClick={handleSubmit} disabled={loading || wordCount < 50 || !currentPrompt || alreadyGraded} style={{
                 padding: '5px 14px', background: 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700,
                 borderRadius: 7, border: 'none', cursor: (wordCount < 50 || !currentPrompt || alreadyGraded) ? 'not-allowed' : 'pointer',
                 opacity: (loading || wordCount < 50 || !currentPrompt || alreadyGraded) ? 0.6 : 1,
               }}>
-                {loading ? t('wtest.analysing') : alreadyGraded ? `✓ ${t('wtest.graded')}` : t('wtest.submit')}
-              </button>
+                {loading ? t('wtest.analysing') : alreadyGraded ? `✓ ${t('wtest.graded')}` : t(isMobile ? 'wtest.submitShort' : 'wtest.submit')}
+              </button>}
             </>
           )}
         </div>
@@ -289,7 +289,7 @@ function WritingExam({ testId }: { testId: string }) {
         )}
 
         {/* Pane 2: Writing area */}
-        <div style={{ width: isMobile ? '100%' : `${100 - leftWidth}%`, display: 'flex', flexDirection: 'column', background: 'var(--bg-elev)' }}>
+        <div style={{ width: isMobile ? '100%' : `${100 - leftWidth}%`, flex: isMobile ? 1 : undefined, minHeight: 0, display: 'flex', flexDirection: 'column', background: 'var(--bg-elev)' }}>
           <div style={{ padding: '10px 16px', background: 'var(--bg-soft)', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
             <div style={{ display: 'flex', gap: 4 }}>
               <button onClick={() => applyFormat('bold')}      style={{ padding: '3px 9px', fontSize: 12, fontWeight: 700, background: 'var(--bg-elev)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer', color: 'var(--text)' }}>B</button>

@@ -213,7 +213,7 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
 
   if (!hasRealData) {
     return (
-      <div className="card" style={{ padding: 28 }}>
+      <div className="card chart-box" style={{ padding: 28 }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
           <div>
             <div style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-3)' }}>{t('progress.trajectory')}</div>

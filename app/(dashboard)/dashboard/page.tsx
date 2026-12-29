@@ -1,5 +1,6 @@
 'use client'
 
+import { Flame, Trophy } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -143,7 +144,7 @@ const SKILL_HREFS: Record<string, string> = {
   overall:   '/dashboard/progress',
 }
 
-const SKILL_META: Record<string, string> = { listening: '40Q · 30 min', reading: '40Q · 60 min', writing: '2T · 60 min', speaking: '3P · 11–14 min' }
+const SKILL_MINUTES: Record<string, string> = { listening: '30', reading: '60', writing: '60', speaking: '11–14' }
 
 // One card per skill: what it tests, the exam format, your band as a small dot
 // board. For a free account the practice is shown blurred behind a Pro lock.
@@ -169,7 +170,7 @@ function SkillTile({ skill, score, delta, locked }: { skill: string; score?: num
                 {isPos ? '+' : ''}{delta.toFixed(1)}
               </span>
             ) : (
-              <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-3)', whiteSpace: 'nowrap' }}>{SKILL_META[skill].split('· ').pop()}</span>
+              <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-3)', whiteSpace: 'nowrap' }}>{SKILL_MINUTES[skill]} {t('units.m')}</span>
             )}
           </div>
           <p style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--text-2)', margin: '0 0 14px', minHeight: '3em' }}>{t('dash.skillDesc_' + skill)}</p>
@@ -211,7 +212,7 @@ function StreakCard({ info }: { info: StreakInfo | null }) {
     <div className="card" style={{ padding: 22 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ width: 44, height: 44, borderRadius: 12, background: 'color-mix(in srgb, var(--warn) 14%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, lineHeight: 1 }}>
-          🔥
+          <Flame size={22} color="var(--warn)" aria-hidden="true" />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 11, color: 'var(--text-3)', letterSpacing: '0.08em' }}>{t('dash.currentStreak')}</div>
@@ -252,7 +253,7 @@ function StreakCard({ info }: { info: StreakInfo | null }) {
 
       {(best > 0 || next) && (
         <div style={{ fontSize: 11, color: 'var(--text-3)', marginTop: 10 }}>
-          {best > 0 && <>🏆 {t('dash.bestStreak')}: <strong style={{ color: 'var(--text-2)' }}>{best}</strong></>}
+          {best > 0 && <><Trophy size={13} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> {t('dash.bestStreak')}: <strong style={{ color: 'var(--text-2)' }}>{best}</strong></>}
           {best > 0 && next && ' · '}
           {next && t('dash.toNextBadge', { n: String(next - streak) })}
         </div>
@@ -582,7 +583,7 @@ export default function DashboardPage() {
         <p style={{ margin: '6px 0 0', fontSize: 15, color: 'var(--text-2)' }}>
           {t('dash.targetBand')}{' '}
           <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{typeof target === 'number' ? target.toFixed(1) : target}</span>
-          {streak > 0 && <> · <span style={{ color: 'var(--warn)', fontWeight: 600 }}>🔥 {streak} {t('dash.dayStreak')}</span></>}
+          {streak > 0 && <> · <span style={{ color: 'var(--warn)', fontWeight: 600 }}><Flame size={14} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> {streak} {t('dash.dayStreak')}</span></>}
         </p>
       </div>
 

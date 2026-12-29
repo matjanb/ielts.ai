@@ -20,7 +20,8 @@
     "essayChecker": "Esse tekshiruvi",
     "pin": "Menyuni mahkamlash",
     "unpin": "Menyuni yig‘ish",
-    "theme": "Yorug‘ yoki qorong‘i mavzu"
+    "theme": "Yorug‘ yoki qorong‘i mavzu",
+    "language": "Til"
   },
   "stat": {
     "students": "faol o'quvchi",
@@ -959,7 +960,7 @@
     "allSkills": "Barcha ko‘nikmalar",
     "weeklyRoadmap": "Haftalik reja",
     "week": "Hafta",
-    "noPlan": "Hozircha reja yo‘q",
+    "noPlan": "Haftalik reja hozircha yo‘q",
     "noPlanDesc": "Onboardingni yakunlang, so‘ng maqsadli ball va zaif ko‘nikmalarga moslangan haftalik reja yarating.",
     "generateMyPlan": "Rejamni yaratish",
     "today": "Bugun",
@@ -1058,7 +1059,8 @@
     "graded": "Tekshirildi",
     "backToEssay": "Essega",
     "viewResult": "Natija",
-    "yourEssay": "Sening esseng"
+    "yourEssay": "Sening esseng",
+    "submitShort": "Yuborish"
   },
   "daily": {
     "vocabulary0": "So‘zlarni takrorlash (kartalar)",
@@ -1182,7 +1184,9 @@
     "minAgo": "{{n}} daq oldin",
     "hourAgo": "{{n}} soat oldin",
     "yesterday": "kecha",
-    "dayAgo": "{{n}} kun oldin"
+    "dayAgo": "{{n}} kun oldin",
+    "speakingAllGraded": "Gapirish: tekshirildi, ball {{band}}",
+    "speakingAllSent": "Gapirish: yuborildi"
   },
   "qnav": {
     "questions": "Savollar",

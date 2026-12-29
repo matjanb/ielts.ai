@@ -110,7 +110,8 @@ export async function getNotifications(userId: string): Promise<NotifItem[]> {
       kind: 'speaking',
       icon: 'mic',
       color: 'var(--danger)',
-      msg: { key: band ? 'notif.speakingGraded' : 'notif.speakingSent', params: { n: String(s.part), band: band ?? '' } },
+      // A full session has no part number.
+      msg: { key: `notif.${s.part ? 'speaking' : 'speakingAll'}${band ? 'Graded' : 'Sent'}`, params: { n: String(s.part ?? ''), band: band ?? '' } },
       time: s.created_at,
       href: '/dashboard/speaking',
     })
