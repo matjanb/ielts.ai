@@ -1,0 +1,117 @@
+import { randomInt } from 'node:crypto'
+import { NextRequest, NextResponse } from 'next/server'
+import { createAdminClient } from '@/lib/supabase/admin'
+import { getApiUser, hasActiveSubscription, err } from '@/lib/api/helpers'
+import { reportError } from '@/lib/monitoring/report.server'
+import { makeCode, cleanCode, resultFor, outcome, CODE_LENGTH, MAX_OPEN, type Attempt } from '@/lib/games/challenge'
+
+const random = () => randomInt(0, 2 ** 32) / 2 ** 32
+const DAY = 86_400_000
+
+// The new table is not in the generated database types.
+const db = () => createAdminClient() as unknown as import('@supabase/supabase-js').SupabaseClient
+
+interface Row { id: string; code: string; test_id: string; creator_id: string; opponent_id: string | null; created_at: string }
+
+/** My last challenges with both scores. */
+export async function GET() {
+  const user = await getApiUser()
+  if (!user) return err('Unauthorized', 401)
+  const admin = db()
+
+  const { data, error } = await admin.from('challenges').select('*')
+    .or(`creator_id.eq.${user.id},opponent_id.eq.${user.id}`)
+    .order('created_at', { ascending: false }).limit(20)
+  if (error) { await reportError('challenge: list failed', error); return err('Could not load challenges.', 500) }
+  const rows = (data ?? []) as Row[]
+  if (!rows.length) return NextResponse.json({ challenges: [] })
+
+  const testIds = [...new Set(rows.map(r => r.test_id))]
+  const people = [...new Set(rows.flatMap(r => [r.creator_id, r.opponent_id]).filter((x): x is string => !!x))]
+  const [tests, profiles, attempts] = await Promise.all([
+    admin.from('tests').select('id, title, type').in('id', testIds),
+    admin.from('profiles').select('id, full_name').in('id', people),
+    admin.from('user_attempts').select('user_id, test_id, completed_at, total_score, band_score')
+      .in('user_id', people).in('test_id', testIds).not('completed_at', 'is', null)
+      .gte('completed_at', rows[rows.length - 1].created_at),
+  ])
+  const failed = tests.error ?? profiles.error ?? attempts.error
+  if (failed) { await reportError('challenge: list failed', failed); return err('Could not load challenges.', 500) }
+
+  const challenges = rows.map(r => {
+    const test = tests.data?.find(t => t.id === r.test_id)
+    const otherId = r.creator_id === user.id ? r.opponent_id : r.creator_id
+    const mine = resultFor((attempts.data ?? []) as Attempt[], user.id, r.test_id, r.created_at)
+    const theirs = otherId ? resultFor((attempts.data ?? []) as Attempt[], otherId, r.test_id, r.created_at) : null
+    // Only the first name leaves the server.
+    const name = profiles.data?.find(p => p.id === otherId)?.full_name?.trim().split(/\s+/)[0] ?? null
+    return {
+      id: r.id, code: r.code, testId: r.test_id, title: test?.title ?? '', type: test?.type ?? 'reading',
+      createdAt: r.created_at, joined: !!otherId, friend: name,
+      mine, theirs: mine ? theirs : null, friendDone: !!theirs, outcome: outcome(mine, theirs),
+    }
+  })
+  return NextResponse.json({ challenges })
+}
+
+/** Make a code: a test the creator has not taken yet, free ones only for a free account. */
+export async function POST(request: NextRequest) {
+  const user = await getApiUser()
+  if (!user) return err('Unauthorized', 401)
+  const { type } = await request.json().catch(() => ({})) as { type?: string }
+  if (type !== 'reading' && type !== 'listening') return err('bad_type', 400)
+  const admin = db()
+
+  const since = new Date(Date.now() - DAY).toISOString()
+  const { count } = await admin.from('challenges').select('id', { count: 'exact', head: true })
+    .eq('creator_id', user.id).gte('created_at', since)
+  if ((count ?? 0) >= MAX_OPEN) return err('limit', 429)
+
+  let query = admin.from('tests').select('id').eq('type', type)
+  if (!(await hasActiveSubscription(user.id))) query = query.eq('is_free', true)
+  const [{ data: tests }, { data: taken }] = await Promise.all([
+    query,
+    admin.from('user_attempts').select('test_id').eq('user_id', user.id).not('completed_at', 'is', null),
+  ])
+  if (!tests?.length) return err('no_test', 404)
+  const done = new Set((taken ?? []).map(a => a.test_id))
+  const fresh = tests.filter(t => !done.has(t.id))
+  const pool = fresh.length ? fresh : tests
+  const test = pool[randomInt(pool.length)]
+
+  // A clash of two random codes is one in hundreds of millions; try again then.
+  for (let i = 0; i < 3; i++) {
+    const { data, error } = await admin.from('challenges')
+      .insert({ code: makeCode(random), test_id: test.id, creator_id: user.id }).select('code').single()
+    if (data) return NextResponse.json({ code: data.code })
+    if (error?.code !== '23505') { await reportError('challenge: create failed', error); break }
+  }
+  return err('Could not create a code.', 500)
+}
+
+/** Enter a friend's code. One friend per code. */
+export async function PUT(request: NextRequest) {
+  const user = await getApiUser()
+  if (!user) return err('Unauthorized', 401)
+  const body = await request.json().catch(() => ({})) as { code?: string }
+  const code = cleanCode(String(body.code ?? ''))
+  if (code.length !== CODE_LENGTH) return err('not_found', 404)
+  const admin = db()
+
+  const { data } = await admin.from('challenges').select('*').eq('code', code).maybeSingle()
+  const row = data as Row | null
+  if (!row) return err('not_found', 404)
+  if (row.creator_id === user.id) return err('own', 409)
+  if (row.opponent_id === user.id) return NextResponse.json({ ok: true })
+  if (row.opponent_id) return err('taken', 409)
+
+  const { data: test } = await admin.from('tests').select('is_free').eq('id', row.test_id).single()
+  if (!test?.is_free && !(await hasActiveSubscription(user.id))) return err('pro_test', 403)
+
+  // Only the first of two friends typing the same code at once gets the place.
+  const { data: taken, error } = await admin.from('challenges')
+    .update({ opponent_id: user.id }).eq('id', row.id).is('opponent_id', null).select('id')
+  if (error) { await reportError('challenge: join failed', error); return err('Could not join.', 500) }
+  if (!taken?.length) return err('taken', 409)
+  return NextResponse.json({ ok: true })
+}
