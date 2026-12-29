@@ -1,5 +1,6 @@
 'use client'
 
+import { Compass, Skull, Target, type LucideIcon } from 'lucide-react'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
@@ -164,19 +165,19 @@ function drawSphere(
 /* ──────────────────────────────────────────────────────────── */
 
 // All three are STRATEGISTS — only the tone differs.
-const MODES: { id: RoastMode; emoji: string; label: Record<Lang, string>; desc: Record<Lang, string> }[] = [
+const MODES: { id: RoastMode; Icon: LucideIcon; label: Record<Lang, string>; desc: Record<Lang, string> }[] = [
   {
-    id: 'polite', emoji: '🧭',
+    id: 'polite', Icon: Compass,
     label: { en: 'Supportive', ru: 'Поддержка',  kz: 'Қолдау',     ky: 'Колдоо',     uz: 'Qo‘llab' },
     desc:  { en: 'Warm, motivating mentor', ru: 'Тёплый, мотивирующий ментор', kz: 'Жылы, ынталандырушы ментор', ky: 'Жылуу, шыктандыруучу ментор', uz: 'Iliq, ilhomlantiruvchi murabbiy' },
   },
   {
-    id: 'roast', emoji: '🎯',
+    id: 'roast', Icon: Target,
     label: { en: 'Tough love', ru: 'Жёстко',      kz: 'Қатал',      ky: 'Катуу',      uz: 'Qattiq' },
     desc:  { en: 'Blunt & direct, still a plan', ru: 'Прямо и без воды, но всегда план', kz: 'Тура әрі ашық, бірақ әрқашан жоспар', ky: 'Түз жана ачык, бирок ар дайым план', uz: 'To‘g‘ridan-to‘g‘ri, lekin doim reja' },
   },
   {
-    id: 'savage', emoji: '💀',
+    id: 'savage', Icon: Skull,
     label: { en: 'No filter', ru: 'Без цензуры', kz: 'Цензурасыз', ky: 'Цензурасыз', uz: 'Sensorsiz' },
     desc:  { en: '18+ brutal — real plan under the swearing', ru: '18+ жёстко — но под матом реальный план', kz: '18+ қатал — боқтықтың астында нақты жоспар', ky: '18+ катуу — сөгүнүүнүн астында чыныгы план', uz: '18+ shafqatsiz — so‘kinish ostida real reja' },
   },
@@ -210,7 +211,7 @@ function ReadyScreen({ mode, onModeChange, onStart, lang }: {
     <div style={{ flex: 1, background: 'radial-gradient(120% 80% at 50% -10%, var(--accent-soft) 0%, var(--bg) 55%)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: isMobile ? 18 : 24 }}>
       <div style={{ maxWidth: 460, width: '100%', textAlign: 'center' }}>
         <div style={{ display: 'inline-grid', placeItems: 'center', width: 88, height: 88, lineHeight: 1, borderRadius: '50%', background: 'var(--accent-soft)', marginBottom: 22, fontSize: 36, boxShadow: '0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 60px -10px color-mix(in srgb, var(--accent) 40%, transparent)' }}>
-          {current.emoji}
+          <current.Icon size={34} strokeWidth={1.6} color="var(--accent)" aria-hidden="true" />
         </div>
         <h1 style={{ fontSize: isMobile ? 25 : 30, fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 10px' }}>{TITLE[lang]}</h1>
         <p style={{ fontSize: 15, color: 'var(--text-2)', lineHeight: 1.6, margin: '0 0 28px' }}>{DESC[lang]}</p>
@@ -225,7 +226,7 @@ function ReadyScreen({ mode, onModeChange, onStart, lang }: {
                 background: mode === m.id ? 'var(--accent-soft)' : 'var(--bg-elev)',
                 cursor: 'pointer', textAlign: 'left', transition: 'all 0.15s',
               }}>
-              <span style={{ fontSize: 24 }}>{m.emoji}</span>
+              <m.Icon size={22} strokeWidth={1.8} color="var(--accent)" aria-hidden="true" style={{ flexShrink: 0 }} />
               <div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: mode === m.id ? 'var(--accent)' : 'var(--text)' }}>{m.label[lang]}</div>
                 <div style={{ fontSize: 12, color: 'var(--text-3)' }}>{m.desc[lang]}</div>
@@ -467,7 +468,7 @@ function LiveScreen({ mode, onExit, lang, context }: { mode: RoastMode; onExit: 
       <header style={{ padding: isMobile ? '12px 16px' : '14px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.07)', flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
           <span style={{ width: 8, height: 8, borderRadius: '50%', background: status === 'live' ? glowColor : '#444', boxShadow: status === 'live' ? `0 0 0 4px color-mix(in srgb, ${glowColor} 25%, transparent)` : 'none', transition: 'all 0.3s' }}/>
-          <span style={{ fontSize: 13, fontWeight: 700, color: '#fff' }}>{currentMode.emoji} {currentMode.label[lang]}</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#fff' }}><currentMode.Icon size={14} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> {currentMode.label[lang]}</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <span style={{ fontSize: 13.5, color: 'rgba(255,255,255,0.35)', fontFamily: 'var(--font-mono)' }}>{mm}:{ss}</span>

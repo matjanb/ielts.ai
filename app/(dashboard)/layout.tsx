@@ -313,6 +313,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
 
       {/* Sidebar */}
       {!isMock && <aside
+        className="cab-side" data-open={mobileNavOpen}
         onMouseEnter={isMobile ? undefined : onEnter}
         onMouseLeave={isMobile ? undefined : onLeave}
         style={{
@@ -481,7 +482,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
       </aside>}
 
       {/* Main content */}
-      <main style={{
+      <main className="cab-main" style={{
         marginLeft: isMobile || isMock ? 0 : (pinned ? EXPANDED_W : RAIL_W),
         minHeight: 'var(--full-h)', height: 'var(--full-h)', display: 'flex', flexDirection: 'column', overflow: 'hidden',
       }}>

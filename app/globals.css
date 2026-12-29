@@ -375,3 +375,13 @@ a:hover > .nav-tile { transform: scale(1.1) }
 .skill-tile:hover .card { transform: translateY(-3px); border-color: var(--accent) }
 
 @media (max-width: 480px) { .wide-only { display: none } }
+/* A chart in a narrow column of a wide window: its letters shrink with it, so they start bigger */
+.chart-box { container-type: inline-size }
+@container (max-width: 420px) { .chart-t { font-size: 19px } .chart-t.skip { display: none } }
+
+/* On a phone the menu is hidden from the first paint; before, it showed for a moment
+   and slid away each time a page was opened. */
+@media (max-width: 768px) {
+  .cab-side:not([data-open="true"]) { transform: translateX(-100%) !important; }
+  .cab-main { margin-left: 0 !important; }
+}

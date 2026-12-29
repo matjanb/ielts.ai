@@ -521,7 +521,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
       {/* Mobile: toggle between text and questions (no room for a split pane) */}
       {isMobile && (
         <div style={{ display: 'flex', flexShrink: 0, padding: '8px 12px', gap: 6, background: 'var(--bg-elev)', borderBottom: '1px solid var(--border)' }}>
-          {([['passage', t('reading.readingPassage')], ['questions', t('reading.answered')]] as const).map(([key, label]) => {
+          {([['passage', t('reading.readingPassage')], ['questions', t('reading.questions')]] as const).map(([key, label]) => {
             const on = mobileTab === key
             return (
               <button key={key} onClick={() => setMobileTab(key)} style={{
@@ -542,7 +542,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
         <div style={{
           width: isMobile ? '100%' : `${leftWidth}%`,
           display: isMobile && mobileTab !== 'passage' ? 'none' : 'flex',
-          flexDirection: 'column', minWidth: 0, background: 'var(--bg-elev)',
+          flexDirection: 'column', minWidth: 0, minHeight: 0, flex: isMobile ? 1 : undefined, background: 'var(--bg-elev)',
           borderRight: isMobile ? 'none' : '2px solid var(--border)',
         }}>
           <div style={{ padding: isMobile ? '12px 16px' : '16px 24px', borderBottom: '1px solid var(--border)', flexShrink: 0 }}>
@@ -569,7 +569,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
         <div style={{
           width: isMobile ? '100%' : `${100 - leftWidth}%`,
           display: isMobile && mobileTab !== 'questions' ? 'none' : 'flex',
-          flexDirection: 'column', minWidth: 0, background: 'var(--bg-elev)',
+          flexDirection: 'column', minWidth: 0, minHeight: 0, flex: isMobile ? 1 : undefined, background: 'var(--bg-elev)',
         }}>
           <div ref={questionsRef} onFocusCapture={track} onClickCapture={track} style={{ flex: 1, overflowY: 'auto', padding: isMobile ? '16px 16px 24px' : '20px 24px', display: 'flex', flexDirection: 'column', gap: 24 }}>
             {questionGroups.map((group, gi) => (

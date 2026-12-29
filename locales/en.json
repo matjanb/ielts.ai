@@ -20,7 +20,8 @@
     "essayChecker": "Free Essay Checker",
     "pin": "Keep the menu open",
     "unpin": "Fold the menu",
-    "theme": "Light or dark theme"
+    "theme": "Light or dark theme",
+    "language": "Language"
   },
   "stat": {
     "students": "active learners",
@@ -998,7 +999,7 @@
     "allSkills": "All skills",
     "weeklyRoadmap": "Weekly roadmap",
     "week": "Week",
-    "noPlan": "No study plan yet",
+    "noPlan": "No weekly plan yet",
     "noPlanDesc": "Complete your onboarding, then generate a personalised week-by-week plan tuned to your target band and weak skills.",
     "generateMyPlan": "Generate my plan",
     "today": "Today",
@@ -1097,7 +1098,8 @@
     "graded": "Graded",
     "backToEssay": "Back to essay",
     "viewResult": "View result",
-    "yourEssay": "Your essay"
+    "yourEssay": "Your essay",
+    "submitShort": "Submit"
   },
   "daily": {
     "vocabulary0": "Vocabulary review (flashcards)",
@@ -1192,7 +1194,9 @@
     "minAgo": "{{n}} min ago",
     "hourAgo": "{{n}} h ago",
     "yesterday": "yesterday",
-    "dayAgo": "{{n}} d ago"
+    "dayAgo": "{{n}} d ago",
+    "speakingAllGraded": "Speaking checked: band {{band}}",
+    "speakingAllSent": "Speaking sent"
   },
   "qnav": {
     "questions": "Questions",
