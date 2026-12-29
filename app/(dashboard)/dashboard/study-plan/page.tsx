@@ -73,6 +73,7 @@ export default function StudyPlanPage() {
   const [plan, setPlan]         = useState<StudyPlan | null>(null)
   const [progress, setProgress] = useState<Record<string, boolean>>({})
   const latest = useRef<Record<string, boolean>>({})
+  const saved = useRef<Record<string, boolean>>({})   // what the database holds
   const saving = useRef<Promise<void>>(Promise.resolve())
   function showProgress(next: Record<string, boolean>) { latest.current = next; setProgress(next) }
   const [userId, setUserId]     = useState<string | null>(null)
@@ -149,7 +150,8 @@ export default function StudyPlanPage() {
         if (data) {
           const sp = data as unknown as StudyPlan
           setPlan(sp)
-          showProgress(sp.progress ?? {})
+          saved.current = sp.progress ?? {}
+        showProgress(saved.current)
           setActiveWeek(currentWeekOf(sp))
         }
       } finally {
@@ -163,6 +165,8 @@ export default function StudyPlanPage() {
     setError('')
     setGenerating(true)
     try {
+      // The server clears the ticks of the old plan, so they must be saved before it.
+      await saving.current
       const res = await fetch('/api/ai/study-plan', { method: 'POST' })
       if (redirectToPaywallOn403(res)) return
       const data = await res.json()
@@ -170,7 +174,8 @@ export default function StudyPlanPage() {
       else {
         const sp = data as StudyPlan
         setPlan(sp)
-        showProgress(sp.progress ?? {})
+        saved.current = sp.progress ?? {}
+        showProgress(saved.current)
         setActiveWeek(currentWeekOf(sp))
       }
     } catch {
@@ -182,6 +187,7 @@ export default function StudyPlanPage() {
 
   function toggleTask(week: number, idx: number) {
     const key = `${week}:${idx}`
+    if (generating) return
     const want = !latest.current[key]
     const put = (on: boolean) => {
       const next = { ...latest.current }
@@ -197,10 +203,12 @@ export default function StudyPlanPage() {
     // tick goes back.
     saving.current = saving.current.then(async () => {
       const { updateStudyPlanProgress } = await import('@/lib/services/user')
-      const { error } = await updateStudyPlanProgress(userId, latest.current)
+      const sent = latest.current
+      const { error } = await updateStudyPlanProgress(userId, sent)
       if (error) throw error
+      saved.current = sent
     }).catch(() => {
-      if (!!latest.current[key] === want) put(!want)
+      if (!!latest.current[key] === want) put(!!saved.current[key])
       setError(t('plan.networkError'))
     })
   }
@@ -247,7 +255,7 @@ export default function StudyPlanPage() {
     const color = SKILL_COLOR[task.skill] ?? 'var(--text-3)'
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '11px 14px', background: 'var(--bg-soft)', borderRadius: 10 }}>
-        <button onClick={() => toggleTask(week, idx)} aria-label="toggle" style={{
+        <button onClick={() => toggleTask(week, idx)} disabled={generating} aria-label="toggle" style={{
           width: 20, height: 20, borderRadius: 6, flexShrink: 0, cursor: 'pointer', padding: 0,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           background: done ? 'var(--accent)' : 'transparent',

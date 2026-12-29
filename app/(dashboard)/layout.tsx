@@ -498,7 +498,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
             {isMobile && (
               <button
                 onClick={() => setMobileNavOpen(true)}
-                aria-label="Open menu"
+                aria-label={t('home.menu')}
                 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, marginLeft: -6, borderRadius: 8, color: 'var(--text)', flexShrink: 0 }}
               >
                 <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -521,6 +521,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
             {/* Quick find */}
             <button
               onClick={() => setPaletteOpen(true)}
+              aria-label={t('dashboard.quickFind')}
               style={{
                 display: 'flex', alignItems: 'center', gap: 8,
                 padding: '7px 12px', borderRadius: 8, fontSize: 13,

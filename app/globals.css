@@ -359,9 +359,9 @@ button:not(:disabled):active, a[class*="btn"]:active { filter: brightness(.92) }
 .ti { position: relative; display: block; overflow: hidden; background: #fff }
 .ti.wait { background: var(--sk) }
 .ti img { display: block; transition: opacity .3s ease }
-.ti-blur { position: absolute; inset: -8px; background-size: cover; filter: blur(8px); transition: opacity .2s ease .3s }
-.ti:not(.wait) .ti-blur { opacity: 0 }
-@media (prefers-reduced-motion: reduce) { .sk, .is-wait { animation: none } .ti img, .ti-blur { transition: none } }
+.ti-blur { position: absolute; inset: -8px; background-size: cover; filter: blur(8px) }
+.ti:not(.wait) .ti-blur { opacity: 0; transition: opacity .2s ease .3s }
+@media (prefers-reduced-motion: reduce) { .sk, .is-wait { animation: none } .ti img, .ti:not(.wait) .ti-blur { transition: none } }
 
 /* Sidebar: the icon bubble bounces a little on hover */
 a:hover > .nav-tile { transform: scale(1.1) }
@@ -373,3 +373,5 @@ a:hover > .nav-tile { transform: scale(1.1) }
 @media (prefers-reduced-motion: reduce) { .sb circle.on { animation: none !important } }
 .skill-tile .card { transition: transform .25s cubic-bezier(.2, .8, .2, 1), border-color .25s }
 .skill-tile:hover .card { transform: translateY(-3px); border-color: var(--accent) }
+
+@media (max-width: 480px) { .wide-only { display: none } }

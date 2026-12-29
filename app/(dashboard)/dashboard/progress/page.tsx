@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { useEffect, useMemo, useState } from 'react'
-import { formatDate, formatMinutes } from '@/lib/i18n/format'
+import { formatDate, formatMinutes, formatWeekday } from '@/lib/i18n/format'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getProgressData } from '@/lib/services/progress'
 import { getStreakInfo } from '@/lib/services/streak'
@@ -138,7 +138,7 @@ function buildPageData(raw: RawProgress, period: number): PageData {
   })
 
   const thisWeekMins = weeklyBars.reduce((s, d) => s + d.w + d.s + d.r + d.l, 0)
-  const lastWeekMins = heatmap.slice(83 - 14, 83 - 7).reduce((s, v) => s + v, 0)
+  const lastWeekMins = heatmap.slice(70, 77).reduce((s, v) => s + v, 0)
   const vsLastPct = lastWeekMins > 0 ? Math.round(((thisWeekMins - lastWeekMins) / lastWeekMins) * 100) : 0
 
   // Writing criteria — averaged across recent essays (not just the latest).
@@ -304,7 +304,7 @@ function KeyStats({ data }: { data: PageData }) {
   const essaysGraded = data.writingHistory.length
   const rows = [
     { icon: 'flame',     color: 'var(--warn)',   label: t('progress.currentStreak'),  value: data.streak > 0 ? `${data.streak} ${data.streak === 1 ? t('progress.day') : t('progress.days')}` : '—', sub: data.streak > 0 ? t('progress.keepItUp') : t('progress.startToday') },
-    { icon: 'clock',     color: 'var(--info)',   label: t('progress.hoursPracticed'), value: formatMinutes(data.thisWeekMins, t),      sub: data.vsLastPct !== 0 ? `${data.vsLastPct > 0 ? '+' : ''}${data.vsLastPct}% ${t('progress.vsLastWk')}` : t('progress.thisWeek') },
+    { icon: 'clock',     color: 'var(--info)',   label: t('progress.studyTime'), value: formatMinutes(data.thisWeekMins, t),      sub: data.vsLastPct !== 0 ? `${data.vsLastPct > 0 ? '+' : ''}${data.vsLastPct}% ${t('progress.vsLastWk')}` : t('progress.thisWeek') },
     { icon: 'clipboard', color: 'var(--accent)', label: t('progress.mockTests'),      value: `${data.mockAttempts.length}`, sub: t('progress.completed') },
     { icon: 'pencil',    color: 'var(--violet)',       label: t('progress.essaysGraded'),   value: `${essaysGraded}`,       sub: essaysGraded > 0 ? t('progress.aiFeedback') : t('progress.noneYet') },
     { icon: 'trophy',    color: '#c47a1a',       label: t('progress.bestBand'),       value: bestBand > 0 ? bestBand.toFixed(1) : '—', sub: bestBand > 0 ? t('progress.acrossSkills') : '' },
@@ -427,7 +427,7 @@ function StudyTime({ data }: { data: PageData }) {
                   <div key={seg.k} style={{ height: `${(seg.v / maxH) * 100}%`, background: colors[seg.k], opacity: 0.85 }}/>
                 ))}
               </div>
-              <span style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{formatDate(day.ts, language, { weekday: 'short' })}</span>
+              <span style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{formatWeekday(day.ts, language)}</span>
             </div>
           )
         })}
@@ -468,7 +468,7 @@ function ActivityLog({ data }: { data: PageData }) {
     .slice(0, 12)
     .map(e => ({
       ...e,
-      date: formatDate(e.ts, language, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+      date: formatDate(e.ts, language, true),
     }))
 
   return (

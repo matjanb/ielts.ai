@@ -87,7 +87,7 @@ export function WritingHistory() {
             <span style={{ flex: 1, minWidth: 0, fontSize: 13, color: 'var(--text-2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {/^\(Task \d question not provided/.test(s.prompt) ? t('writingHistory.noPrompt') : s.prompt}
             </span>
-            <span style={{ flexShrink: 0, fontSize: 11.5, color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' }}>{s.created_at.slice(0, 10)}</span>
+            <span className="wide-only" style={{ flexShrink: 0, fontSize: 11.5, color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' }}>{s.created_at.slice(0, 10)}</span>
             <span style={{ flexShrink: 0, fontSize: 15, fontWeight: 700, color: 'var(--accent)', fontVariantNumeric: 'tabular-nums', minWidth: 34, textAlign: 'right' }}>
               {s.band_score?.toFixed(1) ?? '—'}
             </span>

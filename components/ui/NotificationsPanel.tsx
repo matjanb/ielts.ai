@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useToast } from '@/lib/toast'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import type { NotifItem } from '@/lib/services/notifications'
+import { coachParts } from '@/lib/coachText'
 import { relativeTime } from '@/lib/services/notifications'
 
 const ICON_PATHS: Record<string, React.ReactNode> = {
@@ -32,16 +33,9 @@ interface NotificationsPanelProps {
   onMarkAllRead: () => void
 }
 
-// The coach writes page addresses into its message. Ours become a link; any
-// other address stays plain text.
 function CoachText({ text, open, onClose }: { text: string; open: string; onClose: () => void }) {
-  const parts = text.split(/((?:https?:\/\/[\w.-]+)?\/(?:dashboard|reading|listening|writing|vocabulary|mock-tests)[\w/?=&%-]*)/)
-  return <>{parts.map((p, i) => {
-    if (i % 2 === 0) return p
-    const url = new URL(p, location.origin)
-    if (url.origin !== location.origin && !/(^|\.)ielts\.camp$/.test(url.hostname)) return p
-    return <Link key={i} href={url.pathname + url.search} onClick={onClose} style={{ color: 'var(--accent)', fontWeight: 600 }}>{open} →</Link>
-  })}</>
+  return <>{coachParts(text).map((p, i) => 'text' in p ? p.text
+    : <Link key={i} href={p.href} onClick={onClose} style={{ color: 'var(--accent)', fontWeight: 600 }}>{open} →</Link>)}</>
 }
 
 export function NotificationsPanel({ open, onClose, items, lastSeen, onMarkAllRead }: NotificationsPanelProps) {

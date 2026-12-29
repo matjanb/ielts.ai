@@ -43,8 +43,8 @@ export function WritingCoach() {
   return (
     <div className="card" style={{ padding: 24 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 4 }}>
-        <div style={{ width: 34, height: 34, borderRadius: 9, flexShrink: 0, background: 'color-mix(in srgb, #6b46c1 18%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Sparkles size={17} style={{ color: '#8b6fd6' }} />
+        <div style={{ width: 34, height: 34, borderRadius: 9, flexShrink: 0, background: 'color-mix(in srgb, var(--accent) 18%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Sparkles size={17} style={{ color: 'var(--accent)' }} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>{t('writingCoach.title')}</h3>
@@ -67,14 +67,14 @@ export function WritingCoach() {
         </div>
       ) : data ? (
         <div style={{ marginTop: 16 }}>
-          <div style={{ padding: 14, background: 'color-mix(in srgb, #6b46c1 10%, transparent)', border: '1px solid color-mix(in srgb, #6b46c1 25%, transparent)', borderRadius: 10, marginBottom: 12 }}>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#8b6fd6', marginBottom: 5 }}>{t('writingCoach.focusLabel')}</div>
+          <div style={{ padding: 14, background: 'color-mix(in srgb, var(--accent) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)', borderRadius: 10, marginBottom: 12 }}>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 5 }}>{t('writingCoach.focusLabel')}</div>
             <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--text)' }}>{data.focus}</p>
           </div>
           <div style={{ display: 'grid', gap: 8 }}>
             {data.tips.map((tip, i) => (
               <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 12.5, lineHeight: 1.5, color: 'var(--text-2)' }}>
-                <span style={{ flexShrink: 0, width: 18, height: 18, borderRadius: 6, background: 'var(--bg-soft)', color: '#8b6fd6', fontSize: 11, fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginTop: 1 }}>{i + 1}</span>
+                <span style={{ flexShrink: 0, width: 18, height: 18, borderRadius: 6, background: 'var(--bg-soft)', color: 'var(--accent)', fontSize: 11, fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginTop: 1 }}>{i + 1}</span>
                 <span>{tip}</span>
               </div>
             ))}

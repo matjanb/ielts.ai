@@ -379,7 +379,7 @@
     "haveManage": "Manage subscription",
     "haveChange": "Want another period? Write to us and we will change your plan without a second subscription:",
     "trustPay": "Secure payment through Paddle",
-    "trustRefund": "Refund within 7 days",
+    "trustRefund": "Refund within 7 days of your first payment",
     "trustCancel": "Cancel at any time",
     "trustAccess": "Access right after payment",
     "signOut": "Sign Out"

@@ -23,7 +23,7 @@ export default function ReadingIndexPage() {
       setSubscribed(ent.subscribed)
       setLoading(false)
     }
-    load()
+    load().catch(() => setLoading(false))
   }, [])
 
   const firstTest = tests[0]

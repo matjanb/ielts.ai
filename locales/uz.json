@@ -430,7 +430,7 @@
     "haveManage": "Obunani boshqarish",
     "haveChange": "Boshqa muddat kerakmi? Bizga yozing, ikkinchi obunasiz tarifni almashtiramiz:",
     "trustPay": "Paddle orqali xavfsiz to‘lov",
-    "trustRefund": "7 kun ichida qaytarish",
+    "trustRefund": "Birinchi to‘lovdan keyin 7 kun ichida pulni qaytarish",
     "trustCancel": "Istalgan vaqtda bekor qilish",
     "trustAccess": "To‘lovdan so‘ng darhol kirish",
     "signOut": "Chiqish"

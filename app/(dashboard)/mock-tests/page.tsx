@@ -111,7 +111,7 @@ export default function MockTestsPage() {
     }
   }
 
-  const canStart = !!(lid || rid || wid)
+  const canStart = load === 'ok' && !!(lid || rid || wid)
 
   return (
     <div className="hub-page">

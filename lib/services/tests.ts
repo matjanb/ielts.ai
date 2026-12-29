@@ -56,29 +56,32 @@ export async function getTestQuestions(sectionIds: string[]): Promise<Question[]
 }
 
 export async function getListeningTests(): Promise<IeltsTest[]> {
-  const { data } = await db()
+  const { data, error } = await db()
     .from('tests')
     .select('id, title, book_number, test_number, difficulty, type, created_at, is_free')
     .eq('type', 'listening')
     .order('created_at', { ascending: true })
+  if (error) throw error
   return data ?? []
 }
 
 export async function getReadingTests(): Promise<IeltsTest[]> {
-  const { data } = await db()
+  const { data, error } = await db()
     .from('tests')
     .select('id, title, book_number, test_number, difficulty, type, created_at, is_free')
     .eq('type', 'reading')
     .order('created_at', { ascending: true })
+  if (error) throw error
   return data ?? []
 }
 
 export async function getWritingTests(): Promise<IeltsTest[]> {
-  const { data } = await db()
+  const { data, error } = await db()
     .from('tests')
     .select('id, title, book_number, test_number, difficulty, type, created_at, is_free')
     .eq('type', 'writing')
     .order('created_at', { ascending: true })
+  if (error) throw error
   return data ?? []
 }
 
