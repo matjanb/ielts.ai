@@ -75,8 +75,7 @@
 
 /* The ielts.camp mark: still, no hover effects */
 .dm { --dm: var(--text) }
-.dm circle.on { fill: var(--dm) }
-.dm circle.off { fill: transparent; stroke: var(--dm); stroke-opacity: .42 }
+.dm circle { fill: var(--dm) }
 
 /* ── Base ────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }

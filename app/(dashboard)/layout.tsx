@@ -70,7 +70,7 @@ const ICON_PATHS: Record<string, React.ReactNode> = {
   settings:   <><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></>,
   dots:       <><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></>,
   bookmark:   <path d="M6 3h12v18l-6-4-6 4z"/>,
-  'bookmark-filled': <path d="M6 3h12v18l-6-4-6 4z" fill="currentColor" stroke="currentColor"/>,
+  sidebar:    <><rect x="2.5" y="4" width="19" height="16" rx="4"/><path d="M7.5 9v6"/></>,
   bell:       <><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></>,
   sun:        <><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></>,
   moon:       <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>,
@@ -352,9 +352,9 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
             <button onClick={togglePin} aria-label={t(pinned ? 'nav.unpin' : 'nav.pin')} title={t(pinned ? 'nav.unpin' : 'nav.pin')}
               style={{ padding: 6, color: pinned ? 'var(--accent)' : 'var(--text-3)', flexShrink: 0, background: 'transparent', border: 'none', cursor: 'pointer' }}>
               <NavIcon
-                name={pinned ? 'bookmark-filled' : 'bookmark'}
-                size={14}
-                color={pinned ? 'var(--accent)' : 'var(--text-3)'}
+                name="sidebar"
+                size={18}
+                color="var(--text-2)"
                 strokeWidth={1.8}
               />
             </button>
