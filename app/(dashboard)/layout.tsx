@@ -35,6 +35,9 @@ const NAV_ITEMS = [
   { href: '/dashboard/speaking',   icon: 'mic',       key: 'speaking' },
   { href: '/mock-tests',           icon: 'clipboard', key: 'mockTests' },
   { href: '/vocabulary',           icon: 'layers',    key: 'vocabulary' },
+  { href: '/games',                icon: 'puzzle',    key: 'games'      },
+  { href: '/words',                icon: 'bookmark',  key: 'words'      },
+  { href: '/challenge',            icon: 'users',     key: 'challenge'  },
   { href: '/dashboard/study-plan', icon: 'calendar',  key: 'studyPlan'  },
   { href: '/dashboard/roast',       icon: 'compass',   key: 'roast'      },
   { href: '/dashboard/bro',        icon: 'flame',     key: 'bro'        },
@@ -74,6 +77,8 @@ const ICON_PATHS: Record<string, React.ReactNode> = {
   search:     <><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></>,
   user:       <><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></>,
   logout:     <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></>,
+  puzzle:     <><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3M15.5 11.5h.01M17.5 13.5h.01"/></>,
+  users:      <><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></>,
   lock:       <><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></>,
 }
 
