@@ -81,7 +81,7 @@ export function WritingFeedback({ result, taskType, style }: { result: FeedbackR
           {fb.task_checks.map((c, i) => (
             <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', marginBottom: 6, fontSize: 12, lineHeight: 1.5, opacity: 0.85 }}>
               <span style={{ flexShrink: 0, color: c.passed ? 'var(--good)' : 'var(--danger)', fontWeight: 700 }}>{c.passed ? '✓' : '✗'}</span>
-              <span><strong style={{ opacity: 0.95 }}>{c.label}.</strong> {c.note}</span>
+              <span><strong style={{ opacity: 0.95 }}>{c.label.replace(/[.:\s]+$/, '')}.</strong> {c.note.replace(/([^.])\.\.$/, '$1.')}</span>
             </div>
           ))}
         </div>

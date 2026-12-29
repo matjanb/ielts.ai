@@ -35,7 +35,7 @@ export default function WritingIndexPage() {
       />
 
       {/* Weak spots + AI coach */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 16, marginTop: 24 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', alignItems: 'start', gap: 16, marginTop: 24 }}>
         <WritingFocus startHref={startHref} />
         <WritingCoach />
       </div>

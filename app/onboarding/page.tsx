@@ -502,7 +502,7 @@ function OnboardingContent() {
                   <>
                     <button onClick={connectTelegram} style={{
                       width: '100%', minHeight: 50, padding: '14px 16px', borderRadius: 12, fontSize: 15.5, fontWeight: 700, border: 'none',
-                      background: '#29A9EB', color: '#fff', cursor: 'pointer',
+                      background: 'var(--accent)', color: 'var(--accent-fg)', cursor: 'pointer',
                       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 9,
                     }}>
                       <TelegramLogo size={19} />

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { BrainCircuit, RefreshCw, AlertCircle, Calendar, Target, Clock, Layers, ArrowRight, Info } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
@@ -72,6 +72,9 @@ export default function StudyPlanPage() {
   const { t } = useLanguage()
   const [plan, setPlan]         = useState<StudyPlan | null>(null)
   const [progress, setProgress] = useState<Record<string, boolean>>({})
+  const latest = useRef<Record<string, boolean>>({})
+  const saving = useRef<Promise<void>>(Promise.resolve())
+  function showProgress(next: Record<string, boolean>) { latest.current = next; setProgress(next) }
   const [userId, setUserId]     = useState<string | null>(null)
   const [loading, setLoading]   = useState(true)
   const [generating, setGenerating] = useState(false)
@@ -146,7 +149,7 @@ export default function StudyPlanPage() {
         if (data) {
           const sp = data as unknown as StudyPlan
           setPlan(sp)
-          setProgress(sp.progress ?? {})
+          showProgress(sp.progress ?? {})
           setActiveWeek(currentWeekOf(sp))
         }
       } finally {
@@ -167,7 +170,7 @@ export default function StudyPlanPage() {
       else {
         const sp = data as StudyPlan
         setPlan(sp)
-        setProgress(sp.progress ?? {})
+        showProgress(sp.progress ?? {})
         setActiveWeek(currentWeekOf(sp))
       }
     } catch {
@@ -177,18 +180,29 @@ export default function StudyPlanPage() {
     }
   }
 
-  async function toggleTask(week: number, idx: number) {
+  function toggleTask(week: number, idx: number) {
     const key = `${week}:${idx}`
-    const next = { ...progress }
-    if (next[key]) delete next[key]
-    else next[key] = true
-    setProgress(next)
-    if (userId) {
-      const { updateStudyPlanProgress } = await import('@/lib/services/user')
-      // The tick is shown before the server answers; if saving fails, it goes back.
-      const { error } = await updateStudyPlanProgress(userId, next).catch(e => ({ error: e }))
-      if (error) { setProgress(progress); setError(t('plan.networkError')) }
+    const want = !latest.current[key]
+    const put = (on: boolean) => {
+      const next = { ...latest.current }
+      if (on) next[key] = true
+      else delete next[key]
+      showProgress(next)
     }
+    put(want)
+    setError('')
+    if (!userId) return
+    // The tick is shown before the server answers. Saves go one after another, so
+    // an older one never lands on top of a newer one; if a save fails, only its own
+    // tick goes back.
+    saving.current = saving.current.then(async () => {
+      const { updateStudyPlanProgress } = await import('@/lib/services/user')
+      const { error } = await updateStudyPlanProgress(userId, latest.current)
+      if (error) throw error
+    }).catch(() => {
+      if (!!latest.current[key] === want) put(!want)
+      setError(t('plan.networkError'))
+    })
   }
 
   if (loading) {

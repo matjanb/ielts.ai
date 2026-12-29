@@ -42,7 +42,7 @@ function ReadyScreen({ onStart }: { onStart: () => void }) {
   const isMobile = useIsMobile()
   return (
     <div style={{ flex: 1, background: 'radial-gradient(120% 80% at 50% -10%, var(--accent-soft) 0%, var(--bg) 55%)', color: 'var(--text)', display: 'flex', padding: isMobile ? '24px 18px' : '40px 48px', overflowY: 'auto' }}>
-      <div className="animate-fade-up" style={{ width: '100%', margin: 'auto', maxWidth: 1040 }}>
+      <div style={{ width: '100%', margin: 'auto', maxWidth: 1040 }}>
 
         {/* Top row — mic + big start button (spans full width) */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, marginBottom: 28, justifyContent: isMobile ? 'center' : 'flex-start' }}>
@@ -61,7 +61,7 @@ function ReadyScreen({ onStart }: { onStart: () => void }) {
         }>
           {/* Left */}
           <div style={{ textAlign: isMobile ? 'center' : 'left' }}>
-            <h1 style={{ fontSize: isMobile ? 28 : 38, fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 12px', color: 'var(--text)' }}>{t('speak.readyTitle')}</h1>
+            <h1 style={{ fontSize: isMobile ? 25 : 30, fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 12px', color: 'var(--text)' }}>{t('speak.readyTitle')}</h1>
             <p style={{ fontSize: 15, color: 'var(--text-2)', lineHeight: 1.65, margin: '0 0 22px' }}>
               {t('speak.readyDesc')}
             </p>
@@ -116,7 +116,7 @@ function FeedbackScreen({ result, onBack }: { result: FeedbackResult; onBack: ()
   const scoreFor = { fluency: result.fluency_score, lexical: result.lexical_score, grammar: result.grammar_score, pronunciation: result.pronunciation_score }
   const fb = result.feedback
   return (
-    <div style={{ padding: isMobile ? '20px 16px 72px' : '28px 32px 80px', maxWidth: 860, margin: '0 auto' }} className="animate-fade-up">
+    <div style={{ padding: isMobile ? '20px 16px 72px' : '28px 32px 80px', maxWidth: 860, margin: '0 auto' }}>
       <button onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 600, color: 'var(--text-2)', background: 'none', border: '1px solid var(--border)', borderRadius: 8, padding: '6px 12px', cursor: 'pointer', marginBottom: 22 }}>
         <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
         {t('speak.back')}

@@ -171,7 +171,7 @@ function SubscriptionContent() {
             onClick={async () => { await signOut(); window.location.href = '/login' }}
             style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-2)', fontSize: 14 }}
           >
-            Sign out
+            {t('subscription.signOut')}
           </button>
           <ThemeToggle />
         </div>
@@ -270,8 +270,8 @@ function SubscriptionContent() {
 
         {/* Trust row */}
         <div style={{ display: 'flex', justifyContent: 'center', gap: 32, marginTop: 48, color: 'var(--text-2)', fontSize: 13, flexWrap: 'wrap' }}>
-          {['🔒 Paddle-encrypted', '✓ 7-day refund', '✕ Cancel anytime', '⚡ Instant access'].map(item => (
-            <span key={item}>{item}</span>
+          {['trustPay', 'trustRefund', 'trustCancel', 'trustAccess'].map(item => (
+            <span key={item}><span aria-hidden="true" style={{ color: 'var(--accent)', fontWeight: 700 }}>✓</span> {t('subscription.' + item)}</span>
           ))}
         </div>
       </div>

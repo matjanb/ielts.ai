@@ -41,7 +41,7 @@ export default function SettingsPage() {
 
   // Profile
   const [fullName, setFullName]     = useState('')
-  const [targetBand, setTargetBand] = useState<number>(7)
+  const [targetBand, setTargetBand] = useState<number>(7.5)
   const [email, setEmail]           = useState('')
   const [subscription, setSubscription] = useState('free')
   const [loading, setLoading]       = useState(true)
@@ -150,7 +150,7 @@ export default function SettingsPage() {
 
         {/* Page header */}
         <div style={{ marginBottom: 4 }}>
-          <h1 style={{ fontSize: 26, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--text)', margin: 0 }}>
+          <h1 style={{ fontSize: 30, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--text)', margin: 0 }}>
             {t('dashboard.settings')}
           </h1>
           <p style={{ fontSize: 14, color: 'var(--text-2)', margin: '4px 0 0' }}>{t('settings.subtitle')}</p>
@@ -249,8 +249,7 @@ export default function SettingsPage() {
                 fontSize: 14, fontWeight: 600, background: 'none', cursor: portalLoading ? 'wait' : 'pointer',
                 border: '1px solid var(--border-strong)', color: 'var(--text)',
               }}>
-                
-                {t('settings.manage')}
+                {portalLoading ? <span className="is-wait">{t('settings.manage')}</span> : t('settings.manage')}
                 <ExternalLink size={13} />
               </button>
             )}

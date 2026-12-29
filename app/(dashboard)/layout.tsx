@@ -284,7 +284,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   // Current page label for breadcrumb
   const currentNav = NAV_ITEMS.find(n => {
     if (n.href === '/dashboard') return pathname === '/dashboard'
-    return pathname.startsWith(n.href)
+    return pathname.startsWith(n.href) || (n.key === 'writing' && pathname.startsWith('/writing/'))
   })
 
   return (
@@ -343,7 +343,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
             )}
           </Link>
           {expanded && !folded && (
-            <button onClick={togglePin} aria-label={pinned ? 'Unpin sidebar' : 'Pin sidebar'} title={pinned ? 'Unpin sidebar' : 'Pin sidebar'}
+            <button onClick={togglePin} aria-label={t(pinned ? 'nav.unpin' : 'nav.pin')} title={t(pinned ? 'nav.unpin' : 'nav.pin')}
               style={{ padding: 6, color: pinned ? 'var(--accent)' : 'var(--text-3)', flexShrink: 0, background: 'transparent', border: 'none', cursor: 'pointer' }}>
               <NavIcon
                 name={pinned ? 'bookmark-filled' : 'bookmark'}
@@ -483,7 +483,6 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
       {/* Main content */}
       <main style={{
         marginLeft: isMobile || isMock ? 0 : (pinned ? EXPANDED_W : RAIL_W),
-        transition: 'margin-left .25s cubic-bezier(.2,.7,.2,1)',
         minHeight: 'var(--full-h)', height: 'var(--full-h)', display: 'flex', flexDirection: 'column', overflow: 'hidden',
       }}>
         {/* Topbar */}
@@ -542,7 +541,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
             <div style={{ position: 'relative' }}>
               <button
                 onClick={() => setNotifOpen(o => !o)}
-                aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ''}`}
+                aria-label={`${t('notif.title')}${unreadCount > 0 ? ` (${unreadCount})` : ''}`}
                 style={{ width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8, color: 'var(--text-2)', position: 'relative', transition: 'background .15s' }}
                 onMouseEnter={e => (e.currentTarget.style.background = 'var(--bg-soft)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
@@ -569,6 +568,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
             {/* Theme toggle */}
             <button
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              aria-label={t('nav.theme')}
               style={{ width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8, color: 'var(--text-2)', transition: 'background .15s' }}
               onMouseEnter={e => (e.currentTarget.style.background = 'var(--bg-soft)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
@@ -579,6 +579,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
             {/* Settings gear; on a phone Settings is in the menu */}
             {!isMobile && <button
               onClick={() => router.push('/dashboard/settings')}
+              aria-label={t('dashboard.settings')}
               style={{ width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8, color: 'var(--text-2)', transition: 'background .15s' }}
               onMouseEnter={e => (e.currentTarget.style.background = 'var(--bg-soft)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}

@@ -155,13 +155,13 @@ function AudioPlayer({
             {isMobile ? fmt(progress) : `${fmt(progress)} / ${fmt(duration)}`}
           </span>
           <button onClick={cycleSpeed} style={{
-            fontSize: 12, fontWeight: 700, color: 'var(--exam-btn)', background: '#fff', border: '1px solid var(--border-strong)',
+            fontSize: 12, fontWeight: 700, color: 'var(--exam-btn)', background: 'var(--bg-elev)', border: '1px solid var(--border-strong)',
             padding: '2px 8px', borderRadius: 7, cursor: 'pointer', fontVariantNumeric: 'tabular-nums', flexShrink: 0,
           }}>
             {speed}x
           </button>
           {sectionLabel && !isMobile && (
-            <span style={{ fontSize: 12, color: '#333', padding: '2px 8px', background: '#fff2a8', borderRadius: 7, fontWeight: 600, flexShrink: 0 }}>
+            <span style={{ fontSize: 12, color: 'var(--text)', padding: '2px 8px', background: 'var(--mark-y)', borderRadius: 7, fontWeight: 600, flexShrink: 0 }}>
               {sectionLabel}
             </span>
           )}

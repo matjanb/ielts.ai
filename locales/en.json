@@ -17,7 +17,10 @@
     "subscription": "Subscription",
     "logout": "Sign Out",
     "skills": "Skills",
-    "essayChecker": "Free Essay Checker"
+    "essayChecker": "Free Essay Checker",
+    "pin": "Keep the menu open",
+    "unpin": "Fold the menu",
+    "theme": "Light or dark theme"
   },
   "stat": {
     "students": "active learners",
@@ -374,7 +377,12 @@
     "haveUntil": "Access until {{date}}",
     "haveForever": "Access with no end date",
     "haveManage": "Manage subscription",
-    "haveChange": "Want another period? Write to us and we will change your plan without a second subscription:"
+    "haveChange": "Want another period? Write to us and we will change your plan without a second subscription:",
+    "trustPay": "Secure payment through Paddle",
+    "trustRefund": "Refund within 7 days",
+    "trustCancel": "Cancel at any time",
+    "trustAccess": "Access right after payment",
+    "signOut": "Sign Out"
   },
   "mockTest": {
     "startTest": "Start Test",
@@ -874,7 +882,8 @@
     "fbListening": "Listening test",
     "fbReading": "Reading test",
     "fbWriting": "Writing tasks",
-    "fbSpeaking": "AI Speaking session"
+    "fbSpeaking": "AI Speaking session",
+    "loadError": "Could not load the tests. Refresh the page."
   },
   "vocab": {
     "title": "Vocabulary",
@@ -1153,7 +1162,8 @@
   "writingHistory": {
     "title": "Your essays",
     "sub": "Past submissions — open any to see the full breakdown",
-    "empty": "Your graded essays will appear here."
+    "empty": "Your graded essays will appear here.",
+    "noPrompt": "Essay without a saved task"
   },
   "cmd": {
     "dashboard": "Dashboard · Overview",
@@ -1169,7 +1179,20 @@
     "markAllRead": "Mark all read",
     "markedToast": "All notifications marked as read",
     "allCaughtUp": "You're all caught up.",
-    "emptyHint": "Complete a practice test or submission to see updates here."
+    "emptyHint": "Complete a practice test or submission to see updates here.",
+    "writingGraded": "Writing Task {{n}} checked: band {{band}}",
+    "writingSent": "Writing Task {{n}} sent",
+    "speakingGraded": "Speaking Part {{n}} checked: band {{band}}",
+    "speakingSent": "Speaking Part {{n}} sent",
+    "testDoneBand": "Test finished: band {{band}}",
+    "testDone": "Test finished",
+    "streak": "Days in a row: {{n}}. Keep it up!",
+    "open": "Open",
+    "now": "just now",
+    "minAgo": "{{n}} min ago",
+    "hourAgo": "{{n}} h ago",
+    "yesterday": "yesterday",
+    "dayAgo": "{{n}} d ago"
   },
   "qnav": {
     "questions": "Questions",
@@ -1675,5 +1698,9 @@
     "navPlan": "Plan",
     "navBro": "Bro",
     "menu": "Menu"
+  },
+  "units": {
+    "h": "h",
+    "m": "min"
   }
 }

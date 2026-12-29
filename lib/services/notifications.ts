@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createClient } from '@/lib/supabase/client'
+import { formatDate } from '@/lib/i18n/format'
+import type { Language } from '@/lib/i18n/LanguageContext'
 
 function db() {
   return createClient()
@@ -10,27 +12,28 @@ export interface NotifItem {
   kind: 'writing' | 'speaking' | 'attempt' | 'streak' | 'coach'
   icon: string
   color: string
-  title: string
+  /** The coach's own words, shown as they are. */
+  text?: string
+  /** Any other event: a text key, worded in the chosen language when it is shown. */
+  msg?: { key: string; params?: Record<string, string> }
   /** ISO timestamp */
   time: string
   href?: string
 }
 
-/** Convert ISO timestamp to a short relative label ("2m ago", "Yesterday", "May 21"). */
-export function relativeTime(iso: string): string {
-  const then = new Date(iso).getTime()
-  const diffMs = Date.now() - then
-  if (diffMs < 0) return 'just now'
-  const sec = Math.floor(diffMs / 1000)
-  if (sec < 60) return `${sec}s ago`
-  const min = Math.floor(sec / 60)
-  if (min < 60) return `${min}m ago`
+type T = (key: string, params?: Record<string, string>) => string
+
+/** ISO time as a short label in the chosen language: "2 min ago", "yesterday", "21 May". */
+export function relativeTime(iso: string, t: T, lang: Language): string {
+  const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000)
+  if (min < 1) return t('notif.now')
+  if (min < 60) return t('notif.minAgo', { n: String(min) })
   const hr = Math.floor(min / 60)
-  if (hr < 24) return `${hr}h ago`
+  if (hr < 24) return t('notif.hourAgo', { n: String(hr) })
   const day = Math.floor(hr / 24)
-  if (day === 1) return 'Yesterday'
-  if (day < 7) return `${day}d ago`
-  return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+  if (day === 1) return t('notif.yesterday')
+  if (day < 7) return t('notif.dayAgo', { n: String(day) })
+  return formatDate(iso, lang)
 }
 
 const STREAK_MILESTONES = new Set([3, 7, 14, 21, 30, 50, 75, 100])
@@ -82,7 +85,7 @@ export async function getNotifications(userId: string): Promise<NotifItem[]> {
       kind: 'coach',
       icon: 'compass',
       color: 'var(--accent)',
-      title: m.content,
+      text: m.content,
       time: m.sent_at,
     })
   }
@@ -94,9 +97,7 @@ export async function getNotifications(userId: string): Promise<NotifItem[]> {
       kind: 'writing',
       icon: 'pencil',
       color: 'var(--warn)',
-      title: band
-        ? `Writing Task ${w.task_type === '1' ? '1' : '2'} graded — Band ${band}`
-        : `Writing Task ${w.task_type === '1' ? '1' : '2'} submitted`,
+      msg: { key: band ? 'notif.writingGraded' : 'notif.writingSent', params: { n: w.task_type === '1' ? '1' : '2', band: band ?? '' } },
       time: w.created_at,
       href: '/dashboard/progress',
     })
@@ -109,9 +110,7 @@ export async function getNotifications(userId: string): Promise<NotifItem[]> {
       kind: 'speaking',
       icon: 'mic',
       color: 'var(--danger)',
-      title: band
-        ? `Speaking Part ${s.part} feedback ready — Band ${band}`
-        : `Speaking Part ${s.part} submitted`,
+      msg: { key: band ? 'notif.speakingGraded' : 'notif.speakingSent', params: { n: String(s.part), band: band ?? '' } },
       time: s.created_at,
       href: '/dashboard/speaking',
     })
@@ -124,9 +123,7 @@ export async function getNotifications(userId: string): Promise<NotifItem[]> {
       kind: 'attempt',
       icon: 'clipboard',
       color: 'var(--accent)',
-      title: band
-        ? `Practice test completed — Band ${band}`
-        : `Practice test completed`,
+      msg: { key: band ? 'notif.testDoneBand' : 'notif.testDone', params: { band: band ?? '' } },
       time: a.completed_at ?? '',
       href: '/dashboard/progress',
     })
@@ -159,7 +156,7 @@ export async function getNotifications(userId: string): Promise<NotifItem[]> {
         kind: 'streak',
         icon: 'flame',
         color: 'var(--warn)',
-        title: `🔥 ${streak}-day streak — keep it up!`,
+        msg: { key: 'notif.streak', params: { n: String(streak) } },
         time: latestToday?.created_at ?? new Date().toISOString(),
         href: '/dashboard/progress',
       })

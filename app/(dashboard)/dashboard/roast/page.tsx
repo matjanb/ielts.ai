@@ -208,11 +208,11 @@ function ReadyScreen({ mode, onModeChange, onStart, lang }: {
 
   return (
     <div style={{ flex: 1, background: 'radial-gradient(120% 80% at 50% -10%, var(--accent-soft) 0%, var(--bg) 55%)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: isMobile ? 18 : 24 }}>
-      <div className="animate-fade-up" style={{ maxWidth: 460, width: '100%', textAlign: 'center' }}>
+      <div style={{ maxWidth: 460, width: '100%', textAlign: 'center' }}>
         <div style={{ display: 'inline-grid', placeItems: 'center', width: 88, height: 88, lineHeight: 1, borderRadius: '50%', background: 'var(--accent-soft)', marginBottom: 22, fontSize: 36, boxShadow: '0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 60px -10px color-mix(in srgb, var(--accent) 40%, transparent)' }}>
           {current.emoji}
         </div>
-        <h1 style={{ fontSize: isMobile ? 28 : 36, fontWeight: 800, letterSpacing: '-0.03em', margin: '0 0 10px' }}>{TITLE[lang]}</h1>
+        <h1 style={{ fontSize: isMobile ? 25 : 30, fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 10px' }}>{TITLE[lang]}</h1>
         <p style={{ fontSize: 15, color: 'var(--text-2)', lineHeight: 1.6, margin: '0 0 28px' }}>{DESC[lang]}</p>
 
         <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--text-3)', marginBottom: 10 }}>{PICK[lang]}</p>

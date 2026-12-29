@@ -57,7 +57,7 @@ function Timer({ totalSeconds, onExpire }: { totalSeconds: number; onExpire: () 
       color: urgent ? 'var(--danger)' : 'var(--text-2)',
     }}>
       <Clock size={13} strokeWidth={2} />
-      {m}:{String(s).padStart(2, '0')} remaining
+      {m}:{String(s).padStart(2, '0')}
     </div>
   )
 }

@@ -32,9 +32,21 @@ interface NotificationsPanelProps {
   onMarkAllRead: () => void
 }
 
+// The coach writes page addresses into its message. Ours become a link; any
+// other address stays plain text.
+function CoachText({ text, open, onClose }: { text: string; open: string; onClose: () => void }) {
+  const parts = text.split(/((?:https?:\/\/[\w.-]+)?\/(?:dashboard|reading|listening|writing|vocabulary|mock-tests)[\w/?=&%-]*)/)
+  return <>{parts.map((p, i) => {
+    if (i % 2 === 0) return p
+    const url = new URL(p, location.origin)
+    if (url.origin !== location.origin && !/(^|\.)ielts\.camp$/.test(url.hostname)) return p
+    return <Link key={i} href={url.pathname + url.search} onClick={onClose} style={{ color: 'var(--accent)', fontWeight: 600 }}>{open} →</Link>
+  })}</>
+}
+
 export function NotificationsPanel({ open, onClose, items, lastSeen, onMarkAllRead }: NotificationsPanelProps) {
   const { toast } = useToast()
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -109,8 +121,8 @@ export function NotificationsPanel({ open, onClose, items, lastSeen, onMarkAllRe
                   <NotifIcon name={n.icon} color={n.color} />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 13, fontWeight: unread ? 600 : 400, lineHeight: 1.45, color: 'var(--text)' }}>{n.title}</div>
-                  <div style={{ fontSize: 11, marginTop: 2, color: 'var(--text-3)' }}>{relativeTime(n.time)}</div>
+                  <div style={{ fontSize: 13, fontWeight: unread ? 600 : 400, lineHeight: 1.45, color: 'var(--text)' }}>{n.msg ? t(n.msg.key, n.msg.params) : <CoachText text={n.text ?? ''} open={t('notif.open')} onClose={onClose} />}</div>
+                  <div style={{ fontSize: 11, marginTop: 2, color: 'var(--text-3)' }}>{relativeTime(n.time, t, language)}</div>
                 </div>
                 {unread && (
                   <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--accent)', flexShrink: 0, marginTop: 6 }}/>

@@ -10,6 +10,8 @@ import { getUser } from '@/lib/services/auth'
 import { saveCurrentMock, loadCurrentMock, type CurrentMock } from '@/lib/services/mock'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { formatDate } from '@/lib/i18n/format'
+import { Sk } from '@/components/ui/Skeleton'
 import type { IeltsTest } from '@/lib/types/database'
 
 const selectStyle: React.CSSProperties = {
@@ -19,7 +21,7 @@ const selectStyle: React.CSSProperties = {
 }
 
 export default function MockTestsPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const router = useRouter()
   const [previousMocks, setPreviousMocks] = useState<Array<{ date: string; band: number }>>([])
   const [readiness, setReadiness] = useState<number | null>(null)
@@ -32,6 +34,7 @@ export default function MockTestsPage() {
   const [lid, setLid] = useState('')
   const [rid, setRid] = useState('')
   const [wid, setWid] = useState('')
+  const [load, setLoad] = useState<'wait' | 'ok' | 'error'>('wait')
   const [resumable, setResumable] = useState<CurrentMock | null>(null)
 
   useEffect(() => {
@@ -43,8 +46,9 @@ export default function MockTestsPage() {
       const l = open(allL), r = open(allR)
       setListening(l); setReading(r); setWriting(w)
       setLid(l[0]?.id ?? ''); setRid(r[0]?.id ?? ''); setWid(w[0]?.id ?? '')
+      setLoad('ok')
     }
-    loadTests()
+    loadTests().catch(() => setLoad('error'))
 
     async function loadStats() {
       const { user } = await getUser()
@@ -55,7 +59,7 @@ export default function MockTestsPage() {
         .filter((a) => a.band_score != null && a.completed_at)
         .slice(0, 5)
         .map((a) => ({
-          date: new Date(a.completed_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+          date: a.completed_at,
           band: a.band_score as number,
         }))
       setPreviousMocks(mocks)
@@ -115,7 +119,7 @@ export default function MockTestsPage() {
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16 }}>
         <div>
           <div style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: 8 }}>{t('mock.eyebrow')}</div>
-          <h1 style={{ fontSize: 34, fontWeight: 700, letterSpacing: '-0.025em', margin: '0 0 6px', color: 'var(--text)' }}>
+          <h1 style={{ fontSize: 30, fontWeight: 700, letterSpacing: '-0.025em', margin: '0 0 6px', color: 'var(--text)' }}>
             {t('mock.duration')}{' '}
             <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', color: 'var(--accent)' }}>{t('mock.tagline')}</span>
           </h1>
@@ -138,21 +142,21 @@ export default function MockTestsPage() {
       <div className="card" style={{ marginTop: 28, padding: 0, overflow: 'hidden' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(49%, 140px), 1fr))', gap: 1, background: 'var(--border)' }}>
           {[
-            { name: 'Listening', time: '30 min', q: 40 },
-            { name: 'Reading', time: '60 min', q: 40 },
-            { name: 'Writing', time: '60 min', q: 2 },
-            { name: 'Speaking', time: '14 min', q: 3 },
+            { name: 'Listening', time: 30, q: 40 },
+            { name: 'Reading', time: 60, q: 40 },
+            { name: 'Writing', time: 60, q: 2 },
+            { name: 'Speaking', time: 14, q: 3 },
           ].map(s => (
             <div key={s.name} style={{ padding: 24, background: 'var(--bg-elev)' }}>
               <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--text-2)', marginBottom: 12 }}>{t('dashboard.' + s.name.toLowerCase()).toUpperCase()}</div>
-              <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums', color: 'var(--text)' }}>{s.time}</div>
+              <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums', color: 'var(--text)' }}>{s.time} {t('units.m')}</div>
               <div style={{ fontSize: 12, color: 'var(--text-3)', marginTop: 4 }}>{s.q} {s.q === 2 ? t('mock.tasks') : t('mock.questions')}</div>
             </div>
           ))}
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16, marginTop: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', alignItems: 'start', gap: 16, marginTop: 16 }}>
         {/* Composer */}
         <div className="card" style={{ padding: 28 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
@@ -170,8 +174,8 @@ export default function MockTestsPage() {
             ] as const).map(row => (
               <div key={row.key}>
                 <label style={{ display: 'block', fontSize: 12, fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-3)', marginBottom: 7 }}>{t('dashboard.' + row.key)}</label>
-                {row.tests.length === 0 ? (
-                  <div style={{ fontSize: 13, color: 'var(--text-3)' }}>{t('mock.noTests')}</div>
+                {load === 'wait' ? <Sk h={39} r={10} /> : row.tests.length === 0 ? (
+                  <div style={{ fontSize: 13, color: 'var(--text-3)' }}>{t(load === 'error' ? 'mock.loadError' : 'mock.noTests')}</div>
                 ) : (
                   <select value={row.value} onChange={e => row.set(e.target.value)} style={selectStyle}>
                     {row.tests.map(t => <option key={t.id} value={t.id}>{t.title}</option>)}
@@ -209,7 +213,7 @@ export default function MockTestsPage() {
               <div style={{ display: 'grid', gap: 4 }}>
                 {previousMocks.map((m, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border)' }}>
-                    <div style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)', width: 56 }}>{m.date}</div>
+                    <div style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)', width: 64, flexShrink: 0 }}>{formatDate(m.date, language)}</div>
                     <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', flex: 1 }}>{t('mock.testAttempt')}</div>
                     <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--accent-soft)', color: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 16, fontWeight: 700 }}>
                       {m.band.toFixed(1)}

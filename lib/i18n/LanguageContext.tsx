@@ -56,6 +56,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (initial !== 'en') loadTranslations(initial).then(setTranslations)
   }, [])
 
+  // Screen readers and the browser's own translation go by this.
+  useEffect(() => {
+    document.documentElement.lang = language === 'kz' ? 'kk' : language === 'kg' ? 'ky' : language
+  }, [language])
+
   function setLanguage(lang: Language) {
     setLanguageState(lang)
     localStorage.setItem(STORAGE_KEY, lang)

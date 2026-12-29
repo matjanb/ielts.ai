@@ -17,7 +17,10 @@
     "subscription": "Obuna",
     "logout": "Chiqish",
     "skills": "Ko'nikmalar",
-    "essayChecker": "Esse tekshiruvi"
+    "essayChecker": "Esse tekshiruvi",
+    "pin": "Menyuni mahkamlash",
+    "unpin": "Menyuni yig‘ish",
+    "theme": "Yorug‘ yoki qorong‘i mavzu"
   },
   "stat": {
     "students": "faol o'quvchi",
@@ -425,7 +428,12 @@
     "haveUntil": "Amal qilish muddati: {{date}} gacha",
     "haveForever": "Muddati cheklanmagan",
     "haveManage": "Obunani boshqarish",
-    "haveChange": "Boshqa muddat kerakmi? Bizga yozing, ikkinchi obunasiz tarifni almashtiramiz:"
+    "haveChange": "Boshqa muddat kerakmi? Bizga yozing, ikkinchi obunasiz tarifni almashtiramiz:",
+    "trustPay": "Paddle orqali xavfsiz to‘lov",
+    "trustRefund": "7 kun ichida qaytarish",
+    "trustCancel": "Istalgan vaqtda bekor qilish",
+    "trustAccess": "To‘lovdan so‘ng darhol kirish",
+    "signOut": "Chiqish"
   },
   "common": {
     "aiScoreNote": "Bu — sunʼiy intellektning IELTS mezonlari boʻyicha bahosi, rasmiy natija emas. Imtihondagi ball boshqacha boʻlishi mumkin.",
@@ -835,7 +843,8 @@
     "fbListening": "Listening testi",
     "fbReading": "Reading testi",
     "fbWriting": "Writing topshiriqlari",
-    "fbSpeaking": "AI Speaking sessiyasi"
+    "fbSpeaking": "AI Speaking sessiyasi",
+    "loadError": "Testlarni yuklab bo‘lmadi. Sahifani yangilang."
   },
   "vocab": {
     "title": "Lug‘at",
@@ -1104,7 +1113,8 @@
   "writingHistory": {
     "title": "Esselaring",
     "sub": "O'tgan ishlar — to'liq tahlilni ko'rish uchun istalganini och",
-    "empty": "Bu yerda tekshirilgan esselar paydo bo'ladi."
+    "empty": "Bu yerda tekshirilgan esselar paydo bo'ladi.",
+    "noPrompt": "Topshiriq matnisiz esse"
   },
   "mockTest": {
     "startTest": "Testni boshlash",
@@ -1159,7 +1169,20 @@
     "markAllRead": "Hammasini o'qilgan deb belgilash",
     "markedToast": "Barcha bildirishnomalar o'qilgan deb belgilandi",
     "allCaughtUp": "Hammasini ko'rib bo'ldingiz.",
-    "emptyHint": "Bu yerda yangiliklarni ko'rish uchun test topshiring yoki ish yuboring."
+    "emptyHint": "Bu yerda yangiliklarni ko'rish uchun test topshiring yoki ish yuboring.",
+    "writingGraded": "Yozish, Task {{n}}: tekshirildi, ball {{band}}",
+    "writingSent": "Yozish, Task {{n}}: yuborildi",
+    "speakingGraded": "Gapirish, Part {{n}}: tekshirildi, ball {{band}}",
+    "speakingSent": "Gapirish, Part {{n}}: yuborildi",
+    "testDoneBand": "Test yakunlandi, ball {{band}}",
+    "testDone": "Test yakunlandi",
+    "streak": "Ketma-ket {{n}} kun. Shunday davom eting!",
+    "open": "Ochish",
+    "now": "hozirgina",
+    "minAgo": "{{n}} daq oldin",
+    "hourAgo": "{{n}} soat oldin",
+    "yesterday": "kecha",
+    "dayAgo": "{{n}} kun oldin"
   },
   "qnav": {
     "questions": "Savollar",
@@ -1675,5 +1698,9 @@
     "navPlan": "Reja",
     "navBro": "Bro",
     "menu": "Menyu"
+  },
+  "units": {
+    "h": "soat",
+    "m": "daq"
   }
 }

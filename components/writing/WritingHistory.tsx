@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { SkRows } from '@/components/ui/Skeleton'
 import { X } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { createClient } from '@/lib/supabase/client'
@@ -66,7 +65,8 @@ export function WritingHistory() {
     return () => { alive = false }
   }, [])
 
-  if (!loading && rows.length === 0) return null
+  // Nothing is drawn while loading: a student with no essays would see the page jump.
+  if (loading || rows.length === 0) return null
 
   const result = open ? toResult(open) : null
 
@@ -76,7 +76,6 @@ export function WritingHistory() {
       <p style={{ margin: '2px 0 16px', fontSize: 12.5, color: 'var(--text-3)' }}>{t('writingHistory.sub')}</p>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {loading && <SkRows n={3} h={47} />}
         {rows.map(s => (
           <button key={s.id} onClick={() => setOpen(s)} style={{
             display: 'flex', alignItems: 'center', gap: 14, textAlign: 'left', width: '100%',
@@ -86,7 +85,7 @@ export function WritingHistory() {
               Task {s.task_type}
             </span>
             <span style={{ flex: 1, minWidth: 0, fontSize: 13, color: 'var(--text-2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {s.prompt}
+              {/^\(Task \d question not provided/.test(s.prompt) ? t('writingHistory.noPrompt') : s.prompt}
             </span>
             <span style={{ flexShrink: 0, fontSize: 11.5, color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' }}>{s.created_at.slice(0, 10)}</span>
             <span style={{ flexShrink: 0, fontSize: 15, fontWeight: 700, color: 'var(--accent)', fontVariantNumeric: 'tabular-nums', minWidth: 34, textAlign: 'right' }}>

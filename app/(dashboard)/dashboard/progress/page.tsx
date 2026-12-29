@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { useEffect, useMemo, useState } from 'react'
+import { formatDate, formatMinutes } from '@/lib/i18n/format'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getProgressData } from '@/lib/services/progress'
 import { getStreakInfo } from '@/lib/services/streak'
@@ -25,12 +26,11 @@ interface SkillDetail {
   attempts: number; sparkline: number[]; spots: Spot[]
 }
 interface PageData {
-  overallBand: number; targetBand: number; streak: number; hoursThisWeek: string; vsLastPct: number
+  overallBand: number; targetBand: number; streak: number; thisWeekMins: number; vsLastPct: number
   skillRows: SkillRow[]
   trajectory: number[]
   perSkill: SkillDetail[]
-  weeklyBars: { label: string; w: number; s: number; r: number; l: number }[]
-  mockLine: { label: string; value: number }[]
+  weeklyBars: { ts: number; w: number; s: number; r: number; l: number }[]
   heatmap: number[]
   writingCriteria: WCrit | null; writingHistory: WritingSubmission[]; mockAttempts: MockAttempt[]
 }
@@ -54,12 +54,12 @@ const roundToHalf = (n: number) => Math.round(n * 2) / 2
 // week / month / all-time (the period toggle, default = month).
 const PERIOD_DAYS = [7, 30, Infinity]
 const WRITING_CRIT = [
-  { key: 'task_achievement', label: 'Task' }, { key: 'coherence_cohesion', label: 'Coherence' },
-  { key: 'lexical_resource', label: 'Lexical' }, { key: 'grammatical_accuracy', label: 'Grammar' },
+  { key: 'task_achievement', label: 'wtest.critTask' }, { key: 'coherence_cohesion', label: 'wtest.critCoherence' },
+  { key: 'lexical_resource', label: 'wtest.critLexical' }, { key: 'grammatical_accuracy', label: 'wtest.critGrammar' },
 ] as const
 const SPEAKING_CRIT = [
-  { key: 'fluency_score', label: 'Fluency' }, { key: 'lexical_score', label: 'Lexical' },
-  { key: 'grammar_score', label: 'Grammar' }, { key: 'pronunciation_score', label: 'Pronunciation' },
+  { key: 'fluency_score', label: 'speak.critFluency' }, { key: 'lexical_score', label: 'speak.critLexical' },
+  { key: 'grammar_score', label: 'speak.critGrammar' }, { key: 'pronunciation_score', label: 'speak.critPron' },
 ] as const
 
 function avgCrit(rows: any[], key: string): number | null {
@@ -114,10 +114,6 @@ function buildPageData(raw: RawProgress, period: number): PageData {
   // it's clean even after individual tests are removed.
   const mocks = attempts.filter((a: any) => a.band_score != null)
   const trajectory = mocks.map((a: any) => roundToHalf(a.band_score)).slice(-12)
-  const mockLine = mocks.map((a: any) => ({
-    label: new Date(a.completed_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
-    value: a.band_score,
-  }))
 
   // Activity heatmap (12 weeks) + streak — from all sessions.
   const today = new Date(); today.setHours(0, 0, 0, 0)
@@ -132,21 +128,18 @@ function buildPageData(raw: RawProgress, period: number): PageData {
 
   type SK = 'writing' | 'speaking' | 'reading' | 'listening'
   const SKS: SK[] = ['writing', 'speaking', 'reading', 'listening']
-  const DAY = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
   const weeklyBars = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(today); d.setDate(d.getDate() - 6 + i)
     const ds = d.toDateString()
     const ds2 = sessions.filter(s => new Date(s.created_at).toDateString() === ds)
     const mins: Record<SK, number> = { writing: 0, speaking: 0, reading: 0, listening: 0 }
     for (const sk of SKS) mins[sk] = ds2.filter(s => s.skill === sk).reduce((sum, s) => sum + (s.duration_minutes ?? 0), 0)
-    return { label: DAY[d.getDay()], w: mins.writing, s: mins.speaking, r: mins.reading, l: mins.listening }
+    return { ts: d.getTime(), w: mins.writing, s: mins.speaking, r: mins.reading, l: mins.listening }
   })
 
   const thisWeekMins = weeklyBars.reduce((s, d) => s + d.w + d.s + d.r + d.l, 0)
   const lastWeekMins = heatmap.slice(83 - 14, 83 - 7).reduce((s, v) => s + v, 0)
   const vsLastPct = lastWeekMins > 0 ? Math.round(((thisWeekMins - lastWeekMins) / lastWeekMins) * 100) : 0
-  const hrs = Math.floor(thisWeekMins / 60), m2 = thisWeekMins % 60
-  const hoursThisWeek = thisWeekMins > 0 ? (m2 > 0 ? `${hrs}h ${m2}m` : `${hrs}h`) : '0m'
 
   // Writing criteria — averaged across recent essays (not just the latest).
   const writingCriteria: WCrit | null = (raw.writingSubmissions ?? []).some((w: any) => w.task_achievement != null) ? {
@@ -184,8 +177,8 @@ function buildPageData(raw: RawProgress, period: number): PageData {
   })
 
   return {
-    overallBand, targetBand, streak, hoursThisWeek, vsLastPct, skillRows, trajectory, perSkill,
-    weeklyBars, mockLine, heatmap, writingCriteria,
+    overallBand, targetBand, streak, thisWeekMins, vsLastPct, skillRows, trajectory, perSkill,
+    weeklyBars, heatmap, writingCriteria,
     writingHistory: raw.writingSubmissions ?? [], mockAttempts: attempts,
   }
 }
@@ -241,7 +234,7 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
   }
 
   const points = history
-  const labels = points.map((_, i) => i === points.length - 1 ? t('progress.today') : `W${i + 1}`)
+  const labels = points.map((_, i) => i === points.length - 1 ? t('progress.today') : String(i + 1))
   const target = targetBand || 7.5
   const W = 600, H = 220
   const padL = 36, padR = 16, padT = 24, padB = 32
@@ -311,7 +304,7 @@ function KeyStats({ data }: { data: PageData }) {
   const essaysGraded = data.writingHistory.length
   const rows = [
     { icon: 'flame',     color: 'var(--warn)',   label: t('progress.currentStreak'),  value: data.streak > 0 ? `${data.streak} ${data.streak === 1 ? t('progress.day') : t('progress.days')}` : '—', sub: data.streak > 0 ? t('progress.keepItUp') : t('progress.startToday') },
-    { icon: 'clock',     color: 'var(--info)',   label: t('progress.hoursPracticed'), value: data.hoursThisWeek,      sub: data.vsLastPct !== 0 ? `${data.vsLastPct > 0 ? '+' : ''}${data.vsLastPct}% ${t('progress.vsLastWk')}` : t('progress.thisWeek') },
+    { icon: 'clock',     color: 'var(--info)',   label: t('progress.hoursPracticed'), value: formatMinutes(data.thisWeekMins, t),      sub: data.vsLastPct !== 0 ? `${data.vsLastPct > 0 ? '+' : ''}${data.vsLastPct}% ${t('progress.vsLastWk')}` : t('progress.thisWeek') },
     { icon: 'clipboard', color: 'var(--accent)', label: t('progress.mockTests'),      value: `${data.mockAttempts.length}`, sub: t('progress.completed') },
     { icon: 'pencil',    color: 'var(--violet)',       label: t('progress.essaysGraded'),   value: `${essaysGraded}`,       sub: essaysGraded > 0 ? t('progress.aiFeedback') : t('progress.noneYet') },
     { icon: 'trophy',    color: '#c47a1a',       label: t('progress.bestBand'),       value: bestBand > 0 ? bestBand.toFixed(1) : '—', sub: bestBand > 0 ? t('progress.acrossSkills') : '' },
@@ -357,7 +350,6 @@ function SkillBreakdown({ data }: { data: PageData }) {
       target:  s.target > 0 ? s.target : 7.5,
       color:   COLORS[s.key] ?? 'var(--accent)',
     }))
-  const range = 9 - 4
 
   return (
     <div className="card" style={{ padding: 28 }}>
@@ -369,7 +361,7 @@ function SkillBreakdown({ data }: { data: PageData }) {
       ) : (
       <div style={{ display: 'grid', gap: 18 }}>
         {skills.map(s => {
-          const clamp = (v: number) => Math.max(0, Math.min(100, ((v - 4) / range) * 100))
+          const clamp = (v: number) => Math.max(0, Math.min(100, (v / 9) * 100))
           const startPct = clamp(s.start)
           const curPct   = clamp(s.current)
           const tgtPct   = clamp(s.target)
@@ -391,7 +383,7 @@ function SkillBreakdown({ data }: { data: PageData }) {
                 <div style={{ position: 'absolute', left: `clamp(7px, ${curPct}%, calc(100% - 7px))`, top: -4, transform: 'translateX(-50%)', width: 14, height: 14, borderRadius: '50%', background: 'var(--bg-elev)', border: `2px solid ${s.color}` }}/>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, marginTop: 4, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>
-                <span>4.0</span><span>6.5</span><span>9.0</span>
+                <span>0</span><span>4.5</span><span>9.0</span>
               </div>
             </div>
           )
@@ -404,7 +396,7 @@ function SkillBreakdown({ data }: { data: PageData }) {
 
 /* ── StudyTime ────────────────────────────────────────────────────────────── */
 function StudyTime({ data }: { data: PageData }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const colors = { l: 'var(--accent)', r: 'var(--info)', w: 'var(--warn)', s: 'var(--danger)' } as const
   const days = data.weeklyBars
   const maxH = Math.max(...days.map(d => d.w + d.s + d.r + d.l), 1)
@@ -415,7 +407,7 @@ function StudyTime({ data }: { data: PageData }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
         <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--text)' }}>{t('progress.studyTime')}</h3>
         <span style={{ fontSize: 12, color: 'var(--text-3)' }}>
-          {Math.floor(total / 60)}h {total % 60}m {t('progress.thisWeek')}
+          {formatMinutes(total, t)} {t('progress.thisWeek')}
         </span>
       </div>
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, height: 160 }}>
@@ -428,14 +420,14 @@ function StudyTime({ data }: { data: PageData }) {
             { k: 's' as const, v: day.s },
           ].filter(x => x.v > 0)
           return (
-            <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-              <span style={{ fontSize: 10, color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' }}>{h || ''}</span>
+            <div key={i} style={{ flex: 1, minWidth: 0, height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+              <span style={{ fontSize: 10, color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', minHeight: 15 }}>{h ? `${h} ${t('units.m')}` : ''}</span>
               <div style={{ flex: 1, width: '100%', display: 'flex', flexDirection: 'column-reverse', borderRadius: 6, overflow: 'hidden', background: 'var(--bg-soft)', minHeight: 8 }}>
                 {segments.map(seg => (
-                  <div key={seg.k} style={{ height: `${(seg.v / maxH) * (100 / segments.length)}%`, background: colors[seg.k], opacity: 0.85 }}/>
+                  <div key={seg.k} style={{ height: `${(seg.v / maxH) * 100}%`, background: colors[seg.k], opacity: 0.85 }}/>
                 ))}
               </div>
-              <span style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{day.label}</span>
+              <span style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{formatDate(day.ts, language, { weekday: 'short' })}</span>
             </div>
           )
         })}
@@ -454,7 +446,7 @@ function StudyTime({ data }: { data: PageData }) {
 
 /* ── ActivityLog ──────────────────────────────────────────────────────────── */
 function ActivityLog({ data }: { data: PageData }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   // Build the feed purely from the user's real activity — writing submissions and
   // completed mock tests — newest first. No fabricated placeholders.
   const events = [
@@ -476,16 +468,13 @@ function ActivityLog({ data }: { data: PageData }) {
     .slice(0, 12)
     .map(e => ({
       ...e,
-      date: new Date(e.ts).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+      date: formatDate(e.ts, language, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
     }))
 
   return (
     <div className="card" style={{ padding: 28 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
         <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--text)' }}>{t('progress.activityLog')}</h3>
-        <button style={{ fontSize: 12, color: 'var(--text-3)', background: 'none', border: '1px solid var(--border)', borderRadius: 8, padding: '4px 10px', cursor: events.length === 0 ? 'default' : 'pointer', opacity: events.length === 0 ? 0.5 : 1 }} disabled={events.length === 0}>
-          {t('progress.exportCsv')}
-        </button>
       </div>
       {events.length === 0 ? (
         <div style={{ padding: '32px 16px', textAlign: 'center', color: 'var(--text-3)', fontSize: 13, lineHeight: 1.55 }}>
@@ -495,9 +484,7 @@ function ActivityLog({ data }: { data: PageData }) {
       ) : (
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 4 }}>
         {events.map((e, i) => (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px', borderRadius: 10, transition: 'background .15s' }}
-            onMouseEnter={el => (el.currentTarget.style.background = 'var(--bg-soft)')}
-            onMouseLeave={el => (el.currentTarget.style.background = 'transparent')}>
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px' }}>
             <div style={{ fontSize: 11, width: 'clamp(62px, 18vw, 130px)', flexShrink: 0, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{e.date}</div>
             <div style={{ width: 32, height: 32, borderRadius: 8, background: `color-mix(in srgb, ${e.color} 14%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Icon name={e.icon} size={14} color={e.color} />
@@ -506,7 +493,6 @@ function ActivityLog({ data }: { data: PageData }) {
               <div style={{ fontSize: 13.5, fontWeight: 500, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{e.title}</div>
               <div style={{ fontSize: 12, color: 'var(--text-3)' }}>{e.meta}</div>
             </div>
-            <Icon name="chevronRight" size={14} color="var(--text-3)" />
           </div>
         ))}
       </div>
@@ -577,7 +563,7 @@ function SkillDetails({ data }: { data: PageData }) {
                       return (
                         <div key={i}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5, marginBottom: 3 }}>
-                            <span style={{ color: 'var(--text-2)' }}>{sp.label}</span>
+                            <span style={{ color: 'var(--text-2)' }}>{t(sp.label)}</span>
                             <span style={{ fontWeight: 700, color: c, fontVariantNumeric: 'tabular-nums' }}>{display}</span>
                           </div>
                           <div style={{ height: 4, background: 'var(--bg-elev)', borderRadius: 999, overflow: 'hidden' }}>
@@ -645,7 +631,7 @@ export default function ProgressPage() {
         <div>
           <h1 style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.025em', margin: 0, color: 'var(--text)' }}>{t('progress.title')}</h1>
           <p style={{ fontSize: 15, margin: '6px 0 0', color: 'var(--text-2)' }}>
-            {d.mockAttempts.length} {t('progress.subMocks')} · {d.hoursThisWeek} {t('progress.subPracticed')} · {d.streak} {t('dash.dayStreak')}
+            {d.mockAttempts.length} {t('progress.subMocks')} · {formatMinutes(d.thisWeekMins, t)} {t('progress.subPracticed')} · {d.streak} {t('dash.dayStreak')}
           </p>
         </div>
         <div style={{ display: 'flex', gap: 4, padding: 4, background: 'var(--bg-soft)', borderRadius: 'var(--radius)', border: '1px solid var(--border)' }}>

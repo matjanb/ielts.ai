@@ -243,7 +243,7 @@ function StreakCard({ info }: { info: StreakInfo | null }) {
           <span style={{ color: todayDone ? 'var(--accent)' : 'var(--text-2)', fontWeight: 600 }}>
             {todayDone ? `✓ ${t('dash.todayDone')}` : t('dash.todayGoal', { mins: String(dailyGoal) })}
           </span>
-          <span style={{ color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' }}>{dailyMinutes}/{dailyGoal}m</span>
+          <span style={{ color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' }}>{dailyMinutes}/{dailyGoal} {t('units.m')}</span>
         </div>
         <div style={{ height: 5, background: 'var(--bg-soft)', borderRadius: 999, overflow: 'hidden' }}>
           <div style={{ height: '100%', width: `${goalPct}%`, background: todayDone ? 'var(--accent)' : 'var(--warn)', borderRadius: 999, transition: 'width .4s' }}/>
@@ -278,6 +278,7 @@ function CalendarStrip({ heatmap }: { heatmap: number[] }) {
           <span>{t('dash.more')}</span>
         </div>
       </div>
+      <div style={{ width: 'fit-content', maxWidth: '100%' }}>
       <div style={{ display: 'flex', gap: 3 }}>
         {Array.from({ length: 12 }).map((_, w) => (
           <div key={w} style={{ display: 'grid', gap: 3 }}>
@@ -295,6 +296,7 @@ function CalendarStrip({ heatmap }: { heatmap: number[] }) {
       </div>
       <div style={{ marginTop: 12, display: 'flex', justifyContent: 'space-between', fontSize: 10, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>
         <span>{t('dash.weeksAgo')}</span><span>{t('dash.today')}</span>
+      </div>
       </div>
     </div>
   )
@@ -573,7 +575,7 @@ export default function DashboardPage() {
 
       {/* Greeting */}
       <div style={{ marginBottom: isMobile ? 20 : 28 }}>
-        <h1 style={{ fontSize: isMobile ? 25 : 32, letterSpacing: '-0.025em', margin: 0, fontWeight: 700, color: 'var(--text)' }}>
+        <h1 style={{ fontSize: isMobile ? 25 : 30, letterSpacing: '-0.025em', margin: 0, fontWeight: 700, color: 'var(--text)' }}>
           {greetingTime},{' '}
           <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', color: 'var(--accent)' }}>{name}.</span>
         </h1>

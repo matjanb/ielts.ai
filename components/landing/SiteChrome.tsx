@@ -50,7 +50,7 @@ export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pric
           <Link href="/pricing" aria-current={page === 'pricing' ? 'page' : undefined}>{t('nav.pricing')}</Link>
           <Link className="only-menu" href="/essay-checker">{t('nav.essayChecker')}</Link>
           <a className="only-menu" href={SCHOOLS_MAIL}>{t('footer.navSchools')}</a>
-          <Link href={account[0]}>{t(account[1])}</Link>
+          <Link className={signedIn ? 'only-menu' : undefined} href={account[0]}>{t(account[1])}</Link>
           {!signedIn && <Link className="only-menu" href="/signup">{t('plans.freeBtn')}</Link>}
         </nav>
         <div className="hm-tools"><LanguageSwitcher /><ThemeToggle /></div>

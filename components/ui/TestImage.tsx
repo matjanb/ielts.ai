@@ -30,13 +30,13 @@ export function TestImage({ src, alt, cover, maxHeight, style }: {
       aspectRatio: held ? String(ratio) : undefined, minHeight: held || done ? undefined : 160,
       width: maxHeight && ratio ? `min(100%, calc(${maxHeight} * ${ratio.toFixed(3)}))` : '100%', ...style,
     }}>
-      {meta && !done && <span aria-hidden="true" className="ti-blur" style={{ backgroundImage: `url(${meta[2]})` }} />}
+      {meta && <span aria-hidden="true" className="ti-blur" style={{ backgroundImage: `url(${meta[2]})` }} />}
       {/* eslint-disable-next-line @next/next/no-img-element -- pictures of any size from storage */}
       <img key={src} src={src} alt={alt}
         // A picture from the browser's memory may be ready before React listens for it.
         ref={el => { if (el?.complete && el.naturalWidth && state.src !== src) setState({ src, ok: true }) }}
         onLoad={() => setState({ src, ok: true })} onError={() => setState({ src, ok: false })}
-        style={{ position: held ? 'absolute' : 'static', inset: 0, width: '100%', height: held ? '100%' : 'auto', objectFit: cover ? 'cover' : 'contain', opacity: done ? 1 : 0 }} />
+        style={{ position: held ? 'absolute' : 'static', inset: 0, width: '100%', height: held ? '100%' : 'auto', maxHeight: held ? undefined : maxHeight, objectFit: cover ? 'cover' : 'contain', opacity: done ? 1 : 0 }} />
     </span>
   )
 }

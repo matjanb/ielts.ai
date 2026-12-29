@@ -352,14 +352,16 @@ html, body { max-width: 100%; overflow-x: hidden; }
 /* A button or a line of text that is waiting for an answer */
 .is-wait { animation: isWait 1.1s ease-in-out infinite alternate }
 @keyframes isWait { to { opacity: .55 } }
-/* Buttons answer the finger at once, before anything is sent */
-button:not(:disabled):active, a[class*="btn"]:active { transform: scale(.97) }
+/* Buttons answer the finger at once, before anything is sent. The size stays:
+   a wide button that shrinks loses clicks near its edge. */
+button:not(:disabled):active, a[class*="btn"]:active { filter: brightness(.92) }
 /* Pictures in tests: held space, blurred preview, then the picture */
 .ti { position: relative; display: block; overflow: hidden; background: #fff }
 .ti.wait { background: var(--sk) }
 .ti img { display: block; transition: opacity .3s ease }
-.ti-blur { position: absolute; inset: -8px; background-size: cover; filter: blur(8px) }
-@media (prefers-reduced-motion: reduce) { .sk, .is-wait { animation: none } .ti img { transition: none } }
+.ti-blur { position: absolute; inset: -8px; background-size: cover; filter: blur(8px); transition: opacity .2s ease .3s }
+.ti:not(.wait) .ti-blur { opacity: 0 }
+@media (prefers-reduced-motion: reduce) { .sk, .is-wait { animation: none } .ti img, .ti-blur { transition: none } }
 
 /* Sidebar: the icon bubble bounces a little on hover */
 a:hover > .nav-tile { transform: scale(1.1) }

@@ -88,7 +88,7 @@ export function TelegramConnect({ t }: { t: (k: string) => string }) {
         <a href={code.deepLink} target="_blank" rel="noopener noreferrer" style={{
           display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 16px', borderRadius: 10,
           fontSize: 14, fontWeight: 600, textDecoration: 'none',
-          background: '#29A9EB', color: '#fff',
+          background: 'var(--accent)', color: 'var(--accent-fg)',
         }}>
           <TelegramIcon size={15} />
           {t('settings.telegramOpen')}
@@ -97,7 +97,7 @@ export function TelegramConnect({ t }: { t: (k: string) => string }) {
         <button onClick={connect} disabled={busy || !status} style={{
           display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 16px', borderRadius: 10,
           fontSize: 14, fontWeight: 600, cursor: 'pointer',
-          background: '#29A9EB', color: '#fff', border: 'none',
+          background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none',
           opacity: busy || !status ? 0.6 : 1,
         }}>
           <TelegramIcon size={15} />

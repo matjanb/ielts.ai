@@ -18,7 +18,7 @@ function Ready({ spicy, onSpicy, onStart }: { spicy: boolean; onSpicy: (on: bool
     fetch('/api/entitlement').then(r => r.ok ? r.json() : null).then(e => setFree(e?.subscribed === false)).catch(() => {})
   }, [])
   return (
-    <div className="animate-fade-up" style={{ margin: 'auto', maxWidth: 440, width: '100%', textAlign: 'center' }}>
+    <div style={{ margin: 'auto', maxWidth: 440, width: '100%', textAlign: 'center' }}>
       <BroFace mood={spicy ? 'angry' : 'calm'} size={200} />
       <h1 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em', margin: '18px 0 10px' }}>{t('bro.title')}</h1>
       <p style={{ fontSize: 16, lineHeight: 1.55, color: 'var(--text-2)', margin: '0 0 24px' }}>{t('bro.intro')}</p>
