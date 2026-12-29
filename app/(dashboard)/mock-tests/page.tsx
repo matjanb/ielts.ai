@@ -136,14 +136,14 @@ export default function MockTestsPage() {
 
       {/* Section time overview */}
       <div className="card" style={{ marginTop: 28, padding: 0, overflow: 'hidden' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(50%, 140px), 1fr))' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(49%, 140px), 1fr))', gap: 1, background: 'var(--border)' }}>
           {[
             { name: 'Listening', time: '30 min', q: 40 },
             { name: 'Reading', time: '60 min', q: 40 },
             { name: 'Writing', time: '60 min', q: 2 },
             { name: 'Speaking', time: '14 min', q: 3 },
-          ].map((s, i) => (
-            <div key={s.name} style={{ padding: 24, borderRight: i < 3 ? '1px solid var(--border)' : 'none' }}>
+          ].map(s => (
+            <div key={s.name} style={{ padding: 24, background: 'var(--bg-elev)' }}>
               <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--text-2)', marginBottom: 12 }}>{t('dashboard.' + s.name.toLowerCase()).toUpperCase()}</div>
               <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums', color: 'var(--text)' }}>{s.time}</div>
               <div style={{ fontSize: 12, color: 'var(--text-3)', marginTop: 4 }}>{s.q} {s.q === 2 ? t('mock.tasks') : t('mock.questions')}</div>

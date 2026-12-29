@@ -62,7 +62,7 @@ export function FreeTierBanner() {
         </div>
         <span style={{
           flexShrink: 0, padding: '10px 18px', borderRadius: 'var(--radius)', fontSize: 13, fontWeight: 700,
-          background: accent, color: used ? 'white' : 'var(--accent-fg)',
+          background: accent, color: 'var(--accent-fg)',
           display: 'inline-flex', alignItems: 'center', gap: 6,
         }}>
           {t(`freeTier.${key}Cta`)}

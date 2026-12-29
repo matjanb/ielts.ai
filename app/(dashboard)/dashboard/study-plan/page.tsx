@@ -50,7 +50,7 @@ const SKILL_ROUTE: Record<string, string> = {
 }
 const SKILL_COLOR: Record<string, string> = {
   listening: 'var(--info)', reading: 'var(--accent)', writing: 'var(--warn)',
-  speaking: 'var(--danger)', vocabulary: '#6b46c1', mock: '#0891b2',
+  speaking: 'var(--danger)', vocabulary: 'var(--violet)', mock: '#0891b2',
   grammar: '#0d9488', review: '#475569', mixed: 'var(--text-3)',
 }
 const DRILL_TYPES = new Set([
@@ -223,7 +223,7 @@ export default function StudyPlanPage() {
     { key: 'duration', label: t('plan.duration'),    value: `${plan.weeks_duration} ${t('plan.weeks')}`, color: 'var(--accent)' },
     { key: 'target',   label: t('plan.targetBand'),  value: (shownTarget ?? plan.target_band).toFixed(1),    color: 'var(--info)' },
     { key: 'daily',    label: t('plan.dailyStudy'),  value: `${plan.daily_minutes} ${t('plan.min')}`,    color: 'var(--warn)' },
-    { key: 'focus',    label: t('plan.focusSkills'), value: plan.focus_skills.join(', ') || t('plan.allSkills'), color: '#6b46c1' },
+    { key: 'focus',    label: t('plan.focusSkills'), value: plan.focus_skills.join(', ') || t('plan.allSkills'), color: 'var(--violet)' },
   ] : []
 
   /* Task row — checkbox + activity + skill badge + Start link */

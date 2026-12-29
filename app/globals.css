@@ -14,7 +14,8 @@
   --border-strong: #cfcbbf;
   --text: #171b26;
   --text-2: #545b69;
-  --text-3: #6f7583;
+  --text-3: #626877;
+  --violet: #6b46c1;
   --accent: #001a55;
   --accent-hover: #0b2c78;
   --accent-soft: #e6ebf7;
@@ -53,7 +54,8 @@
   --border-strong: #3d4760;
   --text: #f3f1ea;
   --text-2: #b9bfcd;
-  --text-3: #939bad;
+  --text-3: #9ba3b4;
+  --violet: #b9a5f2;
   --accent: #a9c1ff;
   --accent-hover: #c3d4ff;
   --accent-soft: rgba(169, 193, 255, 0.14);
@@ -345,11 +347,16 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 /* Shared dashboard page/card padding — tighter on phones so content isn't boxed
    in by thick margins (the skill hubs all use these). */
+.chart-t { font-size: 10px; }
 .hub-page { padding: 32px 32px 80px; }
 .hub-card { padding: 28px; }
 @media (max-width: 768px) {
   .hub-page { padding: 20px 16px 72px; }
   .hub-card { padding: 18px; }
+  .notif-panel { position: fixed !important; top: 64px !important; left: 12px; right: 12px !important; width: auto !important; }
+  /* The chart shrinks to the phone, so its labels grow and every third week is named. */
+  .chart-t { font-size: 19px; }
+  .chart-t.skip { display: none; }
 }
 
 @keyframes dotBlink { 0%, 100% { opacity: .25; transform: scale(.8) } 50% { opacity: 1; transform: none } }

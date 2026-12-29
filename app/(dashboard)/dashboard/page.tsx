@@ -153,7 +153,7 @@ function SkillTile({ skill, score, delta, locked }: { skill: string; score?: num
   return (
     <Link href={locked ? '/subscription' : SKILL_HREFS[skill] ?? '/dashboard'} className="skill-tile" style={{ textDecoration: 'none', display: 'block' }}>
       <div className="card" style={{ padding: 20, position: 'relative', overflow: 'hidden', height: '100%' }}>
-        <div style={{ filter: locked ? 'blur(4px)' : undefined, opacity: locked ? 0.55 : 1, pointerEvents: locked ? 'none' : undefined }}>
+        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', filter: locked ? 'blur(4px)' : undefined, opacity: locked ? 0.55 : 1, pointerEvents: locked ? 'none' : undefined }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <div className="nav-tile" style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--accent)', display: 'grid', placeItems: 'center', transition: 'transform .3s cubic-bezier(.3,1.6,.5,1)' }}>
@@ -168,11 +168,11 @@ function SkillTile({ skill, score, delta, locked }: { skill: string; score?: num
                 {isPos ? '+' : ''}{delta.toFixed(1)}
               </span>
             ) : (
-              <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-3)' }}>{SKILL_META[skill]}</span>
+              <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-3)', whiteSpace: 'nowrap' }}>{SKILL_META[skill].split('· ').pop()}</span>
             )}
           </div>
           <p style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--text-2)', margin: '0 0 14px', minHeight: '3em' }}>{t('dash.skillDesc_' + skill)}</p>
-          <div style={{ maxWidth: 150 }}><Board text={score && score > 0 ? score.toFixed(1) : '–'} label="" dim={!score} /></div>
+          <div style={{ width: '100%', maxWidth: 150, marginTop: 'auto' }}><Board text={score && score > 0 ? score.toFixed(1) : '–'} label="" dim={!score} /></div>
         </div>
         {locked && (
           <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center', padding: 16 }}>
@@ -351,7 +351,7 @@ function TodayCard({ sessions, daily, note, onToggle }: { sessions: Session[]; d
           <span>{note}</span>
         </div>
       )}
-      <div style={{ display: 'grid', gap: 8 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 8 }}>
         {sessions.map((s, i) => {
           const highlight = !s.done && (daily ? i === firstOpen : i === 0)
           const icon = (

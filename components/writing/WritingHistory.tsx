@@ -103,7 +103,7 @@ export function WritingHistory() {
             </button>
             <WritingFeedback result={result} taskType={open.task_type === '2' ? '2' : '1'} style={{ background: 'transparent' }} />
             <div style={{ padding: '0 24px 28px' }}>
-              <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(245,245,243,0.4)', margin: '4px 0 8px' }}>{t('wtest.yourEssay')}</div>
+              <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-2)', margin: '4px 0 8px' }}>{t('wtest.yourEssay')}</div>
               <div style={{ background: 'var(--bg-soft)', borderRadius: 10, padding: 16, color: 'var(--text-2)', fontSize: 13, lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{open.content}</div>
             </div>
             <div style={{ padding: '0 24px 28px' }}>

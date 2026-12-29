@@ -58,7 +58,7 @@ export function NotificationsPanel({ open, onClose, items, lastSeen, onMarkAllRe
   const unreadCount = items.filter(n => new Date(n.time).getTime() > lastSeenMs).length
 
   return (
-    <div ref={ref} className="card animate-fade-up" style={{
+    <div ref={ref} className="card animate-fade-up notif-panel" style={{
       position: 'absolute', top: 56, right: 16, width: 360,
       padding: 0, boxShadow: 'var(--shadow-lg)', overflow: 'hidden', zIndex: 100,
     }}>

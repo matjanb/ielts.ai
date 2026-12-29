@@ -194,10 +194,10 @@ function BlockInstruction({ question }: { question: Question }) {
 
 // ── Start Screen ──────────────────────────────────────────────────────────────
 
-function StartScreen({ test, centred, onStart }: { test: IeltsTest; centred: boolean; onStart: () => void }) {
+function StartScreen({ test, onStart }: { test: IeltsTest; onStart: () => void }) {
   const { t } = useLanguage()
   return (
-    <div style={{ maxWidth: 480, margin: centred ? 'auto' : '0 auto' }}>
+    <div style={{ maxWidth: 480, margin: 'auto', padding: 16 }}>
       <div className="card" style={{ padding: 40, textAlign: 'center', boxShadow: 'var(--shadow-lg)' }}>
         <div style={{ width: 56, height: 56, borderRadius: 16, background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
           <BookOpen size={24} strokeWidth={1.8} style={{ color: 'var(--accent)' }} />
@@ -447,7 +447,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
     </div>
   )
 
-  if (!started) return <StartScreen centred={!!mockId} test={test} onStart={handleStart} />
+  if (!started) return <StartScreen test={test} onStart={handleStart} />
 
   const passageQuestions = questions.filter(q => q.sectionNumber === activePassage)
   const currentPassage = sections.find(s => s.section_number === activePassage)
@@ -495,10 +495,10 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
       {/* Grading failed: retry banner */}
       {submitError && (
         <div style={{ position: 'sticky', top: 0, zIndex: 60, display: 'flex', justifyContent: 'center' }}>
-          <div style={{ marginTop: 6, padding: '8px 16px', borderRadius: 10, background: 'var(--danger)', color: '#fff', fontSize: 13, fontWeight: 600, boxShadow: 'var(--shadow-lg)', display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ marginTop: 6, padding: '8px 16px', borderRadius: 10, background: '#b3362a', color: '#fff', fontSize: 13, fontWeight: 600, boxShadow: 'var(--shadow-lg)', display: 'flex', alignItems: 'center', gap: 12 }}>
             {t('common.gradeFailed')}
             <button onClick={handleSubmit} disabled={submitting}
-              style={{ padding: '4px 12px', borderRadius: 8, border: 'none', background: '#fff', color: 'var(--danger)', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>
+              style={{ padding: '4px 12px', borderRadius: 8, border: 'none', background: '#fff', color: '#b3362a', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>
               {t('common.retry')}
             </button>
           </div>

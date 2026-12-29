@@ -2,7 +2,7 @@
 
 // The header and footer shared by the public pages: home and /pricing.
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
@@ -29,9 +29,11 @@ function Logo() {
 export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pricing' }) {
   const { t } = useLanguage()
   const [open, setOpen] = useState(false)
+  const nav = useRef<HTMLElement>(null), burger = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    nav.current?.querySelector('a')?.focus()
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); burger.current?.focus() } }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
@@ -41,7 +43,7 @@ export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pric
     <header className="hm-head">
       <div className="hm-w">
         <Logo />
-        <nav id="hm-nav" className={open ? 'open' : undefined} aria-label={t('land.nav.label')} onClick={e => { if ((e.target as HTMLElement).closest('a')) setOpen(false) }}>
+        <nav ref={nav} id="hm-nav" className={open ? 'open' : undefined} aria-label={t('land.nav.label')} onClick={e => { if ((e.target as HTMLElement).closest('a')) setOpen(false) }}>
           <Link href="/#parts">{t('land.nav.tasks')}</Link>
           <Link href="/#how">{t('home.navPlan')}</Link>
           <Link href="/#bro">{t('home.navBro')}</Link>
@@ -49,10 +51,11 @@ export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pric
           <Link className="only-menu" href="/essay-checker">{t('nav.essayChecker')}</Link>
           <a className="only-menu" href={SCHOOLS_MAIL}>{t('footer.navSchools')}</a>
           <Link href={account[0]}>{t(account[1])}</Link>
+          {!signedIn && <Link className="only-menu" href="/signup">{t('plans.freeBtn')}</Link>}
         </nav>
         <div className="hm-tools"><LanguageSwitcher /><ThemeToggle /></div>
         <Link className="hm-btn s hm-start" href={signedIn ? '/dashboard' : '/signup'}>{t(signedIn ? 'nav.dashboard' : 'plans.freeBtn')}</Link>
-        <button type="button" className="hm-burger" aria-expanded={open} aria-controls="hm-nav" aria-label={t('home.menu')} onClick={() => setOpen(o => !o)}><i /><i /></button>
+        <button ref={burger} type="button" className="hm-burger" aria-expanded={open} aria-controls="hm-nav" aria-label={t('home.menu')} onClick={() => setOpen(o => !o)}><i /><i /></button>
       </div>
     </header>
   )

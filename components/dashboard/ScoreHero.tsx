@@ -72,9 +72,9 @@ export function ScoreHero({ current, target, startHref, startLabel }: { current:
   const { t } = useLanguage()
   return (
     <section className="card score-hero" style={{ padding: 'clamp(20px, 4vw, 36px)', marginBottom: 16, overflow: 'hidden' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'clamp(12px, 3vw, 40px)' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'center', gap: 'clamp(12px, 3vw, 40px)' }}>
         <Board text={current != null ? current.toFixed(1) : '–'} label={t('dash.heroNow')} dim minCols={30} />
-        <svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true" style={{ flexShrink: 0, marginBottom: 28 }}>
+        <svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true" style={{ flexShrink: 0, alignSelf: 'center', marginBottom: 28 }}>
           {[0, 1, 2].map(i => <circle key={i} className="sb-arrow" cx={6 + i * 12} cy={10} r={4} fill="var(--accent)" style={{ animationDelay: `${i * 0.18}s` }} />)}
         </svg>
         <Board text={target.toFixed(1)} label={t('dash.heroGoal')} minCols={30} />

@@ -78,12 +78,20 @@ function TryPart() {
     { part: 'speaking', src: 'Describe a book you read recently. Say what it was about and why you chose it.', q: t('land.exam.speakingQ'), o: [t('land.exam.speakingO1'), t('land.exam.speakingO2'), t('land.exam.speakingO3')], right: 1 },
   ], [t])
   const task = tasks[part], sel = picked[part]
+  const onKey = (e: React.KeyboardEvent) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? 3 : 0
+    if (!step) return
+    e.preventDefault()
+    const next = (part + step) % 4
+    setPart(next)
+    document.getElementById(`hm-tab-${next}`)?.focus()
+  }
 
   return (
     <div className="hm-card">
       <div className="hd"><h3>{t('home.tryPart')}</h3><Link className="hm-more" href="/signup">{t('home.all')} →</Link></div>
-      <div className="hm-tabs" role="tablist" aria-label={t('home.tryPart')}>{tasks.map((x, i) => (
-        <button key={x.part} type="button" role="tab" id={`hm-tab-${i}`} aria-selected={i === part} aria-controls="hm-task" lang="en" onClick={() => setPart(i)}>{name(x.part)}</button>
+      <div className="hm-tabs" role="tablist" onKeyDown={onKey} aria-label={t('home.tryPart')}>{tasks.map((x, i) => (
+        <button key={x.part} type="button" role="tab" id={`hm-tab-${i}`} aria-selected={i === part} tabIndex={i === part ? 0 : -1} aria-controls="hm-task" lang="en" onClick={() => setPart(i)}>{name(x.part)}</button>
       ))}</div>
       <div id="hm-task" role="tabpanel" aria-labelledby={`hm-tab-${part}`} key={part}>
         <p>{t(`land.exam.${task.part}Len`)} {t(`land.exam.${task.part}Desc`)}</p>
@@ -128,6 +136,7 @@ export function Home() {
   return (
     <div className="hm">
       <SiteHeader signedIn={signedIn} />
+      <main>
 
       <section className="hm-hero">
         <i className="blob b1" /><i className="blob b2" /><i className="blob b3" /><i className="blob b4" />
@@ -216,6 +225,8 @@ export function Home() {
           <div>{[1, 2, 3, 4].map(k => <details key={k} open={k === 1}><summary>{t(`land.faq.q${k}`)}</summary><p>{t(`land.faq.a${k}`)}</p></details>)}</div>
         </div>
       </section>
+
+      </main>
 
       <div className="hm-navy">
         <div className="hm-w end"><h2 className="l">{t('home.endT')}</h2><p>{t('home.endP')}</p><Link className="hm-btn" href={start}>{t('land.end.cta')}</Link></div>

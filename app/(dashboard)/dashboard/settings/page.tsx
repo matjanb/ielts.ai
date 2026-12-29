@@ -313,7 +313,7 @@ export default function SettingsPage() {
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
               <span style={{ fontSize: 14, color: 'var(--text)' }}>{t('settings.deleteConfirm')}</span>
-              <button onClick={handleDelete} disabled={deleting} style={{ ...primaryBtn, background: 'var(--danger)', color: 'white', opacity: deleting ? 0.6 : 1 }}>
+              <button onClick={handleDelete} disabled={deleting} style={{ ...primaryBtn, background: 'var(--danger)', color: 'var(--accent-fg)', opacity: deleting ? 0.6 : 1 }}>
                 {deleting ? <><Loader2 size={14} className="animate-spin" /> {t('settings.deleting')}</> : t('settings.deleteForever')}
               </button>
               <button onClick={() => setConfirmingDelete(false)} disabled={deleting} style={{ ...primaryBtn, background: 'var(--bg-soft)', color: 'var(--text)', border: '1px solid var(--border-strong)' }}>

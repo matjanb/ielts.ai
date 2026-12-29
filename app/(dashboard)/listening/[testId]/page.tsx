@@ -2240,7 +2240,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
 
   if (!started) {
     return (
-      <div style={{ maxWidth: 480, margin: mockId ? 'auto' : '0 auto' }}>
+      <div style={{ maxWidth: 480, margin: 'auto', padding: 16 }}>
         <div className="card" style={{ padding: 40, textAlign: 'center', boxShadow: 'var(--shadow-lg)' }}>
           <div style={{ width: 56, height: 56, borderRadius: 16, background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
             <svg width={26} height={26} viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -2312,10 +2312,10 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
       {/* ── Grading failed: retry banner ── */}
       {submitError && (
         <div style={{ position: 'sticky', top: 0, zIndex: 60, display: 'flex', justifyContent: 'center' }}>
-          <div style={{ marginTop: 6, padding: '8px 16px', borderRadius: 10, background: 'var(--danger)', color: '#fff', fontSize: 13, fontWeight: 600, boxShadow: 'var(--shadow-lg)', display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ marginTop: 6, padding: '8px 16px', borderRadius: 10, background: '#b3362a', color: '#fff', fontSize: 13, fontWeight: 600, boxShadow: 'var(--shadow-lg)', display: 'flex', alignItems: 'center', gap: 12 }}>
             {t('common.gradeFailed')}
             <button onClick={handleSubmit} disabled={submitting}
-              style={{ padding: '4px 12px', borderRadius: 8, border: 'none', background: '#fff', color: 'var(--danger)', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>
+              style={{ padding: '4px 12px', borderRadius: 8, border: 'none', background: '#fff', color: '#b3362a', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>
               {t('common.retry')}
             </button>
           </div>

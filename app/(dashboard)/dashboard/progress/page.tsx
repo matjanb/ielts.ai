@@ -245,7 +245,7 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
   const W = 600, H = 220
   const padL = 36, padR = 16, padT = 24, padB = 32
   const w = W - padL - padR, h = H - padT - padB
-  const min = 4.0, max = 9.0
+  const min = Math.min(4, Math.floor(Math.min(...points))), max = 9
   const xs = points.map((_, i) => padL + (i / (points.length - 1)) * w)
   const ys = points.map(v => padT + (1 - (v - min) / (max - min)) * h)
   const path = xs.map((x, i) => `${i === 0 ? 'M' : 'L'}${x},${ys[i]}`).join(' ')
@@ -279,23 +279,23 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
             <stop offset="100%" stopColor="var(--accent)" stopOpacity="0"/>
           </linearGradient>
         </defs>
-        {[5, 6, 7, 8, 9].map(v => {
+        {Array.from({ length: max - min }, (_, i) => min + 1 + i).map(v => {
           const y = padT + (1 - (v - min) / (max - min)) * h
           return (
             <g key={v}>
               <line x1={padL} x2={W - padR} y1={y} y2={y} stroke="var(--border)" strokeDasharray="2 4"/>
-              <text x={padL - 8} y={y + 3} textAnchor="end" fontSize="10" fill="var(--text-3)">{v}.0</text>
+              <text x={padL - 8} y={y + 3} textAnchor="end" className="chart-t" fill="var(--text-3)">{v}.0</text>
             </g>
           )
         })}
         <line x1={padL} x2={W - padR} y1={ty} y2={ty} stroke="var(--warn)" strokeDasharray="4 4" strokeWidth="1.5"/>
-        <text x={W - padR - 4} y={ty - 6} textAnchor="end" fontSize="10" fill="var(--warn)" fontWeight="700">TARGET</text>
+        <text x={W - padR - 4} y={ty - 6} textAnchor="end" className="chart-t" fill="var(--warn)" fontWeight="700">{t('progress.targetBand')}</text>
         <path d={area} fill="url(#bg)"/>
         <path d={path} fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
         {xs.map((x, i) => (
           <g key={i}>
             <circle cx={x} cy={ys[i]} r={i === xs.length - 1 ? 5 : 3} fill="var(--accent)" stroke="var(--bg)" strokeWidth="2"/>
-            <text x={x} y={H - 12} textAnchor="middle" fontSize="10" fill="var(--text-3)">{labels[i]}</text>
+            <text x={x} y={H - 10} textAnchor={i === xs.length - 1 ? 'end' : 'middle'} className={(xs.length - 1 - i) % 3 ? 'chart-t skip' : 'chart-t'} fill="var(--text-3)">{labels[i]}</text>
           </g>
         ))}
       </svg>
@@ -312,7 +312,7 @@ function KeyStats({ data }: { data: PageData }) {
     { icon: 'flame',     color: 'var(--warn)',   label: t('progress.currentStreak'),  value: data.streak > 0 ? `${data.streak} ${data.streak === 1 ? t('progress.day') : t('progress.days')}` : '—', sub: data.streak > 0 ? t('progress.keepItUp') : t('progress.startToday') },
     { icon: 'clock',     color: 'var(--info)',   label: t('progress.hoursPracticed'), value: data.hoursThisWeek,      sub: data.vsLastPct !== 0 ? `${data.vsLastPct > 0 ? '+' : ''}${data.vsLastPct}% ${t('progress.vsLastWk')}` : t('progress.thisWeek') },
     { icon: 'clipboard', color: 'var(--accent)', label: t('progress.mockTests'),      value: `${data.mockAttempts.length}`, sub: t('progress.completed') },
-    { icon: 'pencil',    color: '#6b46c1',       label: t('progress.essaysGraded'),   value: `${essaysGraded}`,       sub: essaysGraded > 0 ? t('progress.aiFeedback') : t('progress.noneYet') },
+    { icon: 'pencil',    color: 'var(--violet)',       label: t('progress.essaysGraded'),   value: `${essaysGraded}`,       sub: essaysGraded > 0 ? t('progress.aiFeedback') : t('progress.noneYet') },
     { icon: 'trophy',    color: '#c47a1a',       label: t('progress.bestBand'),       value: bestBand > 0 ? bestBand.toFixed(1) : '—', sub: bestBand > 0 ? t('progress.acrossSkills') : '' },
   ]
 
@@ -645,17 +645,17 @@ export default function ProgressPage() {
   return (
     <div className="hub-page">
       {/* Header row */}
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 24, marginBottom: 24 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px 24px', marginBottom: 24 }}>
         <div>
           <h1 style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.025em', margin: 0, color: 'var(--text)' }}>{t('progress.title')}</h1>
           <p style={{ fontSize: 15, margin: '6px 0 0', color: 'var(--text-2)' }}>
             {d.mockAttempts.length} {t('progress.subMocks')} · {d.hoursThisWeek} {t('progress.subPracticed')} · {d.streak} {t('dash.dayStreak')}
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 4, padding: 4, background: 'var(--bg-soft)', borderRadius: 999, border: '1px solid var(--border)' }}>
+        <div style={{ display: 'flex', gap: 4, padding: 4, background: 'var(--bg-soft)', borderRadius: 'var(--radius)', border: '1px solid var(--border)' }}>
           {[t('progress.week'), t('progress.month'), t('progress.allTime')].map((p, i) => (
             <button key={p} onClick={() => setPeriod(i)} style={{
-              padding: '6px 14px', borderRadius: 999, fontSize: 12, fontWeight: 600, cursor: 'pointer',
+              padding: '6px 14px', borderRadius: 10, fontSize: 12, fontWeight: 600, cursor: 'pointer',
               background: i === period ? 'var(--bg-elev)' : 'transparent',
               boxShadow: i === period ? 'var(--shadow-sm)' : 'none',
               color: i === period ? 'var(--text)' : 'var(--text-2)', border: 'none',

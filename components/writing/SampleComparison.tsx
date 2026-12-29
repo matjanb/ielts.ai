@@ -18,7 +18,7 @@ const CRITERION_KEY = { task: 'wtest.critTask', coherence: 'wtest.critCoherence'
 
 function Badge({ n, color }: { n: number; color: string }) {
   return (
-    <span aria-hidden style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 17, height: 17, borderRadius: 999, background: color, color: '#111', fontSize: 10.5, fontWeight: 800, lineHeight: 1, marginRight: 5, verticalAlign: '1px', flexShrink: 0 }}>{n}</span>
+    <span aria-hidden style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 17, height: 17, borderRadius: 999, background: color, color: 'var(--bg)', fontSize: 10.5, fontWeight: 800, lineHeight: 1, marginRight: 5, verticalAlign: '1px', flexShrink: 0 }}>{n}</span>
   )
 }
 
@@ -62,7 +62,7 @@ export function SampleComparison({ submissionId }: { submissionId: string }) {
   }, [submissionId, attempt])
 
   if (failed) return (
-    <p style={{ margin: 0, fontSize: 12.5, color: 'rgba(245,245,243,0.6)' }}>
+    <p style={{ margin: 0, fontSize: 12.5, color: 'var(--text-2)' }}>
       {t('samples.failed')}{' '}
       <button onClick={() => setAttempt(n => n + 1)} style={{ background: 'none', border: 'none', padding: 0, color: 'var(--text)', textDecoration: 'underline', cursor: 'pointer', fontSize: 'inherit' }}>{t('common.retry')}</button>
     </p>
@@ -72,7 +72,7 @@ export function SampleComparison({ submissionId }: { submissionId: string }) {
   return (
     <div style={{ color: 'var(--text)' }}>
       <h3 style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>{t('samples.title')}</h3>
-      <p style={{ margin: '6px 0 14px', fontSize: 12.5, lineHeight: 1.55, color: 'rgba(245,245,243,0.7)' }}>{t('samples.sub')}</p>
+      <p style={{ margin: '6px 0 14px', fontSize: 12.5, lineHeight: 1.55, color: 'var(--text-2)' }}>{t('samples.sub')}</p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 12 }}>
         <Answer text={sample.low} quotes={sample.points.map(p => p.low)} band="6.0" color={AMBER} />
@@ -91,7 +91,7 @@ export function SampleComparison({ submissionId }: { submissionId: string }) {
           </li>
         ))}
       </ol>
-      <p style={{ margin: '12px 0 0', fontSize: 12, color: 'rgba(245,245,243,0.6)' }}>{t('samples.disclaimer')}</p>
+      <p style={{ margin: '12px 0 0', fontSize: 12, color: 'var(--text-2)' }}>{t('samples.disclaimer')}</p>
     </div>
   )
 }

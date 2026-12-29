@@ -27,8 +27,9 @@ export const metadata: Metadata = {
 // Public, no-login lead magnet. Server-rendered hero (indexable) + client form.
 export default function EssayCheckerPage() {
   return (
-    <main style={{ minHeight: 'var(--full-h)', background: 'var(--bg)', color: 'var(--text)' }}>
+    <div style={{ minHeight: 'var(--full-h)', background: 'var(--bg)', color: 'var(--text)' }}>
       <PublicHeader />
+      <main>
       <section style={{ maxWidth: 760, margin: '0 auto', padding: 'clamp(32px, 7vw, 64px) 20px 80px' }}>
         <CheckerHeader />
 
@@ -49,13 +50,14 @@ export default function EssayCheckerPage() {
           </div>
         </section>
       </section>
+      </main>
       <PublicFooter />
 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
-    </main>
+    </div>
   )
 }
 

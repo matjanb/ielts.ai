@@ -109,11 +109,12 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   // mismatch — React 19 throws away the tree or crashes in dev).
   // Open by default; a test needs the width, so there it folds to the icon rail.
   const [pinnedPref, setPinned] = useState(true)
-  const pinned = pinnedPref && !isExam
+  const folded = isExam && !/\/(results|practice)$/.test(pathname)
+  const pinned = pinnedPref && !folded
   useEffect(() => {
     try {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time post-hydration read
       const saved = localStorage.getItem('sidebar-pinned')
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time post-hydration read
       if (saved ? saved === 'false' : window.innerWidth < 1100) setPinned(false)
     } catch { /* storage unavailable (private mode / webview) */ }
   }, [])
@@ -342,7 +343,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
               </span>
             )}
           </Link>
-          {expanded && (
+          {expanded && !folded && (
             <button onClick={togglePin} aria-label={pinned ? 'Unpin sidebar' : 'Pin sidebar'} title={pinned ? 'Unpin sidebar' : 'Pin sidebar'}
               style={{ padding: 6, color: pinned ? 'var(--accent)' : 'var(--text-3)', flexShrink: 0, background: 'transparent', border: 'none', cursor: 'pointer' }}>
               <NavIcon

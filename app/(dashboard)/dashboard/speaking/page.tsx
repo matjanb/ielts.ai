@@ -41,8 +41,8 @@ function ReadyScreen({ onStart }: { onStart: () => void }) {
   const { t } = useLanguage()
   const isMobile = useIsMobile()
   return (
-    <div style={{ flex: 1, background: 'radial-gradient(120% 80% at 50% -10%, var(--accent-soft) 0%, var(--bg) 55%)', color: 'var(--text)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: isMobile ? '24px 18px' : '40px 48px', overflowY: 'auto' }}>
-      <div className="animate-fade-up" style={{ width: '100%', maxWidth: 1040 }}>
+    <div style={{ flex: 1, background: 'radial-gradient(120% 80% at 50% -10%, var(--accent-soft) 0%, var(--bg) 55%)', color: 'var(--text)', display: 'flex', padding: isMobile ? '24px 18px' : '40px 48px', overflowY: 'auto' }}>
+      <div className="animate-fade-up" style={{ width: '100%', margin: 'auto', maxWidth: 1040 }}>
 
         {/* Top row — mic + big start button (spans full width) */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, marginBottom: 28, justifyContent: isMobile ? 'center' : 'flex-start' }}>

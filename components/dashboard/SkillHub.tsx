@@ -66,7 +66,7 @@ export function SkillHubHeader({ name, icon, band, delta, hours, nextTest, start
       </div>
       <Link href={startHref} style={{
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-        padding: '12px 20px', borderRadius: 'var(--radius-lg)',
+        padding: '12px 20px', borderRadius: 'var(--radius)',
         fontWeight: 600, fontSize: 14,
         background: 'var(--accent)', color: 'var(--accent-fg)',
         textDecoration: 'none', transition: 'background .15s, transform .15s',

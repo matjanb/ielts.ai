@@ -1,6 +1,6 @@
 .bro { display: block; margin: 0 auto; max-width: 100%; overflow: visible; }
 .bro-shadow { fill: var(--text); opacity: .08; }
-.bro-tent { fill: var(--accent); transition: fill .3s; }
+.bro-tent { fill: #6f93f0; transition: fill .3s; }
 .bro-rope { fill: none; stroke: var(--text-3); stroke-width: 4; stroke-linecap: round; }
 .bro-white { fill: #fff; }
 .bro-ink { fill: #16181a; }
