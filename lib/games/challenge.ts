@@ -2,7 +2,9 @@
 
 // No 0/O, 1/I/L: the code is read out loud and typed by hand.
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
-export const CODE_LENGTH = 6
+// Eight characters and a week to use them: a stranger cannot hit a code by trying.
+export const CODE_LENGTH = 8
+export const CODE_DAYS = 7
 export const MAX_OPEN = 10
 
 export const makeCode = (random: () => number = Math.random) =>

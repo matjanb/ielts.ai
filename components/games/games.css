@@ -40,6 +40,7 @@
 .gm-table td:first-child { font-size: 16px; font-weight: 600; }
 .gm-table td small { display: block; font-size: 12px; font-weight: 400; color: var(--text-3); }
 .gm-table .ex { font-style: italic; color: var(--text-2); }
+.gm-prompt:focus { outline: none; }
 .gm-say { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-elev); color: var(--accent); display: grid; place-items: center; cursor: pointer; }
 .gm-say.big { width: 72px; height: 72px; justify-self: center; }
 @media (max-width: 720px) {
@@ -52,3 +53,4 @@
   .gm-table td:last-child { position: absolute; top: 14px; right: 12px; }
 }
 @media (max-width: 360px) { .gm-row { grid-template-columns: repeat(5, 48px); } .gm-cell { height: 48px; } }
+.gm-play .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

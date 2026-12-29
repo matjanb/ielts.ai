@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { getApiUser, hasActiveSubscription, err } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
-import { makeCode, cleanCode, resultFor, outcome, CODE_LENGTH, MAX_OPEN, type Attempt } from '@/lib/games/challenge'
+import { makeCode, cleanCode, resultFor, outcome, CODE_LENGTH, CODE_DAYS, MAX_OPEN, type Attempt } from '@/lib/games/challenge'
 
 const random = () => randomInt(0, 2 ** 32) / 2 ** 32
 const DAY = 86_400_000
@@ -58,14 +58,10 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
-  const { type } = await request.json().catch(() => ({})) as { type?: string }
+  // `?? {}`: the body `null` is valid JSON.
+  const { type } = ((await request.json().catch(() => null)) ?? {}) as { type?: string }
   if (type !== 'reading' && type !== 'listening') return err('bad_type', 400)
   const admin = db()
-
-  const since = new Date(Date.now() - DAY).toISOString()
-  const { count } = await admin.from('challenges').select('id', { count: 'exact', head: true })
-    .eq('creator_id', user.id).gte('created_at', since)
-  if ((count ?? 0) >= MAX_OPEN) return err('limit', 429)
 
   let query = admin.from('tests').select('id').eq('type', type)
   if (!(await hasActiveSubscription(user.id))) query = query.eq('is_free', true)
@@ -82,8 +78,19 @@ export async function POST(request: NextRequest) {
   // A clash of two random codes is one in hundreds of millions; try again then.
   for (let i = 0; i < 3; i++) {
     const { data, error } = await admin.from('challenges')
-      .insert({ code: makeCode(random), test_id: test.id, creator_id: user.id }).select('code').single()
-    if (data) return NextResponse.json({ code: data.code })
+      .insert({ code: makeCode(random), test_id: test.id, creator_id: user.id }).select('id, code').single()
+    if (data) {
+      // Written first and counted second, so requests sent at once cannot all pass the limit.
+      const { count, error: countError } = await admin.from('challenges').select('id', { count: 'exact', head: true })
+        .eq('creator_id', user.id).gte('created_at', new Date(Date.now() - DAY).toISOString())
+      if (countError || (count ?? 0) > MAX_OPEN) {
+        await admin.from('challenges').delete().eq('id', data.id)
+        if (!countError) return err('limit', 429)
+        await reportError('challenge: count failed', countError)
+        return err('Could not create a code.', 503)
+      }
+      return NextResponse.json({ code: data.code })
+    }
     if (error?.code !== '23505') { await reportError('challenge: create failed', error); break }
   }
   return err('Could not create a code.', 500)
@@ -93,7 +100,7 @@ export async function POST(request: NextRequest) {
 export async function PUT(request: NextRequest) {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
-  const body = await request.json().catch(() => ({})) as { code?: string }
+  const body = ((await request.json().catch(() => null)) ?? {}) as { code?: string }
   const code = cleanCode(String(body.code ?? ''))
   if (code.length !== CODE_LENGTH) return err('not_found', 404)
   const admin = db()
@@ -104,6 +111,7 @@ export async function PUT(request: NextRequest) {
   if (row.creator_id === user.id) return err('own', 409)
   if (row.opponent_id === user.id) return NextResponse.json({ ok: true })
   if (row.opponent_id) return err('taken', 409)
+  if (Date.now() - Date.parse(row.created_at) > CODE_DAYS * DAY) return err('not_found', 404)
 
   const { data: test } = await admin.from('tests').select('is_free').eq('id', row.test_id).single()
   if (!test?.is_free && !(await hasActiveSubscription(user.id))) return err('pro_test', 403)

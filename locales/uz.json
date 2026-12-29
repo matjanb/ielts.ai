@@ -300,7 +300,7 @@
     "logout": "Chiqish",
     "vocabulary": "Lug‘at",
     "games": "O'yinlar",
-    "words": "Lug'at",
+    "words": "So'zlar",
     "challenge": "Bellashuv"
   },
   "onboarding": {
@@ -1737,7 +1737,7 @@
     "freeUsed": "Ertaga yana",
     "lockedNote": "Bugungi bepul raund o'ynaldi. Ertaga keling yoki Pro bilan cheklovsiz o'ynang.",
     "getPro": "Pro olish",
-    "question": "{total} savoldan {n}-si",
+    "question": "Savol {{n}}/{{total}}",
     "typeWord": "So'zni yozing",
     "check": "Tekshirish",
     "next": "Keyingi",
@@ -1749,15 +1749,15 @@
     "listen": "Tinglash",
     "score": "Hisob",
     "streak": "Ketma-ket",
-    "result": "{total} tadan {n} tasi to'g'ri",
+    "result": "{{total}} tadan {{n}} tasi to'g'ri",
     "erase": "Harfni o'chirish",
     "mark_hit": "o'z joyida",
     "mark_near": "boshqa joyda",
     "mark_miss": "so'zda yo'q"
   },
   "words": {
-    "title": "Lug'at",
-    "sub": "Misol va ovozi bilan so'z va idiomalar: {n}",
+    "title": "So'zlar ro'yxati",
+    "sub": "Misol va ovozi bilan so'z va idiomalar: {{n}}",
     "search": "So'z, ma'no yoki mavzu bo'yicha qidirish",
     "none": "Hech narsa topilmadi",
     "word": "So'z",

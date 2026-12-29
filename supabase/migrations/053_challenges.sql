@@ -2,12 +2,14 @@
 -- "Challenge a friend": one student makes a code, a friend enters it, both take
 -- the same Reading or Listening test and see each other's score.
 
+set lock_timeout = '5s';
+
 create table if not exists challenges (
   id           uuid primary key default gen_random_uuid(),
   code         text not null unique,
   test_id      uuid not null references tests(id) on delete cascade,
   creator_id   uuid not null references profiles(id) on delete cascade,
-  opponent_id  uuid references profiles(id) on delete cascade,
+  opponent_id  uuid references profiles(id) on delete set null,
   created_at   timestamptz not null default now(),
   check (opponent_id is distinct from creator_id)
 );

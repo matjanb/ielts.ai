@@ -52,8 +52,8 @@ test('a free account gets one round of each game a day', () => {
 
 import { makeCode, cleanCode, resultFor, outcome } from '../lib/games/challenge.ts'
 
-test('a challenge code is six clear characters and typing is forgiving', () => {
-  for (let i = 0; i < 200; i++) assert.match(makeCode(), /^[ABCDEFGHJKMNPQRSTUVWXYZ2-9]{6}$/)
+test('a challenge code is eight clear characters and typing is forgiving', () => {
+  for (let i = 0; i < 200; i++) assert.match(makeCode(), /^[ABCDEFGHJKMNPQRSTUVWXYZ2-9]{8}$/)
   assert.equal(cleanCode(' ab c-23d '), 'ABC23D')
 })
 

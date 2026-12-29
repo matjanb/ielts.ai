@@ -26,9 +26,15 @@ export function FiveLetters({ answer, onDone }: { answer: string; onDone: (won: 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
+      // Typing in the search window or any field is not a guess.
+      if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable=true]')) return
       // Enter on a focused button already clicks it.
       if (e.key === 'Enter' && e.target instanceof HTMLButtonElement) return
-      press(e.key)
+      // Without this the Enter that ends the game also clicks the button that appears.
+      if (e.key === 'Enter') { e.preventDefault(); if (e.repeat) return }
+      // A Russian or Kazakh keyboard layout: take the physical key.
+      const latin = e.key.length === 1 && !/[a-z]/i.test(e.key) && e.code.startsWith('Key')
+      press(latin ? e.code.slice(3) : e.key)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -48,11 +54,15 @@ export function FiveLetters({ answer, onDone }: { answer: string; onDone: (won: 
           return (
             <div key={r} className="gm-row">
               {Array.from({ length: 5 }, (_, c) => (
-                <div key={c} className={`gm-cell ${marks[c] ?? ''}`} aria-label={marks[c] ? `${word[c]} ${t('games.mark_' + marks[c])}` : undefined}>{word[c]}</div>
+                <div key={c} className={`gm-cell ${marks[c] ?? ''}`} role={marks[c] ? 'img' : undefined} aria-label={marks[c] ? `${word[c]} ${t('games.mark_' + marks[c])}` : undefined}>{word[c]}</div>
               ))}
             </div>
           )
         })}
+      </div>
+
+      <div role="status" className="sr-only">
+        {guesses.length > 0 && !over && markGuess(guesses[guesses.length - 1], answer).map((m, i) => `${guesses[guesses.length - 1][i]} ${t('games.mark_' + m)}`).join(', ')}
       </div>
 
       {over ? (
@@ -63,11 +73,12 @@ export function FiveLetters({ answer, onDone }: { answer: string; onDone: (won: 
           <div className="gm-actions"><button type="button" className="btn btn-primary" onClick={() => onDone(won)} autoFocus>{t('games.finish')}</button></div>
         </>
       ) : (
-        <div className="gm-keys">
+        // A clicked key must not take the focus, or Enter would press it again.
+        <div className="gm-keys" onMouseDown={e => e.preventDefault()}>
           {ROWS.map((row, i) => (
             <div key={row} className="gm-keyrow">
               {i === 2 && <button type="button" className="gm-key wide" onClick={() => press('Enter')}>OK</button>}
-              {[...row].map(ch => <button key={ch} type="button" className={`gm-key ${known[ch] ?? ''}`} onClick={() => press(ch)}>{ch}</button>)}
+              {[...row].map(ch => <button key={ch} type="button" className={`gm-key ${known[ch] ?? ''}`} aria-label={known[ch] ? `${ch} ${t('games.mark_' + known[ch])}` : undefined} onClick={() => press(ch)}>{ch}</button>)}
               {i === 2 && <button type="button" className="gm-key wide" aria-label={t('games.erase')} onClick={() => press('Backspace')}>⌫</button>}
             </div>
           ))}

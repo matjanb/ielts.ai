@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { isRight, type Question } from '@/lib/games/engine'
 import { Say, speak } from './Say'
@@ -16,6 +16,12 @@ export function Quiz({ questions, onDone }: { questions: Question[]; onDone: (sc
   const q = questions[at]
   const answered = given !== null
   const right = answered && isRight(given, q.answer)
+  const nextRef = useRef<HTMLButtonElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+
+  // The pressed button disappears, so the focus has to be given a place by hand.
+  useEffect(() => { if (answered) nextRef.current?.focus() }, [answered])
+  useEffect(() => { if (at > 0 && q.options) titleRef.current?.focus() }, [at, q.options])
 
   const answer = (value: string) => {
     if (answered || !value.trim()) return
@@ -36,14 +42,14 @@ export function Quiz({ questions, onDone }: { questions: Question[]; onDone: (sc
     <>
       <div className="gm-count">{t('games.question', { n: String(at + 1), total: String(questions.length) })}</div>
       {q.say && <Say text={q.say} label={t('games.listen')} big />}
-      <h2 className="gm-prompt">{q.prompt || t('games.findError')}</h2>
+      <h2 ref={titleRef} tabIndex={-1} className="gm-prompt">{q.prompt || t('games.findError')}</h2>
       {q.hint && <div className="card gm-hint">{q.hint}</div>}
 
       {q.options ? (
         <div className="gm-options">
           {q.options.map(o => (
             <button key={o} type="button" disabled={answered} onClick={() => answer(o)}
-              className={`gm-opt${answered && o === q.answer ? ' right' : answered && o === given ? ' wrong' : ''}`}>{o}</button>
+              className={`gm-opt${answered && o === q.answer ? ' right' : answered && o === given ? ' wrong' : ''}`}>{o}{answered && (o === q.answer ? ' ✓' : o === given ? ' ✗' : '')}</button>
           ))}
         </div>
       ) : (
@@ -59,13 +65,13 @@ export function Quiz({ questions, onDone }: { questions: Question[]; onDone: (sc
         <div role="status" className={`gm-result ${right ? 'right' : 'wrong'}`}>
           {/* In the error game the chosen sentence is the answer: its note says it all. */}
           <b>{t(right ? 'games.right' : 'games.wrong')}</b>
-          {!q.options && !right && <> {t('games.answerWas')} <b>{q.answer}</b></>}
+          {!(q.options && !q.prompt) && !right && <> {t('games.answerWas')} <b>{q.answer}</b></>}
           {q.note && <div>{q.note}</div>}
         </div>
       )}
       {answered && (
         <div className="gm-actions">
-          <button type="button" className="btn btn-primary" onClick={next} autoFocus={!!q.options}>
+          <button ref={nextRef} type="button" className="btn btn-primary" onClick={next}>
             {t(at + 1 === questions.length ? 'games.finish' : 'games.next')}
           </button>
         </div>
