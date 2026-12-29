@@ -59,7 +59,7 @@ export function Board({ text, label, dim, minCols = 26 }: { text: string; label:
         {Array.from({ length: cols * ROWS }, (_, i) => {
           const lit = on.has(i), x = i % cols, y = (i / cols) | 0
           return <circle key={i} className={lit ? 'on' : undefined} cx={x * 10 + 5} cy={y * 10 + 5} r={4.1}
-            fill={lit ? `url(#${gid}${dim ? 'd' : 'l'})` : 'var(--bg-soft)'}
+            fill={lit ? `url(#${gid}${dim ? 'd' : 'l'})` : 'var(--dot-off)'}
             style={{ ['--x' as string]: x, ['--r' as string]: (x * 7 + y * 13) % 17 }} />
         })}
       </svg>
@@ -74,8 +74,8 @@ export function ScoreHero({ current, target, startHref, startLabel }: { current:
     <section className="card score-hero" style={{ padding: 'clamp(20px, 4vw, 36px)', marginBottom: 16, overflow: 'hidden' }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'center', gap: 'clamp(12px, 3vw, 40px)' }}>
         <Board text={current != null ? current.toFixed(1) : '–'} label={t('dash.heroNow')} dim minCols={30} />
-        <svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true" style={{ flexShrink: 0, alignSelf: 'center', marginBottom: 28 }}>
-          {[0, 1, 2].map(i => <circle key={i} className="sb-arrow" cx={6 + i * 12} cy={10} r={4} fill="var(--accent)" style={{ animationDelay: `${i * 0.18}s` }} />)}
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, alignSelf: 'center', marginBottom: 28 }}>
+          <path d="M4 12h16M14 6l6 6-6 6" />
         </svg>
         <Board text={target.toFixed(1)} label={t('dash.heroGoal')} minCols={30} />
       </div>

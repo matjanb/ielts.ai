@@ -15,12 +15,12 @@
 .pp-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 880px; margin: 28px auto 0 }
 .pp-card { display: flex; flex-direction: column; padding: 32px; border-radius: var(--radius-lg); background: var(--bg-elev); color: var(--text); border: 1px solid var(--border) }
 .pp-card.pro { background: var(--exam-bar); color: #faf9f5; border-color: var(--exam-bar) }
-.dark .pp-card.pro { border-color: var(--border-strong) }
+.dark .pp-card.pro { background: #16265c; border-color: #34498f }
 .pp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px }
 .pp .pp-head h3 { font-size: 20px; font-weight: 600; line-height: 1.2 }
 .pp-tag { padding: 4px 11px; border-radius: 9px; background: #fde68a; color: #171b26; font-size: 13px; font-weight: 500; line-height: 1.3 }
 .pp-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; margin-top: 14px; font-size: 16px }
-.pp-price b { font: 600 44px/1.2 var(--font-mono); letter-spacing: -.05em }
+.pp-price b { font-size: 46px; font-weight: 600; line-height: 1.2; letter-spacing: -.035em; font-variant-numeric: tabular-nums }
 .pp .pp-bill { min-height: 46px; margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--text-2) }
 .pp .pro .pp-bill { color: rgba(250, 249, 245, .76) }
 .pp-list { flex: 1; padding: 18px 0 26px !important }
@@ -45,10 +45,13 @@
 .pp-table col.v { width: 23% }
 .pp-table svg { display: inline-block; width: 20px; height: 20px; vertical-align: middle; color: var(--good) }
 
-.hm-hero .pp-top { display: block; min-height: 0; padding-block: 80px 96px; text-align: center }
+/* Three classes on purpose. The home page's `.hm-hero .hm-w` grid has two, and after
+   a click from the home page its file is loaded last and would win a draw. */
+.hm .hm-hero .pp-top { display: block; min-height: 0; padding-block: 80px 96px; text-align: center }
 .pp-top .sub { margin-inline: auto !important }
 
 @media (max-width: 760px) {
+  .hm .hm-hero .pp-top { padding-block: 48px 64px }
   .pp-tabs { width: 100%; margin-top: 28px }
   .pp .pp-tabs button { flex: 1; min-width: 0; padding: 4px 6px; font-size: 14px }
   .pp-tabs small { font-size: 12px }

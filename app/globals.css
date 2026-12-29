@@ -29,7 +29,7 @@
   /* Quiet coloured tiles */
   --tile-v: #e0d9ef; --tile-g: #d9efe3; --tile-r: #f7e0e8; --tile-y: #f9edcc;
   /* The bubbles of the score board: light, body, shade */
-  --dot-hi: #8ea8ec; --dot: #17398f; --dot-lo: #001a55;
+  --dot-hi: #a9c2f7; --dot: #6d92e8; --dot-lo: #4c74d4; --dot-off: #edf1fa;
   /* Top bar of a running test */
   --exam-bar: #001a55; --exam-btn: #2f62d9; --exam-key: #faf9f5;
   --radius-sm: 10px;
@@ -66,32 +66,17 @@
   --info: #8fb4ff;
   --mark-y: #6b5510; --mark-b: #1f4a70; --mark-r: #6d2c33; --mark-g: #1d5a3a;
   --tile-v: #2a2540; --tile-g: #17322a; --tile-r: #37222e; --tile-y: #352c17;
-  --dot-hi: #e3ebff; --dot: #a9c1ff; --dot-lo: #6483d8;
+  --dot-hi: #c9d8ff; --dot: #8fadf5; --dot-lo: #6a8be0; --dot-off: #232b3e;
   --exam-bar: #0a1130; --exam-btn: #3a6be0; --exam-key: #faf9f5;
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
   --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 10px 28px -10px rgba(0,0,0,0.6);
   --shadow-lg: 0 1px 2px rgba(0,0,0,0.5), 0 28px 56px -18px rgba(0,0,0,0.75);
 }
 
-/* The ielts.camp mark: dots jump in a wave on hover */
-.dm circle { transform-box: fill-box; transform-origin: center; transition: fill .3s ease calc(var(--d) * 45ms), stroke .3s ease calc(var(--d) * 45ms) }
-/* Hover on the logo: all bubbles turn blue in a wave, all bubbles hop, then the letters hop one by one */
-a:hover .dm circle, .dm-host:hover .dm circle, .dm-host-a:hover .dm circle { animation: dmJump .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) * 45ms) both }
+/* The ielts.camp mark: still, no hover effects */
 .dm { --dm: var(--text) }
 .dm circle.on { fill: var(--dm) }
 .dm circle.off { fill: transparent; stroke: var(--dm); stroke-opacity: .42 }
-a:hover .dm circle, .dm-host:hover .dm circle, .dm-host-a:hover .dm circle { fill: #3f74ee; stroke: #3f74ee; stroke-opacity: 1 }
-.dm-word { display: inline-flex; white-space: nowrap }
-.dm-word > span { display: inline-block; transition: color .25s ease calc(200ms + var(--i) * 40ms) }
-a:hover .dm-word > span, .dm-host:hover .dm-word > span { color: #3f74ee }
-a:hover .dm-word > span, .dm-host:hover .dm-word > span { animation: dmHop .5s cubic-bezier(.3, 1.6, .5, 1) calc(200ms + var(--i) * 40ms) both }
-@keyframes dmHop { 0%, 100% { transform: none } 40% { transform: translateY(-.28em) } }
-@keyframes dmJump { 0% { transform: none } 35% { transform: translateY(-5px) scale(1.25) } 100% { transform: none } }
-
-/* Each page of the signed-in area slides in when you open it */
-@keyframes pageIn { from { opacity: 0; transform: translateY(14px) scale(.995); filter: blur(3px) } to { opacity: 1; transform: none; filter: none } }
-.page-in { animation: pageIn .45s cubic-bezier(.2, .8, .2, 1) both }
-@media (prefers-reduced-motion: reduce) { .page-in, .dm circle, .dm-word > span { animation: none !important } }
 
 /* ── Base ────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -359,28 +344,19 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .chart-t.skip { display: none; }
 }
 
-@keyframes dotBlink { 0%, 100% { opacity: .25; transform: scale(.8) } 50% { opacity: 1; transform: none } }
-
-/* Page change: bubbles grow over the screen in a wave, then pop away */
-.dot-wipe { position: fixed; inset: -6px; z-index: 200; display: grid; pointer-events: all; overflow: hidden }
-/* Each bubble is a glossy sphere: light from the top left, a soft rim below */
-.dot-wipe i { display: block; margin: -11px; border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #c9d6fb 0 5%, #7f9be6 20%, #2a4fae 48%, #0b2c78 76%, #001a55 100%);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, .18); will-change: transform }
-.dot-wipe.cover i { transform: scale(0); animation: dotFill .34s cubic-bezier(.22, .9, .32, 1) calc(var(--t) * 200ms) both }
-.dot-wipe.reveal { pointer-events: none }
-.dot-wipe.reveal i { animation: dotDrain .4s cubic-bezier(.6, 0, .8, .4) calc(var(--t) * 220ms) both }
-@keyframes dotFill { 0% { transform: scale(0) } 70% { transform: scale(1.04) } 100% { transform: scale(1) } }
-@keyframes dotDrain { 0% { transform: scale(1); opacity: 1 } 100% { transform: scale(0); opacity: .6 } }
+/* Placeholder while a page of the cabinet loads. It stays hidden for a moment,
+   so a quick change of page shows nothing in between. */
+.page-wait { opacity: 0; animation: pageWait .2s ease .35s forwards }
+.page-wait i { display: block; border-radius: var(--radius-lg); background: var(--bg-soft) }
+@keyframes pageWait { to { opacity: 1 } }
 
 /* Sidebar: the icon bubble bounces a little on hover */
 a:hover > .nav-tile { transform: scale(1.1) }
 
 /* Overview score boards: lit bubbles pop in, then breathe in a slow wave */
 .sb circle { transform-box: fill-box; transform-origin: center; transform: translateY(var(--lift, 0)) scale(var(--h, 1)); transition: transform .35s cubic-bezier(.2, .9, .3, 1.2) }
-.sb circle.on { filter: drop-shadow(0 1px 1.2px rgba(0, 0, 0, .25)); animation: sbPop .55s cubic-bezier(.2, 1, .3, 1) calc(var(--r) * 35ms) backwards }
+.sb circle.on { animation: sbPop .55s cubic-bezier(.2, 1, .3, 1) calc(var(--r) * 35ms) backwards }
 @keyframes sbPop { from { transform: scale(0) } }
-.sb-arrow { animation: dotBlink 1.2s ease-in-out infinite }
-@media (prefers-reduced-motion: reduce) { .sb circle.on, .sb-arrow { animation: none !important } }
+@media (prefers-reduced-motion: reduce) { .sb circle.on { animation: none !important } }
 .skill-tile .card { transition: transform .25s cubic-bezier(.2, .8, .2, 1), border-color .25s }
 .skill-tile:hover .card { transform: translateY(-3px); border-color: var(--accent) }

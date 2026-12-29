@@ -31,7 +31,7 @@ export function AdminShell({ title, subtitle, actions, children }: { title: stri
   return (
     <div className="adm">
       <aside className="adm-side">
-        <Link href="/admin" className="adm-brand dm-host">
+        <Link href="/admin" className="adm-brand">
           <DotMark size={26} />
           <span>
             <b><Wordmark /></b>
@@ -49,7 +49,7 @@ export function AdminShell({ title, subtitle, actions, children }: { title: stri
         <Link href="/dashboard" className="adm-back">← В кабинет ученика</Link>
       </aside>
 
-      <main className="adm-main page-in">
+      <main className="adm-main">
         <header className="adm-head">
           <div>
             <h1>{title}</h1>
