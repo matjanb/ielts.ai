@@ -7,7 +7,7 @@ import { useBroCall } from '@/lib/bro/useBroCall'
 import type { BroLang } from '@/lib/bro/words'
 
 const button: React.CSSProperties = {
-  padding: '14px 32px', borderRadius: 14, border: 'none', cursor: 'pointer', fontSize: 16, fontWeight: 700,
+  padding: '14px 32px', borderRadius: 'var(--radius-btn)', border: 'none', cursor: 'pointer', fontSize: 16, fontWeight: 700,
   background: 'var(--accent)', color: 'var(--accent-fg)',
 }
 

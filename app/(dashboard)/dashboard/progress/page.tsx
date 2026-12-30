@@ -634,10 +634,10 @@ export default function ProgressPage() {
             {d.mockAttempts.length} {t('progress.subMocks')} · {formatMinutes(d.thisWeekMins, t)} {t('progress.subPracticed')} · {d.streak} {t('dash.dayStreak')}
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 4, padding: 4, background: 'var(--bg-soft)', borderRadius: 'var(--radius)', border: '1px solid var(--border)' }}>
+        <div style={{ display: 'flex', gap: 4, padding: 4, background: 'var(--bg-soft)', borderRadius: 'var(--radius-btn)', border: '1px solid var(--border)' }}>
           {[t('progress.week'), t('progress.month'), t('progress.allTime')].map((p, i) => (
             <button key={p} onClick={() => setPeriod(i)} style={{
-              padding: '6px 14px', borderRadius: 10, fontSize: 12, fontWeight: 600, cursor: 'pointer',
+              padding: '6px 14px', borderRadius: 'var(--radius-btn)', fontSize: 12, fontWeight: 600, cursor: 'pointer',
               background: i === period ? 'var(--bg-elev)' : 'transparent',
               boxShadow: i === period ? 'var(--shadow-sm)' : 'none',
               color: i === period ? 'var(--text)' : 'var(--text-2)', border: 'none',

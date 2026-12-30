@@ -84,7 +84,7 @@ export function ScoreHero({ current, target, startHref, startLabel }: { current:
           <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--text)' }}>{t('dash.startHere')}</div>
           <div style={{ fontSize: 14, color: 'var(--text-2)', marginTop: 2 }}>{startLabel}</div>
         </div>
-        <Link href={startHref} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 48, padding: '0 26px', borderRadius: 'var(--radius)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 15 }}>
+        <Link href={startHref} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 48, padding: '0 26px', borderRadius: 'var(--radius-btn)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 15 }}>
           {t('dash.startBtn')} →
         </Link>
       </div>

@@ -53,7 +53,7 @@ export function SkDashboard() {
         <div style={{ display: 'flex', justifyContent: 'center', gap: 'clamp(40px, 8vw, 108px)' }}>{board}{board}</div>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 14, marginTop: 24, paddingTop: 20, borderTop: '1px solid var(--border)' }}>
           <div style={{ flex: 1 }}><Sk w={130} h={18} /><Sk w="min(220px, 90%)" style={{ marginTop: 10 }} /></div>
-          <Sk w={124} h={48} r="var(--radius)" />
+          <Sk w={124} h={48} r="var(--radius-btn)" />
         </div>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16 }}><Card h={360} /><Card h={360} /></div>

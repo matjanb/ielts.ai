@@ -201,7 +201,7 @@ function SubscriptionContent() {
                 type="button"
                 disabled={portalLoading}
                 onClick={async () => { setPortalLoading(true); await openBillingPortal(email); setPortalLoading(false) }}
-                style={{ padding: '12px 22px', borderRadius: 10, border: 'none', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 600, fontSize: 15, cursor: portalLoading ? 'wait' : 'pointer', opacity: portalLoading ? 0.6 : 1 }}
+                style={{ padding: '12px 22px', borderRadius: 'var(--radius-btn)', border: 'none', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 600, fontSize: 15, cursor: portalLoading ? 'wait' : 'pointer', opacity: portalLoading ? 0.6 : 1 }}
               >
                 {t('subscription.haveManage')}
               </button>
@@ -252,7 +252,7 @@ function SubscriptionContent() {
                 <button
                   type="submit"
                   disabled={checkingPromo || !promoInput.trim()}
-                  style={{ padding: '11px 20px', borderRadius: 10, border: 'none', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 600, fontSize: 14, cursor: checkingPromo || !promoInput.trim() ? 'default' : 'pointer', opacity: checkingPromo || !promoInput.trim() ? 0.6 : 1 }}
+                  style={{ padding: '11px 20px', borderRadius: 'var(--radius-btn)', border: 'none', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 600, fontSize: 14, cursor: checkingPromo || !promoInput.trim() ? 'default' : 'pointer', opacity: checkingPromo || !promoInput.trim() ? 0.6 : 1 }}
                 >
                   {checkingPromo ? '…' : t('subscription.promoApply')}
                 </button>

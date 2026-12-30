@@ -81,7 +81,7 @@ export function WritingCoach() {
           </div>
         </div>
       ) : !empty && (
-        <button onClick={run} style={{ marginTop: 16, display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 700, color: 'var(--accent-fg)', background: 'var(--accent)', border: 'none', padding: '10px 18px', borderRadius: 10, cursor: 'pointer' }}>
+        <button onClick={run} style={{ marginTop: 16, display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 700, color: 'var(--accent-fg)', background: 'var(--accent)', border: 'none', padding: '10px 18px', borderRadius: 'var(--radius-btn)', cursor: 'pointer' }}>
           <Sparkles size={14} /> {t('writingCoach.button')}
         </button>
       )}

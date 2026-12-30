@@ -214,7 +214,7 @@ function StartScreen({ test, onStart }: { test: IeltsTest; onStart: () => void }
             </div>
           ))}
         </div>
-        <button onClick={onStart} style={{ width: '100%', padding: '13px', borderRadius: 12, fontSize: 14, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer' }}>
+        <button onClick={onStart} style={{ width: '100%', padding: '13px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer' }}>
           {t('reading.startTest')}
         </button>
       </div>

@@ -340,7 +340,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
           borderBottom: expanded ? '1px solid var(--border)' : 'none',
           gap: 8, flexShrink: 0,
         }}>
-          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 0, fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '-0.025em', fontSize: 19 }}>
+          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 0, fontFamily: 'var(--font-display)', fontWeight: 660, letterSpacing: '-0.06em', fontSize: 20 }}>
             <DotMark size={24} />
             {expanded && (
               <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', color: 'var(--text)' }}>

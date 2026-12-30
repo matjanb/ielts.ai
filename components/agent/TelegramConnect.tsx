@@ -86,7 +86,7 @@ export function TelegramConnect({ t }: { t: (k: string) => string }) {
         </button>
       ) : code ? (
         <a href={code.deepLink} target="_blank" rel="noopener noreferrer" style={{
-          display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 16px', borderRadius: 10,
+          display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 16px', borderRadius: 'var(--radius-btn)',
           fontSize: 14, fontWeight: 600, textDecoration: 'none',
           background: 'var(--accent)', color: 'var(--accent-fg)',
         }}>
@@ -95,7 +95,7 @@ export function TelegramConnect({ t }: { t: (k: string) => string }) {
         </a>
       ) : (
         <button onClick={connect} disabled={busy || !status} style={{
-          display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 16px', borderRadius: 10,
+          display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 16px', borderRadius: 'var(--radius-btn)',
           fontSize: 14, fontWeight: 600, cursor: 'pointer',
           background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none',
           opacity: busy || !status ? 0.6 : 1,

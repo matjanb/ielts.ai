@@ -49,7 +49,7 @@ function ReadyScreen({ onStart }: { onStart: () => void }) {
           <div style={{ flexShrink: 0, padding: 18, borderRadius: '50%', background: 'var(--accent-soft)', boxShadow: '0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 60px -10px color-mix(in srgb, var(--accent) 40%, transparent)', display: 'flex' }}>
             <MicIcon size={38} color="var(--accent)" />
           </div>
-          <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 12, padding: '16px 48px', borderRadius: 16, fontSize: 17, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer', boxShadow: '0 12px 36px -10px color-mix(in srgb, var(--accent) 65%, transparent)', whiteSpace: 'nowrap', letterSpacing: '-0.01em' }}>
+          <button onClick={onStart} style={{ display: 'inline-flex', alignItems: 'center', gap: 12, padding: '16px 48px', borderRadius: 'var(--radius-btn)', fontSize: 17, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer', boxShadow: '0 12px 36px -10px color-mix(in srgb, var(--accent) 65%, transparent)', whiteSpace: 'nowrap', letterSpacing: '-0.01em' }}>
             <MicIcon size={18} color="var(--accent-fg)" /> {t('speak.start')}
           </button>
         </div>

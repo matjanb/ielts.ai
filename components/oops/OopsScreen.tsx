@@ -8,7 +8,7 @@ import { DotMark } from '@/components/brand/DotMark'
 // colours, with the dotted 9 as the picture.
 export function OopsScreen({ kind, onRetry }: { kind: 'error' | 'notFound'; onRetry?: () => void }) {
   const { t } = useLanguage()
-  const btn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 50, padding: '0 26px', borderRadius: 'var(--radius)', fontWeight: 700, fontSize: 15 }
+  const btn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 50, padding: '0 26px', borderRadius: 'var(--radius-btn)', fontWeight: 700, fontSize: 15 }
   return (
     <main style={{ minHeight: '100svh', display: 'grid', placeItems: 'center', padding: 24, background: 'var(--bg)', color: 'var(--text)' }}>
       <div style={{ textAlign: 'center', maxWidth: 460 }}>

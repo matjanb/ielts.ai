@@ -191,7 +191,7 @@ export default function MockRunPage() {
         </div>
 
         <button onClick={finish} style={{
-          marginTop: 4, width: '100%', padding: '14px', borderRadius: 12, fontSize: 14, fontWeight: 700,
+          marginTop: 4, width: '100%', padding: '14px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700,
           background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer',
         }}>
           {t('mock.finishClear')}

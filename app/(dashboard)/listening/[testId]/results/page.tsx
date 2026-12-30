@@ -177,7 +177,7 @@ export default function ListeningResultsPage() {
         </button>
         <button onClick={() => router.push(`/listening/${testId}`)} style={{
           flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-          padding: '13px', borderRadius: 12, fontSize: 14, fontWeight: 600,
+          padding: '13px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 600,
           background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer',
         }}>
           <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.5 8A9 9 0 0 0 5.2 5.2L1 10M23 14l-4.2 4.8A9 9 0 0 1 3.5 16"/></svg>

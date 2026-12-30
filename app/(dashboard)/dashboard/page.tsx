@@ -184,7 +184,7 @@ function SkillTile({ skill, score, delta, locked }: { skill: string; score?: num
                 {t('dash.proLocked')}
               </span>
               <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>{skillLabel}</span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', minHeight: 40, padding: '0 18px', borderRadius: 'var(--radius)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 13 }}>{t('dash.proCta')}</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', minHeight: 40, padding: '0 18px', borderRadius: 'var(--radius-btn)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 13 }}>{t('dash.proCta')}</span>
             </div>
           </div>
         )}

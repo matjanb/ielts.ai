@@ -5,18 +5,18 @@
 
 /* ── Design tokens ──────────────────────────────────────── */
 :root {
-  /* Light theme (default): cream paper, navy buttons, book headings.
-     The same palette as sathustle.com; only the corners are rounder. */
+  /* Light theme (default): cream paper, navy ink and navy buttons, the palette
+     of sathustle.com. Headings are sans; only an italic phrase is in Lora. */
   --bg: #faf9f5;
-  --bg-elev: #ffffff;
+  --bg-elev: #fffefa;
   --bg-soft: #f3f1ea;
-  --border: #e7e4db;
+  --border: #e5e3dc;
   --border-strong: #cfcbbf;
-  --text: #171b26;
-  --text-2: #545b69;
+  --text: #15233d;
+  --text-2: #4c586b;
   --text-3: #626877;
   --violet: #6b46c1;
-  --accent: #001a55;
+  --accent: #021e59;
   --accent-hover: #0b2c78;
   --accent-soft: #e6ebf7;
   --accent-fg: #faf9f5;
@@ -34,15 +34,19 @@
   --exam-bar: #001a55; --exam-btn: #2f62d9; --exam-key: #faf9f5;
   --radius-sm: 10px;
   --radius: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 24px;
+  --radius-lg: 22px;
+  --radius-xl: 25px;
+  /* buttons are pills */
+  --radius-btn: 999px;
+  --shadow-card: 0 12px 28px -22px rgba(25,54,92,0.21);
   --shadow-sm: 0 1px 2px rgba(0,26,85,0.05), 0 0 0 1px rgba(0,26,85,0.04);
   --shadow: 0 1px 2px rgba(0,26,85,0.05), 0 12px 30px -14px rgba(0,26,85,0.22);
   --shadow-lg: 0 24px 50px -28px rgba(0,26,85,0.35);
-  --font-sans-stack: "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-sans-stack: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-display-stack: "Lora", Georgia, "Times New Roman", serif;
   --font-mono-stack: "Geist Mono", ui-monospace, "SF Mono", monospace;
-  --font-display: var(--font-lora, var(--font-display-stack));
+  /* headings share the text face; --font-lora is kept for the italic phrase */
+  --font-display: var(--font-sans, var(--font-sans-stack));
 }
 
 /* Dark theme, switched on with the button: the same navy at night */
@@ -68,6 +72,7 @@
   --tile-v: #2a2540; --tile-g: #17322a; --tile-r: #37222e; --tile-y: #352c17;
   --dot-hi: #c9d8ff; --dot: #8fadf5; --dot-lo: #6a8be0; --dot-off: #232b3e;
   --exam-bar: #0a1130; --exam-btn: #3a6be0; --exam-key: #faf9f5;
+  --shadow-card: none;
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
   --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 10px 28px -10px rgba(0,0,0,0.6);
   --shadow-lg: 0 1px 2px rgba(0,0,0,0.5), 0 28px 56px -18px rgba(0,0,0,0.75);
@@ -93,9 +98,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Headings are set in the book face everywhere; its bold cut looks heavy, so
-   the weight wins over the older inline styles. */
-h1, h2, .font-serif { font-family: var(--font-display); font-weight: 500 !important; }
+/* Headings: the text face, a little lighter and tighter than bold. The weight
+   wins over the older inline styles. */
+h1, h2, .font-serif { font-family: var(--font-display); font-weight: 500 !important; letter-spacing: -0.035em; }
+/* The one italic phrase of a heading */
+h1 em, h2 em { font-family: var(--font-lora, var(--font-display-stack)); font-style: italic; font-weight: 400; color: var(--accent); }
 
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; padding: 0; }
 a { color: inherit; text-decoration: none; }
@@ -186,7 +193,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .font-serif {
   font-family: var(--font-display, var(--font-display-stack));
   font-style: normal;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.035em;
 }
 .font-mono-custom {
   font-family: var(--font-mono, var(--font-mono-stack));
@@ -213,6 +220,7 @@ input, textarea, select { font: inherit; color: inherit; }
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 /* ── Chip ────────────────────────────────────────────────── */
@@ -245,6 +253,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .btn-primary {
   background: var(--accent);
   color: var(--accent-fg);
+  border-radius: var(--radius-btn) !important;
   transition: background .15s ease, transform .15s ease;
 }
 .btn-primary:hover {
@@ -258,14 +267,14 @@ input, textarea, select { font: inherit; color: inherit; }
 /* Base button + variants used by the diagnostic questionnaire */
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 10px 16px; border-radius: var(--radius);
-  font-weight: 600; font-size: 14px; letter-spacing: -0.01em;
+  padding: 10px 18px; border-radius: var(--radius-btn);
+  font-weight: 550; font-size: 14px; letter-spacing: -0.015em;
   transition: all .15s ease; white-space: nowrap;
   border: 1px solid transparent;
 }
 .btn-ghost { background: transparent; color: var(--text); border-color: var(--border-strong); }
 .btn-ghost:hover { background: var(--bg-soft); }
-.btn-sm { padding: 6px 10px; font-size: 13px; border-radius: var(--radius-sm); }
+.btn-sm { padding: 6px 12px; font-size: 13px; }
 
 /* Weak-spot practice rows on the Reading/Listening hubs. */
 .focus-row:hover { border-color: var(--accent) !important; background: var(--accent-soft) !important; }

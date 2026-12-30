@@ -72,7 +72,7 @@ export function FloatingNav() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Link href="/essay-checker" className="mobile-hidden" style={{
               display: 'inline-flex', alignItems: 'center', gap: 6,
-              padding: '7px 14px', borderRadius: 'var(--radius)',
+              padding: '7px 14px', borderRadius: 'var(--radius-btn)',
               fontSize: 13, fontWeight: 600, color: 'var(--accent)', background: 'var(--accent-soft)',
               border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
               transition: 'background 0.15s',
@@ -86,7 +86,7 @@ export function FloatingNav() {
             <LanguageSwitcher />
             <Link href="/login" className="phone-hidden" style={{
               display: 'inline-flex', alignItems: 'center',
-              padding: '7px 14px', borderRadius: 'var(--radius)',
+              padding: '7px 14px', borderRadius: 'var(--radius-btn)',
               fontSize: 13, fontWeight: 600,
               border: '1px solid var(--border-strong)',
               color: 'var(--text)',
@@ -99,7 +99,7 @@ export function FloatingNav() {
             </Link>
             <Link href="/signup" style={{
               display: 'inline-flex', alignItems: 'center',
-              padding: '7px 14px', borderRadius: 'var(--radius)',
+              padding: '7px 14px', borderRadius: 'var(--radius-btn)',
               fontSize: 13, fontWeight: 600,
               background: 'var(--accent)', color: 'var(--accent-fg)', whiteSpace: 'nowrap',
               border: '1px solid transparent',

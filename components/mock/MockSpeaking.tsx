@@ -106,7 +106,7 @@ export function MockSpeaking({ mockId, onComplete }: { mockId: string; onComplet
     )
   }
 
-  const button = { minHeight: 48, width: '100%', border: 'none', borderRadius: 12, background: 'var(--accent)', color: 'var(--accent-fg)', fontSize: 15, fontWeight: 700, cursor: 'pointer' } as const
+  const button = { minHeight: 48, width: '100%', border: 'none', borderRadius: 'var(--radius-btn)', background: 'var(--accent)', color: 'var(--accent-fg)', fontSize: 15, fontWeight: 700, cursor: 'pointer' } as const
   if (phase === 'grading') {
     return (
       <div className="card" style={{ width: 'calc(100% - 32px)', maxWidth: 480, margin: 'auto', padding: 36, textAlign: 'center' }}>

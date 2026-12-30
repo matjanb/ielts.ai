@@ -54,7 +54,7 @@ export function AuthError({ children }: { children: ReactNode }) {
 }
 
 export const authButton = {
-  display: 'block', width: '100%', padding: 12, borderRadius: 10, fontSize: 14, fontWeight: 700, textAlign: 'center',
+  display: 'block', width: '100%', padding: 12, borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700, textAlign: 'center',
   background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer', textDecoration: 'none', boxSizing: 'border-box',
 } as const
 

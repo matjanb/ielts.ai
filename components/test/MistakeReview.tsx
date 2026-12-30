@@ -30,7 +30,7 @@ export function MistakeReview({ review, skill, label }: { review: AttemptReview;
       </div>
       {mistakes.length > 0 && (
         <button type="button" onClick={() => setOpen(true)} style={{
-          minHeight: 44, padding: '0 22px', borderRadius: 12, border: 'none', cursor: 'pointer',
+          minHeight: 44, padding: '0 22px', borderRadius: 'var(--radius-btn)', border: 'none', cursor: 'pointer',
           background: 'var(--accent)', color: 'var(--accent-fg)', fontSize: 14, fontWeight: 700,
         }}>{t('mistakes.button')}</button>
       )}

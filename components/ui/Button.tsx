@@ -17,9 +17,9 @@ const variants = {
 }
 
 const sizes = {
-  sm: 'px-4 py-2 text-sm rounded-xl',
-  md: 'px-5 py-2.5 text-sm rounded-xl',
-  lg: 'px-7 py-3.5 text-base rounded-2xl',
+  sm: 'px-4 py-2 text-sm rounded-full',
+  md: 'px-5 py-2.5 text-sm rounded-full',
+  lg: 'px-7 py-3.5 text-base rounded-full',
 }
 
 export function Button({

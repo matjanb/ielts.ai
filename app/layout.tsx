@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, Lora } from 'next/font/google'
+import { Inter, Geist_Mono, Lora } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { LanguageProvider } from '@/lib/i18n/LanguageContext'
 
-// The three faces of sathustle.com. cyrillic-ext carries the Kazakh and Kyrgyz letters.
-const geist = Geist({ variable: '--font-sans', subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'] })
+// Inter for text and headings, Lora only for the italic phrase of a heading.
+// cyrillic-ext carries the Kazakh and Kyrgyz letters.
+const inter = Inter({ variable: '--font-sans', axes: ['opsz'], subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'] })
 const geistMono = Geist_Mono({ variable: '--font-mono', subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'] })
 const lora = Lora({ variable: '--font-lora', subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'], style: ['normal', 'italic'] })
 
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} ${lora.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${geistMono.variable} ${lora.variable}`}>
       {/* min-height comes from globals.css (var(--full-h)) — min-h-screen would
           overshoot under the large-monitor body zoom */}
       <body className="antialiased">

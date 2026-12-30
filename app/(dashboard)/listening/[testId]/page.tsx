@@ -2221,7 +2221,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
             ))}
           </div>
           <button onClick={handleStart} disabled={starting} style={{
-            width: '100%', padding: '13px', borderRadius: 12, fontSize: 14, fontWeight: 700,
+            width: '100%', padding: '13px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700,
             background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none',
             cursor: starting ? 'not-allowed' : 'pointer', opacity: starting ? 0.6 : 1,
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,

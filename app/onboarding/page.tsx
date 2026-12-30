@@ -340,7 +340,7 @@ function OnboardingContent() {
               )}
 
               <button onClick={() => setPhase('survey')} style={{
-                width: '100%', minHeight: 50, padding: '14px 16px', borderRadius: 12, fontSize: 15.5, fontWeight: 700, border: 'none',
+                width: '100%', minHeight: 50, padding: '14px 16px', borderRadius: 'var(--radius-btn)', fontSize: 15.5, fontWeight: 700, border: 'none',
                 background: 'var(--accent)', color: 'var(--accent-fg)', cursor: 'pointer',
               }}>
                 {t('onboarding.resultContinue')} →
@@ -445,7 +445,7 @@ function OnboardingContent() {
                     onClick={() => setStep(s => s + 1)}
                     disabled={!canAdvance}
                     style={{
-                      padding: '12px 24px', minHeight: 46, borderRadius: 10, fontSize: 14, fontWeight: 700,
+                      padding: '12px 24px', minHeight: 46, borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700,
                       background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none',
                       cursor: canAdvance ? 'pointer' : 'default', opacity: canAdvance ? 1 : 0.5,
                     }}
@@ -457,7 +457,7 @@ function OnboardingContent() {
                     onClick={finish}
                     disabled={!canAdvance || saving}
                     style={{
-                      padding: '12px 24px', minHeight: 46, borderRadius: 10, fontSize: 14, fontWeight: 700,
+                      padding: '12px 24px', minHeight: 46, borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700,
                       background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none',
                       cursor: !canAdvance || saving ? 'default' : 'pointer', opacity: !canAdvance || saving ? 0.5 : 1,
                     }}
@@ -501,7 +501,7 @@ function OnboardingContent() {
                 ) : (
                   <>
                     <button onClick={connectTelegram} style={{
-                      width: '100%', minHeight: 50, padding: '14px 16px', borderRadius: 12, fontSize: 15.5, fontWeight: 700, border: 'none',
+                      width: '100%', minHeight: 50, padding: '14px 16px', borderRadius: 'var(--radius-btn)', fontSize: 15.5, fontWeight: 700, border: 'none',
                       background: 'var(--accent)', color: 'var(--accent-fg)', cursor: 'pointer',
                       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 9,
                     }}>

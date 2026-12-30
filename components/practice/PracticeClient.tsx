@@ -108,8 +108,8 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
           </h1>
         </div>
         {done
-          ? <Link href={`/${skill}`} style={{ padding: '9px 18px', borderRadius: 10, fontSize: 13, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', textDecoration: 'none' }}>{t('practice.newDrill')}</Link>
-          : <button onClick={finish} style={{ padding: '9px 18px', borderRadius: 10, fontSize: 13, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer' }}>{t('practice.checkAnswers')}</button>}
+          ? <Link href={`/${skill}`} style={{ padding: '9px 18px', borderRadius: 'var(--radius-btn)', fontSize: 13, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', textDecoration: 'none' }}>{t('practice.newDrill')}</Link>
+          : <button onClick={finish} style={{ padding: '9px 18px', borderRadius: 'var(--radius-btn)', fontSize: 13, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer' }}>{t('practice.checkAnswers')}</button>}
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>

@@ -13,7 +13,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         <div style={{ minHeight: 'var(--full-h)', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
           {/* Top bar */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px clamp(20px, 3vw, 32px)', borderBottom: '1px solid var(--border)' }}>
-            <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '-0.025em', fontSize: 20, color: 'var(--text)', textDecoration: 'none' }}>
+            <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-display)', fontWeight: 660, letterSpacing: '-0.06em', fontSize: 21, color: 'var(--text)', textDecoration: 'none' }}>
               <DotMark size={27} />
               <Wordmark />
             </Link>

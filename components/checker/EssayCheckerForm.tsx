@@ -262,7 +262,7 @@ function SignupCta({ visitor }: { visitor: Visitor }) {
   const { t } = useLanguage()
   return (
     <Link href={visitor === 'guest' ? '/signup' : visitor === 'pro' ? '/dashboard/writing' : '/dashboard'} onClick={() => { if (visitor === 'guest') track('checker_signup_cta_clicked') }} style={{
-      display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 22px', borderRadius: 12,
+      display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 22px', borderRadius: 'var(--radius-btn)',
       fontSize: 14, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', textDecoration: 'none',
     }}>
       {t(visitor === 'guest' ? 'checker.signup' : visitor === 'pro' ? 'checker.signedIn' : 'checker.signedInFree')}

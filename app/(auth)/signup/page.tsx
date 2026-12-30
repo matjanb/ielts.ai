@@ -145,7 +145,7 @@ export default function SignupPage() {
           disabled={loading}
           style={{
             width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-            padding: '11px 16px', borderRadius: 10, fontSize: 13, fontWeight: 600,
+            padding: '11px 16px', borderRadius: 'var(--radius-btn)', fontSize: 13, fontWeight: 600,
             border: '1px solid var(--border-strong)', background: 'var(--bg-elev)', color: 'var(--text)',
             cursor: 'pointer', marginBottom: 20, opacity: loading ? 0.6 : 1, transition: 'background .15s',
           }}
@@ -249,7 +249,7 @@ export default function SignupPage() {
             type="submit"
             disabled={loading}
             style={{
-              width: '100%', padding: '12px', borderRadius: 10, fontSize: 14, fontWeight: 700,
+              width: '100%', padding: '12px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700,
               background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer',
               opacity: loading ? 0.6 : 1, marginTop: 4, transition: 'background .15s',
             }}

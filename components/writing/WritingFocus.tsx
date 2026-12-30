@@ -76,7 +76,7 @@ export function WritingFocus({ startHref }: { startHref: string }) {
       ) : count === 0 ? (
         <div style={{ marginTop: 16, padding: 16, background: 'var(--bg-soft)', borderRadius: 12 }}>
           <p style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.5, margin: '0 0 12px' }}>{t('writingFocus.empty')}</p>
-          <Link href={startHref} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 700, color: 'var(--accent-fg)', background: 'var(--accent)', padding: '8px 14px', borderRadius: 10, textDecoration: 'none' }}>
+          <Link href={startHref} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 700, color: 'var(--accent-fg)', background: 'var(--accent)', padding: '8px 14px', borderRadius: 'var(--radius-btn)', textDecoration: 'none' }}>
             {t('writingFocus.cta')} <ArrowRight size={13} />
           </Link>
         </div>
