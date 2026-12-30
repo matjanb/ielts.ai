@@ -115,7 +115,7 @@ function BandPredictor({ current = 0, target = 7.5 }: { current: number; target:
           <text x={tgt.x} y={tgt.y - 13} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--text-2)">{target.toFixed(1)}</text>
         )}
         {/* centre value */}
-        <text x={cx} y={cy - 16} textAnchor="middle" fontStyle="italic" fontFamily="var(--font-display)" fontSize="46" fontWeight="600" fill="var(--accent)">
+        <text x={cx} y={cy - 16} textAnchor="middle" fontFamily="var(--font-display)" fontSize="46" fontWeight="600" letterSpacing="-0.04em" fill="var(--accent)">
           {current > 0 ? current.toFixed(1) : '—'}
         </text>
         <text x={cx} y={cy + 2} textAnchor="middle" fontSize="10" letterSpacing="0.06em" fill="var(--text-3)">{t('dash.band').toUpperCase()}</text>

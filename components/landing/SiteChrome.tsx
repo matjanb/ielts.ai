@@ -9,6 +9,7 @@ import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
 import { createClient } from '@/lib/supabase/client'
+import { savePendingPlan } from '@/lib/pendingPlan'
 import './home.css'
 
 export const SCHOOLS_MAIL = 'mailto:schools@ielts.camp?subject=ielts.camp%20for%20schools'
@@ -51,10 +52,10 @@ export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pric
           <Link className="only-menu" href="/essay-checker">{t('nav.essayChecker')}</Link>
           <a className="only-menu" href={SCHOOLS_MAIL}>{t('footer.navSchools')}</a>
           <Link className={signedIn ? 'only-menu' : undefined} href={account[0]}>{t(account[1])}</Link>
-          {!signedIn && <Link className="only-menu" href="/signup">{t('plans.freeBtn')}</Link>}
+          {!signedIn && <Link className="only-menu" href="/signup" onClick={() => savePendingPlan(null)}>{t('plans.freeBtn')}</Link>}
         </nav>
         <div className="hm-tools"><LanguageSwitcher /><ThemeToggle /></div>
-        <Link className="hm-btn s hm-start" href={signedIn ? '/dashboard' : '/signup'}>{t(signedIn ? 'nav.dashboard' : 'plans.freeBtn')}</Link>
+        <Link className="hm-btn s hm-start" href={signedIn ? '/dashboard' : '/signup'} onClick={() => savePendingPlan(null)}>{t(signedIn ? 'nav.dashboard' : 'plans.freeBtn')}</Link>
         <button ref={burger} type="button" className="hm-burger" aria-expanded={open} aria-controls="hm-nav" aria-label={t('home.menu')} onClick={() => setOpen(o => !o)}><i /><i /></button>
       </div>
     </header>

@@ -127,7 +127,7 @@ export function EssayCheckerForm() {
               <div style={{ display: 'flex', gap: 8, marginBottom: 14 }}>
                 {(['1', '2'] as const).map(tt => (
                   <button key={tt} onClick={() => setTaskType(tt)} style={{
-                    flex: 1, padding: '10px', minHeight: 44, borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: 'pointer',
+                    flex: 1, padding: '10px', minHeight: 44, borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 600, cursor: 'pointer',
                     border: `1px solid ${taskType === tt ? 'var(--accent)' : 'var(--border-strong)'}`,
                     background: taskType === tt ? 'var(--accent-soft)' : 'var(--bg-elev)',
                     color: taskType === tt ? 'var(--accent)' : 'var(--text)',
@@ -177,7 +177,7 @@ export function EssayCheckerForm() {
           {error && <div style={{ color: 'var(--danger)', fontSize: 13, marginTop: 10 }}>{error}</div>}
 
           <button onClick={submit} disabled={!canSubmit} style={{
-            marginTop: 16, width: '100%', minHeight: 50, padding: 14, borderRadius: 12, fontSize: 15, fontWeight: 700, border: 'none',
+            marginTop: 16, width: '100%', minHeight: 50, padding: 14, borderRadius: 'var(--radius-btn)', fontSize: 15, fontWeight: 700, border: 'none',
             background: canSubmit ? 'var(--accent)' : 'var(--bg-soft)', color: canSubmit ? 'var(--accent-fg)' : 'var(--text-3)',
             cursor: canSubmit ? 'pointer' : 'default',
           }}>
@@ -244,7 +244,7 @@ export function EssayCheckerForm() {
           </div>
 
           <button onClick={() => { setResult(null); setContent('') }} style={{
-            justifySelf: 'center', padding: '10px 18px', borderRadius: 10, fontSize: 13, fontWeight: 600,
+            justifySelf: 'center', padding: '10px 18px', borderRadius: 'var(--radius-btn)', fontSize: 13, fontWeight: 600,
             background: 'transparent', border: '1px solid var(--border-strong)', color: 'var(--text-2)', cursor: 'pointer',
           }}>
             {t('checker.again')}

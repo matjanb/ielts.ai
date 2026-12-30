@@ -422,7 +422,7 @@ function RealtimeExam({ sessionId, grading, error, onComplete, onExit }: {
           <button
             onClick={endTest}
             disabled={status !== 'live' || grading || answered === 0}
-            style={{ width: '100%', padding: '14px', borderRadius: 12, fontSize: 14.5, fontWeight: 700, background: status !== 'live' || grading || answered === 0 ? 'var(--bg-soft)' : 'var(--accent)', color: status !== 'live' || grading || answered === 0 ? 'var(--text-3)' : 'var(--accent-fg)', border: status !== 'live' || grading || answered === 0 ? '1px solid var(--border)' : 'none', cursor: status !== 'live' || grading || answered === 0 ? 'not-allowed' : 'pointer' }}>
+            style={{ width: '100%', padding: '14px', borderRadius: 'var(--radius-btn)', fontSize: 14.5, fontWeight: 700, background: status !== 'live' || grading || answered === 0 ? 'var(--bg-soft)' : 'var(--accent)', color: status !== 'live' || grading || answered === 0 ? 'var(--text-3)' : 'var(--accent-fg)', border: status !== 'live' || grading || answered === 0 ? '1px solid var(--border)' : 'none', cursor: status !== 'live' || grading || answered === 0 ? 'not-allowed' : 'pointer' }}>
             {grading ? t('speak.scoring') : status === 'ending' ? t('speak.finishing') : t('speak.endScore')}
           </button>
         </div>

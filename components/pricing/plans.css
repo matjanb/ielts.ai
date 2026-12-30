@@ -45,7 +45,7 @@
 .pp-table col.v { width: 23% }
 .pp-table svg { display: inline-block; width: 20px; height: 20px; vertical-align: middle; color: var(--good) }
 
-.hm .hm-hero .pp-top { display: block; min-height: 0; padding-block: 80px 96px; text-align: center }
+.hm .hm-hero .pp-top { padding-block: 80px 96px; text-align: center }
 .pp-top .sub { margin-inline: auto !important }
 
 @media (max-width: 760px) {

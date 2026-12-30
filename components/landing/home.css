@@ -222,7 +222,7 @@
 .hm .tile.g { background: var(--tile-g) } .hm .tile.r { background: var(--tile-r) } .hm .tile.y { background: var(--tile-y) }
 .hm .tile h3 { font-size: 16px }
 .hm .tile p { font-size: 14px; margin-top: 6px }
-.hm .model { display: block; width: 56px; height: 56px; margin-bottom: 14px; fill: none; stroke: var(--accent); stroke-width: 1.25; transition: transform .6s }
+.hm .model { display: block; width: 56px; height: 56px; margin-bottom: 14px; fill: none; stroke: var(--accent); stroke-width: .5; transition: transform .6s }
 .hm .tile:hover .model { transform: rotate(18deg) }
 .hm .bro { grid-row: span 2; display: flex; flex-direction: column; padding: 32px; background: linear-gradient(140deg, #e8e4ff, #dfd5f6) }
 .dark .hm .bro { background: var(--tile-v) }
@@ -330,10 +330,11 @@
   .hm .tiles { grid-template-columns: 1fr 1fr }
   .hm .bro { grid-column: 1/-1; grid-row: auto }
   .hm .three, .hm .prices { grid-template-columns: 1fr }
-  .hm .three, .hm .prices, .hm .how, .hm .two, .hm .tiles, .hm .side { max-width: 680px; margin-inline: auto }
+  /* one narrow column: headings stay in line with the cards under them */
+  .hm main section > .hm-w:not(.first) { max-width: 680px }
   .hm .three figure { display: grid; grid-template-columns: 34% 1fr; column-gap: 22px; padding: 20px }
   .hm .postcard { grid-row: 1/4; align-self: center; margin: 0; border-radius: 14px; overflow: hidden }
-  .hm .city { height: 150px; object-fit: cover; background: #d5e6f9 }
+  .hm .city { height: 150px }
   .hm .prices .hot { order: -1 }
   .hm .prices small { min-height: 0 }
   .hm .questions { display: none }

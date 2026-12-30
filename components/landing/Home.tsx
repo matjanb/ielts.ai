@@ -21,6 +21,8 @@ const CRITERION = [2, 3, 3, 2], INK = ['y', 'b', 'r', 'g']
 const BANDS = [['Expert', '9.0', '#a3202a'], ['Very good', '8.0–8.5', '#94480f'], ['Good', '7.0–7.5', '#7a5a00'], ['Competent', '6.0–6.5', '#6b3fa0'], ['Modest', '5.0–5.5', '#1d5fa8'], ['Limited', '4.0–4.5', '#1f6b3a']] as const
 const PLAN = [['p1', 40], ['p2', 20], ['p3', 10]] as const
 const money = (n: number) => '$' + n.toFixed(2)
+// A free start must not carry a plan picked earlier on a price card into the checkout
+const forgetPlan = () => savePendingPlan(null)
 
 type Part = 'listening' | 'reading' | 'writing' | 'speaking'
 type Task = { part: Part; src?: string; key?: string; q: string; qEn?: boolean; o: string[]; oEn?: boolean; right: number }
@@ -82,7 +84,7 @@ function TryPart() {
 
   return (
     <div className="hm-card">
-      <div className="hd"><h3>{t('home.tryPart')}</h3><Link className="hm-more" href="/signup">{t('home.all')} →</Link></div>
+      <div className="hd"><h3>{t('home.tryPart')}</h3><Link className="hm-more" href="/signup" onClick={forgetPlan}>{t('home.all')} →</Link></div>
       <div className="hm-tabs" role="tablist" onKeyDown={onKey} aria-label={t('home.tryPart')}>{tasks.map((x, i) => (
         <button key={x.part} type="button" role="tab" id={`hm-tab-${i}`} aria-selected={i === part} tabIndex={i === part ? 0 : -1} aria-controls="hm-task" lang="en" onClick={() => setPart(i)}>{name(x.part)}</button>
       ))}</div>
@@ -109,7 +111,7 @@ function Scale({ href }: { href: string }) {
   const [goal, setGoal] = useState(7.5)
   return (
     <div className="hm-card">
-      <div className="hd"><h3>{t('home.bandT')}</h3><Link className="hm-more" href={href}>{t('home.bandGo')} →</Link></div>
+      <div className="hd"><h3>{t('home.bandT')}</h3><Link className="hm-more" href={href} onClick={forgetPlan}>{t('home.bandGo')} →</Link></div>
       <p>{t('home.bandD')}</p>
       <div className="target">
         <label htmlFor="hm-goal">{t('home.goal')}</label><output htmlFor="hm-goal">{goal.toFixed(1)}</output>
@@ -176,7 +178,7 @@ export function Home() {
             <h1><span className="perch">{t('home.h1a')}<Reader /><Plane /></span><br />{t('home.h1b')}<br /><em>{t('home.h1c')}</em></h1>
             <p className="sub">{t('home.sub')}</p>
             <div className="act">
-              <Link className="hm-btn" href={start}>{t('home.start')}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5" /></svg></Link>
+              <Link className="hm-btn" href={start} onClick={forgetPlan}>{t('home.start')}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5" /></svg></Link>
               <a className="hm-btn o" href="#parts">{t('home.try')}</a>
             </div>
             <p className="note">{t('home.note')}</p>
@@ -200,7 +202,7 @@ export function Home() {
             <TryPart />
             <Scale href={start} />
             <div className="hm-card wide">
-              <div className="hd"><h3>{t('home.mockT')}</h3><Link className="hm-more" href={start}>{t('home.mockGo')} →</Link></div>
+              <div className="hd"><h3>{t('home.mockT')}</h3><Link className="hm-more" href={start} onClick={forgetPlan}>{t('home.mockGo')} →</Link></div>
               <p>{t('home.mockD')}</p>
             </div>
           </div>
@@ -227,8 +229,8 @@ export function Home() {
               <ul className="chat"><li lang="en">I am agree with this opinion.</li><li>{t('home.broSay')}</li><li lang="en">I agree with this opinion.</li></ul>
             </div>
             <Link className="tile g" href="/essay-checker"><Sculpture k={1} /><h3>{t('home.t1')}</h3><p>{t('home.t1p')}</p></Link>
-            <Link className="tile r" href={start}><Sculpture k={2} /><h3>{t('home.t2')}</h3><p>{t('home.t2p')}</p></Link>
-            <Link className="tile y" href={start}><Sculpture k={3} /><h3>{t('home.t3')}</h3><p>{t('home.t3p')}</p></Link>
+            <Link className="tile r" href={start} onClick={forgetPlan}><Sculpture k={2} /><h3>{t('home.t2')}</h3><p>{t('home.t2p')}</p></Link>
+            <Link className="tile y" href={start} onClick={forgetPlan}><Sculpture k={3} /><h3>{t('home.t3')}</h3><p>{t('home.t3p')}</p></Link>
             <a className="tile" href={SCHOOLS_MAIL}><Sculpture k={4} /><h3>{t('home.t4')}</h3><p>{t('home.t4p')}</p></a>
           </div>
         </div>
@@ -265,7 +267,7 @@ export function Home() {
       </main>
 
       <div className="hm-navy">
-        <div className="hm-w end"><Grad /><h2><Em k="home.endT" /></h2><p>{t('home.endP')}</p><Link className="hm-btn" href={start}>{t('land.end.cta')}</Link></div>
+        <div className="hm-w end"><Grad /><h2><Em k="home.endT" /></h2><p>{t('home.endP')}</p><Link className="hm-btn" href={start} onClick={forgetPlan}>{t('land.end.cta')}</Link></div>
         <SiteFooter />
       </div>
     </div>
