@@ -2,6 +2,7 @@
 
 import { WORDS, FIVE } from './words.ts'
 import { IDIOMS, ERRORS, VERBS } from './drills.ts'
+import { british } from '../utils/spelling.ts'
 
 export const GAMES = ['guess', 'five', 'spelling', 'synonyms', 'error', 'verb', 'idiom-fill', 'idiom-choice'] as const
 export type GameId = (typeof GAMES)[number]
@@ -38,18 +39,10 @@ export function shuffle<T>(list: readonly T[], random: () => number = Math.rando
 export const blank = (sentence: string, part: string) =>
   sentence.replace(new RegExp(`\\b${part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'), '______')
 
-// The bank is written in British English; IELTS accepts American spelling too.
-const AMERICAN: Record<string, string> = {
-  color: 'colour', colors: 'colours', neighborhood: 'neighbourhood', program: 'programme',
-  mechanize: 'mechanise', computerize: 'computerise', advisor: 'adviser',
-}
-const clean = (typed: string) => {
-  const word = typed.trim().replace(/\s+/g, ' ').toLowerCase()
-  return AMERICAN[word] ?? word
-}
+const clean = (typed: string) => typed.trim().replace(/\s+/g, ' ').toLowerCase()
 
 /** Case, extra spaces and American spelling never make an answer wrong. */
-export const isRight = (given: string, answer: string) => clean(given) === clean(answer)
+export const isRight = (given: string, answer: string) => [clean(given), british(clean(given))].includes(clean(answer))
 
 export const judge = (given: string, q: Question): 'right' | 'near' | 'wrong' =>
   isRight(given, q.answer) ? 'right' : q.near?.some(n => isRight(given, n)) ? 'near' : 'wrong'

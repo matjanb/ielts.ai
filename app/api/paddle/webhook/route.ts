@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyPaddleSignature } from '@/lib/paddle/server'
 import { paddle } from '@/lib/paddle/api.server'
+import { customersOf, rememberCustomer } from '@/lib/paddle/customers.server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { logEventForUser } from '@/lib/analytics/track.server'
 import { reportError } from '@/lib/monitoring/report.server'
@@ -16,6 +17,9 @@ const DAY_MS = 24 * 60 * 60 * 1000
 // unrecognised plan: access still lapses instead of lasting forever.
 const PLAN_DAYS: Record<string, number> = { '1mo': 30, '3mo': 90, '12mo': 365 }
 const FALLBACK_DAYS = 31
+// A renewal whose card was refused: Paddle tries again for some weeks, and the
+// student keeps Pro for this long after the paid period ended.
+const GRACE_DAYS = 7
 
 /** Reverse map: Paddle Price ID -> our plan id ('1mo' | '3mo' | '12mo'). */
 function priceIdToPlan(priceId?: string): string | undefined {
@@ -47,31 +51,27 @@ type Subscription = {
   status: string
   custom_data: { user_id?: string } | null
   items?: unknown[]
-  current_billing_period: { ends_at?: string } | null
+  current_billing_period: { starts_at?: string; ends_at?: string } | null
 }
 
 /**
  * Another subscription of the same account that is still paid for. The end or the
- * refund of one must not close what the student pays for with the other.
+ * refund of one must not close what the student pays for with the other. Throws
+ * when Paddle does not answer: it then sends the event again, and nobody who pays
+ * is closed on a guess.
  */
-async function otherAccess(userId: string, customerIds: (string | null | undefined)[], exceptId: unknown): Promise<{ plan: string; expiresAt: string } | null> {
-  const ids = [...new Set(customerIds)].filter(id => id?.startsWith('ctm_'))
-  if (!ids.length) return null
-  try {
-    // Several customers when somebody paid for this account under another email.
-    const subs = await paddle<Subscription[]>(`/subscriptions?customer_id=${encodeURIComponent(ids.join(','))}&status=active&per_page=200`)
-    let best: { plan: string; expiresAt: string } | null = null
-    for (const s of Array.isArray(subs) ? subs : []) {
-      const plan = planFromEvent(s)
-      const expiresAt = s.current_billing_period?.ends_at
-      if (s.id === exceptId || s.status !== 'active' || s.custom_data?.user_id !== userId || !plan || !expiresAt) continue
-      if (Date.parse(expiresAt) > Math.max(Date.now(), best ? Date.parse(best.expiresAt) : 0)) best = { plan, expiresAt }
-    }
-    return best
-  } catch (e) {
-    await reportError(`paddle webhook: could not look for a second subscription of ${userId}, check it by hand`, e)
-    return null
+async function otherAccess(userId: string, customerIds: string[], exceptId: unknown): Promise<{ plan: string; expiresAt: string } | null> {
+  if (!customerIds.length) return null
+  // Several customers when this account was paid for under more than one email.
+  const subs = await paddle<Subscription[]>(`/subscriptions?customer_id=${encodeURIComponent(customerIds.join(','))}&status=active&per_page=200`)
+  let best: { plan: string; expiresAt: string } | null = null
+  for (const s of Array.isArray(subs) ? subs : []) {
+    const plan = planFromEvent(s)
+    const expiresAt = s.current_billing_period?.ends_at
+    if (s.id === exceptId || s.status !== 'active' || s.custom_data?.user_id !== userId || !plan || !expiresAt) continue
+    if (Date.parse(expiresAt) > Math.max(Date.now(), best ? Date.parse(best.expiresAt) : 0)) best = { plan, expiresAt }
   }
+  return best
 }
 
 export async function POST(request: NextRequest) {
@@ -204,7 +204,7 @@ export async function POST(request: NextRequest) {
     }
 
     const nowIso = new Date().toISOString()
-    const other = await otherAccess(boughtFor, [data?.customer_id, (await payerOf(boughtFor))?.stripe_customer_id], data.subscription_id)
+    const other = await otherAccess(boughtFor, await customersOf(admin, boughtFor, data?.customer_id, (await payerOf(boughtFor))?.stripe_customer_id), data.subscription_id)
     const { data: updated, error } = await admin
       .from('profiles')
       .update(other
@@ -253,11 +253,18 @@ export async function POST(request: NextRequest) {
   try {
     let data = event?.data ?? {}
     // Events can arrive late or out of order: an old "active" must not reopen a
-    // subscription that has ended since. Paddle's present answer decides.
-    if (String(event?.event_type).startsWith('subscription.') && typeof data.id === 'string') {
+    // subscription that has ended since, and neither must an old payment of it.
+    // Paddle's present answer decides.
+    const isSub = String(event?.event_type).startsWith('subscription.')
+    const subId: unknown = isSub ? data.id : event?.event_type === 'transaction.completed' ? data.subscription_id : undefined
+    let subStatus: string | undefined = isSub ? data.status : undefined
+    if (typeof subId === 'string') {
       try {
-        const now = await paddle<Subscription>(`/subscriptions/${encodeURIComponent(data.id)}`)
-        if (now?.id === data.id) data = { ...data, ...now }
+        const now = await paddle<Subscription>(`/subscriptions/${encodeURIComponent(subId)}`)
+        if (now?.id === subId) {
+          data = isSub ? { ...data, ...now } : { ...data, current_billing_period: now.current_billing_period }
+          subStatus = now.status
+        }
       } catch (e) {
         await reportError('paddle webhook: the subscription could not be read, its event was used as it came', e)
       }
@@ -309,15 +316,14 @@ export async function POST(request: NextRequest) {
       await reportError(`paddle webhook: add this price to PADDLE_LEGACY_PRICE_IDS (${data.id ?? event.event_type})`, new Error('unknown price of a paying subscriber'))
     }
 
-    // A GRANT always needs a future paid-through date. Prefer Paddle's; if it's
+    // A GRANT always needs a paid-through date. Prefer Paddle's; if it's
     // missing (e.g. a one-time charge), fall back to the plan's nominal length so
     // access is bounded instead of permanent.
     const grantExpiry = (): string => {
-      if (paddlePeriodEnd && new Date(paddlePeriodEnd).getTime() > Date.now()) return paddlePeriodEnd
+      // Also when it has passed: an old event that comes late buys no new time.
+      if (paddlePeriodEnd) return paddlePeriodEnd
       const days = (plan && PLAN_DAYS[plan]) || FALLBACK_DAYS
-      if (!paddlePeriodEnd) {
-        console.warn(`[paddle/webhook] no period end from Paddle; bounding access to ${days}d (plan=${plan ?? 'unknown'})`)
-      }
+      console.warn(`[paddle/webhook] no period end from Paddle; bounding access to ${days}d (plan=${plan ?? 'unknown'})`)
       return new Date(Date.now() + days * DAY_MS).toISOString()
     }
 
@@ -330,7 +336,7 @@ export async function POST(request: NextRequest) {
 
     // Closes this subscription's access, unless another one is still paid for.
     const close = async (userId: string, status: 'free' | 'cancelled', expiresAt: string | undefined) => {
-      const other = await otherAccess(userId, [customerId, (await payerOf(userId))?.stripe_customer_id], data.id)
+      const other = await otherAccess(userId, await customersOf(admin, userId, customerId, (await payerOf(userId))?.stripe_customer_id), data.id)
       if (other) await setStatus(userId, 'pro', { ...other, source: 'paddle' })
       else await setStatus(userId, status, { expiresAt, plan, source: 'paddle' })
     }
@@ -345,7 +351,8 @@ export async function POST(request: NextRequest) {
       const expiresAt = grantExpiry()
       const longer = Date.parse(until) > Date.parse(expiresAt)
       const taken = Date.parse(until) > Date.now() && payer?.stripe_customer_id?.startsWith('ctm_') && customerId && payer.stripe_customer_id !== customerId
-      if (taken) await reportError(`paddle webhook: a second customer pays for ${userId}, its charges must be stopped by hand if the account is deleted`, new Error(customerId))
+      if (taken) await reportError(`paddle webhook: a second customer pays for ${userId}, ask whether they meant to pay twice`, new Error(customerId))
+      await rememberCustomer(admin, userId, customerId)
       await setStatus(userId, 'pro', {
         customerId: taken ? undefined : customerId,
         ...(longer ? {} : { expiresAt, plan }),
@@ -355,11 +362,16 @@ export async function POST(request: NextRequest) {
     }
 
     if (userId) {
-      const ended = String(event.event_type).startsWith('subscription.') && data.status === 'canceled'
-      switch (ended ? 'subscription.canceled' : event.event_type) {
+      const running = subStatus === undefined || subStatus === 'active' || subStatus === 'trialing'
+      const what = !isSub || running ? event.event_type : subStatus === 'canceled' ? 'subscription.canceled' : 'subscription.updated'
+      switch (what) {
         case 'subscription.created':
         case 'subscription.activated':
         case 'transaction.completed':
+          if (subStatus === 'canceled' || subStatus === 'paused') {
+            console.warn(`[paddle/webhook] late payment ${data.id ?? ''} of a ${subStatus} subscription: access unchanged`)
+            break
+          }
           await grant(userId)
           await recordPromo()
           await logEventForUser('purchase_completed', userId, { plan, event_type: event.event_type })
@@ -367,13 +379,17 @@ export async function POST(request: NextRequest) {
         case 'subscription.updated': {
           // While active, keep 'pro' and extend the paid-through date. When not
           // active (cancellation scheduled, paused, past_due), mark 'cancelled'
-          // but keep Paddle's period end so access lasts until it actually ends.
-          const active = data.status === 'active'
-          if (active) {
+          // but keep the date until which it is paid. A renewal that failed has
+          // already moved Paddle's period to the unpaid one: its start counts.
+          if (subStatus === 'active' || subStatus === 'trialing') {
             await grant(userId)
-          } else {
-            await close(userId, 'cancelled', plan ? paddlePeriodEnd : undefined)
+            break
           }
+          const unpaidFrom = Date.parse(data.current_billing_period?.starts_at ?? '')
+          const paidUntil = subStatus === 'paused' ? undefined
+            : subStatus !== 'past_due' ? paddlePeriodEnd
+            : Number.isNaN(unpaidFrom) ? undefined : new Date(unpaidFrom + GRACE_DAYS * DAY_MS).toISOString()
+          await close(userId, 'cancelled', plan ? paidUntil : undefined)
           break
         }
         case 'subscription.canceled':

@@ -492,6 +492,12 @@ export type Database = {
           },
         ]
       }
+      paddle_customers: {
+        Row: { user_id: string; customer_id: string; created_at: string }
+        Insert: { user_id: string; customer_id: string; created_at?: string }
+        Update: { user_id?: string; customer_id?: string; created_at?: string }
+        Relationships: []
+      }
       processed_webhooks: {
         Row: {
           event_id: string

@@ -903,6 +903,7 @@
     "refresh": "Refresh progress",
     "finishClear": "Finish & clear",
     "notSaved": "The result is not in your history yet: the connection failed. Keep this page open and try again.",
+    "notCounted": "Your bands are shown here, but we could not add this overall band to your progress.",
     "discard": "Discard mock",
     "noMock": "No mock in progress.",
     "fbListening": "Listening test",

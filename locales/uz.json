@@ -864,6 +864,7 @@
     "refresh": "Progressni yangilash",
     "finishClear": "Tugatish va tozalash",
     "notSaved": "Natija hali tarixingizga saqlanmadi: aloqa yo‘q. Sahifani yopmasdan, qaytadan urinib ko‘ring.",
+    "notCounted": "Ballaringiz shu yerda ko'rsatilgan, lekin umumiy ballni «Taraqqiyot» bo'limiga qo'shib bo'lmadi.",
     "discard": "Sinovni bekor qilish",
     "noMock": "Faol sinov yo‘q.",
     "fbListening": "Listening testi",

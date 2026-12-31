@@ -3,6 +3,8 @@
 //   "harbour/harbor"   either spelling; "short/casual rides" either word
 //   "waist(s)", "(a) dome"   the part in brackets is optional
 
+import { british } from './spelling'
+
 const ARTICLE = /^(a|an|the) /
 const clean = (s: string) => s
   .toLowerCase()
@@ -46,7 +48,8 @@ const asBool = (s: string): boolean | null =>
   s === 'true' || s === 'yes' ? true : s === 'false' || s === 'no' ? false : null
 
 export function isAnswerCorrect(userAnswer: string, correctAnswer: string): boolean {
-  const user = forms(userAnswer)
+  const typed = forms(userAnswer)
+  const user = [...typed, ...typed.map(british)]
   if (!user.length) return false
   const userBool = asBool(user[0])
 

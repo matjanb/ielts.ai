@@ -33,6 +33,7 @@ function stepsOf(m: CurrentMock): MockSkill[] {
 }
 
 class OtherAccount extends Error {}
+class NotCounted extends Error {}
 
 export default function MockRunPage() {
   const { t } = useLanguage()
@@ -42,6 +43,7 @@ export default function MockRunPage() {
   const [userId, setUserId] = useState<string | null>(null)
   const [state, setState] = useState<'wait' | 'ok' | 'error'>('wait')
   const [saveFailed, setSaveFailed] = useState(false)
+  const [notCounted, setNotCounted] = useState(false)
   const [saving, setSaving] = useState(false)
   const [stepIdx, setStepIdx] = useState(0)
   const [bands, setBands] = useState<Partial<Record<MockSkill, number>>>({})
@@ -111,6 +113,8 @@ export default function MockRunPage() {
         bands: finished, tests: { listening: m.listeningTestId, reading: m.readingTestId },
       }),
     })
+    // The server has no trace of one of the grades: trying again changes nothing.
+    if (res.status === 409) throw new NotCounted()
     if (!res.ok) throw new Error(`mock result ${res.status}`)
   }, [userId])
 
@@ -122,6 +126,7 @@ export default function MockRunPage() {
     record(mock, bands).catch(e => {
       // The mock stays under its owner's key; the page opens again for whoever is signed in now.
       if (e instanceof OtherAccount) window.location.reload()
+      else if (e instanceof NotCounted) setNotCounted(true)
       else setSaveFailed(true)
     }).finally(() => setSaving(false))
   }, [mock, overall, bands, record])
@@ -222,6 +227,7 @@ export default function MockRunPage() {
           ))}
         </div>
 
+        {notCounted && <p role="status" style={{ margin: '0 0 12px', fontSize: 14, lineHeight: 1.6, textAlign: 'center', color: 'var(--text-2)' }}>{t('mock.notCounted')}</p>}
         {saveFailed ? (
           <div role="alert" className="card" style={{ padding: 18, textAlign: 'center' }}>
             <p style={{ margin: '0 0 12px', fontSize: 14.5, lineHeight: 1.6, color: 'var(--text)' }}>{t('mock.notSaved')}</p>

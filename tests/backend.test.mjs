@@ -117,7 +117,7 @@ let fake
 beforeEach(() => {
   const tables = { profiles: [{ id: 'u1', subscription_status: 'free', subscription_expires_at: null, lifetime_access: false, stripe_customer_id: null }], ai_usage: [], anon_checker_usage: [] }
   const files = ['u1/s1/full.wav', 'u1/s2/full.wav', 'u2/s1/full.wav']
-  fake = globalThis.fake = { user: { id: 'u1' }, tables, files, deleted: [], alerts: [], events: [], downloads: [], posts: [], patches: [], subs: [], paddleDown: false, dbDown: null, fails: null, telegram: [], ai: async () => { throw new Error('no AI') } }
+  fake = globalThis.fake = { user: { id: 'u1' }, tables, files, deleted: [], alerts: [], events: [], downloads: [], posts: [], asked: [], patches: [], subs: [], paddleDown: false, dbDown: null, fails: null, telegram: [], ai: async () => { throw new Error('no AI') } }
   fake.db = fakeDb(tables, files)
   process.env.PADDLE_API_KEY = 'test'
   process.env.NEXT_PUBLIC_PADDLE_ENV = 'sandbox'
@@ -125,6 +125,7 @@ beforeEach(() => {
 globalThis.fetch = async (url, init = {}) => {
   const u = new URL(url)
   assert.equal(u.origin, 'https://sandbox-api.paddle.com')
+  fake.asked.push(u.pathname + u.search)
   if (fake.paddleDown) return Response.json({ error: { code: 'internal_error' } }, { status: 500 })
   if (init.method === 'PATCH') { fake.patches.push([u.pathname, JSON.parse(init.body).status]); return Response.json({ data: {} }) }
   if (init.method === 'POST') { fake.posts.push([u.pathname, JSON.parse(init.body)]); return Response.json({ data: {} }) }
@@ -889,10 +890,58 @@ test('the end or refund of one subscription leaves the other one open', async ()
     assert.equal(me.subscription_status, 'free')
     assert.ok(Date.parse(me.subscription_expires_at) <= Date.now())
   }
+  // Paddle does not answer: nothing is closed on a guess, Paddle sends the event again.
   subscribe(); fake.paddleDown = true
-  await end()
-  assert.equal(me.subscription_status, 'free')
-  assert.equal(fake.alerts.length, 2)
+  assert.equal(await end(), 500)
+  assert.deepEqual([me.subscription_status, me.subscription_expires_at], ['pro', '2099-01-01T00:00:00Z'])
+})
+test('a second customer of the account is remembered: its subscription keeps Pro, and is stopped with the account', async () => {
+  const [me] = fake.tables.profiles
+  Object.assign(me, { subscription_status: 'pro', subscription_source: 'paddle', subscription_plan: '1mo', subscription_expires_at: '2099-01-01T00:00:00Z', stripe_customer_id: 'ctm_1' })
+  await paddleEvent('subscription.created', 'pri_new', { id: 'sub_2', status: 'active', customer_id: 'ctm_2' })
+  assert.deepEqual([me.stripe_customer_id, fake.tables.paddle_customers.map(r => [r.user_id, r.customer_id])], ['ctm_1', [['u1', 'ctm_2']]])
+  // The first one ends: Paddle is asked about both customers.
+  fake.subs = [{ id: 'sub_2', status: 'active', custom_data: { user_id: 'u1' }, items: [{ price: { id: 'pri_old3' } }], current_billing_period: { ends_at: '2098-01-01T00:00:00Z' } }]
+  await paddleEvent('subscription.canceled', 'pri_new', { status: 'canceled', customer_id: 'ctm_1', current_billing_period: null })
+  assert.ok(fake.asked.some(p => p.includes('customer_id=ctm_1%2Cctm_2')))
+  assert.deepEqual([me.subscription_status, me.subscription_expires_at], ['pro', '2098-01-01T00:00:00Z'])
+  assert.equal((await deleteAccount()).status, 200)
+  assert.deepEqual(fake.posts.map(p => p[0]), ['/subscriptions/sub_2/cancel'])
+})
+test('a renewal that failed gives a week, not the whole unpaid period', async () => {
+  const [me] = fake.tables.profiles
+  const period = { starts_at: '2099-01-01T00:00:00Z', ends_at: '2100-01-01T00:00:00Z' }
+  for (const type of ['subscription.updated', 'subscription.past_due', 'subscription.created']) {
+    subscribe()
+    await paddleEvent(type === 'subscription.past_due' ? 'subscription.updated' : type, 'pri_new', { status: 'past_due', current_billing_period: period })
+    assert.deepEqual([me.subscription_status, me.subscription_expires_at], ['cancelled', '2099-01-08T00:00:00.000Z'])
+  }
+  // Paused: the date that was paid for stays, a planned restart is not a payment.
+  for (const type of ['subscription.updated', 'subscription.activated']) {
+    subscribe()
+    await paddleEvent(type, 'pri_new', { status: 'paused', current_billing_period: null, next_billed_at: '2100-01-01T00:00:00Z' })
+    assert.deepEqual([me.subscription_status, me.subscription_expires_at], ['cancelled', '2099-01-01T00:00:00Z'])
+  }
+})
+test('an old payment that comes late opens nothing, a payment of a running subscription does', async () => {
+  const [me] = fake.tables.profiles
+  const pay = data => paddleEvent('transaction.completed', 'pri_new', { id: 'txn_1', subscription_id: 'sub_9', current_billing_period: undefined, billing_period: { ends_at: '2099-01-01T00:00:00Z' }, ...data })
+  for (const status of ['canceled', 'paused']) {
+    fake.subs = { id: 'sub_9', status, current_billing_period: null }
+    assert.equal(await pay(), 200)
+    assert.deepEqual([me.subscription_status, me.subscription_expires_at], ['free', null])
+  }
+  fake.subs = {}
+  await pay({ billing_period: { ends_at: '2026-01-01T00:00:00Z' } })
+  assert.equal(me.subscription_expires_at, '2026-01-01T00:00:00Z')
+  // A changed card makes a payment of nothing, for a period of no length: the subscription's own period counts.
+  fake.subs = { id: 'sub_9', status: 'active', current_billing_period: { ends_at: '2098-05-01T00:00:00Z' } }
+  await pay({ billing_period: { ends_at: '2026-01-02T00:00:00Z' } })
+  assert.equal(me.subscription_expires_at, '2098-05-01T00:00:00Z')
+})
+test('both spellings of a word are right, a different word is not', () => {
+  for (const [typed, key] of [['harbor', 'harbour'], ['Labor', 'labour'], ['flavors', 'flavour(s)'], ['visualization', 'Visualisation'], ['5 liters', '5 litres'], ['harbour', 'harbour'], ['analyzed', 'analysed'], ['theater', 'theatre']]) assert.ok(isAnswerCorrect(typed, key), `${typed} / ${key}`)
+  for (const [typed, key] of [['for', 'four'], ['sise', 'size'], ['tor', 'tour'], ['prise', 'prize'], ['harber', 'harbour']]) assert.ok(!isAnswerCorrect(typed, key), `${typed} / ${key}`)
 })
 test('a late event does not reopen a subscription that has ended', async () => {
   const [me] = fake.tables.profiles
@@ -921,7 +970,8 @@ test('a payment opens Pro until the date Paddle names, in a transaction too', as
 
 // ── Bands of a mock ──
 const MOCK_ID = '11111111-1111-4111-8111-111111111111', E1 = '22222222-2222-4222-8222-222222222222', E2 = '33333333-3333-4333-8333-333333333333'
-const essays = (b1, b2, owner = 'u1') => { fake.tables.writing_submissions = [{ id: E1, user_id: owner, task_type: '1', band_score: b1 }, { id: E2, user_id: owner, task_type: '2', band_score: b2 }] }
+const ago = days => new Date(Date.now() - days * 86_400_000).toISOString()
+const essays = (b1, b2, owner = 'u1') => { fake.tables.writing_submissions = [{ id: E1, user_id: owner, task_type: '1', band_score: b1, created_at: ago(1) }, { id: E2, user_id: owner, task_type: '2', band_score: b2, created_at: ago(1) }] }
 const bandRows = () => (fake.tables.band_score_history ?? []).map(r => [r.skill, r.score])
 
 test('a mock gives one Writing band, Task 2 counting double, also when it is sent twice', async () => {
@@ -931,9 +981,10 @@ test('a mock gives one Writing band, Task 2 counting double, also when it is sen
   assert.deepEqual(bandRows(), [['writing', 6]])
 })
 const L = '44444444-4444-4444-8444-444444444444', R = '55555555-5555-4555-8555-555555555555'
-const finished = over => json({ mockId: MOCK_ID, startedAt: '2026-01-01T10:00:00Z', skills: ['listening', 'reading', 'writing', 'speaking'], essays: { 1: E1, 2: E2 }, tests: { listening: L, reading: R }, bands: { listening: 7, reading: 6.5, writing: 9, speaking: 6 }, ...over })
+const finished = over => json({ mockId: MOCK_ID, startedAt: ago(2), skills: ['listening', 'reading', 'writing', 'speaking'], essays: { 1: E1, 2: E2 }, tests: { listening: L, reading: R }, bands: { listening: 7, reading: 6.5, writing: 9, speaking: 6 }, ...over })
 const took = (user_id = 'u1') => {
-  const completed_at = '2026-01-01T11:00:00Z'
+  const completed_at = ago(1)
+  fake.tables.tests = [{ id: L, type: 'listening' }, { id: R, type: 'reading' }]
   fake.tables.user_attempts = [{ id: 'a1', user_id, test_id: L, band_score: 7, completed_at }, { id: 'a2', user_id, test_id: R, band_score: 6.5, completed_at }]
   fake.tables.speaking_submissions = [{ id: 's1', user_id, band_score: 6, created_at: completed_at }]
 }
@@ -946,11 +997,21 @@ test('the overall of a mock is counted by the server, once', async () => {
 test('bands nobody earned give no overall', async () => {
   const bands = { listening: 7, reading: 6.5, speaking: 6 }
   await quiet(async () => {
-    for (const change of [{ bands: { ...bands, speaking: 9 } }, { bands: { ...bands, listening: 9 } }, { bands: { ...bands, reading: undefined } }, { bands: null }, { tests: null }, { startedAt: 'now' }, { startedAt: '2026-06-01T00:00:00Z' }, { overall: 9, bands: undefined }]) {
+    for (const change of [{ bands: { ...bands, speaking: 9 } }, { bands: { ...bands, listening: 9 } }, { bands: { ...bands, reading: undefined } }, { bands: null }, { tests: null }, { startedAt: 'now' }, { tests: { listening: R, reading: R }, bands: { ...bands, listening: 6.5 } }]) {
       essays(5, 6.5); took(); fake.tables.band_score_history = []
-      assert.equal((await recordMock(finished(change))).status, 200)
+      assert.equal((await recordMock(finished(change))).status, 409)   // the page says so and lets the student go on
       assert.deepEqual(bandRows(), [['writing', 6]], JSON.stringify(change))
     }
+    // Old grades do not make a new mock, whatever start the browser names.
+    for (const startedAt of ['2000-01-01T00:00:00Z', ago(-1)]) {
+      essays(5, 6.5); took(); fake.tables.band_score_history = []
+      for (const r of [...fake.tables.writing_submissions, ...fake.tables.speaking_submissions]) r.created_at = ago(startedAt[0] === '2' && startedAt < '2001' ? 40 : 3)
+      assert.equal((await recordMock(finished({ startedAt }))).status, 409)
+      assert.deepEqual(bandRows(), [])
+    }
+    // A page opened before the release still sends its own overall: it keeps the mock.
+    essays(5, 6.5)
+    assert.equal((await recordMock(finished({ overall: 9, bands: undefined }))).status, 409)
     took('u2'); fake.tables.band_score_history = []
     await recordMock(finished())
     assert.deepEqual(bandRows(), [['writing', 6]])

@@ -8,16 +8,13 @@ import { paddle } from './api.server'
 
 interface BillingProfile {
   id: string
-  /** Historic column name; it holds the Paddle customer id (see the webhook). */
-  stripe_customer_id: string | null
   subscription_status: string | null
   subscription_source: string | null
 }
 
 /** Throws when the charges could not be stopped: the account must then stay. */
-export async function stopCharges(profile: BillingProfile): Promise<void> {
-  const customerId = profile.stripe_customer_id
-  if (!customerId?.startsWith('ctm_')) {
+export async function stopCharges(profile: BillingProfile, customerIds: string[]): Promise<void> {
+  if (!customerIds.length) {
     // Paid under another account's email: the subscription runs, but we do not know its customer.
     if (profile.subscription_source === 'paddle' && profile.subscription_status !== 'free') throw new Error('the Paddle customer is not known')
     return
@@ -28,7 +25,7 @@ export async function stopCharges(profile: BillingProfile): Promise<void> {
     throw new Error('PADDLE_API_KEY is not set')
   }
   const subs = await paddle<{ id: string; custom_data: { user_id?: string } | null }[]>(
-    `/subscriptions?customer_id=${encodeURIComponent(customerId)}&status=active,past_due,paused,trialing&per_page=50`,
+    `/subscriptions?customer_id=${encodeURIComponent(customerIds.join(','))}&status=active,past_due,paused,trialing&per_page=200`,
   )
   // Two site accounts can share one Paddle customer: touch only this user's.
   for (const sub of subs.filter(s => s.custom_data?.user_id === profile.id)) {
