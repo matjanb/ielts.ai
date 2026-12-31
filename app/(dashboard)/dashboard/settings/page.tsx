@@ -149,7 +149,7 @@ export default function SettingsPage() {
       <div style={{ maxWidth: 720, margin: '0 auto' }} className="space-y-5">
 
         {/* Page header */}
-        <div style={{ marginBottom: 12 }}>
+        <div style={{ marginBottom: 24 }}>
           <h1 style={{ fontSize: 30, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--text)', margin: 0 }}>
             {t('dashboard.settings')}
           </h1>
@@ -174,7 +174,7 @@ export default function SettingsPage() {
 
             <div>
               <label className={labelCls}>{t('settings.email')}</label>
-              <input type="email" value={email} disabled className="w-full px-3.5 py-2.5 rounded-lg text-sm border border-[var(--border)] bg-[var(--bg-soft)] text-[var(--text-3)] cursor-not-allowed" />
+              <input type="email" value={email} disabled className="w-full px-3.5 py-2.5 rounded-[10px] text-sm border border-[var(--border)] bg-[var(--bg-soft)] text-[var(--text-3)] cursor-not-allowed" />
               <p style={{ fontSize: 12, color: 'var(--text-3)', margin: '6px 0 0' }}>{t('settings.emailLocked')}</p>
             </div>
 

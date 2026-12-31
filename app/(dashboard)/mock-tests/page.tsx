@@ -16,7 +16,7 @@ import type { IeltsTest } from '@/lib/types/database'
 
 const selectStyle: React.CSSProperties = {
   width: '100%', padding: '9px 12px', borderRadius: 10, fontSize: 13.5,
-  border: '1px solid var(--border-strong)', background: 'var(--bg-elev)', color: 'var(--text)',
+  border: '1px solid var(--border-strong)', backgroundColor: 'var(--bg-elev)', color: 'var(--text)',
   outline: 'none', cursor: 'pointer',
 }
 
