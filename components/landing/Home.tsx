@@ -226,7 +226,8 @@ export function Home() {
             <div className="tile bro" id="bro">
               <Buddy />
               <h3>{t('home.bro')}</h3><p>{t('home.broP')}</p>
-              <ul className="chat"><li lang="en">I am agree with this opinion.</li><li>{t('home.broSay')}</li><li lang="en">I agree with this opinion.</li></ul>
+              {/* what a round with Bro sounds like: he asks a word, the student answers out loud */}
+              <ul className="chat"><li>{t('home.broAsk')}</li><li lang="en">Teapot?</li><li>{t('home.broSay')}</li></ul>
             </div>
             <Link className="tile g" href="/essay-checker"><Sculpture k={1} /><h3>{t('home.t1')}</h3><p>{t('home.t1p')}</p></Link>
             <Link className="tile r" href={start} onClick={forgetPlan}><Sculpture k={2} /><h3>{t('home.t2')}</h3><p>{t('home.t2p')}</p></Link>

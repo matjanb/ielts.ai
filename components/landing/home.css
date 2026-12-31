@@ -231,7 +231,7 @@
 .hm .bro p { font-size: 16px; max-width: 30em; margin: 12px auto 0; text-align: center }
 .hm .chat { margin-top: auto; padding-top: 32px; display: grid; gap: 8px; font-size: 15px }
 .hm .chat li { justify-self: start; background: var(--bg); border-radius: 17px 17px 17px 3px; padding: 11px 16px; max-width: 88% }
-.hm .chat li:nth-child(odd) { justify-self: end; border-radius: 17px 17px 3px 17px; background: var(--accent); color: var(--accent-fg) }
+.hm .chat li:nth-child(even) { justify-self: end; border-radius: 17px 17px 3px 17px; background: var(--accent); color: var(--accent-fg) }
 
 /* reviews */
 .hm .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px }

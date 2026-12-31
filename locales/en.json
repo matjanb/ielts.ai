@@ -1709,7 +1709,7 @@
     "done": "That’s all for today. See you tomorrow!",
     "bro": "Meet Bro",
     "broP": "He asks you ten English words out loud and jokes about your mistakes. The first round is free.",
-    "broSay": "Almost! Try dropping “am”. You can simply say “I agree”.",
+    "broSay": "Close. A kettle. You make tea in a teapot and boil water in a kettle.",
     "t1": "Essay review",
     "t1p": "A band for each of the four criteria, corrections and a rule for every mistake.",
     "t2": "Speaking with AI",
@@ -1745,7 +1745,8 @@
     "choose": "Choose {{plan}}",
     "pricePer": "Instead of {{full}}. That is {{per}} a month.",
     "free": "The first full test with Writing and Speaking marking is free. No card needed.",
-    "faqT": "Any *questions?*"
+    "faqT": "Any *questions?*",
+    "broAsk": "You boil water in it. What is it?"
   },
   "units": {
     "h": "h",

@@ -1709,7 +1709,7 @@
     "done": "Bugungi ish tugadi. Ertagacha!",
     "bro": "Tanishing, Bro",
     "broP": "Oʻnta inglizcha soʻzni ovoz chiqarib soʻrab, xatolaringizni hazilga aylantiradi. Birinchi raund bepul.",
-    "broSay": "Deyarli toʻgʻri! Am soʻzini olib tashlab koʻring. Shunchaki I agree deyish mumkin.",
+    "broSay": "Yaqin. Kettle. Teapotda choy damlanadi, suv esa kettleda qaynatiladi.",
     "t1": "Insho tahlili",
     "t1p": "Toʻrtta mezon boʻyicha ball, tuzatishlar va har bir xatoga qoida.",
     "t2": "SI bilan Speaking",
@@ -1745,7 +1745,8 @@
     "choose": "{{plan}}ni tanlash",
     "pricePer": "{{full}} oʻrniga. Bu oyiga {{per}}.",
     "free": "Writing va Speaking tekshiriladigan birinchi toʻliq test bepul. Karta kerak emas.",
-    "faqT": "*Savollaringiz* qoldimi?"
+    "faqT": "*Savollaringiz* qoldimi?",
+    "broAsk": "Inglizcha «choynak» qanday bo'ladi?"
   },
   "units": {
     "h": "soat",
