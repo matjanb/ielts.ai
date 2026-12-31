@@ -444,7 +444,7 @@
     "haveChange": "Boshqa muddat kerakmi? Bizga yozing, ikkinchi obunasiz tarifni almashtiramiz:",
     "trustPay": "Paddle orqali xavfsiz to‘lov",
     "trustRefund": "Birinchi to‘lovdan keyin 7 kun ichida pulni qaytarish",
-    "trustCancel": "Istalgan vaqtda bekor qilish",
+    "trustCancel": "Sozlamalarda istalgan vaqtda bekor qilish mumkin",
     "trustAccess": "To‘lovdan so‘ng darhol kirish",
     "signOut": "Chiqish"
   },
@@ -1815,7 +1815,7 @@
   "words": {
     "title": "So'zlar ro'yxati",
     "sub": "Misol va ovozi bilan so'z va idiomalar: {{n}}",
-    "search": "So'z, ma'no yoki mavzu bo'yicha qidirish",
+    "search": "Soʻz, maʼno yoki mavzu",
     "none": "Hech narsa topilmadi",
     "word": "So'z",
     "definition": "Ma'nosi",

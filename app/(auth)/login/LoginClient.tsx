@@ -6,7 +6,6 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { Eye, EyeOff } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { signIn, signInWithGoogle, resendConfirmation } from '@/lib/services/auth'
-import { DotMark, Wordmark } from '@/components/brand/DotMark'
 import { useEarlyInput } from '@/lib/hooks/useEarlyInput'
 
 // Why the student was sent back here, taken from ?error= in the address.
@@ -88,14 +87,6 @@ export default function LoginClient() {
   return (
     <div style={{ width: '100%', maxWidth: 440 }}>
       <Suspense fallback={null}><UrlError onKind={setUrlError} /></Suspense>
-      {/* Logo */}
-      <div style={{ textAlign: 'center', marginBottom: 28 }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, letterSpacing: '-0.02em', fontSize: 18, marginBottom: 20 }}>
-          <DotMark size={28} />
-          <Wordmark />
-        </div>
-      </div>
-
       <div className="card" style={{ padding: 32, boxShadow: 'var(--shadow-lg)' }}>
 
         {/* Header */}
