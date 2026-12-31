@@ -520,6 +520,7 @@ export default function DashboardPage() {
         const open = { label: t('dash.listeningPractice'), href: '/listening', meta: undefined }
         const next = planState === 'error' ? open : todaySessions.find(x => !x.done) ?? (lockedSkills.has('mockTests') ? open : undefined)
         return <ScoreHero current={typeof overall === 'number' && overall > 0 ? overall : null} target={typeof target === 'number' ? target : 7.5}
+          complete={['listening', 'reading', 'writing', 'speaking'].every(s => (scores[s] ?? 0) > 0)}
           startHref={planState === 'wait' ? null : next?.href ?? '/mock-tests'} startLabel={next ? next.label + (next.meta ? ' · ' + next.meta : '') : t('dash.startMock')} />
       })()}
 

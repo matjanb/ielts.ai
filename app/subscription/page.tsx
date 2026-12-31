@@ -273,7 +273,7 @@ function SubscriptionContent() {
                   {checkingPromo ? '…' : t('subscription.promoApply')}
                 </button>
               </div>
-              {promoError && <div style={{ color: 'var(--danger)', fontSize: 13, marginTop: 8, textAlign: 'center' }}>{promoError}</div>}
+              {promoError && <div role="alert" style={{ color: 'var(--danger)', fontSize: 13, marginTop: 8, textAlign: 'center' }}>{promoError}</div>}
             </form>
           )}
         </div>
