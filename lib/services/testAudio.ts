@@ -31,7 +31,8 @@ export async function signTestAudio<T extends { audio_url?: string | null }>(
 ): Promise<T[]> {
   const paths = [...new Set(rows.map(r => testAudioPath(r.audio_url)).filter((p): p is string => !!p))]
   if (paths.length === 0) return rows
-  const { data } = await db.storage.from('test-audio').createSignedUrls(paths, LIFETIME_SECONDS)
+  const { data, error } = await db.storage.from('test-audio').createSignedUrls(paths, LIFETIME_SECONDS)
+  if (error) throw error // silence instead of a recording would spoil the test
   const signed = new Map((data ?? []).filter(d => d.signedUrl && d.path).map(d => [d.path as string, d.signedUrl]))
   return rows.map(r => {
     const path = testAudioPath(r.audio_url)

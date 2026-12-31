@@ -11,14 +11,27 @@ export async function getApiUser() {
   return user
 }
 
+/** The database did not answer. Never treat it as "no subscription". */
+export class DatabaseDownError extends Error {
+  constructor(what: string, cause: unknown) {
+    super(`Could not read ${what}`, { cause })
+    this.name = 'DatabaseDownError'
+  }
+}
+
+/** The answer for a request that could not check the user's plan. */
+export const unavailable = () => err('Temporarily unavailable. Please try again in a moment.', 503)
+
+/** Throws DatabaseDownError when the profile cannot be read. */
 export async function hasActiveSubscription(userId: string): Promise<boolean> {
   const admin = createAdminClient()
 
-  const { data: profile } = await admin
+  const { data: profile, error } = await admin
     .from('profiles')
     .select('subscription_status, subscription_expires_at, lifetime_access')
     .eq('id', userId)
-    .single()
+    .maybeSingle()
+  if (error) throw new DatabaseDownError('the subscription', error)
 
   // Subscription-only — access requires an active paid plan, or a still-valid
   // paid period after cancellation. See lib/subscription.ts.
@@ -104,14 +117,16 @@ const FREE_ALWAYS_LOCKED = ['writing', 'speaking', 'vocabulary', 'studyPlan', 'r
  * exactly ONE mock: standalone areas above are always locked, and Mock Tests
  * locks once `profiles.free_mock_used` flips (set atomically by /api/mock/start).
  * Driven by the authoritative flag, not derived ai_usage counts.
+ * Throws DatabaseDownError when the profile cannot be read.
  */
 export async function getEntitlement(userId: string): Promise<Entitlement> {
   const admin = createAdminClient()
-  const { data: profile } = await admin
+  const { data: profile, error } = await admin
     .from('profiles')
     .select('subscription_status, subscription_expires_at, lifetime_access, onboarding_completed, free_mock_used')
     .eq('id', userId)
-    .single<{ subscription_status: string; subscription_expires_at: string | null; lifetime_access: boolean | null; onboarding_completed: boolean | null; free_mock_used: boolean | null }>()
+    .maybeSingle<{ subscription_status: string; subscription_expires_at: string | null; lifetime_access: boolean | null; onboarding_completed: boolean | null; free_mock_used: boolean | null }>()
+  if (error) throw new DatabaseDownError('the profile', error)
 
   const onboardingCompleted = profile?.onboarding_completed === true
 
@@ -195,14 +210,19 @@ export async function reserveAiUsage(userId: string, feature: string): Promise<A
   if (!burstLimit(`ai:${userId}`, 15, 60_000)) {
     return { error: err('Too many requests. Please slow down and try again in a moment.', 429) }
   }
-  const subscribed = await hasActiveSubscription(userId)
+  let subscribed: boolean
+  try {
+    subscribed = await hasActiveSubscription(userId)
+  } catch (e) {
+    console.error('[reserveAiUsage]', feature, e)
+    return { error: unavailable() }
+  }
   const free = FREE_LIFETIME_ALLOWANCE[feature] ?? 0
   if (!subscribed && free <= 0) return { error: err('Subscription required.', 403) }
 
   const admin = createAdminClient()
   const { data: row, error } = await admin
     .from('ai_usage').insert({ user_id: userId, feature }).select('id').single()
-  const unavailable = () => err('Usage limits are temporarily unavailable. Please try again in a moment.', 503)
   if (error || !row) {
     console.error('[reserveAiUsage]', feature, error?.message)
     return { error: unavailable() }

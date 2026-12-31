@@ -2,35 +2,43 @@
 import { createClient } from '@/lib/supabase/client'
 import type { IeltsTest, TestSection, Question } from '@/lib/types/database'
 import { signTestAudio } from '@/lib/services/testAudio'
+import { accuracyByType, type AnswerRow } from '@/lib/utils/subskills'
 
 function db() {
   return createClient()
 }
 
+// Every read here throws when the database fails: an empty list must mean "there
+// are none", never "could not ask".
+
+/** `null` means that there is no such test. */
 export async function getTestById(testId: string): Promise<IeltsTest | null> {
-  const { data } = await db()
+  const { data, error } = await db()
     .from('tests')
     .select('*')
     .eq('id', testId)
-    .single()
+    .maybeSingle()
+  if (error) throw error
   return data
 }
 
 export async function getSectionsByTestId(testId: string): Promise<TestSection[]> {
-  const { data } = await db()
+  const { data, error } = await db()
     .from('test_sections')
     .select('*')
     .eq('test_id', testId)
     .order('section_number')
+  if (error) throw error
   return signTestAudio(db(), data ?? [])
 }
 
 export async function getQuestionsBySectionIds(sectionIds: string[]): Promise<Question[]> {
-  const { data } = await db()
+  const { data, error } = await db()
     .from('questions')
     .select('*')
     .in('section_id', sectionIds)
     .order('question_number')
+  if (error) throw error
   return data ?? []
 }
 
@@ -46,11 +54,12 @@ const SAFE_QUESTION_COLUMNS =
  */
 export async function getTestQuestions(sectionIds: string[]): Promise<Question[]> {
   if (sectionIds.length === 0) return []
-  const { data } = await db()
+  const { data, error } = await db()
     .from('questions')
     .select(SAFE_QUESTION_COLUMNS)
     .in('section_id', sectionIds)
     .order('question_number')
+  if (error) throw error
   // Intentionally omits correct_answer; treated as Question for rendering.
   return (data ?? []) as Question[]
 }
@@ -88,28 +97,31 @@ export async function getWritingTests(): Promise<IeltsTest[]> {
 export async function getWritingPromptsForTest(testId: string): Promise<WritingPrompt[]> {
   const supabase = db()
 
-  const { data: test } = await supabase
+  const { data: test, error: testError } = await supabase
     .from('tests')
     .select('id, title')
     .eq('id', testId)
-    .single()
+    .maybeSingle()
+  if (testError) throw testError
   if (!test) return []
 
-  const { data: sections } = await supabase
+  const { data: sections, error: sectionsError } = await supabase
     .from('test_sections')
     .select('id, test_id, section_number, title')
     .eq('test_id', testId)
     .order('section_number')
+  if (sectionsError) throw sectionsError
   const sectionIds = (sections ?? []).map((s: any) => s.id)
   if (sectionIds.length === 0) return []
 
-  const { data: questions } = await supabase
+  const { data: questions, error: questionsError } = await supabase
     .from('questions')
     .select('section_id, question_text, options, image_url')
     .in('section_id', sectionIds)
     .eq('question_type', 'essay')
     .order('question_number')
 
+  if (questionsError) throw questionsError
   const sectionById = new Map<string, any>((sections ?? []).map((s: any) => [s.id, s]))
 
   return (questions ?? []).map((q: any): WritingPrompt => {
@@ -146,29 +158,32 @@ export interface WritingPrompt {
 export async function getWritingPrompts(): Promise<WritingPrompt[]> {
   const supabase = db()
 
-  const { data: tests } = await supabase
+  const { data: tests, error: testsError } = await supabase
     .from('tests')
     .select('id, title')
     .eq('type', 'writing')
     .order('created_at', { ascending: true })
+  if (testsError) throw testsError
   const testIds = (tests ?? []).map((t: any) => t.id)
   if (testIds.length === 0) return []
 
-  const { data: sections } = await supabase
+  const { data: sections, error: sectionsError } = await supabase
     .from('test_sections')
     .select('id, test_id, section_number, title')
     .in('test_id', testIds)
     .order('section_number')
+  if (sectionsError) throw sectionsError
   const sectionIds = (sections ?? []).map((s: any) => s.id)
   if (sectionIds.length === 0) return []
 
-  const { data: questions } = await supabase
+  const { data: questions, error: questionsError } = await supabase
     .from('questions')
     .select('section_id, question_text, options, image_url')
     .in('section_id', sectionIds)
     .eq('question_type', 'essay')
     .order('question_number')
 
+  if (questionsError) throw questionsError
   const sectionById = new Map<string, any>((sections ?? []).map((s: any) => [s.id, s]))
   const testTitleById = new Map<string, string>((tests ?? []).map((t: any) => [t.id, t.title]))
 
@@ -240,12 +255,14 @@ export async function getPracticeFilters(skill: 'listening' | 'reading'): Promis
   if (cached) return cached
   const supabase = db()
 
-  const { data: tests } = await supabase.from('tests').select('id').eq('type', skill)
+  const { data: tests, error: testsError } = await supabase.from('tests').select('id').eq('type', skill)
+  if (testsError) throw testsError
   const testIds = (tests ?? []).map((t: any) => t.id)
   if (testIds.length === 0) return { types: [], countByTypeDifficulty: {} }
 
-  const { data: sections } = await supabase
+  const { data: sections, error: sectionsError } = await supabase
     .from('test_sections').select('id, difficulty').in('test_id', testIds)
+  if (sectionsError) throw sectionsError
   const diffBySection = new Map<string, Difficulty | null>(
     (sections ?? []).map((s: any) => [s.id, s.difficulty ?? null]),
   )
@@ -255,9 +272,10 @@ export async function getPracticeFilters(skill: 'listening' | 'reading'): Promis
   // Supabase returns at most 1000 rows per request, and Reading alone has more.
   const questions: any[] = []
   for (let from = 0; ; from += 1000) {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('questions').select('section_id, question_type, question_subtype').in('section_id', sectionIds)
       .order('id').range(from, from + 999)
+    if (error) throw error
     questions.push(...(data ?? []))
     if (!data || data.length < 1000) break
   }
@@ -297,135 +315,38 @@ export interface PracticeGroup {
   questions: Question[]
 }
 
-/**
- * Build a focused drill: every question of `questionType` for the skill, at the
- * chosen difficulty ('any' = all), grouped under its source passage/audio section
- * (needed for context), sections shuffled, capped to roughly `limit` questions.
- */
-export async function getPracticeSet(opts: {
-  skill: 'listening' | 'reading'
-  questionType: string
-  difficulty: Difficulty | 'any'
-  limit: number
-}): Promise<PracticeGroup[]> {
-  const supabase = db()
-
-  const { data: tests } = await supabase.from('tests').select('id').eq('type', opts.skill)
-  const testIds = (tests ?? []).map((t: any) => t.id)
-  if (testIds.length === 0) return []
-
-  let sectionsQuery = supabase
-    .from('test_sections')
-    .select('id, title, instructions, audio_url, difficulty')
-    .in('test_id', testIds)
-  if (opts.difficulty !== 'any') sectionsQuery = sectionsQuery.eq('difficulty', opts.difficulty)
-  const { data: sections } = await sectionsQuery
-  const sectionList = (sections ?? []) as any[]
-  if (sectionList.length === 0) return []
-
-  const questions = await getQuestionsBySectionIds(sectionList.map(s => s.id))
-  const bySection = new Map<string, Question[]>()
-  for (const q of questions) {
-    if (q.question_type !== opts.questionType) continue
-    if (!bySection.has(q.section_id)) bySection.set(q.section_id, [])
-    bySection.get(q.section_id)!.push(q)
-  }
-
-  // shuffle sections that actually have matching questions
-  const usable = sectionList.filter(s => bySection.has(s.id))
-  for (let i = usable.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[usable[i], usable[j]] = [usable[j], usable[i]]
-  }
-
-  const groups: PracticeGroup[] = []
-  let count = 0
-  for (const s of usable) {
-    if (count >= opts.limit) break
-    const qs = bySection.get(s.id)!
-    groups.push({
-      sectionId: s.id,
-      title: s.title,
-      passage: opts.skill === 'reading' ? (s.instructions ?? null) : null,
-      audioUrl: s.audio_url ?? null,
-      difficulty: s.difficulty ?? null,
-      questions: qs,
-    })
-    count += qs.length
-  }
-  return groups
-}
-
 export interface SubskillStat { type: string; label: string; correct: number; total: number; accuracy: number }
 
-/**
- * Real per-question-type accuracy for a skill, computed from the user's
- * completed attempts → answers → question types. Returns [] if no data yet.
- */
-// Short-lived cache: this 4-query chain is called on the dashboard, the progress
-// page and the daily plan — often several times per navigation. 60s keeps it
-// fresh enough (it only changes when a test is completed) while making repeats
-// near-instant.
-const _subskillCache = new Map<string, { at: number; data: SubskillStat[] }>()
+// Asked for by the dashboard, the progress page and the daily plan, often several
+// times per visit, so an answer is kept for a minute and shared while on its way.
+const _subskillCache = new Map<string, { at: number; data: Promise<SubskillStat[]> }>()
 const SUBSKILL_TTL = 60_000
 
-export async function getSubskillAccuracy(userId: string, skill: 'listening' | 'reading'): Promise<SubskillStat[]> {
-  const cacheKey = `${userId}:${skill}`
-  const cached = _subskillCache.get(cacheKey)
+/**
+ * Accuracy per question type in the student's finished tests of a skill, weakest
+ * first; [] when there are none yet. One request: the database joins the
+ * answers, their questions and their tests. It returns 1000 rows at most, so
+ * the newest answers (about 25 tests) are the ones that count.
+ */
+export function getSubskillAccuracy(userId: string, skill: 'listening' | 'reading'): Promise<SubskillStat[]> {
+  const key = `${userId}:${skill}`
+  const cached = _subskillCache.get(key)
   if (cached && Date.now() - cached.at < SUBSKILL_TTL) return cached.data
+  const data = loadSubskillAccuracy(userId, skill)
+  _subskillCache.set(key, { at: Date.now(), data })
+  data.catch(() => _subskillCache.delete(key)) // a failure is not kept
+  return data
+}
 
-  const supabase = db()
-  const cache = (r: SubskillStat[]) => { _subskillCache.set(cacheKey, { at: Date.now(), data: r }); return r }
-
-  // 1. Tests of this skill
-  const { data: tests } = await supabase.from('tests').select('id').eq('type', skill)
-  const testIds = (tests ?? []).map((t: any) => t.id)
-  if (testIds.length === 0) return cache([])
-
-  // 2. This user's completed attempts on those tests
-  const { data: attempts } = await supabase
-    .from('user_attempts')
-    .select('id')
-    .eq('user_id', userId)
-    .in('test_id', testIds)
-    .not('completed_at', 'is', null)
-  const attemptIds = (attempts ?? []).map((a: any) => a.id)
-  if (attemptIds.length === 0) return cache([])
-
-  // 3. Answers for those attempts
-  const { data: answers } = await supabase
+async function loadSubskillAccuracy(userId: string, skill: 'listening' | 'reading'): Promise<SubskillStat[]> {
+  const { data, error } = await db()
     .from('user_answers')
-    .select('question_id, is_correct')
-    .in('attempt_id', attemptIds)
-  if (!answers || answers.length === 0) return cache([])
-
-  // 4. Question types for those questions
-  const questionIds = [...new Set((answers as any[]).map(a => a.question_id))]
-  const { data: questions } = await supabase
-    .from('questions')
-    .select('id, question_type, question_subtype')
-    .in('id', questionIds)
-  // Effective type: granular subtype (listening) when present, else question_type.
-  const typeById = new Map<string, string>((questions ?? []).map((q: any) => [q.id, q.question_subtype ?? q.question_type]))
-
-  // 5. Group by type
-  const buckets: Record<string, { correct: number; total: number }> = {}
-  for (const a of answers as any[]) {
-    const qtype = typeById.get(a.question_id)
-    if (!qtype || NON_DRILLABLE.has(qtype)) continue
-    if (!buckets[qtype]) buckets[qtype] = { correct: 0, total: 0 }
-    buckets[qtype].total++
-    if (a.is_correct) buckets[qtype].correct++
-  }
-
-  const result = Object.entries(buckets)
-    .map(([type, b]) => ({
-      type,
-      label: QTYPE_LABELS[type] ?? type,
-      correct: b.correct,
-      total: b.total,
-      accuracy: b.total > 0 ? b.correct / b.total : 0,
-    }))
-    .sort((a, b) => a.accuracy - b.accuracy) // weakest first
-  return cache(result)
+    .select('is_correct, questions!inner(question_type, question_subtype), user_attempts!inner(completed_at, tests!inner(type))')
+    .eq('user_attempts.user_id', userId)
+    .not('user_attempts.completed_at', 'is', null)
+    .eq('user_attempts.tests.type', skill)
+    .order('user_attempts(completed_at)', { ascending: false })
+  if (error) throw error
+  return accuracyByType((data ?? []) as unknown as AnswerRow[], NON_DRILLABLE)
+    .map(s => ({ ...s, label: questionTypeLabel(s.type) }))
 }

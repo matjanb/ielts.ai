@@ -1,4 +1,5 @@
 import { createBrowserClient } from '@supabase/ssr'
+import { hedgedFetch } from '@/lib/supabase/hedgedFetch'
 import type { Database } from '@/lib/types/database'
 
 export function createClient() {
@@ -12,5 +13,5 @@ export function createClient() {
     throw new Error(`Supabase client: missing env vars: ${missing}`)
   }
 
-  return createBrowserClient<Database>(url, key)
+  return createBrowserClient<Database>(url, key, { global: { fetch: hedgedFetch } })
 }

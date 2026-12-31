@@ -18,7 +18,8 @@ export async function getPracticeSetServer(opts: {
 }): Promise<PracticeGroup[]> {
   const admin = createAdminClient()
 
-  const { data: tests } = await admin.from('tests').select('id').eq('type', opts.skill)
+  const { data: tests, error: testsError } = await admin.from('tests').select('id').eq('type', opts.skill)
+  if (testsError) throw testsError
   const testIds = (tests ?? []).map(t => t.id)
   if (testIds.length === 0) return []
 
@@ -27,7 +28,8 @@ export async function getPracticeSetServer(opts: {
     .select('id, title, instructions, audio_url, difficulty')
     .in('test_id', testIds)
   if (opts.difficulty !== 'any') sectionsQuery = sectionsQuery.eq('difficulty', opts.difficulty)
-  const { data: sections } = await sectionsQuery
+  const { data: sections, error: sectionsError } = await sectionsQuery
+  if (sectionsError) throw sectionsError
   const sectionList = sections ?? []
   if (sectionList.length === 0) return []
 
@@ -35,12 +37,13 @@ export async function getPracticeSetServer(opts: {
   // listening subtype when set, otherwise fall back to the coarse question_type —
   // so reading (no subtype) and listening (subtype) both work. Still server-side.
   const t = opts.questionType
-  const { data: questionRows } = await admin
+  const { data: questionRows, error: questionsError } = await admin
     .from('questions')
     .select('*')
     .in('section_id', sectionList.map(s => s.id))
     .or(`question_subtype.eq.${t},and(question_subtype.is.null,question_type.eq.${t})`)
     .order('question_number')
+  if (questionsError) throw questionsError
   const questions: Question[] = questionRows ?? []
 
   const bySection = new Map<string, Question[]>()

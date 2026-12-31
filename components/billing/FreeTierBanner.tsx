@@ -20,7 +20,7 @@ export function FreeTierBanner() {
     getEntitlement().then(e => {
       setInProgress(loadCurrentMock() != null)
       setEnt(e)
-    })
+    }).catch(() => { /* plan unknown: no banner */ })
   }, [])
 
   if (!ent || ent.subscribed) return null

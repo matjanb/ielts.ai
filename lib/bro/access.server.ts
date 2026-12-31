@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { err, hasActiveSubscription } from '@/lib/api/helpers'
+import { err, hasActiveSubscription, unavailable } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 // Calls are stored in ai_usage under "roast", the live voice coach's name there.
@@ -17,9 +17,14 @@ type BroAccess = { error: NextResponse } | { error: null; release: () => Promise
  */
 export async function takeBroRound(userId: string): Promise<BroAccess> {
   const admin = createAdminClient()
-  const unavailable = () => err('Usage limits are temporarily unavailable. Please try again in a moment.', 503)
 
-  const subscribed = await hasActiveSubscription(userId)
+  let subscribed: boolean
+  try {
+    subscribed = await hasActiveSubscription(userId)
+  } catch (e) {
+    console.error('[takeBroRound]', e)
+    return { error: unavailable() }
+  }
   const { data: row, error } = await admin.from('ai_usage').insert({ user_id: userId, feature: FEATURE }).select('id').single()
   if (error || !row) {
     console.error('[takeBroRound]', error?.message)

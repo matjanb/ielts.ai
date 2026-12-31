@@ -180,7 +180,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
     getEntitlement().then(e => {
       setHasActiveMock(loadCurrentMock() != null)
       setEnt(e)
-    })
+    }).catch(() => { /* plan unknown: no locks and no redirects; the server still checks access */ })
   }, [])
 
   const unreadCount = notifications.filter(n =>

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getApiUser, hasActiveSubscription, err } from '@/lib/api/helpers'
+import { getApiUser, hasActiveSubscription, unavailable, err } from '@/lib/api/helpers'
 import { getPracticeSetServer } from '@/lib/services/practice.server'
 import type { Difficulty } from '@/lib/services/tests'
 
@@ -11,7 +11,12 @@ export async function POST(request: NextRequest) {
 
   // Standalone practice drills are a paid feature. The free tier is exactly one
   // full mock (taken through the test pages), nothing else.
-  if (!(await hasActiveSubscription(user.id))) return err('Subscription required.', 403)
+  try {
+    if (!(await hasActiveSubscription(user.id))) return err('Subscription required.', 403)
+  } catch (e) {
+    console.error('[practice/set]', e)
+    return unavailable()
+  }
 
   let body: { skill?: string; questionType?: string; difficulty?: string; limit?: number }
   try {

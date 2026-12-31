@@ -53,6 +53,7 @@ export function EssayCheckerForm() {
   useEffect(() => {
     getUser().then(async ({ user }) => {
       if (!user) return
+      // The link of a free account is right for everyone, so it also covers an unknown plan.
       setVisitor('free')
       if ((await getEntitlement()).subscribed) setVisitor('pro')
     }).catch(() => {})

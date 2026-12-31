@@ -1,5 +1,4 @@
-// Client-side read of the user's billing state. Best-effort: on any failure we
-// assume a free, unused account so the UI defaults to the safe "free" view.
+// Client-side read of the user's billing state.
 export interface Entitlement {
   subscribed: boolean
   freeMockUsed: boolean
@@ -7,16 +6,12 @@ export interface Entitlement {
   onboardingCompleted: boolean
 }
 
-// On failure assume free + already-onboarded, so a transient error never traps
-// the user in the onboarding redirect.
-const FREE_DEFAULT: Entitlement = { subscribed: false, freeMockUsed: false, locked: [], onboardingCompleted: true }
-
+/**
+ * Throws when the plan cannot be read. A failure is not a free account: callers
+ * must not send the student to the payment page or the newcomer questions.
+ */
 export async function getEntitlement(): Promise<Entitlement> {
-  try {
-    const res = await fetch('/api/entitlement')
-    if (!res.ok) return FREE_DEFAULT
-    return (await res.json()) as Entitlement
-  } catch {
-    return FREE_DEFAULT
-  }
+  const res = await fetch('/api/entitlement')
+  if (!res.ok) throw new Error(`entitlement ${res.status}`)
+  return (await res.json()) as Entitlement
 }

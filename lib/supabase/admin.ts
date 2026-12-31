@@ -1,5 +1,6 @@
 import 'server-only'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { hedgedFetch } from '@/lib/supabase/hedgedFetch'
 import type { Database } from '@/lib/types/database'
 
 export function createAdminClient(): SupabaseClient<Database> {
@@ -10,6 +11,7 @@ export function createAdminClient(): SupabaseClient<Database> {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY,
     {
+      global: { fetch: hedgedFetch },
       auth: {
         autoRefreshToken: false,
         persistSession: false,

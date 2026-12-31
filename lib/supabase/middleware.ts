@@ -1,5 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { type NextRequest, NextResponse } from 'next/server'
+import { isAuthRetryableFetchError } from '@supabase/supabase-js'
+import { hedged } from '@/lib/supabase/hedgedFetch'
 import type { Database } from '@/lib/types/database'
 import { isSubscriptionActive } from '@/lib/subscription'
 
@@ -35,6 +37,8 @@ export async function updateSession(request: NextRequest) {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      // The host cuts this step off at 25 seconds, and it makes two reads.
+      global: { fetch: hedged((input, init) => fetch(input, init), { giveUp: 9_000 }) },
       cookies: {
         getAll: () => request.cookies.getAll(),
         setAll: (cookiesToSet) => {
@@ -48,7 +52,9 @@ export async function updateSession(request: NextRequest) {
     }
   )
 
-  const { data: { user } } = await supabase.auth.getUser()
+  const { data: { user }, error: authError } = await supabase.auth.getUser()
+  // The sign-in service did not answer: that is not the same as being signed out.
+  const authDown = !!authError && isAuthRetryableFetchError(authError)
 
   const { pathname } = request.nextUrl
 
@@ -73,7 +79,7 @@ export async function updateSession(request: NextRequest) {
   const needsAuth   = matches(AUTH_ONLY_ROUTES)
   const isAuthRoute = pathname === '/login' || pathname === '/signup'
 
-  if (needsAuth && !user) {
+  if (needsAuth && !user && !authDown) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
 
@@ -86,12 +92,15 @@ export async function updateSession(request: NextRequest) {
   // paywalled paths, then redirect free users to /subscription. The client guard
   // in layout.tsx is now just snappy UX backup, not the gate.
   if (user && isPaywalledPath(pathname)) {
-    const { data: profile } = await supabase
+    const { data: profile, error } = await supabase
       .from('profiles')
       .select('subscription_status, subscription_expires_at, lifetime_access, free_mock_used')
       .eq('id', user.id)
-      .single()
-    if (!isSubscriptionActive(profile) && blockFreeUser(pathname, profile?.free_mock_used === true)) {
+      .maybeSingle()
+    // A failed read says nothing about the plan. Let the page open: the database
+    // and the API check access themselves, and the page can offer to try again.
+    if (error) console.error('[middleware] profile', error.message)
+    else if (!isSubscriptionActive(profile) && blockFreeUser(pathname, profile?.free_mock_used === true)) {
       return NextResponse.redirect(new URL('/subscription', request.url))
     }
   }

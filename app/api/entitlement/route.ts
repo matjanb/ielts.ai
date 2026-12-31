@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getApiUser, getEntitlement, err } from '@/lib/api/helpers'
+import { getApiUser, getEntitlement, unavailable, err } from '@/lib/api/helpers'
 
 export const runtime = 'nodejs'
 
@@ -8,5 +8,10 @@ export const runtime = 'nodejs'
 export async function GET() {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
-  return NextResponse.json(await getEntitlement(user.id))
+  try {
+    return NextResponse.json(await getEntitlement(user.id))
+  } catch (e) {
+    console.error('[entitlement]', e)
+    return unavailable()
+  }
 }

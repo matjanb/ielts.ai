@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getApiUser, hasActiveSubscription, err } from '@/lib/api/helpers'
+import { getApiUser, hasActiveSubscription, unavailable, err } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 export const runtime = 'nodejs'
@@ -12,7 +12,13 @@ export async function POST() {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
-  if (await hasActiveSubscription(user.id)) return NextResponse.json({ ok: true })
+  try {
+    if (await hasActiveSubscription(user.id)) return NextResponse.json({ ok: true })
+  } catch (e) {
+    // Going on would spend the free mock of a paying student.
+    console.error('[mock/start]', e)
+    return unavailable()
+  }
 
   const admin = createAdminClient()
   const { data, error } = await admin

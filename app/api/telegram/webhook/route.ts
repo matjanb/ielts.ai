@@ -104,7 +104,7 @@ async function handleMessage(db: Db, message: any): Promise<void> {
         const t = await textsFor(db, match.user_id)
         // Free accounts get the bonus/expectations welcome; the "evening
         // reviews at 20:00" promise is only true for subscribers.
-        const subscribed = await hasActiveSubscription(match.user_id)
+        const subscribed = await hasActiveSubscription(match.user_id).catch(() => false)
         await sendTelegramMessage(chatId, subscribed ? t.linked : t.linkedFree)
         return
       }

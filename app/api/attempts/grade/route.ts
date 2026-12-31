@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getApiUser, hasActiveSubscription, recordUsage, err } from '@/lib/api/helpers'
+import { getApiUser, hasActiveSubscription, recordUsage, unavailable, err } from '@/lib/api/helpers'
 import { gradeAttempt, type GradeResult, type GradeSkill } from '@/lib/services/grading.server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { buildInstantReaction, type ReactionContext } from '@/lib/agent/reactions'
@@ -70,9 +70,18 @@ export async function POST(request: NextRequest) {
   // Free users get one Reading and one Listening test (their slice of the single
   // free mock); after that the skill is paid. Recorded below so it counts once.
   // The first three tests of each skill are free (tests.is_free); the rest need a plan.
-  const { data: testRow } = await createAdminClient().from('tests').select('is_free').eq('id', testId).maybeSingle()
+  const { data: testRow, error: testError } = await createAdminClient().from('tests').select('is_free').eq('id', testId).maybeSingle()
+  if (testError) {
+    console.error('[attempts/grade] test', testError)
+    return unavailable()
+  }
   if (!testRow) return err('Test not found', 404)
-  if (!testRow.is_free && !(await hasActiveSubscription(user.id))) return err('Subscription required.', 403)
+  try {
+    if (!testRow.is_free && !(await hasActiveSubscription(user.id))) return err('Subscription required.', 403)
+  } catch (e) {
+    console.error('[attempts/grade] subscription', e)
+    return unavailable()
+  }
   if (typeof body.answers !== 'object' || body.answers === null || Array.isArray(body.answers)) {
     return err('answers must be an object of questionId -> answer', 400)
   }
