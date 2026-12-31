@@ -1,18 +1,18 @@
 'use client'
 
-import { useSearchParams, useRouter, useParams } from 'next/navigation'
+import { useSearchParams, useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { loadAttemptReview, type AttemptReview } from '@/lib/services/review'
 import { groupQuestions } from '@/lib/utils/multiSelect'
 import { splitInstruction } from '@/lib/utils/readingInstruction'
 import { MistakeReview, MistakesFailed } from '@/components/test/MistakeReview'
+import { ResultNav } from '@/components/test/ResultNav'
 import { ReactionBanner } from '@/components/agent/ReactionBanner'
 import { SkQuestions } from '@/components/ui/Skeleton'
 
 export default function ReadingResultsPage() {
   const { t } = useLanguage()
-  const router = useRouter()
   const params = useParams<{ testId: string }>()
   const searchParams = useSearchParams()
 
@@ -57,23 +57,7 @@ export default function ReadingResultsPage() {
     <div style={{ padding: '32px 32px 80px' }}>
       <ReactionBanner />
 
-      {/* Top nav */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28 }}>
-        <button onClick={() => router.push('/dashboard')} style={{
-          display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'var(--text-2)',
-          background: 'none', border: 'none', cursor: 'pointer',
-        }}>
-          <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
-          {t('reading.backToDashboard')}
-        </button>
-        <button onClick={() => router.push(`/reading/${testId}`)} style={{
-          display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, fontWeight: 600,
-          color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer',
-        }}>
-          <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.5 8A9 9 0 0 0 5.2 5.2L1 10M23 14l-4.2 4.8A9 9 0 0 1 3.5 16"/></svg>
-          {t('reading.retakeTest')}
-        </button>
-      </div>
+      <div style={{ marginBottom: 28 }}><ResultNav skill="reading" testId={testId} /></div>
 
       {/* Score card */}
       <div className="card" style={{ padding: 32, marginBottom: 20, boxShadow: 'var(--shadow-lg)' }}>

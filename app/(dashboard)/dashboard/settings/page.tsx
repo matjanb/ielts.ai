@@ -25,7 +25,7 @@ const primaryBtn = {
 } as const
 
 const inputCls =
-  'w-full px-3.5 py-2.5 rounded-[10px] text-sm border border-[var(--border-strong)] bg-[var(--bg-elev)] text-[var(--text)] outline-none transition-colors focus:border-[var(--accent)]'
+  'w-full px-3.5 py-2.5 rounded-[10px] text-sm border border-[var(--field-line)] bg-[var(--bg-elev)] text-[var(--text)] outline-none transition-colors focus:border-[var(--accent)]'
 const labelCls = 'block text-xs font-medium text-[var(--text-2)] mb-1.5'
 
 function SectionHeader({ title, desc }: { title: string; desc?: string }) {
@@ -187,24 +187,24 @@ export default function SettingsPage() {
           <SectionHeader title={t('settings.profile')} desc={t('settings.profileDesc')} />
           <form onSubmit={handleSave} className="space-y-4">
             <div>
-              <label className={labelCls}>{t('settings.fullName')}</label>
-              <input type="text" value={fullName} onChange={e => setFullName(e.target.value)} className={inputCls} placeholder={t('settings.fullNamePh')} />
+              <label htmlFor="set-name" className={labelCls}>{t('settings.fullName')}</label>
+              <input type="text" id="set-name" value={fullName} onChange={e => setFullName(e.target.value)} className={inputCls} placeholder={t('settings.fullNamePh')} />
             </div>
 
             <div style={{ maxWidth: 220 }}>
-              <label className={labelCls}>{t('plan.targetBand')}</label>
-              <select value={targetBand} onChange={e => setTargetBand(parseFloat(e.target.value))} className={inputCls + ' sel'} style={{ cursor: 'pointer' }}>
+              <label htmlFor="set-band" className={labelCls}>{t('plan.targetBand')}</label>
+              <select id="set-band" value={targetBand} onChange={e => setTargetBand(parseFloat(e.target.value))} className={inputCls + ' sel'} style={{ cursor: 'pointer' }}>
                 {BANDS.map(b => <option key={b} value={b}>{b.toFixed(1)}</option>)}
               </select>
             </div>
 
             <div>
-              <label className={labelCls}>{t('settings.email')}</label>
-              <input type="email" value={email} disabled className="w-full px-3.5 py-2.5 rounded-[10px] text-sm border border-[var(--border)] bg-[var(--bg-soft)] text-[var(--text-3)] cursor-not-allowed" />
+              <label htmlFor="set-email" className={labelCls}>{t('settings.email')}</label>
+              <input type="email" id="set-email" value={email} disabled className="w-full px-3.5 py-2.5 rounded-[10px] text-sm border border-[var(--border)] bg-[var(--bg-soft)] text-[var(--text-3)] cursor-not-allowed" />
               <p style={{ fontSize: 12, color: 'var(--text-3)', margin: '6px 0 0' }}>{t('settings.emailLocked')}</p>
             </div>
 
-            {error && <p style={{ fontSize: 13, color: 'var(--danger)' }}>{error}</p>}
+            {error && <p role="alert" style={{ fontSize: 13, color: 'var(--danger)' }}>{error}</p>}
 
             <div style={{ paddingTop: 4 }}>
               <button type="submit" disabled={saving} className="btn-primary text-white disabled:opacity-60" style={primaryBtn}>
@@ -221,15 +221,15 @@ export default function SettingsPage() {
           <SectionHeader title={t('settings.security')} desc={t('settings.securityDesc')} />
           <form onSubmit={handlePassword} className="space-y-4">
             <div>
-              <label className={labelCls}>{t('settings.newPassword')}</label>
-              <input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} className={inputCls} placeholder={t('settings.minChars')} autoComplete="new-password" />
+              <label htmlFor="set-pw" className={labelCls}>{t('settings.newPassword')}</label>
+              <input type="password" id="set-pw" value={newPassword} onChange={e => setNewPassword(e.target.value)} className={inputCls} placeholder={t('settings.minChars')} autoComplete="new-password" />
             </div>
             <div>
-              <label className={labelCls}>{t('settings.confirmPassword')}</label>
-              <input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} className={inputCls} placeholder={t('settings.repeatPassword')} autoComplete="new-password" />
+              <label htmlFor="set-pw2" className={labelCls}>{t('settings.confirmPassword')}</label>
+              <input type="password" id="set-pw2" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} className={inputCls} placeholder={t('settings.repeatPassword')} autoComplete="new-password" />
             </div>
 
-            {pwError && <p style={{ fontSize: 13, color: 'var(--danger)' }}>{pwError}</p>}
+            {pwError && <p role="alert" style={{ fontSize: 13, color: 'var(--danger)' }}>{pwError}</p>}
 
             <div style={{ paddingTop: 4 }}>
               <button type="submit" disabled={pwSaving || !newPassword} className="btn-primary text-white disabled:opacity-60" style={primaryBtn}>
@@ -325,7 +325,7 @@ export default function SettingsPage() {
         <section className="card" style={{ padding: 24 }}>
           <SectionHeader title={t('settings.dangerZone')} desc={t('settings.dangerDesc')} />
 
-          {deleteError && <p style={{ fontSize: 13, color: 'var(--danger)', marginBottom: 12 }}>{deleteError}</p>}
+          {deleteError && <p role="alert" style={{ fontSize: 13, color: 'var(--danger)', marginBottom: 12 }}>{deleteError}</p>}
 
           {!confirmingDelete ? (
             <button

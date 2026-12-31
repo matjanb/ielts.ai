@@ -38,6 +38,8 @@ export default function MockTestsPage() {
   const [rid, setRid] = useState('')
   const [wid, setWid] = useState('')
   const [load, setLoad] = useState<'wait' | 'ok' | 'error'>('wait')
+  // A free account has one full mock: said beside the Start button, before it is spent.
+  const [free, setFree] = useState(false)
   const [resumable, setResumable] = useState<CurrentMock | null>(null)
 
   useEffect(() => {
@@ -50,6 +52,7 @@ export default function MockTestsPage() {
       const l = open(allL), r = open(allR)
       setListening(l); setReading(r); setWriting(w)
       setLid(l[0]?.id ?? ''); setRid(r[0]?.id ?? ''); setWid(w[0]?.id ?? '')
+      setFree(!ent.subscribed)
       setLoad('ok')
     }
     loadTests().catch(() => setLoad('error'))
@@ -208,6 +211,7 @@ export default function MockTestsPage() {
           }}>
             {starting ? '…' : t('mock.startMock')}
           </button>
+          {free && !resumable && <p style={{ margin: '10px 0 0', fontSize: 13.5, lineHeight: 1.5, color: 'var(--text-2)' }}>{t('mock.freeOnce')}</p>}
           {startFailed && <p role="alert" style={{ margin: '10px 0 0', fontSize: 13.5, color: 'var(--danger)' }}>{t('common.loadFailedNote')}</p>}
 
           {/* Previous mocks — real completed attempts */}

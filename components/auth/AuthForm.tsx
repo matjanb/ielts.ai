@@ -34,7 +34,7 @@ export function AuthField({ label, type, value, onChange, autoComplete, placehol
       <div style={{ position: 'relative' }}>
         <input ref={inputRef} id={id} type={secret && shown ? 'text' : type} value={value} onChange={e => onChange(e.target.value)} required
           autoComplete={autoComplete} placeholder={placeholder}
-          className="border border-[var(--border-strong)] focus:border-[var(--accent)]"
+          className="border border-[var(--field-line)] focus:border-[var(--accent)]"
           style={{ width: '100%', padding: secret ? '11px 46px 11px 14px' : '11px 14px', borderRadius: 8, fontSize: 16, background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none', boxSizing: 'border-box' }} />
         {secret && (
           <button type="button" onClick={() => setShown(s => !s)} aria-label={t(shown ? 'auth.hidePassword' : 'auth.showPassword')}

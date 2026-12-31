@@ -180,7 +180,7 @@ export function MockWriting({ testId, mockId, onComplete }: { testId: string; mo
           ))}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <ExamClock seconds={left} />
+          <ExamClock seconds={left} announce />
           <button type="button" className="mw-submit" disabled={submitting} onClick={() => short.length > 0 && !timeUp ? setConfirming(true) : submit()}>
             {submitting ? t('wtest.analysing') : isMobile ? t('mockExam.submit') : t('mockExam.submitBoth')}
           </button>
@@ -263,6 +263,8 @@ function Styles() {
       .mw-tab[aria-selected="true"] { background: var(--exam-key); color: #001a55; }
       .mw-submit { min-height: 34px; padding: 0 14px; border: none; border-radius: 8px; background: var(--exam-btn); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
       .mw-submit:disabled { opacity: 0.6; cursor: default; }
+      /* A narrow phone: two tabs, the clock and the button share 328 px, and "Topshirish" is a long word */
+      @media (max-width: 420px) { .mw-tab, .mw-submit { padding: 0 9px; } }
       .mw-notice { flex-shrink: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; background: var(--accent-soft); border-bottom: 1px solid var(--accent); color: var(--text); font-size: 13.5px; line-height: 1.5; }
       .mw-notice button { min-height: 36px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-elev); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; }
     `}</style>

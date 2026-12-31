@@ -11,6 +11,7 @@ import { DotMark, Wordmark } from '@/components/brand/DotMark'
 import { savePendingPlan } from '@/lib/pendingPlan'
 import './home.css'
 import { hasSessionCookie } from '@/lib/utils/sessionCookie'
+import { SUPPORT_MAIL } from '@/lib/support'
 
 export const SCHOOLS_MAIL = 'mailto:schools@ielts.camp?subject=ielts.camp%20for%20schools'
 
@@ -48,6 +49,12 @@ export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pric
   const account = signedIn ? ['/dashboard', 'nav.dashboard'] : ['/login', 'nav.login']
   return (
     <header className="hm-head">
+      {/* first Tab stop: past the menu, straight to the page */}
+      <a href="#main" className="skip-link" onClick={e => {
+        e.preventDefault()
+        const main = document.querySelector('main')
+        if (main) { main.tabIndex = -1; main.style.outline = 'none'; main.focus() }
+      }}>{t('nav.skip')}</a>
       <div className="hm-w">
         <Logo />
         <nav ref={nav} id="hm-nav" className={open ? 'open' : undefined} aria-label={t('land.nav.label')} onClick={e => { if ((e.target as HTMLElement).closest('a')) setOpen(false) }}>
@@ -76,6 +83,7 @@ export function SiteFooter() {
         <li><Link href="/essay-checker">{t('nav.essayChecker')}</Link></li>
         <li><Link href="/pricing">{t('nav.pricing')}</Link></li>
         <li><a href={SCHOOLS_MAIL}>{t('footer.navSchools')}</a></li>
+        <li><a href={SUPPORT_MAIL}>{t('footer.navContact')}</a></li>
         <li><Link href="/privacy">{t('footer.navPrivacy')}</Link></li>
         <li><Link href="/terms">{t('footer.navTerms')}</Link></li>
         <li><Link href="/refund">{t('footer.navRefund')}</Link></li>

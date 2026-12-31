@@ -70,7 +70,7 @@ export function WritingCoach() {
         )}
       </div>
 
-      {error && <div style={{ marginTop: 12, fontSize: 13, color: 'var(--danger)' }}>{error}</div>}
+      {error && <div role="alert" style={{ marginTop: 12, fontSize: 13, color: 'var(--danger)' }}>{error}</div>}
       {empty && <div style={{ marginTop: 14, fontSize: 13, color: 'var(--text-3)', lineHeight: 1.5 }}>{t('writingCoach.empty')}</div>}
 
       {loading ? (

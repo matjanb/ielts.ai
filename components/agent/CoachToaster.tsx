@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { useLanguage } from '@/lib/i18n/LanguageContext'
 
 const SEEN_KEY = 'coach_seen_at'
 const POLL_MS = 5 * 60_000
@@ -16,6 +17,7 @@ type CoachMsg = { id: string; content: string; sent_at: string }
 // was generated. Dismiss (or auto-hide) marks it seen via localStorage; the
 // full history stays in the notifications panel.
 export function CoachToaster() {
+  const { t } = useLanguage()
   const [msg, setMsg] = useState<CoachMsg | null>(null)
   const [visible, setVisible] = useState(false)
   // Nothing pops up over a running mock; the message waits until it is over.
@@ -67,7 +69,7 @@ export function CoachToaster() {
 
   if (!msg || inMock) return null
   return (
-    <div style={{
+    <div role="status" style={{
       position: 'fixed', right: 20, bottom: 20, zIndex: 60,
       transform: `translateY(${visible ? 0 : 16}px)`,
       opacity: visible ? 1 : 0,
@@ -92,10 +94,10 @@ export function CoachToaster() {
         </span>
         <button
           onClick={() => dismiss(msg.sent_at)}
-          aria-label="Dismiss"
+          aria-label={t('common.close')}
           style={{
-            border: 'none', background: 'none', cursor: 'pointer',
-            color: 'var(--text-3)', fontSize: 15, lineHeight: 1, padding: 2,
+            border: 'none', background: 'none', cursor: 'pointer', flexShrink: 0,
+            minWidth: 24, minHeight: 24, color: 'var(--text-2)', fontSize: 15, lineHeight: 1, padding: 2,
           }}
         >
           ×

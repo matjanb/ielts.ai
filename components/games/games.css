@@ -34,7 +34,8 @@
 /* Green and amber differ in hue only, so the shape says it too: round means the letter is elsewhere. */
 .gm-cell.near { border-radius: 50%; }
 .gm-key.near { border-radius: 999px; }
-.gm-cell.miss, .gm-key.miss { background: var(--text-3); border-color: var(--text-3); color: var(--bg-elev); }
+/* "Not in the word" is an empty box with a dashed line: grey and green are close in lightness, so the fill cannot be the sign. */
+.gm-cell.miss, .gm-key.miss { background: var(--bg-soft); border: 1.5px dashed var(--text-3); color: var(--text-2); }
 .gm-keys { display: grid; gap: 6px; }
 .gm-keyrow { display: flex; justify-content: center; gap: 4px; }
 .gm-key { flex: 1; max-width: 46px; min-width: 0; height: 48px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev); color: var(--text); font: inherit; font-weight: 600; text-transform: uppercase; cursor: pointer; }

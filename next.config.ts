@@ -52,6 +52,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // One terms page. The old address stays alive for links already sent out
+  // (Paddle's settings, emails); `permanent` answers 308.
+  async redirects() {
+    return [{ source: "/termsConditions", destination: "/terms", permanent: true }];
+  },
 };
 
 export default withNextIntl(nextConfig);

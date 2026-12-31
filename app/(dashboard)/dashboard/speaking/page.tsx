@@ -412,7 +412,7 @@ function RealtimeExam({ sessionId, grading, error, onComplete, onExit }: {
             </div>
           )}
 
-          {(connError || error) && <div style={{ fontSize: 13, color: 'var(--danger)', textAlign: 'center' }}>{connError || error}</div>}
+          {(connError || error) && <div role="alert" style={{ fontSize: 13, color: 'var(--danger)', textAlign: 'center' }}>{connError || error}</div>}
         </div>
       </div>
 

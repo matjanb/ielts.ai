@@ -211,7 +211,7 @@ input, textarea, select { font: inherit; color: inherit; }
   font: inherit;
   /* ≥16px or iOS Safari zooms into the field on focus */
   font-size: 16px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--field-line);
   background: var(--bg-elev);
   color: var(--text);
   outline: none;
@@ -518,6 +518,41 @@ a:hover > .nav-tile { transform: scale(1.1) }
 /* Shown only when the keyboard reaches it */
 .skip-link { position: fixed; top: 8px; left: 8px; z-index: 400; padding: 10px 16px; border-radius: var(--radius-btn); background: var(--accent); color: var(--accent-fg); font-size: 14px; font-weight: 600; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
+
+/* An answer field shows where the keyboard is. Fields in tests switch the browser's own ring off, so this one is theirs. */
+input[aria-label^="Question"]:focus-visible, select[aria-label^="Question"]:focus-visible {
+  outline: 2px solid var(--accent) !important; outline-offset: 2px !important; border-radius: 3px;
+}
+
+/* After a Reading or Listening result: the list on the left, the next steps on the right */
+.result-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.result-nav > :first-child { margin-right: auto; }
+.result-nav .btn { text-decoration: none; }
+@media (max-width: 520px) { .result-nav .btn { flex: 1 1 100%; justify-content: center; } }
+
+/* The check of all answers before a test is handed in */
+.submit-review { margin: auto; padding: 0; border: 0; background: transparent; max-width: min(640px, calc(100vw - 24px)); width: 100%; max-height: calc(100dvh - 24px); color: var(--text); }
+.submit-review::backdrop { background: rgb(8 12 24 / .55); }
+.submit-review-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-lg); overflow-y: auto; max-height: calc(100dvh - 24px); }
+.submit-review-card h2 { margin: 0 0 6px; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; }
+.submit-review-sum { margin: 0; font-size: 15px; font-weight: 600; color: var(--text-2); }
+.submit-review-sum[data-empty=true] { color: var(--danger); }
+.submit-review-hint { margin: 4px 0 0; font-size: 13.5px; color: var(--text-2); }
+.submit-review-parts { display: grid; gap: 14px; margin: 18px 0 22px; }
+.submit-review-part > strong { display: block; margin-bottom: 6px; font-size: 13px; color: var(--text-2); }
+.submit-review-part > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.submit-review-part button {
+  min-width: 38px; height: 38px; padding: 0 6px; border-radius: 9px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600;
+  font-variant-numeric: tabular-nums; color: var(--text); background: var(--bg-soft); border: 1px solid var(--border);
+}
+/* No answer: an empty box with a dashed red line, so colour is not the only sign */
+.submit-review-part button[data-done=false] { background: transparent; border: 1.5px dashed var(--danger); color: var(--danger); }
+.submit-review-part button[data-flag=true] { border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.submit-review-part button:hover { background: var(--accent-soft); }
+.submit-review-part button:focus-visible, .submit-review-actions .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.submit-review-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.submit-review-actions .btn { cursor: pointer; }
+@media (max-width: 520px) { .submit-review-card { padding: 18px; } .submit-review-actions .btn { flex: 1 1 100%; justify-content: center; } }
 
 /* One rule for everyone who asked their device for less motion: nothing loops,
    slides or pulses. A change still happens, only at once. */

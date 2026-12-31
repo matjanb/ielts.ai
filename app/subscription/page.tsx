@@ -17,6 +17,7 @@ import type { Profile } from '@/lib/types/database'
 import { PlanCards, PlanTable } from '@/components/pricing/Plans'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
 import { Sk } from '@/components/ui/Skeleton'
+import { lastPage } from '@/lib/utils/lastPage'
 
 // Parts of the cabinet that can send a free student here; anything else in ?from= is ignored.
 const LOCKED_FROM = ['listening', 'reading', 'writing', 'speaking', 'mockTests', 'vocabulary', 'studyPlan', 'roast', 'practice']
@@ -37,6 +38,8 @@ function SubscriptionContent() {
   const router = useRouter()
   const [initialPlan, setInitialPlan] = useState('3mo')
   const [cameFrom, setCameFrom] = useState<string | null>(null)
+  // "Back" returns to the page the student left, not always to the cabinet's first screen.
+  const [backHref, setBackHref] = useState('/dashboard')
   const [activating, setActivating] = useState(false)
   // undefined until the profile is read: no plans and no checkout before that.
   const [profile, setProfile] = useState<Profile | null | undefined>(undefined)
@@ -84,6 +87,7 @@ function SubscriptionContent() {
     if (PLANS.some(p => p.id === plan)) setInitialPlan(plan!)
     const from = params.get('from')
     if (from && LOCKED_FROM.includes(from)) setCameFrom(from)
+    setBackHref(lastPage())
   }, [])
 
   // Funnel: did the user actually reach the paywall?
@@ -171,11 +175,11 @@ function SubscriptionContent() {
       }}>
         {/* Anyone signed in has a cabinet to go back to, with a plan or without */}
         {profile || email ? (
-          <Link href="/dashboard" style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-2)', fontSize: 14, textDecoration: 'none' }}>
+          <Link href={backHref} style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-2)', fontSize: 14, textDecoration: 'none' }}>
             <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M11 19l-7-7 7-7"/>
             </svg>
-            {t('subscription.back')}
+            {t(backHref === '/dashboard' ? 'subscription.back' : 'common.back')}
           </Link>
         ) : (
           <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '-0.025em', fontSize: 20, color: 'var(--text)', textDecoration: 'none' }}>

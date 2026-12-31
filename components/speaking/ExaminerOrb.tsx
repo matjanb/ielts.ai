@@ -18,6 +18,8 @@ export function ExaminerOrb({ mode, size, live, local, remote }: {
   useEffect(() => {
     const orb = ref.current
     if (!live || !orb) return
+    // The CSS rule for less motion cannot stop a movement driven from here.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let smooth = 0
     let frame = 0
     const lbuf = new Uint8Array(256)

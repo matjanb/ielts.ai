@@ -15,12 +15,14 @@ export function LanguageSwitcher() {
   const { language, setLanguage, t } = useLanguage()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
     }
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    // Escape closes the list and the focus goes back to its button, not to the top of the page.
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && ref.current?.contains(document.activeElement)) { setOpen(false); button.current?.focus() } }
     document.addEventListener('mousedown', handler)
     document.addEventListener('keydown', onKey)
     return () => { document.removeEventListener('mousedown', handler); document.removeEventListener('keydown', onKey) }
@@ -31,6 +33,7 @@ export function LanguageSwitcher() {
   return (
     <div ref={ref} style={{ position: 'relative' }}>
       <button
+        ref={button} type="button"
         onClick={() => setOpen(o => !o)}
         style={{
           display: 'flex', alignItems: 'center', gap: 6,
@@ -42,7 +45,7 @@ export function LanguageSwitcher() {
         }}
         onMouseEnter={e => (e.currentTarget.style.background = 'var(--bg-soft)')}
         onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-        aria-label={t('nav.language')}
+        aria-label={`${t('nav.language')}: ${current.short}`}
         aria-expanded={open}
         aria-haspopup="true"
       >
@@ -59,7 +62,7 @@ export function LanguageSwitcher() {
               key={lang.code}
               lang={htmlLang(lang.code)}
               aria-current={lang.code === language ? 'true' : undefined}
-              onClick={() => { setLanguage(lang.code); setOpen(false) }}
+              onClick={() => { setLanguage(lang.code); setOpen(false); button.current?.focus() }}
               style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                 width: '100%', padding: '8px 10px', borderRadius: 8,

@@ -3,7 +3,7 @@
 import { Fragment, useState, useEffect, useCallback, useRef } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { Send, Clock, BookOpen } from 'lucide-react'
-import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { useLanguage, htmlLang } from '@/lib/i18n/LanguageContext'
 import type { IeltsTest, TestSection, Question } from '@/lib/types/database'
 import { LoadError } from '@/components/ui/LoadError'
 import { getTestById, getSectionsByTestId, getTestQuestions } from '@/lib/services/tests'
@@ -21,6 +21,7 @@ import { ExamClock } from '@/components/mock/ExamClock'
 import { TimeLeftNote } from '@/components/test/TimeLeftNote'
 import { paneKeys } from '@/lib/utils/paneKeys'
 import { ExamQuestionNav, useQuestionJump, type NavQuestion } from '@/components/mock/ExamQuestionNav'
+import { SubmitReview } from '@/components/test/SubmitReview'
 import { loadSection, saveSection } from '@/lib/mock/section'
 import { READING_SECONDS } from '@/lib/mock/timing'
 import { useDeadline } from '@/lib/mock/useDeadline'
@@ -78,7 +79,9 @@ function ReadingQuestion({
   answer: string
   onChange: (v: string) => void
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  // The empty first line of a list is in the student's language, the rest of the test in English.
+  const own = htmlLang(language)
   const qText = splitInstruction(question.question_text).text
   // The test is in English, so its fields are named in English as well.
   const name = `Question ${question.question_number}`
@@ -97,7 +100,7 @@ function ReadingQuestion({
           onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
           onBlur={e => (e.currentTarget.style.borderColor = 'var(--field-line)')}
         >
-          <option value="">{t('reading.select')}</option>
+          <option value="" lang={own}>{t('reading.select')}</option>
           {trueFalseChoices(question.question_text).map(c => <option key={c}>{c}</option>)}
         </select>
         <p lang="en" style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.6, margin: 0 }}>{qText}</p>
@@ -151,7 +154,7 @@ function ReadingQuestion({
           onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
           onBlur={e => (e.currentTarget.style.borderColor = 'var(--field-line)')}
         >
-          <option value="">{t('reading.selectDash')}</option>
+          <option value="" lang={own}>{t('reading.selectDash')}</option>
           {choices.map(({ key, label }) => <option key={key} value={key}>{label ? `${key} — ${label}` : key}</option>)}
         </select>
       </div>
@@ -246,20 +249,10 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
   const [started, setStarted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState(false)
-  // Two-step submit when questions are blank: one stray click on the header
-  // button used to hand in an empty test (band 2.5) and, in the free mock,
-  // burn the user's only Listening/Reading grade.
-  // The question stays until the student answers something more: it used to
-  // vanish after five seconds, too fast for a screen reader or a slow hand.
-  const [confirmBlank, setConfirmBlank] = useState(false)
-  function requestSubmit(unanswered: number) {
-    if (unanswered > 0 && !confirmBlank) {
-      setConfirmBlank(true)
-      return
-    }
-    setConfirmBlank(false)
-    handleSubmit()
-  }
+  // Submit opens a check of all the answers first: one stray click on the
+  // header button used to hand in an empty test (band 2.5) and, in the free
+  // mock, burn the user's only Listening/Reading grade.
+  const [reviewOpen, setReviewOpen] = useState(false)
   const [attemptId, setAttemptId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -384,7 +377,6 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
   }, [attemptId])
 
   function setAnswer(questionId: string, value: string) {
-    setConfirmBlank(false)
     setAnswers(prev => ({ ...prev, [questionId]: value }))
     saveAnswer(questionId, value)
   }
@@ -406,6 +398,8 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
   async function handleSubmit() {
     if (submitting) return
     setSubmitting(true)
+    // The timer can hand the test in while the check is open: the result or the retry notice must not sit behind it.
+    setReviewOpen(false)
     setSubmitError(false)
 
     const durationSeconds = startedAtRef.current
@@ -456,7 +450,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
   )
   if (error || !test) return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: 260, gap: 12 }}>
-      <div style={{ fontSize: 14, color: 'var(--danger)' }}>{error ?? t('reading.testNotFound')}</div>
+      <div role="alert" style={{ fontSize: 14, color: 'var(--danger)' }}>{error ?? t('reading.testNotFound')}</div>
       <button onClick={() => router.back()} style={{ fontSize: 13, color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer' }}>{t('common.back')}</button>
     </div>
   )
@@ -504,10 +498,10 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
   const questionGroups = groupQuestions(passageQuestions)
 
   return (
-    // Any touch that is not the Submit button itself takes the armed "submit
-    // with blanks" back, so a stray tap minutes later cannot hand the test in.
-    <div onPointerDownCapture={e => { if (confirmBlank && !(e.target as Element).closest('[data-submit]')) setConfirmBlank(false) }}
-      style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+      <SubmitReview open={reviewOpen} questions={navQuestions} answers={answers} flags={flags} partLabel={t('reading.passage')}
+        submitting={submitting} onJump={jump} onClose={() => setReviewOpen(false)}
+        onSubmit={handleSubmit} />
 
       {/* Grading failed: retry banner */}
       {submitError && (
@@ -531,12 +525,11 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 10 : 14, flexShrink: 0 }}>
           {!isMobile && <span style={{ fontSize: 11, opacity: 0.7 }}>{answeredCount}/{totalQuestions} {t('reading.answered')}</span>}
-          {mockId ? <ExamClock seconds={examLeft} /> : <Timer totalSeconds={READING_SECONDS} onExpire={handleTimeExpire} />}
-          <button data-submit type="button" onBlur={() => setConfirmBlank(false)} onClick={() => requestSubmit(totalQuestions - answeredCount)} disabled={submitting}
-            style={{ padding: '5px 14px', background: confirmBlank ? '#c0392b' : 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
-            {submitting ? t('reading.submitting') : confirmBlank ? t('common.submitBlankConfirm', { n: String(totalQuestions - answeredCount) }) : t('reading.reviewSubmit')}
+          {mockId ? <ExamClock seconds={examLeft} announce /> : <Timer totalSeconds={READING_SECONDS} onExpire={handleTimeExpire} />}
+          <button type="button" aria-haspopup="dialog" onClick={() => setReviewOpen(true)} disabled={submitting}
+            style={{ padding: '5px 14px', background: 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
+            {submitting ? t('reading.submitting') : t('reading.reviewSubmit')}
           </button>
-          <span className="sr-only" role="status">{confirmBlank ? t('common.submitBlankConfirm', { n: String(totalQuestions - answeredCount) }) : ''}</span>
         </div>
       </div>
 

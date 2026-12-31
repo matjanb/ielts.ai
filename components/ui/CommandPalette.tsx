@@ -116,8 +116,10 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         animation: 'fadeIn .15s ease both',
       }}
     >
-      <div role="dialog" aria-modal="true" aria-label={t('dashboard.quickFind')} onClick={e => e.stopPropagation()} onKeyDown={trapTab} className="card animate-fade-up" style={{
-        width: '100%', maxWidth: 560, padding: 0, overflow: 'hidden',
+      <div role="dialog" aria-modal="true" aria-label={t('dashboard.quickFind')} onClick={e => e.stopPropagation()} onKeyDown={trapTab}
+        // A click on plain text inside lands the focus here, not on the page behind: Escape and Tab keep working.
+        tabIndex={-1} className="card animate-fade-up" style={{
+        width: '100%', maxWidth: 560, padding: 0, overflow: 'hidden', outline: 'none',
         boxShadow: 'var(--shadow-lg)',
       }}>
         {/* Search input */}
@@ -130,6 +132,9 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             onKeyDown={onKey}
             placeholder={t('cmd.searchPlaceholder')}
             aria-label={t('cmd.searchPlaceholder')}
+            // The arrows move a highlight, not the focus: this tells a screen reader which page is highlighted.
+            role="combobox" aria-expanded={filtered.length > 0} aria-controls="cmd-list" aria-autocomplete="list"
+            aria-activedescendant={filtered[highlighted] ? `cmd-opt-${highlighted}` : undefined}
             style={{
               flex: 1, border: 'none', outline: 'none',
               background: 'transparent', fontSize: 15, color: 'var(--text)',
@@ -146,11 +151,12 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             <div style={{ padding: 20, textAlign: 'center', fontSize: 13, color: 'var(--text-3)' }}>{t('cmd.noMatches')}</div>
           )}
           {filtered.length > 0 && (
-            <div>
-              <div style={{ padding: '8px 10px 4px', fontSize: 10, color: 'var(--text-3)', letterSpacing: '0.08em' }}>{t('cmd.pages')}</div>
+            <div id="cmd-list" role="listbox" aria-label={t('cmd.pages')}>
+              <div aria-hidden="true" style={{ padding: '8px 10px 4px', fontSize: 10, color: 'var(--text-3)', letterSpacing: '0.08em' }}>{t('cmd.pages')}</div>
               {filtered.map((page, i) => (
                 <button
-                  key={page.href}
+                  key={page.href} type="button"
+                  id={`cmd-opt-${i}`} role="option" aria-selected={i === highlighted}
                   onClick={() => go(page.href)}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 12,

@@ -24,6 +24,8 @@ export function BroFace({ mood, size, level, busy = false }: { mood: BroMood; si
 
   useEffect(() => {
     if (!level) return
+    // The CSS rule for less motion cannot stop a movement driven from here.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let frame = 0
     let smooth = 0
     const tick = () => {

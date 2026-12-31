@@ -260,7 +260,7 @@ function OnboardingContent() {
                 </div>
 
                 {checkError && (
-                  <div style={{ color: 'var(--danger)', fontSize: 13, marginTop: 10 }}>
+                  <div role="alert" style={{ color: 'var(--danger)', fontSize: 13, marginTop: 10 }}>
                     {checkError} <button onClick={check} style={{ background: 'none', border: 'none', color: 'var(--accent)', fontWeight: 600, cursor: 'pointer', fontSize: 13 }}>{t('onboarding.ahaRetry')}</button>
                   </div>
                 )}

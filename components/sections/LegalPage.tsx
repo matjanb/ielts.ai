@@ -33,7 +33,7 @@ export function LegalPage({ title, updated, intro, sections }: {
 
         <div style={{ marginTop: 48, paddingTop: 24, borderTop: '1px solid var(--border)', fontSize: 14, color: 'var(--text-3)' }}>
           Questions? Email{' '}
-          <a href="mailto:support@ielts.camp" style={{ color: 'var(--accent)', textDecoration: 'none' }}>support@ielts.camp</a>.
+          <a href="mailto:hello@ielts.camp" style={{ color: 'var(--accent)', textDecoration: 'none' }}>hello@ielts.camp</a>.
         </div>
       </article>
       <PublicFooter />

@@ -158,9 +158,9 @@ export default function LoginClient() {
             </label>
             <input id="login-email" autoComplete="email" ref={emailRef} type="email" value={email} onChange={e => setEmail(e.target.value)} required
               placeholder="you@example.com"
-              style={{ width: '100%', padding: '11px 14px', borderRadius: 8, fontSize: 14, border: '1px solid var(--border-strong)', background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none', boxSizing: 'border-box' }}
+              style={{ width: '100%', padding: '11px 14px', borderRadius: 8, fontSize: 14, border: '1px solid var(--field-line)', background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none', boxSizing: 'border-box' }}
               onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
-              onBlur={e => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
+              onBlur={e => (e.currentTarget.style.borderColor = 'var(--field-line)')}
             />
           </div>
 
@@ -176,9 +176,9 @@ export default function LoginClient() {
             <div style={{ position: 'relative' }}>
               <input id="login-password" autoComplete="current-password" ref={passwordRef} type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} required
                 placeholder="••••••••"
-                style={{ width: '100%', padding: '11px 46px 11px 14px', borderRadius: 8, fontSize: 14, border: '1px solid var(--border-strong)', background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none', boxSizing: 'border-box' }}
+                style={{ width: '100%', padding: '11px 46px 11px 14px', borderRadius: 8, fontSize: 14, border: '1px solid var(--field-line)', background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none', boxSizing: 'border-box' }}
                 onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
-                onBlur={e => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
+                onBlur={e => (e.currentTarget.style.borderColor = 'var(--field-line)')}
               />
               <button type="button" onClick={() => setShowPassword(s => !s)} aria-label={t(showPassword ? 'auth.hidePassword' : 'auth.showPassword')}
                 style={{ position: 'absolute', right: 4, top: '50%', transform: 'translateY(-50%)', width: 36, height: 36, display: 'grid', placeItems: 'center', color: 'var(--text-2)', background: 'none', border: 'none', borderRadius: 8, cursor: 'pointer' }}>

@@ -260,14 +260,6 @@ export default function PrivacyPage() {
         </li>
         <li>
           <Link
-            href="/termsConditions"
-            className="text-blue-600 hover:underline"
-          >
-            Terms and Conditions
-          </Link>
-        </li>
-        <li>
-          <Link
             href="/refund"
             className="text-blue-600 hover:underline"
           >

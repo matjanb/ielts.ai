@@ -15,6 +15,7 @@ import { useAbandonTracker } from '@/lib/agent/useAbandonTracker'
 import { REACTION_STORAGE_KEY } from '@/components/agent/ReactionBanner'
 import { ExamClock } from '@/components/mock/ExamClock'
 import { ExamQuestionNav, useQuestionJump, type NavQuestion } from '@/components/mock/ExamQuestionNav'
+import { SubmitReview } from '@/components/test/SubmitReview'
 import { MockAudio } from '@/components/mock/MockAudio'
 import { loadSection, saveSection } from '@/lib/mock/section'
 import { LISTENING_CHECK_SECONDS, type AudioPosition } from '@/lib/mock/timing'
@@ -243,7 +244,7 @@ function RadioQuestion({
                   <div className={`shrink-0 w-[18px] h-[18px] rounded-full border-2 flex items-center justify-center transition-all ${
                     selected ? 'border-[var(--accent)] bg-[var(--accent)]' : 'border-[var(--field-line)]'
                   }`}>
-                    {selected && <div className="w-[7px] h-[7px] rounded-full bg-white" />}
+                    {selected && <div className="w-[7px] h-[7px] rounded-full bg-[var(--accent-fg)]" />}
                   </div>
                   <span className={`text-sm font-bold ${
                     selected ? 'text-[var(--accent)]' : 'text-[var(--text-2)]'
@@ -274,7 +275,7 @@ function RadioQuestion({
                 <div className={`shrink-0 w-[16px] h-[16px] rounded-full border-2 flex items-center justify-center transition-all ${
                   selected ? 'border-[var(--accent)] bg-[var(--accent)]' : 'border-[var(--field-line)]'
                 }`}>
-                  {selected && <div className="w-[6px] h-[6px] rounded-full bg-white" />}
+                  {selected && <div className="w-[6px] h-[6px] rounded-full bg-[var(--accent-fg)]" />}
                 </div>
                 {opt.letter}
               </button>
@@ -295,9 +296,9 @@ function RadioQuestion({
                 <div className={`shrink-0 mt-0.5 w-[18px] h-[18px] rounded-full border-2 flex items-center justify-center transition-all duration-150 ${
                   selected
                     ? 'border-[var(--accent)] bg-[var(--accent)]'
-                    : 'border-[var(--border-strong)]'
+                    : 'border-[var(--field-line)]'
                 }`}>
-                  {selected && <div className="w-[7px] h-[7px] rounded-full bg-white" />}
+                  {selected && <div className="w-[7px] h-[7px] rounded-full bg-[var(--accent-fg)]" />}
                 </div>
                 <span className={`text-sm leading-relaxed transition-colors ${
                   selected
@@ -1460,7 +1461,7 @@ function MultiBoxCard({
                 }`}
               >
                 <div className={`shrink-0 w-4 h-4 rounded border-2 flex items-center justify-center transition-all ${
-                  isSelected ? 'bg-indigo-500 border-indigo-500' : 'border-[var(--border-strong)]'
+                  isSelected ? 'bg-indigo-500 border-indigo-500' : 'border-[var(--field-line)]'
                 }`}>
                   {isSelected && (
                     <svg viewBox="0 0 10 8" className="w-2.5 h-2">
@@ -1695,11 +1696,11 @@ function MultiSelectBlock({
               <div className={`shrink-0 w-4 h-4 rounded border-2 flex items-center justify-center transition-all ${
                 isSelected
                   ? 'bg-[var(--accent)] border-[var(--accent)]'
-                  : 'border-[var(--border-strong)]'
+                  : 'border-[var(--field-line)]'
               }`}>
                 {isSelected && (
                   <svg viewBox="0 0 10 8" className="w-2.5 h-2">
-                    <path d="M1 4l3 3 5-6" stroke="white" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M1 4l3 3 5-6" stroke="var(--accent-fg)" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 )}
               </div>
@@ -1969,20 +1970,12 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
   const [starting, setStarting] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState(false)
-  // Two-step submit when questions are blank: one stray click on the header
-  // button used to hand in an empty test (band 2.5) and, in the free mock,
-  // burn the user's only Listening/Reading grade.
-  // The question stays until the student answers something more: it used to
-  // vanish after five seconds, too fast for a screen reader or a slow hand.
-  const [confirmBlank, setConfirmBlank] = useState(false)
-  function requestSubmit(unanswered: number) {
-    if (unanswered > 0 && !confirmBlank) {
-      setConfirmBlank(true)
-      return
-    }
-    setConfirmBlank(false)
-    handleSubmit()
-  }
+  // Submit opens a check of all the answers first: one stray click on the
+  // header button used to hand in an empty test and, in the free mock, burn
+  // the user's only Listening/Reading grade.
+  const [reviewOpen, setReviewOpen] = useState(false)
+  // A part opened from the check before handing in stays silent: the student came to fill a gap, not to hear the part again from the start.
+  const [quietPart, setQuietPart] = useState(false)
   const [attemptId, setAttemptId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -2111,7 +2104,6 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
   }, [attemptId])
 
   function setAnswer(questionId: string, value: string) {
-    setConfirmBlank(false)
     setAnswers(prev => ({ ...prev, [questionId]: value }))
     saveAnswer(questionId, value)
   }
@@ -2144,6 +2136,8 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
   async function handleSubmit() {
     if (submitting) return
     setSubmitting(true)
+    // The timer can hand the test in while the check is open: the result or the retry notice must not sit behind it.
+    setReviewOpen(false)
     setSubmitError(false)
 
     const durationSeconds = startedAtRef.current
@@ -2206,7 +2200,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
   if (loadError || !test) {
     return (
       <div style={{ maxWidth: 480, margin: '0 auto' }}>
-        <div className="card" style={{ padding: 36, textAlign: 'center', boxShadow: 'var(--shadow-lg)' }}>
+        <div role="alert" className="card" style={{ padding: 36, textAlign: 'center', boxShadow: 'var(--shadow-lg)' }}>
           <div style={{ width: 44, height: 44, borderRadius: 12, background: 'color-mix(in srgb, var(--danger) 12%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
             <AlertCircle size={20} style={{ color: 'var(--danger)' }} />
           </div>
@@ -2279,14 +2273,14 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
   const answeredCount = Object.values(answers).filter(Boolean).length
 
   return (
-    // Any touch that is not the Submit button itself takes the armed "submit
-    // with blanks" back, so a stray tap minutes later cannot hand the test in.
-    <div onPointerDownCapture={e => { if (confirmBlank && !(e.target as Element).closest('[data-submit]')) setConfirmBlank(false) }}
-      style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+      <SubmitReview open={reviewOpen} questions={navQuestions} answers={answers} flags={flags} partLabel={t('mockExam.part')}
+        submitting={submitting} onJump={q => { setQuietPart(true); jump(q) }} onClose={() => setReviewOpen(false)}
+        onSubmit={handleSubmit} />
 
       {/* ── Section transition toast ── */}
       {sectionToast && (
-        <div style={{ position: 'sticky', top: 0, zIndex: 50, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>
+        <div role="status" style={{ position: 'sticky', top: 0, zIndex: 50, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>
           <div style={{ marginTop: 6, padding: '5px 16px', borderRadius: 999, background: 'var(--accent)', color: 'var(--accent-fg)', fontSize: 12, fontWeight: 600, boxShadow: 'var(--shadow-lg)' }}>
             🎧 {sectionToast}
           </div>
@@ -2319,12 +2313,11 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
           {!isMobile && <span style={{ fontSize: 11, opacity: 0.7 }}>{answeredCount}/{questions.length} {t('listening.answered')}</span>}
           {!mockId ? <TestTimer totalSeconds={1800} onExpire={handleTimeExpire} />
             : checkStartedAt != null ? <ExamClock seconds={checkLeft} warnAt={30} label={isMobile ? undefined : t('mockExam.check')} />
-            : audioLeft != null && <ExamClock seconds={audioLeft + LISTENING_CHECK_SECONDS} />}
-          <button data-submit type="button" onBlur={() => setConfirmBlank(false)} onClick={() => requestSubmit(questions.length - answeredCount)} disabled={submitting}
-            style={{ padding: '5px 14px', background: confirmBlank ? '#c0392b' : 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
-            {submitting ? t('listening.submitting') : confirmBlank ? t('common.submitBlankConfirm', { n: String(questions.length - answeredCount) }) : t('listening.submitTest')}
+            : audioLeft != null && <ExamClock seconds={audioLeft + LISTENING_CHECK_SECONDS} announce />}
+          <button type="button" aria-haspopup="dialog" onClick={() => setReviewOpen(true)} disabled={submitting}
+            style={{ padding: '5px 14px', background: 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
+            {submitting ? t('listening.submitting') : t('listening.submitTest')}
           </button>
-          <span className="sr-only" role="status">{confirmBlank ? t('common.submitBlankConfirm', { n: String(questions.length - answeredCount) }) : ''}</span>
         </div>
       </div>
 
@@ -2332,7 +2325,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
       {!mockId ? (
         <AudioPlayer
           audioUrl={currentSection?.audio_url ?? null}
-          autoPlay={started}
+          autoPlay={started && !quietPart}
           sectionLabel={`${t('listening.section')} ${currentSection?.section_number ?? 1} ${t('listening.of')} ${sections.length || 4}`}
         />
       ) : checkStartedAt == null ? (
@@ -2445,7 +2438,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
             const allDone = done === sqs.length && sqs.length > 0
             const active = i === currentSectionIdx
             return (
-              <button key={s.id} type="button" aria-current={active ? 'true' : undefined} onClick={() => setCurrentSectionIdx(i)} style={{
+              <button key={s.id} type="button" aria-current={active ? 'true' : undefined} onClick={() => { setQuietPart(false); setCurrentSectionIdx(i) }} style={{
                 flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center',
                 padding: '12px 8px',
                 borderTop: `2px solid ${active ? 'var(--accent)' : 'transparent'}`,

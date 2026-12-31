@@ -14,6 +14,8 @@ import { CoachToaster } from '@/components/agent/CoachToaster'
 import { NotificationsPanel } from '@/components/ui/NotificationsPanel'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { signOut, getUser, getSessionUserId } from '@/lib/services/auth'
+import { SUPPORT_MAIL, SUPPORT_EMAIL } from '@/lib/support'
+import { LAST_PAGE_KEY } from '@/lib/utils/lastPage'
 import { getNotifications, type NotifItem } from '@/lib/services/notifications'
 import { getEntitlement, type Entitlement } from '@/lib/services/entitlement'
 import { openMock } from '@/lib/services/mock'
@@ -84,6 +86,7 @@ const ICON_PATHS: Record<string, React.ReactNode> = {
   puzzle:     <><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3M15.5 11.5h.01M17.5 13.5h.01"/></>,
   users:      <><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></>,
   lock:       <><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></>,
+  mail:       <><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></>,
 }
 
 function NavIcon({ name, size = 18, color = 'currentColor', strokeWidth = 1.8 }: { name: string; size?: number; color?: string; strokeWidth?: number }) {
@@ -239,6 +242,8 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
     const handler = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
+        // A modal window is open (the check before a test is handed in): the search would open under it.
+        if (document.querySelector('dialog[open]')) return
         setPaletteOpen(o => !o)
       }
     }
@@ -318,7 +323,9 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
     }
     if (ent.subscribed) return
     const area = areaOf(pathname)
-    if (area && ent.locked.includes(area)) router.replace(`/subscription?from=${area}`)
+    if (area && ent.locked.includes(area)) { router.replace(`/subscription?from=${area}`); return }
+    // The plans page offers the way back to the last open page of the cabinet.
+    try { sessionStorage.setItem(LAST_PAGE_KEY, pathname) } catch { /* storage blocked: the link leads to the cabinet */ }
   }, [ent, pathname, router])
 
   // Current page label for breadcrumb
@@ -330,7 +337,12 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   return (
     <div style={{ position: 'relative', minHeight: 'var(--full-h)', background: 'var(--bg)' }}>
       {/* first Tab stop: past the menu, straight to the page */}
-      <a href="#main" className="skip-link" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>{t('nav.skip')}</a>
+      <a href="#main" className="skip-link" onClick={e => {
+        e.preventDefault()
+        // The page is switched off while the phone menu is open, so the menu closes first.
+        setMobileNavOpen(false)
+        requestAnimationFrame(() => document.getElementById('main')?.focus())
+      }}>{t('nav.skip')}</a>
 
       {/* Invisible left-edge hover zone (desktop only) */}
       {/* Only while the menu floats over the page: a pinned menu has the page beside it,
@@ -525,9 +537,10 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
               {([
                 ...(subscribed ? [] : [{ icon: 'lock', label: t('freeTier.upgrade'), action: () => { router.push('/subscription'); setUserMenuOpen(false) }, accent: true }]),
                 { icon: 'settings', label: t('dashboard.settings'), action: () => { router.push('/dashboard/settings'); setUserMenuOpen(false) } },
+                { icon: 'mail', label: t('footer.navContact'), note: SUPPORT_EMAIL, action: () => { window.location.href = SUPPORT_MAIL; setUserMenuOpen(false) } },
                 null,
                 { icon: 'logout', label: t('nav.logout'), action: handleSignOut, danger: true },
-              ] as Array<{ icon: string; label: string; action: () => void; danger?: boolean; accent?: boolean } | null>).map((item, i) => {
+              ] as Array<{ icon: string; label: string; note?: string; action: () => void; danger?: boolean; accent?: boolean } | null>).map((item, i) => {
                 if (!item) return <div key={i} style={{ height: 1, background: 'var(--border)', margin: '4px 0' }}/>
                 const tone = item.danger ? 'var(--danger)' : item.accent ? 'var(--accent)' : 'var(--text)'
                 return (
@@ -542,7 +555,8 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
                   onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
                   >
                     <NavIcon name={item.icon} size={14} color={item.danger ? 'var(--danger)' : item.accent ? 'var(--accent)' : 'var(--text-2)'} />
-                    {item.label}
+                    {/* The address is on screen too: a device with no mail app opens nothing. */}
+                    <span style={{ minWidth: 0 }}>{item.label}{item.note && <span style={{ display: 'block', fontSize: 11.5, color: 'var(--text-2)' }}>{item.note}</span>}</span>
                   </button>
                 )
               })}

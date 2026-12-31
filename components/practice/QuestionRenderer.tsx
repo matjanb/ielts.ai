@@ -5,7 +5,7 @@ import type { Question } from '@/lib/types/database'
 import { isAnswerCorrect } from '@/lib/utils/answerChecking'
 import { parseMcOptions, mcQuestionText, parseImageUrl } from '@/lib/utils/mcOptions'
 import { splitInstruction } from '@/lib/utils/readingInstruction'
-import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { useLanguage, htmlLang } from '@/lib/i18n/LanguageContext'
 import { TestImage } from '@/components/ui/TestImage'
 
 /* Strip a leading "[...]" instruction block from the question text. */
@@ -35,12 +35,12 @@ function matchingPool(q: Question): { key: string; text: string }[] | null {
 
 const selectStyle: CSSProperties = {
   padding: '8px 12px', borderRadius: 8, fontSize: 14,
-  border: '1px solid var(--border-strong)', background: 'var(--bg-elev)',
+  border: '1px solid var(--field-line)', background: 'var(--bg-elev)',
   color: 'var(--text)', outline: 'none', cursor: 'pointer', maxWidth: '100%',
 }
 const inputStyle: CSSProperties = {
   padding: '9px 12px', borderRadius: 8, fontSize: 14,
-  border: '1px solid var(--border-strong)', background: 'var(--bg-elev)',
+  border: '1px solid var(--field-line)', background: 'var(--bg-elev)',
   color: 'var(--text)', outline: 'none', minWidth: 220,
 }
 
@@ -63,7 +63,10 @@ export function QuestionRenderer({
   onChange: (v: string) => void
   revealed?: boolean
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  // The test is English; the hints around it are in the student's language.
+  const own = htmlLang(language)
+  const name = `Question ${question.question_number}`
   const type = question.question_type
   const correctAns = question.correct_answer ?? ''
   const isCorrect = revealed && isAnswerCorrect(value, correctAns)
@@ -94,6 +97,7 @@ export function QuestionRenderer({
           return (
             <button
               key={opt}
+              type="button" aria-pressed={value === opt}
               onClick={() => !revealed && onChange(opt)}
               disabled={revealed}
               style={{
@@ -117,7 +121,7 @@ export function QuestionRenderer({
 
     if (options.length === 0) {
       // Nothing parseable — last-resort free text so the question is still answerable.
-      input = <input value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={inputStyle} placeholder={t('practice.qrYourAnswer')} />
+      input = <input aria-label={name} value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={inputStyle} placeholder={t('practice.qrYourAnswer')} />
     } else if (optionImages.length > 0) {
       // Each option is its own picture: a tile grid with a letter badge.
       input = (
@@ -125,7 +129,7 @@ export function QuestionRenderer({
           {options.map((opt, i) => {
             const c = optColors(stateOf(opt.value))
             return (
-              <button key={opt.value} onClick={() => !revealed && onChange(opt.value)} disabled={revealed}
+              <button key={opt.value} type="button" aria-pressed={value === opt.value} onClick={() => !revealed && onChange(opt.value)} disabled={revealed}
                 style={{ display: 'flex', flexDirection: 'column', padding: 0, overflow: 'hidden', borderRadius: 12,
                   border: `2px solid ${c.border}`, background: c.bg, cursor: revealed ? 'default' : 'pointer', transition: 'all .15s' }}>
                 {optionImages[i] && (
@@ -151,7 +155,7 @@ export function QuestionRenderer({
             const c = optColors(stateOf(opt.value))
             const labelText = opt.text && opt.text !== opt.letter ? opt.text : ''
             return (
-              <button key={opt.value} onClick={() => !revealed && onChange(opt.value)} disabled={revealed}
+              <button key={opt.value} type="button" aria-pressed={value === opt.value} onClick={() => !revealed && onChange(opt.value)} disabled={revealed}
                 style={{ width: '100%', textAlign: 'left', display: 'flex', alignItems: 'flex-start', gap: 12,
                   padding: '11px 14px', borderRadius: 11, fontSize: 14, lineHeight: 1.45,
                   border: `1.5px solid ${c.border}`, background: c.bg, color: c.fg,
@@ -169,20 +173,20 @@ export function QuestionRenderer({
   } else if (type === 'matching' || type === 'matching_headings') {
     const opts = parseKeyed(bracket(question.question_text) ?? '')
     input = opts.length > 0 ? (
-      <select value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={selectStyle}>
-        <option value="">{t('practice.qrSelect')}</option>
+      <select aria-label={name} value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={selectStyle}>
+        <option value="" lang={own}>{t('practice.qrSelect')}</option>
         {opts.map(o => <option key={o.key} value={o.key}>{o.key} — {o.label}</option>)}
       </select>
     ) : (
-      <input value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={inputStyle} placeholder={t('practice.qrYourAnswer')} />
+      <input aria-label={name} value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={inputStyle} placeholder={t('practice.qrYourAnswer')} />
     )
 
   // ── Matching pool (choose a letter A–G from a shared option box) ──────────
   } else if (matchingPool(question)) {
     const pool = matchingPool(question)!
     input = (
-      <select value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={selectStyle}>
-        <option value="">{t('practice.qrSelect')}</option>
+      <select aria-label={name} value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={selectStyle}>
+        <option value="" lang={own}>{t('practice.qrSelect')}</option>
         {pool.map(p => <option key={p.key} value={p.key}>{p.key} — {p.text}</option>)}
       </select>
     )
@@ -194,7 +198,7 @@ export function QuestionRenderer({
         {question.image_url && (
           <TestImage src={question.image_url} alt="Question diagram" style={{ borderRadius: 10, border: '1px solid var(--border)' }} />
         )}
-        <input value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={inputStyle} placeholder={t('practice.qrType')} />
+        <input aria-label={name} value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={inputStyle} placeholder={t('practice.qrType')} />
       </div>
     )
   }
@@ -208,13 +212,13 @@ export function QuestionRenderer({
         <span style={{ flexShrink: 0, fontSize: 12, fontWeight: 700, color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums', marginTop: 2 }}>
           Q{question.question_number}
         </span>
-        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div lang="en" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
           {wordLimit && <p style={{ margin: 0, fontSize: 12.5, fontStyle: 'italic', lineHeight: 1.5, color: 'var(--text-3)' }}>{wordLimit}</p>}
           {qText && <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: 'var(--text)' }}>{qText}</p>}
           {input}
           {revealed && !isCorrect && (
-            <div style={{ fontSize: 12.5, color: 'var(--danger)' }}>
-              {t('practice.qrCorrect')}: <strong style={{ color: 'var(--text)' }}>{correctAns}</strong>
+            <div lang={own} style={{ fontSize: 12.5, color: 'var(--danger)' }}>
+              {t('practice.qrCorrect')}: <strong lang="en" style={{ color: 'var(--text)' }}>{correctAns}</strong>
             </div>
           )}
         </div>

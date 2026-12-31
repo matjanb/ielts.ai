@@ -1,10 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter, useParams, useSearchParams } from 'next/navigation'
+import { useParams, useSearchParams } from 'next/navigation'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { loadAttemptReview, type AttemptReview } from '@/lib/services/review'
 import { MistakeReview, MistakesFailed } from '@/components/test/MistakeReview'
+import { ResultNav } from '@/components/test/ResultNav'
 import { ReactionBanner } from '@/components/agent/ReactionBanner'
 import { SkRows } from '@/components/ui/Skeleton'
 
@@ -12,7 +13,6 @@ interface SectionScore { correct: number; total: number }
 
 export default function ListeningResultsPage() {
   const { t } = useLanguage()
-  const router = useRouter()
   const params = useParams<{ testId: string }>()
   const searchParams = useSearchParams()
 
@@ -165,25 +165,7 @@ export default function ListeningResultsPage() {
         </div>
       ) : null}
 
-      {/* Actions */}
-      <div style={{ display: 'flex', gap: 12, marginTop: 24 }}>
-        <button onClick={() => router.push('/dashboard')} style={{
-          flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-          padding: '13px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 600,
-          border: '1px solid var(--border-strong)', background: 'transparent', color: 'var(--text)', cursor: 'pointer',
-        }}>
-          <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 11l9-7 9 7v9a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"/></svg>
-          {t('listening.backToDashboard')}
-        </button>
-        <button onClick={() => router.push(`/listening/${testId}`)} style={{
-          flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-          padding: '13px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 600,
-          background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer',
-        }}>
-          <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.5 8A9 9 0 0 0 5.2 5.2L1 10M23 14l-4.2 4.8A9 9 0 0 1 3.5 16"/></svg>
-          {t('listening.retakeTest')}
-        </button>
-      </div>
+      <div style={{ marginTop: 24 }}><ResultNav skill="listening" testId={testId} /></div>
     </div>
   )
 }

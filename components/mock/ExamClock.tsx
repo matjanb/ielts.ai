@@ -2,7 +2,12 @@ import { Clock } from 'lucide-react'
 import { formatClock } from '@/lib/mock/timing'
 import { TimeLeftNote } from '@/components/test/TimeLeftNote'
 
-export function ExamClock({ seconds, label, warnAt = 300 }: { seconds: number; label?: string; warnAt?: number }) {
+/**
+ * `announce` tells a screen reader that 10, 5 and 1 minutes are left. Only for
+ * the long clock of a section: a one- or two-minute countdown, and Speaking,
+ * where the student is talking, stay silent.
+ */
+export function ExamClock({ seconds, label, warnAt = 300, announce = false }: { seconds: number; label?: string; warnAt?: number; announce?: boolean }) {
   const urgent = seconds < warnAt
   return (
     <span role="timer" style={{
@@ -13,7 +18,7 @@ export function ExamClock({ seconds, label, warnAt = 300 }: { seconds: number; l
       <Clock size={13} strokeWidth={2.2} />
       {label && <span style={{ fontWeight: 600 }}>{label}</span>}
       {formatClock(seconds)}
-      <TimeLeftNote seconds={seconds} />
+      {announce && <TimeLeftNote seconds={seconds} />}
     </span>
   )
 }

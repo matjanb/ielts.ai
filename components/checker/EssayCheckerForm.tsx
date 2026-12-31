@@ -175,7 +175,7 @@ export function EssayCheckerForm() {
           </div>
 
           {SITE_KEY && <div ref={turnstileRef} style={{ marginTop: 14 }} />}
-          {error && <div style={{ color: 'var(--danger)', fontSize: 13, marginTop: 10 }}>{error}</div>}
+          {error && <div role="alert" style={{ color: 'var(--danger)', fontSize: 13, marginTop: 10 }}>{error}</div>}
 
           <button onClick={submit} disabled={!canSubmit} style={{
             marginTop: 16, width: '100%', minHeight: 50, padding: 14, borderRadius: 'var(--radius-btn)', fontSize: 15, fontWeight: 700, border: 'none',
