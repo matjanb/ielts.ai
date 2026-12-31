@@ -12,6 +12,7 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <LegalPage
+      summary="privacy"
       title="Privacy Policy"
       updated="2 June 2026"
       intro="IELTS Camp ('we', 'our', or 'us') is committed to protecting your privacy and handling your personal information responsibly. This Privacy Policy explains what information we collect, how we use it, how we share it, and the rights and choices available to you when using our website, applications, and services."

@@ -524,6 +524,10 @@ input[aria-label^="Question"]:focus-visible, select[aria-label^="Question"]:focu
   outline: 2px solid var(--accent) !important; outline-offset: 2px !important; border-radius: 3px;
 }
 
+/* The coach's message: on a phone it sits above the bottom menu, not on it */
+.coach-toast { right: 20px; bottom: 20px; }
+@media (max-width: 768px) { .coach-toast { left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); } }
+
 /* A row of the activity log that opens a result */
 .log-row:hover { background: var(--bg-soft); }
 .log-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }

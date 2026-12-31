@@ -9,15 +9,15 @@ export function LegalPage({ title, updated, intro, sections, summary = false }: 
   updated: string
   intro: string
   sections: Section[]
-  /** Payment and refund terms in short, in the reader's language, above the legal text. */
-  summary?: boolean
+  /** The text in short, in the reader's language, above the legal text: payment and refund terms, or privacy. */
+  summary?: boolean | 'privacy'
 }) {
   return (
     <div style={{ minHeight: 'var(--full-h)', background: 'var(--bg)', color: 'var(--text)' }}>
       <PublicHeader />
 
       <main style={{ maxWidth: 760, margin: '0 auto', padding: '56px 24px 96px' }}>
-      {summary && <LegalSummary />}
+      {summary && <LegalSummary kind={summary === 'privacy' ? 'privacy' : 'payment'} />}
       {/* the legal text is English in every interface language: readers and translators need to know */}
       <article lang="en">
         <h1 style={{ fontSize: 40, fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 8px' }}>{title}</h1>

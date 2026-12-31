@@ -465,7 +465,7 @@ function ActivityLog({ data }: { data: PageData }) {
       ts: new Date(sub.created_at).getTime(),
       icon: 'pencil', color: 'var(--warn)',
       title: t('progress.submittedWriting', { n: sub.task_type === '1' ? '1' : '2' }),
-      meta: sub.band_score != null ? `${sub.band_score.toFixed(1)} ${t('progress.bandFeedbackReady')}` : t('progress.pendingReview'),
+      meta: sub.band_score != null ? t('progress.bandReady', { band: sub.band_score.toFixed(1) }) : t('progress.pendingReview'),
       // A checked essay opens with its whole breakdown.
       href: sub.band_score != null ? `/dashboard/essay/${sub.id}` : undefined,
     })),
@@ -504,7 +504,7 @@ function ActivityLog({ data }: { data: PageData }) {
               <Icon name={e.icon} size={14} color={e.color} />
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 13.5, fontWeight: 500, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{e.title}</div>
+              <div style={{ fontSize: 13.5, fontWeight: 500, color: 'var(--text)', overflowWrap: 'anywhere' }}>{e.title}</div>
               <div style={{ fontSize: 12, color: 'var(--text-3)' }}>{e.meta}</div>
             </div>
             {e.href && <Icon name="chevronRight" size={14} color="var(--text-3)" />}

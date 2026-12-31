@@ -73,12 +73,12 @@ export default function ListeningResultsPage() {
 
         {/* Section breakdown */}
         {sectionNums.length > 0 && (
-          <div style={{ width: '100%', borderTop: '1px solid var(--border)', paddingTop: 20, display: 'grid', gridTemplateColumns: `repeat(${Math.min(4, sectionNums.length)}, 1fr)`, gap: 12 }}>
+          <div style={{ width: '100%', borderTop: '1px solid var(--border)', paddingTop: 20, display: 'grid', gridTemplateColumns: `repeat(${Math.min(4, sectionNums.length)}, minmax(0, 1fr))`, gap: 'clamp(6px, 2vw, 12px)' }}>
             {sectionNums.map(n => {
               const sc = sectionScores[String(n)] ?? { correct: 0, total: 0 }
               const pct = sc.total > 0 ? Math.round((sc.correct / sc.total) * 100) : 0
               return (
-                <div key={n} style={{ padding: 14, background: 'var(--bg-soft)', borderRadius: 12, textAlign: 'center' }}>
+                <div key={n} style={{ padding: 'clamp(8px, 2.6vw, 14px)', minWidth: 0, background: 'var(--bg-soft)', borderRadius: 12, textAlign: 'center' }}>
                   <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--text-3)', marginBottom: 6 }}>
                     {t('listening.section')} {n}
                   </div>

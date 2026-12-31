@@ -990,7 +990,8 @@
     "submitted": "Yuborildi",
     "today": "Bugun",
     "skillDetails": "Koʻnikmalar tafsiloti",
-    "weakSpots": "Zaif joylar"
+    "weakSpots": "Zaif joylar",
+    "bandReady": "Ball {{band}} · SI tahlili tayyor"
   },
   "plan": {
     "roadmapSub": "{{band}} ballga {{weeks}} haftalik reja · {{tasks}} topshiriq",
@@ -1721,7 +1722,14 @@
     "sum3": "Xariddan keyin 7 kun ichida soʻrasangiz, birinchi toʻlovni toʻliq qaytaramiz, sababini tushuntirish shart emas. {{email}} manziliga yozing.",
     "sum4": "Uzaytirish uchun olingan toʻlov qaytarilmaydi, shuning uchun obunani uzaytirish sanasidan oldin bekor qiling. Ikki marta yechilgan yoki texnik xato tufayli yechilgan toʻlovni, shuningdek qonun talab qilgan har qanday toʻlovni qaytaramiz.",
     "sumNote": "Bu qisqacha mazmun. Ingliz tilidagi toʻliq matnlar amal qiladi:",
-    "sumRefund": "Qaytarish siyosati"
+    "sumRefund": "Qaytarish siyosati",
+    "privTitle": "Maʼlumotlaringiz haqida qisqacha",
+    "priv1": "Biz hisob maʼlumotlarini (ismingiz va pochtangiz), javoblaringiz, ballaringiz va taraqqiyotingizni, shuningdek tekshirishga yuborgan insho va ovoz yozuvlaringizni saqlaymiz.",
+    "priv2": "SI Writing va Speaking javoblaringizni faqat tahlil va ball bahosini berish uchun oʻqiydi. Ishlaringizdan ommaviy SI modellarini oʻqitish uchun ataylab foydalanmaymiz.",
+    "priv3": "Toʻlov Paddle orqali oʻtadi. Kartaning toʻliq maʼlumotlarini saqlamaymiz.",
+    "priv4": "Hisobsiz tekshirilgan insho 7 kungacha saqlanadi, keyin oʻchiriladi.",
+    "priv5": "Sizni boshqa saytlarda kuzatadigan reklama tarmoqlaridan foydalanmaymiz. Maʼlumotlaringizni koʻrsatish, tuzatish yoki oʻchirishni soʻrashingiz mumkin: {{email}} manziliga yozing.",
+    "privNote": "Bu qisqacha mazmun. Quyidagi ingliz tilidagi toʻliq matn amal qiladi."
   },
   "home": {
     "sub": "IELTSni uyda topshirib koʻring. Sunʼiy intellekt inshoingiz va ogʻzaki javobingizni tahlil qilib, imtihongacha mashgʻulot rejasini taklif qiladi.",

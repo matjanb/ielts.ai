@@ -69,8 +69,8 @@ export function CoachToaster() {
 
   if (!msg || inMock) return null
   return (
-    <div role="status" style={{
-      position: 'fixed', right: 20, bottom: 20, zIndex: 60,
+    <div role="status" className="coach-toast" style={{
+      position: 'fixed', zIndex: 60,
       transform: `translateY(${visible ? 0 : 16}px)`,
       opacity: visible ? 1 : 0,
       transition: 'transform 0.35s cubic-bezier(0.2,0.7,0.2,1), opacity 0.25s',
