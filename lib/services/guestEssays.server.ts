@@ -31,11 +31,14 @@ export async function keepGuestEssay(essay: Essay): Promise<boolean> {
     return false
   }
   ;(await cookies()).set(COOKIE, token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: DAYS * 86_400 })
-  after(async () => {
-    const { error: oldErr } = await db.from('guest_essays').delete().lt('created_at', oldest())
-    if (oldErr) console.error('[guestEssays] old rows', oldErr)
-  })
+  after(deleteOldGuestEssays)
   return true
+}
+
+/** The privacy page promises 7 days. Runs after every guest check and once a day (api/agent/digest). */
+export async function deleteOldGuestEssays(): Promise<void> {
+  const { error } = await createAdminClient().from('guest_essays').delete().lt('created_at', oldest())
+  if (error) await reportError('checker: old guest essays not deleted', error)
 }
 
 /** How many essays checked in this browser wait for an account. */

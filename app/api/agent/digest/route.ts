@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { secretMatches } from '@/lib/security'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { runDailyDigest } from '@/lib/agent/digest.server'
+import { deleteOldGuestEssays } from '@/lib/services/guestEssays.server'
 
 export const runtime = 'nodejs'
 // One cheap completion per user, small concurrent batches; 200-user cap fits.
@@ -14,6 +15,7 @@ export async function GET(req: NextRequest) {
   if (!secret || !secretMatches(req.headers.get('authorization'), `Bearer ${secret}`)) {
     return NextResponse.json({ ok: false }, { status: 401 })
   }
+  await deleteOldGuestEssays()
   try {
     const stats = await runDailyDigest(createAdminClient())
     console.log('[agent/digest]', stats)
