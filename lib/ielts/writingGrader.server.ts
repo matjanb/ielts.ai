@@ -70,7 +70,7 @@ const WRITING_SCHEMA = {
 // anonymously. Far fewer output tokens than the full assessment.
 const LEAN_SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['criteria', 'corrections', 'next_band_tip'],
+  required: ['criteria', 'corrections', 'next_band_tip', 'rewritten_paragraph'],
   properties: {
     criteria: {
       type: 'object', additionalProperties: false,
@@ -79,6 +79,8 @@ const LEAN_SCHEMA = {
     },
     corrections: { type: 'array', items: correction, description: '3–5 of the most important concrete errors, each quoting the exact text' },
     next_band_tip: { type: 'string', description: 'The single most important change to reach the next half band' },
+    // Promised on /essay-checker as part of the full feedback after sign-up.
+    rewritten_paragraph: { type: 'string', description: 'A model rewrite of the opening paragraph at one band higher' },
   },
 } as const
 
@@ -160,7 +162,7 @@ export async function gradeWriting(params: {
 - Logical paragraphing, one central idea per paragraph.`
 
   const completion = await openai.chat.completions.create({
-    ...carefulText(lean ? 1200 : 3400),
+    ...carefulText(lean ? 1500 : 3400),
     response_format: {
       type: 'json_schema',
       json_schema: lean

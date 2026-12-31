@@ -3,8 +3,9 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { err, getApiUser, guarded } from '@/lib/api/helpers'
 import { gradeWriting } from '@/lib/ielts/writingGrader.server'
 import { sendUpsell } from '@/lib/agent/upsell.server'
-import { claimCheck, clientIp, hashKey, mayGiveBack, type Claim } from '@/lib/services/checkerQuota.server'
+import { checksFor, claimCheck, clientIp, LIFETIME_DAY, hashKey, mayGiveBack, type Claim } from '@/lib/services/checkerQuota.server'
 import { reportError } from '@/lib/monitoring/report.server'
+import { keepGuestEssay } from '@/lib/services/guestEssays.server'
 import { countWords } from '@/lib/ielts/wordCount'
 
 export const runtime = 'nodejs'
@@ -12,13 +13,6 @@ export const maxDuration = 150
 
 // Anonymous essay checks allowed per IP per day before we push them to sign up.
 const DAILY_LIMIT = 2
-// Signed-in users (onboarding aha flow) get a small lifetime pool of lean checks
-// instead — short feedback, and it must never die on shared mobile-carrier IPs.
-const USER_LIFETIME_LIMIT = 5
-// Extra checks granted while the Telegram bot is linked (onboarding bonus).
-const TELEGRAM_BONUS_CHECKS = 2
-// The counter table is keyed by day; a fixed day makes a lifetime counter.
-const LIFETIME_DAY = '1970-01-01'
 const MAX_WORDS = 500
 const MAX_CHARS = 6000
 const MIN_WORDS_ESSAY = 50
@@ -81,13 +75,7 @@ export const POST = guarded(async (request: NextRequest) => {
     // Signed-in (onboarding aha / repeat checks): no captcha, no IP limit —
     // mobile carrier NAT shares IPs across whole cohorts. Small lifetime pool;
     // linking the Telegram bot earns +2 (the onboarding connect bonus).
-    const { data: tgLink } = await admin
-      .from('telegram_links')
-      .select('telegram_chat_id')
-      .eq('user_id', user.id)
-      .maybeSingle()
-    const limit = USER_LIFETIME_LIMIT + (tgLink?.telegram_chat_id ? TELEGRAM_BONUS_CHECKS : 0)
-    claim = await claimCheck(admin, hashKey(`user:${user.id}`), LIFETIME_DAY, limit)
+    claim = await claimCheck(admin, hashKey(`user:${user.id}`), LIFETIME_DAY, await checksFor(user.id))
     if (claim.status === 'limit') {
       // Highest-intent refusal there is: they wanted one more check.
       try {
@@ -129,22 +117,26 @@ export const POST = guarded(async (request: NextRequest) => {
       diagnostic: mode === 'mini',
     })
 
+    const essay = {
+      task_type:            taskType,
+      prompt:               taskPrompt,
+      content,
+      word_count:           wordCount,
+      band_score:           scored.band_score,
+      task_achievement:     scored.task_achievement,
+      coherence_cohesion:   scored.coherence_cohesion,
+      lexical_resource:     scored.lexical_resource,
+      grammatical_accuracy: scored.grammatical_accuracy,
+      ai_feedback:          JSON.stringify(feedback),
+    }
+    let kept = false
     if (user) {
       // Seed the user's history so the aha check shows up in Writing later.
-      const { error: saveErr } = await admin.from('writing_submissions').insert({
-        user_id:              user.id,
-        task_type:            taskType,
-        prompt:               taskPrompt,
-        content,
-        word_count:           wordCount,
-        band_score:           scored.band_score,
-        task_achievement:     scored.task_achievement,
-        coherence_cohesion:   scored.coherence_cohesion,
-        lexical_resource:     scored.lexical_resource,
-        grammatical_accuracy: scored.grammatical_accuracy,
-        ai_feedback:          JSON.stringify(feedback),
-      })
+      const { error: saveErr } = await admin.from('writing_submissions').insert({ user_id: user.id, ...essay })
       if (saveErr) await reportError('checker: essay not saved', saveErr)
+    } else {
+      // The full feedback is promised after sign-up: it waits to be opened there.
+      kept = await keepGuestEssay(essay)
     }
 
     // Anonymous teaser: overall + criteria bands + a couple of issues WITHOUT the
@@ -161,7 +153,7 @@ export const POST = guarded(async (request: NextRequest) => {
       teaserIssues: feedback.corrections.slice(0, 3).map(c =>
         user ? { quote: c.quote, issue: c.issue, fix: c.fix } : { quote: c.quote, issue: c.issue }),
       totalIssues: feedback.corrections.length,
-      ...(user ? { nextBandTip: feedback.next_band_tip } : {}),
+      ...(user ? { nextBandTip: feedback.next_band_tip } : { kept }),
       wordCount,
     })
   } catch (e) {

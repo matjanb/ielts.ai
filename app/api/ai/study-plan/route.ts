@@ -5,6 +5,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { carefulText } from '@/lib/openai/models'
 import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
+import { daysUntil } from '@/lib/dailyPlan'
 
 export const maxDuration = 300
 
@@ -78,7 +79,7 @@ export const POST = guarded(async () => {
   // Target band: profiles.target_band_score is the single source of truth (what
   // Settings updates and the dashboard reads). Fall back to onboarding, then 7.
   const { data: profileRow } = await admin
-    .from('profiles').select('target_band_score').eq('id', user.id).maybeSingle()
+    .from('profiles').select('target_band_score, exam_date').eq('id', user.id).maybeSingle()
   const targetBand = profileRow?.target_band_score ?? od.target_band ?? 7
 
   const dailyMinutes = !od.daily_hours ? 60
@@ -87,7 +88,10 @@ export const POST = guarded(async () => {
     : od.daily_hours === '2_hours' ? 120
     : 180
 
-  const weekCount = !od.timeline ? 8
+  // The exam day from Settings wins over the rough answer from the first questions.
+  const daysToExam = daysUntil(profileRow?.exam_date)
+  const weekCount = daysToExam !== undefined ? Math.min(12, Math.max(1, Math.ceil(daysToExam / 7)))
+    : !od.timeline ? 8
     : od.timeline === 'within_1_month' ? 4
     : od.timeline === '1_3_months' ? 8
     : od.timeline === '3_6_months' ? 12
@@ -198,7 +202,7 @@ Student profile:
 - Experience: ${od.experience ?? 'unknown'}
 - Current level: ${od.current_level ?? 'intermediate'}
 - Target band: ${targetBand}
-- Timeline: ${od.timeline ?? 'not_sure'}
+- Timeline: ${daysToExam !== undefined ? `the exam is on ${profileRow?.exam_date}, in ${daysToExam} days` : od.timeline ?? 'not_sure'}
 - Study goal: ${od.study_goal ?? 'personal'}
 - Available time: ${dailyMinutes} minutes/day
 

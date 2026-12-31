@@ -1,7 +1,7 @@
 import { createClient } from '@/lib/supabase/client'
 import { getSubskillAccuracy } from '@/lib/services/tests'
 import { getEntitlement } from '@/lib/services/entitlement'
-import { buildDailyPlan, buildFreePlan, dailyPlanSummary, freeSkills, dayOfYear, type DailyTask, type DailySummary } from '@/lib/dailyPlan'
+import { buildDailyPlan, buildFreePlan, dailyPlanSummary, daysUntil, freeSkills, dayOfYear, type DailyTask, type DailySummary } from '@/lib/dailyPlan'
 
 // Reads diagnostic_data (placement test) when present, falling back to
 // onboarding_data + band history. Requires migrations 002 + 003 to be applied
@@ -16,7 +16,7 @@ export interface DailyPlanContext {
   weakHints: string[]
   /** Weakest question type per skill (only when there's enough answered data). */
   weakType: Partial<Record<'reading' | 'listening', string>>
-  /** Approximate days until the exam, from the timeline/exam-date bucket. */
+  /** Days until the exam: exact when the student has set the date, else from the bucket. */
   daysToExam?: number
 }
 
@@ -24,7 +24,7 @@ const HOURS_TO_MIN: Record<string, number> = {
   '30_min': 30, '1_hour': 60, '2_hours': 120, '3_plus_hours': 180,
 }
 
-/* We don't store a real exam date — only a coarse bucket. Map each bucket to a
+/* Without an exam date from Settings there is only a coarse bucket. Map each bucket to a
  * representative day count so the plan can scale its urgency. */
 const BUCKET_TO_DAYS: Record<string, number> = {
   within_1_month: 21, '1_3_months': 60, '3_6_months': 135,
@@ -36,16 +36,17 @@ const BUCKET_TO_DAYS: Record<string, number> = {
  * Weak skills: latest measured bands + the skills flagged in the diagnostic.
  */
 export async function getDailyPlanContext(userId: string): Promise<DailyPlanContext> {
-  const [diag, onb, hist, readAcc, listenAcc] = await Promise.all([
+  const [diag, onb, hist, profile, readAcc, listenAcc] = await Promise.all([
     db().from('diagnostic_data').select('daily_study_time, weakest_skills, exam_date').eq('user_id', userId).maybeSingle(),
     db().from('onboarding_data').select('daily_hours, focus_skills, timeline').eq('user_id', userId).maybeSingle(),
     db().from('band_score_history').select('skill, score, recorded_at').eq('user_id', userId).order('recorded_at', { ascending: false }).limit(60),
+    db().from('profiles').select('exam_date').eq('id', userId).maybeSingle(),
     getSubskillAccuracy(userId, 'reading'),
     getSubskillAccuracy(userId, 'listening'),
   ])
 
   // A plan made without these would look personal and be a guess.
-  const failed = diag.error ?? onb.error ?? hist.error
+  const failed = diag.error ?? onb.error ?? hist.error ?? profile.error
   if (failed) throw failed
 
   // Weakest question type per skill — only trust it once enough questions answered.
@@ -76,10 +77,10 @@ export async function getDailyPlanContext(userId: string): Promise<DailyPlanCont
     ...(onb.data?.focus_skills ?? []),
   ]
 
-  // Approximate days to the exam from whichever bucket we have (diagnostic first,
+  // The exam day from Settings, else approximate days from whichever bucket we have (diagnostic first,
   // then onboarding timeline). 'not_sure'/missing → undefined (relaxed pacing).
   const bucket = diag.data?.exam_date ?? onb.data?.timeline
-  const daysToExam = bucket ? BUCKET_TO_DAYS[bucket] : undefined
+  const daysToExam = daysUntil(profile.data?.exam_date) ?? (bucket ? BUCKET_TO_DAYS[bucket] : undefined)
 
   return { dailyMinutes, bands, weakHints, weakType, daysToExam }
 }

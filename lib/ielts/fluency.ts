@@ -7,7 +7,7 @@ import type { SpeechTiming } from '@/lib/audio/wavSpeech'
 export interface FluencyMetrics {
   duration_ms: number
   words: number
-  /** Silent gaps between words longer than {@link PAUSE_THRESHOLD_S}. */
+  /** Silent gaps between words, normal ones between sentences too, longer than {@link PAUSE_THRESHOLD_S}. */
   pause_count: number
   pause_total_ms: number
   /** Words per minute over actual speaking time (excludes long pauses). */
@@ -35,7 +35,12 @@ export function describeFluency(m: FluencyMetrics): string {
   const secs = (m.duration_ms / 1000).toFixed(0)
   const rate = m.speech_rate_wpm === null ? 'n/a' : `${m.speech_rate_wpm} wpm`
   const pauseSecs = (m.pause_total_ms / 1000).toFixed(1)
-  return `spoke ~${secs}s, ${m.words} words, speech rate ${rate}, ${m.pause_count} long pauses totalling ${pauseSecs}s`
+  const perMin = m.duration_ms > 0 ? (m.pause_count / (m.duration_ms / 60_000)).toFixed(0) : 'n/a'
+  const each = m.pause_count > 0 ? (m.pause_total_ms / m.pause_count / 1000).toFixed(1) : '0'
+  return `spoke ~${secs}s, ${m.words} words, speech rate ${rate}, ${m.pause_count} pauses over 0.6s (${perMin} a minute, ${each}s each on average, ${pauseSecs}s in all). `
+    // Without this the examiner took every breath between sentences for a breakdown
+    // and gave a native speaker band 4.
+    + 'Pauses between sentences and ideas are normal in fluent speech, and so is a rate of about 110-180 wpm: they never lower the band. Only pauses inside phrases, searching for words, repetition and self-correction are hesitation'
 }
 
 interface MsSegment { start: number; end: number } // milliseconds

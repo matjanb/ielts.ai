@@ -1,6 +1,6 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
-import type { createAdminClient } from '@/lib/supabase/admin'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { DatabaseDownError } from '@/lib/supabase/databaseDown'
 
 // Free essay-checker quota, one counter row per (key, day).
@@ -111,3 +111,17 @@ export async function withinDailyLimit(
  */
 export const mayGiveBack = (db: ReturnType<typeof createAdminClient>, id: string) =>
   withinDailyLimit(db, 'ai-failed', id, 5, { failOpen: true })
+
+// Signed-in users (onboarding aha flow) get a small lifetime pool of lean checks
+// instead of the daily limit per IP: mobile carriers share IPs across whole cohorts.
+const USER_LIFETIME_LIMIT = 5
+// Extra checks granted while the Telegram bot is linked (onboarding bonus).
+const TELEGRAM_BONUS_CHECKS = 2
+/** The counter table is keyed by day; a fixed day makes a lifetime counter. */
+export const LIFETIME_DAY = '1970-01-01'
+
+/** Quick checks that this student has for life. */
+export async function checksFor(userId: string): Promise<number> {
+  const { data } = await createAdminClient().from('telegram_links').select('telegram_chat_id').eq('user_id', userId).maybeSingle()
+  return USER_LIFETIME_LIMIT + (data?.telegram_chat_id ? TELEGRAM_BONUS_CHECKS : 0)
+}
