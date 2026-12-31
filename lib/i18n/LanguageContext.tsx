@@ -73,7 +73,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   // Screen readers and the browser's own translation go by this.
   useEffect(() => {
-    document.documentElement.lang = language === 'kz' ? 'kk' : language === 'kg' ? 'ky' : language
+    document.documentElement.lang = htmlLang(language)
   }, [language])
 
   function setLanguage(lang: Language) {
@@ -118,4 +118,9 @@ export function useLanguage(): LanguageContextValue {
   const ctx = useContext(LanguageContext)
   if (!ctx) throw new Error('useLanguage must be used inside LanguageProvider')
   return ctx
+}
+
+// Our codes for Kazakh and Kyrgyz are country codes; browsers and screen readers need the language ones.
+export function htmlLang(language: string) {
+  return language === 'kz' ? 'kk' : language === 'kg' ? 'ky' : language
 }

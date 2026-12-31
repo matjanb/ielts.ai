@@ -5,7 +5,7 @@ import type { Question } from '@/lib/types/database'
 import { isAnswerCorrect } from '@/lib/utils/answerChecking'
 import { parseMcOptions, mcQuestionText, parseImageUrl } from '@/lib/utils/mcOptions'
 import { splitInstruction } from '@/lib/utils/readingInstruction'
-import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { htmlLang, useLanguage } from '@/lib/i18n/LanguageContext'
 import { TestImage } from '@/components/ui/TestImage'
 
 /* Strip a leading "[...]" instruction block from the question text. */
@@ -63,7 +63,7 @@ export function QuestionRenderer({
   onChange: (v: string) => void
   revealed?: boolean
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const type = question.question_type
   const correctAns = question.correct_answer ?? ''
   const isCorrect = revealed && isAnswerCorrect(value, correctAns)
@@ -214,7 +214,7 @@ export function QuestionRenderer({
           {input}
           {revealed && !isCorrect && (
             <div style={{ fontSize: 12.5, color: 'var(--danger)' }}>
-              {t('practice.qrCorrect')}: <strong style={{ color: 'var(--text)' }}>{correctAns}</strong>
+              <span lang={htmlLang(language)}>{t('practice.qrCorrect')}</span>: <strong style={{ color: 'var(--text)' }}>{correctAns}</strong>
             </div>
           )}
         </div>

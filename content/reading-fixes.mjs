@@ -21,10 +21,11 @@ const PASSAGES = [
   [1, 36, 'Such rapid and uncontrolled growth helped', 'Meanwhile, the new industries drew people from the countryside into the towns in great numbers, and this rapid and uncontrolled growth helped'],
   [1, 36, 'helped to turn parts of cities into slums.', 'left whole districts overcrowded, dirty and poor.'],
   [1, 37, 'A new style known as Modernism emerged.', 'A new style known as Modernism emerged. Its followers wanted a building to be plain and to do its job, so ornament of every kind was stripped away.'],
+  [1, 31, 'By the 1930s many buildings', 'By the 1930s some buildings'],
   [1, 38, 'were among the most influential architects.', 'were among the most influential architects. However, the slump of the 1930s and then the war left little money for building, and it was only after 1950 that their ideas were widely put into practice.'],
   [1, 40, 'made possible by light steel frames and safe passenger lifts.', 'made possible by light steel frames and safe passenger lifts. Both were developed because space in the cities was running out and more people had to be housed on a smaller area of ground.'],
-  [2, 25, 'led to angry voices in the Senate.', 'led to angry voices in the Senate, which demanded punishment for the men behind them.'],
-  [2, 20, 'the local coastline and sailing routes.', 'the local coastline and sailing routes, so they could easily slip away from any fleet sent after them.'],
+  [2, 25, 'led to angry voices in the Senate.', 'led to angry voices in the Senate, which demanded punishment for the attackers.'],
+  [2, 20, 'had no other option but to surrender.', 'had no other option but to surrender. Knowing these waters so well, the pirates could then easily slip away from any fleet sent after them.'],
   [2, 20, 'Caught in a trap, a slow merchant ship laden with goods had', 'Pirates waited for their victims there, and a slow merchant ship laden with goods had'],
   [2, 33, 'and then subsequently verify or reject it.', 'and then subsequently verify or reject it through a separate cognitive process.'],
   [2, 30, 'Regulatory agencies here tend', 'Regulatory agencies in the United States tend'],
@@ -37,13 +38,14 @@ const PASSAGES = [
   [3, 25, "common experience for athletes when they're under pressure.", "common experience for athletes when they're under pressure. How strongly it is felt depends on the importance of the event and on how much the athlete believes is expected of them."],
   [5, 19, 'Despite arising in the last half century, the new global', 'In a joint article, Julie Hunter, Julian Aguon and Pradeep Singh write that, despite arising in the last half century, the new global'],
   [5, 22, 'The surface of the Moon, Mars and even Venus have', 'They add that the surfaces of the Moon, Mars and even Venus have'],
-  [6, 5, 'wholesalers and transport companies, not the producers.', 'wholesalers and transport companies, not the producers. The varieties on sale were picked because they can stand such long journeys, not because they taste good.'],
-  [6, 10, 'uses 90% less water than a classic intensive farm for the same yield.', 'uses 90% less water than a classic intensive farm for the same yield. It also needs less electricity than any other way of growing the same crops: the sun provides the light, and the pumps run for only a few minutes an hour.'],
+  [6, 5, 'wholesalers and transport companies, not the producers.', 'wholesalers and transport companies, not the producers. The varieties on sale were picked because they can stand journeys like these, not because they taste good.'],
+  [6, 10, 'uses 90% less water than a classic intensive farm for the same yield.', 'uses 90% less water than a classic intensive farm for the same yield. It also needs less electricity than other types of farming: the sun provides the light, and the pumps run for only a few minutes an hour.'],
   [6, 12, 'take up a lot of space for not much return.', 'take up a lot of space for not much return. Nor can we ignore the calendar: under the open sky, nearly everything we grow has its season.'],
   [6, 17, 'One such approach is called', 'One approach that yields wood of this kind is called'],
   [6, 19, 'can help ease these issues through cutting procedures.', 'can help ease these issues through cutting procedures. In a Salvage Cut, the trees that are already infected or dying are taken out.'],
   [6, 20, 'so that there are two harvests.', 'so that there are two harvests, with money coming in more than once over ten years or longer.'],
-  [6, 27, 'only about half of all missions have abided by this 25-year goal', 'only about half of all missions have met the goal of clearing a satellite out of the way within 25 years'],
+  [6, 25, 'Many species like hawthorn provide', 'Many small species like hawthorn provide'],
+  [6, 27, 'only about half of all missions have abided by this 25-year goal', 'only about half of all missions have met the goal of clearing a satellite out of the way within 25 years of the end of its working life'],
   [6, 35, 'What happens to those that fail', 'What happens to the operators that fail'],
   [7, 14, 'A chess-playing AI that can defeat', 'A chess-playing AI can now defeat'],
   [7, 14, 'in just four hours? True, these', 'in just four hours. True, these'],
@@ -56,12 +58,14 @@ const PASSAGES = [
   [18, 39, 'based on provided profiles.', 'based on provided profiles. They were free to stop whenever they wanted.'],
   [18, 40, 'We suggest that humour is not only enjoyable but more importantly, energising.', "'We suggest that humour is not only enjoyable but more importantly, energising.'"],
   [18, 8, 'an engineering solution to pedestrian safety that makes crossings feel longer, introduces psychological barriers, and encourages', 'an engineering solution to pedestrian safety that also kept the traffic flowing. They steer people towards fixed access points, where the usual way over is to cross one carriageway, wait in the middle and then cross the other. This makes crossings feel longer, introduces psychological barriers, above all for those who are the least mobile, and encourages'],
+  [18, 12, 'They divide communities', 'The rails divide communities'],
   [18, 18, 'the main way mammoths and Asian elephants differ.', 'the main way mammoths and Asian elephants differ. His team is working out which genetic traits made it possible for mammoths to survive so far north.'],
   [18, 19, 'and extra insulating fat.', 'and extra insulating fat, all of them ways of cutting down heat loss.'],
   [18, 26, 'than to bring back an extinct one.', 'than to bring back an extinct one, and in her view we are not doing nearly enough of that.'],
   [18, 28, 'so started recording his own laugh tracks.', 'so started recording his own laugh tracks. He wanted people on their sofas to feel that they were sitting in a full theatre and sharing the joke with everyone around them.'],
   [18, 30, 'and two high-status members.', 'and two high-status members. Each student was teased by the others in the group and then took a turn at teasing them.'],
   [18, 31, 'based on their position of power.', 'based on their position of power, whereas high-status individuals laughed in the same dominant way whichever part they were playing.'],
+  [18, 31, 'significantly higher in status.', 'significantly higher in status. High-status individuals, however, were recognised as such even from the few submissive laughs that they produced.'],
   [18, 38, 'Analysis revealed that high-status', 'Analysis revealed that, just as the team had expected, high-status'],
   [17, 1, 'The tree produces small, yellow,', 'Its dark green leaves are oval and end in a point. The tree produces small, yellow,'],
   [17, 5, 'the Arabs were the exclusive importers of the spice to Europe.', 'the Arabs were the exclusive importers of the spice to Europe. They sold it to Venetian merchants at a high price and kept its origin to themselves, so hardly anyone in Europe could say where it came from.'],
@@ -83,21 +87,20 @@ const QUESTIONS = [
   [18, 31, 'In the fifth paragraph, what did', 'What did'],
   [2, 24, 'to Rome resulted in calls for punishment.', 'to Rome resulted in calls for ___ (25) for the pirates responsible.'],
   [2, 25, 'Attacks on vessels transporting grain to Rome', 'Attacks on vessels transporting ___ (24) to Rome'],
-  [3, 27, 'in the field of mathematics.', 'in the field of mathematics because no other woman won the Fields Medal in her lifetime.'],
+  [3, 27, 'Maryam Mirzakhani is regarded as ___ (27) in the field of mathematics.', 'In her time, Maryam Mirzakhani was ___ (27) among female mathematicians because of a prize that she had won.'],
   [6, 1, 'NO MORE THAN TWO WORDS from', 'NO MORE THAN TWO WORDS AND/OR A NUMBER from'],
   [6, 2, 'NO MORE THAN TWO WORDS from', 'NO MORE THAN TWO WORDS AND/OR A NUMBER from'],
   [6, 3, 'NO MORE THAN TWO WORDS from', 'NO MORE THAN TWO WORDS AND/OR A NUMBER from'],
-  [6, 25, 'Some trees that are small, such as', 'Some trees, such as'],
   [6, 4, 'wide range of ___ (4) varieties used.', 'wide range of ___ (4) used.'],
   [6, 33, 'material that could cause explosions should', 'material that could cause ___ (34) should'],
   [6, 34, 'Any unused fuel or', 'Any unused ___ (33) or'],
   [7, 5, 'They were brought from Wales by', 'Geologists suggest that the bluestones were brought from Wales by'],
-  [7, 38, 'While some cities from', 'Some cities from'],
-  [7, 25, 'not having their current level of control.', 'not having their current level of ___ (26).'],
-  [7, 26, 'It is therefore important that AI goals are appropriate so that discriminatory practices could be avoided regarding ___ (26).', 'Such a change would result in certain ___ (25) not having their current level of ___ (26). It is therefore important that AI goals are appropriate, so that discriminatory practices could be avoided.'],
+  [7, 38, "While some cities from ___ (38) times have aspects that can also be found in Leonardo's designs.", "Some cities from ___ (38) times already had aspects that later appeared in Leonardo's designs."],
+  [7, 25, 'Such a change would result in certain ___ (25) not having their current level of control.', 'If AI were given a bigger role, certain ___ (25) would not have their current level of ___ (26).'],
+  [7, 26, 'It is therefore important that AI goals are appropriate so that discriminatory practices could be avoided regarding ___ (26).', 'If AI were given a bigger role, certain ___ (25) would not have their current level of ___ (26). It is therefore important that AI goals are appropriate, so that discriminatory practices could be avoided.'],
   [10, 20, 'as a venue where opera is performed', 'as a venue where ___ (19) is performed'],
-  [10, 21, 'including the storage of salt. It is now a market square with ___ (21) and homes', 'including the storage of ___ (20). It is now a market square with ___ (21) and ___ (22)'],
-  [10, 22, 'with shops and ___ (22)', 'with ___ (21) and ___ (22)'],
+  [10, 21, 'including the storage of salt. It is now a market square with ___ (21) and homes', 'including the storage of ___ (20). It is now a market square with ___ (21) for customers and ___ (22) for residents, all'],
+  [10, 22, 'with shops and ___ (22) incorporated', 'with ___ (21) for customers and ___ (22) for residents, all incorporated'],
   [13, 37, 'a string of numbers', 'a string of ___ (38)'],
   [17, 38, 'certain previously uncontacted people', 'certain previously ___ (39) people'],
   [17, 39, "He believes there is no need for further exploration of Earth's ___ (39), except to answer specific questions such as how buffalo eat.", 'The writer has experience of a large number of ___ (38), and was the first stranger that certain previously ___ (39) people had encountered.'],
@@ -115,7 +118,7 @@ for (const [t, first, last, end, word] of LETTERS) for (let n = first; n <= last
 // [test, question, old key, new key]: Mostly more ways to write the right answer. In 18 Q32 the videos were
 // chosen for humour, contentment or neutral feelings: that is "emotion", not "enjoyment".
 const KEYS = [[3, 6, 'railway', 'railway(s)'], [18, 32, 'G', 'F'],
-  [1, 29, 'timber and stone', 'timber and stone // stone and timber // timber, stone'], [1, 35, 'co-existence of styles', 'Post Modern // Postmodern // co-existence of styles'], [18, 21, 'insulating fat', 'insulating fat // fat']]
+  [1, 29, 'timber and stone', 'timber and stone // stone and timber // timber, stone'], [1, 35, 'co-existence of styles', 'Post Modern // Postmodern // co-existence of styles'], [18, 18, 'genetic traits', '(genetic) traits'], [18, 21, 'insulating fat', 'insulating fat // fat']]
 
 const sql = v => `'${v.replaceAll("'", "''")}'`
 const at = (t, n) => { for (const s of db.filter(s => s.title === `Reading Test ${t}`)) { const q = s.questions.find(q => q.n === n); if (q) return { s, q } } throw new Error(`no ${t} Q${n}`) }
@@ -133,8 +136,8 @@ for (const [t, n, from, to] of KEYS) {
   const { q } = at(t, n); if (q.answer !== from) throw new Error(`key of ${t} Q${n} is ${q.answer}`); q.answer = to
   rows.key.push(`(${sql(q.id)}, ${sql(from)}, ${sql(to)})`)
 }
-writeFileSync(new URL('../supabase/content_fixes/reading_2027_01.sql', import.meta.url), `-- Built by content/reading-fixes.mjs. Texts of Reading passages and questions, five keys
--- (four take more ways to write the answer, one was wrong). Students' answers are not touched. Everything or nothing: a phrase that is not there
+writeFileSync(new URL('../supabase/content_fixes/reading_2027_01.sql', import.meta.url), `-- Built by content/reading-fixes.mjs. Texts of Reading passages and questions, six keys
+-- (five take more ways to write the answer, one was wrong). Students' answers are not touched. Everything or nothing: a phrase that is not there
 -- exactly once stops the whole script, so running it twice changes nothing.
 do $fix$
 declare r record; n int;

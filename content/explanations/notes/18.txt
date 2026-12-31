@@ -65,11 +65,11 @@ kz: Қоршаулар кедергі жасайды, мұның бәрі "encou
 uz: To'siqlar xalal beradi va bularning hammasi "encourages dangerous crossings", ya'ni odamlar yo'lni xavfli kesib o'tadi.
 kg: Тосмолор тоскоолдук жаратат, мунун баары "encourages dangerous crossings", башкача айтканда, адамдар жолду коркунучтуу өтүшөт.
 12 18
-en: "They divide communities and decrease opportunities for healthy transport"; "divide" matches "separate".
-ru: "They divide communities and decrease opportunities for healthy transport"; "divide" соответствует "separate".
-kz: "They divide communities and decrease opportunities for healthy transport"; "divide" сөзі "separate" дегенге сәйкес.
-uz: "They divide communities and decrease opportunities for healthy transport"; "divide" so'zi "separate" so'ziga mos.
-kg: "They divide communities and decrease opportunities for healthy transport"; "divide" сөзү "separate" дегенге туура келет.
+en: "The rails divide communities and decrease opportunities for healthy transport"; "divide" matches "separate".
+ru: "The rails divide communities and decrease opportunities for healthy transport"; "divide" соответствует "separate".
+kz: "The rails divide communities and decrease opportunities for healthy transport"; "divide" сөзі "separate" дегенге сәйкес.
+uz: "The rails divide communities and decrease opportunities for healthy transport"; "divide" so'zi "separate" so'ziga mos.
+kg: "The rails divide communities and decrease opportunities for healthy transport"; "divide" сөзү "separate" дегенге туура келет.
 13 18
 en: They "decrease opportunities for healthy transport", so walking and similar ways of travel become harder.
 ru: Они "decrease opportunities for healthy transport", то есть ходить пешком и подобное становится труднее.
@@ -178,37 +178,37 @@ ru: Сначала студент "was teased by the others", потом он "t
 kz: Алдымен студент "was teased by the others", кейін ол "took a turn at teasing them", яғни рөлдер ауысты.
 uz: Avval talaba "was teased by the others", keyin u "took a turn at teasing them", ya'ni rollar almashdi.
 kg: Адегенде студент "was teased by the others", кийин ал "took a turn at teasing them", башкача айтканда, ролдор алмашты.
-31 19
-en: High-status people "laughed in the same dominant way whichever part they were playing", so their laugh always shows who they are.
-ru: Люди с высоким статусом "laughed in the same dominant way whichever part they were playing", поэтому их всегда можно узнать по смеху.
-kz: Мәртебесі жоғары адамдар "laughed in the same dominant way whichever part they were playing", сондықтан оларды күлкісінен әрқашан тануға болады.
-uz: Yuqori mavqeli odamlar "laughed in the same dominant way whichever part they were playing", shuning uchun ularni kulgisidan doim tanish mumkin.
-kg: Жогорку статустагы адамдар "laughed in the same dominant way whichever part they were playing", ошондуктан аларды күлкүсүнөн дайыма таанууга болот.
-32 ~24
+31 19,22
+en: High-status people "were recognised as such even from the few submissive laughs that they produced", so their laugh always shows who they are.
+ru: Люди с высоким статусом "were recognised as such even from the few submissive laughs that they produced", поэтому их всегда можно узнать по смеху.
+kz: Мәртебесі жоғары адамдар "were recognised as such even from the few submissive laughs that they produced", сондықтан оларды күлкісінен әрқашан тануға болады.
+uz: Yuqori mavqeli odamlar "were recognised as such even from the few submissive laughs that they produced", shuning uchun ularni kulgisidan doim tanish mumkin.
+kg: Жогорку статустагы адамдар "were recognised as such even from the few submissive laughs that they produced", ошондуктан аларды күлкүсүнөн дайыма таанууга болот.
+32 ~25
 en: The videos were for "either humour, contentment, or neutral feelings"; all of these are kinds of emotion.
 ru: Видео вызывали "either humour, contentment, or neutral feelings"; всё это виды эмоций.
 kz: Бейнелер "either humour, contentment, or neutral feelings" тудырды; мұның бәрі эмоция түрлері.
 uz: Videolar "either humour, contentment, or neutral feelings" uyg'otdi; bularning hammasi hissiyot turlari.
 kg: Видеолор "either humour, contentment, or neutral feelings" жаратты; мунун баары эмоциянын түрлөрү.
-33 28
+33 29
 en: Mr. Bean is a comedy, and its viewers "ended up spending significantly more time working on the task".
 ru: Мистер Бин это комедия, и её зрители "ended up spending significantly more time working on the task".
 kz: Мистер Бин комедия, оны көргендер "ended up spending significantly more time working on the task", яғни ұзағырақ жұмыс істеген.
 uz: Mister Bin komediya, uni ko'rganlar "ended up spending significantly more time working on the task", ya'ni uzoqroq ishlagan.
 kg: Мистер Бин комедия, аны көргөндөр "ended up spending significantly more time working on the task", башкача айтканда, узагыраак иштешкен.
-34 29,30
+34 30,31
 en: They did "long multiplication questions by hand", and this is called a "tedious task"; "tedious" means boring.
 ru: Они решали "long multiplication questions by hand", и это названо "tedious task"; "tedious" значит скучный.
 kz: Олар "long multiplication questions by hand" шығарған, бұл "tedious task" деп аталған; "tedious" зеріктіретін деген сөз, қызықсыз.
 uz: Ular "long multiplication questions by hand" yechgan, bu "tedious task" deb atalgan; "tedious" zerikarli degani.
 kg: Алар "long multiplication questions by hand" чыгарышкан, бул "tedious task" деп аталган; "tedious" зериктирүүчү дегенди билдирет.
-35 31
+35 32
 en: The passage says that "humour has been found to help relieve stress"; "relieve" matches "reduces" and "stress" is close to anxiety.
 ru: "humour has been found to help relieve stress"; "relieve" соответствует "reduces", а "stress" близок к тревоге.
 kz: "humour has been found to help relieve stress"; "relieve" сөзі "reduces" дегенге сәйкес, ал "stress" мазасыздыққа жақын.
 uz: "humour has been found to help relieve stress"; "relieve" so'zi "reduces" so'ziga mos, "stress" esa xavotirga yaqin.
 kg: "humour has been found to help relieve stress"; "relieve" сөзү "reduces" дегенге туура келет, ал эми "stress" тынчсызданууга жакын.
-36 32
+36 33
 en: They say that humour is "not only enjoyable but more importantly, energising", and this means stimulating.
 ru: Они пишут, что юмор "not only enjoyable but more importantly, energising", то есть бодрит.
 kz: Олар юмор "not only enjoyable but more importantly, energising" дейді, яғни сергітеді.
@@ -226,13 +226,13 @@ ru: Люди с высоким статусом смеялись властно,
 kz: Мәртебесі жоғары адамдар "just as the team had expected" күлді, яғни болжам дұрыс шықты.
 uz: Yuqori mavqeli odamlar "just as the team had expected" kuldi, ya'ni taxmin to'g'ri chiqdi.
 kg: Жогорку статустагы адамдар "just as the team had expected" күлүштү, башкача айтканда, божомол туура чыкты.
-39 27,28
+39 28,29
 en: One group was "spending significantly more time working on the task", so the time was not fixed.
 ru: Одна группа работала дольше, "spending significantly more time working on the task", то есть время не ограничивали.
 kz: Бір топ ұзағырақ жұмыс істеген, "spending significantly more time working on the task", яғни уақыт шектелмеген.
 uz: Bir guruh uzoqroq ishlagan, "spending significantly more time working on the task", ya'ni vaqt cheklanmagan.
 kg: Бир топ узагыраак иштеген, "spending significantly more time working on the task", башкача айтканда, убакыт чектелген эмес.
-40 31,32
+40 32,33
 en: As a rule, "the traditional view implies that individuals should avoid things such as humour", but they found that it helps.
 ru: "the traditional view implies that individuals should avoid things such as humour", а они выяснили, что юмор помогает.
 kz: "the traditional view implies that individuals should avoid things such as humour", ал олар юмордың көмектесетінін анықтаған.
