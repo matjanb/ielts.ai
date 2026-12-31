@@ -79,13 +79,15 @@ function WritingExam({ testId }: { testId: string }) {
     load()
   }, [testId])
 
-  // Restore saved HTML when switching task type
+  // The editor is unmounted while the results are open, so its text is put back
+  // both after a task switch and after "Back to essay".
+  const resultOpen = showResult && !!result
   useEffect(() => {
     if (editorRef.current) {
       editorRef.current.innerHTML = htmlContents[taskType]
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [taskType])
+  }, [taskType, resultOpen])
 
   const prompts = useMemo(() => allPrompts.filter(p => p.taskType === taskType), [allPrompts, taskType])
   const currentPrompt = prompts[0] ?? null
@@ -94,6 +96,8 @@ function WritingExam({ testId }: { testId: string }) {
   const minutes   = currentPrompt?.minutes  ?? (taskType === '1' ? 20  : 40)
 
   function handleTaskTypeChange(type: '1' | '2') {
+    setShowResult(false)
+    if (type === taskType) return
     setTaskType(type); setResult(null); setError('')
   }
 

@@ -15,6 +15,7 @@ import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { FreeTierBanner } from '@/components/billing/FreeTierBanner'
 import { ScoreHero, Board } from '@/components/dashboard/ScoreHero'
 import { getEntitlement } from '@/lib/services/entitlement'
+import { currentBands } from '@/lib/utils/currentBands'
 import { SkDashboard } from '@/components/ui/Skeleton'
 
 // ── Sparkline (mini SVG line chart) ───────────────────────────────────────────
@@ -429,7 +430,7 @@ export default function DashboardPage() {
   const [profile, setProfile]         = useState<Profile | null>(null)
   const [scores, setScores]           = useState<Record<string, number>>({})
   const [deltas, setDeltas]           = useState<Record<string, number>>({})
-  const [sparklines, setSparklines]   = useState<Record<string, number[]>>({})
+  const [overall, setOverall]         = useState(0)
   const [heatmap, setHeatmap]         = useState<number[]>([])
   const [recentItems, setRecentItems] = useState<Array<{ labelKey: string; n: string | number; score: number | null; href: string; skill: string }>>([])
   const [dailyTasks, setDailyTasks]   = useState<Array<{ task: DailyTask; done: boolean }> | null>(null)
@@ -459,24 +460,10 @@ export default function DashboardPage() {
       ])
       setProfile(dashData.profile)
 
-      // Build latest score + real delta per skill (bandHistory is recorded_at DESC)
-      const latest: Record<string, number> = {}
-      const perSkill: Record<string, number[]> = {}
-      for (const row of (dashData.bandHistory ?? [])) {
-        if (!latest[row.skill]) latest[row.skill] = row.score
-        ;(perSkill[row.skill] ??= []).push(row.score)
-      }
-      setScores(latest)
-      const d: Record<string, number> = {}
-      const sparks: Record<string, number[]> = {}
-      for (const sk of Object.keys(perSkill)) {
-        const arr = perSkill[sk] // newest → oldest
-        d[sk] = arr.length >= 2 ? +(arr[0] - arr[1]).toFixed(1) : 0
-        // Real history, oldest → newest, last 7 points (no fabricated trend).
-        sparks[sk] = [...arr].reverse().slice(-7)
-      }
-      setDeltas(d)
-      setSparklines(sparks)
+      const bands = currentBands(dashData.bandHistory)
+      setScores(bands.latest)
+      setDeltas(bands.delta)
+      setOverall(bands.overall)
 
       // Real 84-day (12-week) activity heatmap from study sessions
       const today = new Date(); today.setHours(0, 0, 0, 0)
@@ -530,13 +517,6 @@ export default function DashboardPage() {
   const name = profile?.full_name?.split(' ')[0] ?? t('dash.there')
   const streak = streakInfo?.current ?? 0
   const target = profile?.target_band_score ?? 7.5
-  const skills = ['listening', 'reading', 'writing', 'speaking'].filter(s => scores[s] != null)
-  // Overall = recorded 'overall' band (from a mock band-estimate) if present, else
-  // the average of the latest per-skill bands — so it shows even without one.
-  const skillScores = skills.map(s => scores[s])
-  const overall = scores['overall'] ?? (skillScores.length
-    ? Math.round((skillScores.reduce((a, b) => a + b, 0) / skillScores.length) * 2) / 2
-    : 0)
 
   // Today card: a freshly generated daily plan; else recent items; else defaults.
   const fallbackSessions: Session[] = recentItems.length > 0 ? recentItems.map(({ labelKey, n, ...r }) => ({ ...r, label: `${t(labelKey)} ${n}` })) : [

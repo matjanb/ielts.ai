@@ -308,7 +308,7 @@
   .hm-burger i { width: 22px; height: 2px; border-radius: 2px; background: var(--text); transition: transform .2s }
   .hm-burger[aria-expanded=true] i:first-child { transform: translateY(4.5px) rotate(45deg) }
   .hm-burger[aria-expanded=true] i:last-child { transform: translateY(-4.5px) rotate(-45deg) }
-  .hm-head nav { display: none; position: absolute; inset: 100% 0 auto; margin: 0; padding: 8px 4.5vw 16px; background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow) }
+  .hm-head nav { display: none; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - 76px); overflow-y: auto; margin: 0; padding: 8px 4.5vw 16px; background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow) }
   .hm-head nav.open { display: grid; gap: 0 }
   .hm-head nav a { padding: 13px 0; font-size: 17px; color: var(--text); border-bottom: 1px solid var(--border) }
   .hm-head nav a:last-child { border: 0 }

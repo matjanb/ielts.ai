@@ -7,6 +7,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getProgressData } from '@/lib/services/progress'
 import { getStreakInfo } from '@/lib/services/streak'
 import { getUser } from '@/lib/services/auth'
+import { currentBands } from '@/lib/utils/currentBands'
 import { SkPage } from '@/components/ui/Skeleton'
 
 /* ── Types ────────────────────────────────────────────────────────────────── */
@@ -106,9 +107,7 @@ function buildPageData(raw: RawProgress, period: number): PageData {
     }
   })
 
-  const overallBand = skillRows.some(s => s.band > 0)
-    ? roundToHalf(skillRows.reduce((s, r) => s + r.band, 0) / skillRows.filter(r => r.band > 0).length)
-    : 0
+  const { overall: overallBand } = currentBands(raw.bandHistory ?? [])
 
   // Overall mock-band trajectory (all skills) — built from completed attempts, so
   // it's clean even after individual tests are removed.
@@ -210,6 +209,7 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
   // Overall mock-band trajectory across all skills (not listening-only).
   const history = data.trajectory
   const hasRealData = history.length >= 2
+  const displayBand = overallBand > 0 ? overallBand.toFixed(1) : '—'
 
   if (!hasRealData) {
     return (
@@ -218,7 +218,7 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
           <div>
             <div style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-3)' }}>{t('progress.trajectory')}</div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginTop: 6 }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 52, lineHeight: 1, color: 'var(--text-3)', fontWeight: 500 }}>—</span>
+              <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 52, lineHeight: 1, color: overallBand > 0 ? 'var(--accent)' : 'var(--text-3)', fontWeight: 500 }}>{displayBand}</span>
             </div>
           </div>
           <div style={{ textAlign: 'right' }}>
@@ -245,7 +245,6 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
   const path = xs.map((x, i) => `${i === 0 ? 'M' : 'L'}${x},${ys[i]}`).join(' ')
   const area = `${path} L${xs[xs.length - 1]},${padT + h} L${xs[0]},${padT + h} Z`
   const ty = padT + (1 - (target - min) / (max - min)) * h
-  const displayBand = overallBand > 0 ? overallBand.toFixed(1) : '—'
   const delta = points.length >= 2 ? +(points.at(-1)! - points[0]).toFixed(1) : 0
 
   return (

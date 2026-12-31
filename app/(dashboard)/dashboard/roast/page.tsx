@@ -9,6 +9,7 @@ import { createClient } from '@/lib/supabase/client'
 import { getUser } from '@/lib/services/auth'
 import { getDashboardData } from '@/lib/services/progress'
 import { getStreakInfo } from '@/lib/services/streak'
+import { currentBands, type BandRow } from '@/lib/utils/currentBands'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
 
 // All-skill snapshot the strategist reasons over (sent to the realtime route).
@@ -43,14 +44,14 @@ async function fetchStrategyContext(): Promise<StrategyContext> {
     ])
 
     const profile = dash.profile as { full_name?: string | null; target_band_score?: number | null } | null
-    const history = (dash.bandHistory ?? []) as { skill: string; score: number }[]
+    const history = (dash.bandHistory ?? []) as BandRow[]
 
     // History is newest-first → first occurrence per skill is the latest band.
     const perSkill: StrategyContext['perSkill'] = {}
-    let overall: number | null = null
+    const overall = currentBands(history).overall || null
     const overallSeq: number[] = []
     for (const row of history) {
-      if (row.skill === 'overall') { if (overall == null) overall = row.score; overallSeq.push(row.score); continue }
+      if (row.skill === 'overall') { overallSeq.push(row.score); continue }
       if (['listening', 'reading', 'writing', 'speaking'].includes(row.skill)) {
         const s = row.skill as keyof StrategyContext['perSkill']
         if (perSkill[s] == null) perSkill[s] = row.score
