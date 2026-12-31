@@ -490,6 +490,9 @@ a:hover > .nav-tile { transform: scale(1.1) }
   background: linear-gradient(140deg, #dcebff, #b9d4ff);
   box-shadow: 0 0 0 3px var(--bg-elev), 0 0 0 6px #2f62d8, 0 12px 26px -10px #0b2a6b99;
 }
+/* The face is drawn larger than its ring, so the hat stands out over the edge */
+.capy-ring svg { transform: translateY(-6px) scale(1.22) }
+.capy-ring.sm svg { transform: translateY(-3px) scale(1.16) }
 .capy-ring.sm { width: 44px; height: 44px; box-shadow: 0 0 0 2px var(--bg-elev), 0 0 0 4px #2f62d8 }
 /* Under the phone's side menu and its backdrop (z-index 40 and up) */
 .capy-btn { position: fixed; right: 22px; bottom: 22px; z-index: 39; display: grid; justify-items: center; padding: 6px; cursor: pointer; transition: transform .2s cubic-bezier(.3, 1.5, .5, 1) }
@@ -539,3 +542,8 @@ a:hover > .nav-tile { transform: scale(1.1) }
 
 /* Empty page: drawing beside the hint, and both centred once they stack on a phone */
 @media (max-width: 600px) { .empty-hint { flex-direction: column; text-align: center } }
+
+/* The garland moves half a step where the logo sits in the corner (the cabinet,
+   and the home page on a phone), so that no lamp hangs on the Santa hat. */
+:root:has(.cab-side) .garland, :root:has(.cab-side) .garland::after, .festive .cab-side::before { background-position-x: 22px }
+@media (max-width: 768px) { .garland, .garland::after { background-position-x: 22px } }

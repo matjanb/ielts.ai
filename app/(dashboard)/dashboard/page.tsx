@@ -118,7 +118,7 @@ function SkillTile({ skill, score, delta, locked }: { skill: string; score?: num
         <span style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)', marginBottom: 14 }}>{skillLabel}</span>
         <div style={{ marginTop: 'auto' }}>
           {locked
-            ? <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 40, padding: '6px 10px', borderRadius: 'var(--radius-btn)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 13, textAlign: 'center', lineHeight: 1.2 }}>{t('dash.proCta')}</span>
+            ? <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 40, padding: '6px 4px', borderRadius: 'var(--radius-btn)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 12.5, textAlign: 'center', lineHeight: 1.2 }}>{t('dash.proCta')}</span>
             : <Board text={score && score > 0 ? score.toFixed(1) : '–'} label="" dim={!score} />}
         </div>
       </div>
