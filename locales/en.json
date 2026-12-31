@@ -1719,7 +1719,7 @@
     "sumTitle": "In short: payment and refunds",
     "sum1": "Payment goes through Paddle. A subscription renews by itself at the end of each paid period until you cancel it.",
     "sum2": "You can cancel at any time: Manage in Settings opens the Paddle billing portal. Access stays until the end of the period you have paid for.",
-    "sum3": "Your first payment is refunded in full if you ask within 7 days of the purchase, for any reason. Write to {{email}}.",
+    "sum3": "Your first payment is refunded in full if you ask within 7 days of the purchase, for any reason. For buyers in the EU, Switzerland and the United Kingdom the period is 14 days. Write to {{email}}.",
     "sum4": "Payments for a renewal are not refunded, so cancel before the renewal date. A double charge or a charge caused by a technical error is refunded, and so is any payment the law requires us to refund.",
     "sumNote": "This is a summary. The full English texts are the ones that apply:",
     "sumRefund": "Refund Policy",
