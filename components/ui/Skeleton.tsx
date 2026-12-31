@@ -43,15 +43,17 @@ export function SkPage({ cards = 4 }: { cards?: number }) {
   )
 }
 
-/** The overview: greeting, score board, then cards. */
+/** The overview: greeting, band scale, then cards. */
 export function SkDashboard() {
-  const board = <div style={{ flex: '1 1 0', maxWidth: 340 }}><Sk h="auto" r={14} style={{ aspectRatio: '300 / 180' }} /><Sk w="45%" h={13} style={{ marginTop: 12 }} /></div>
+  const stat = <div><Sk w={110} h={12} /><Sk w={76} h={42} style={{ marginTop: 8 }} /></div>
   return (
     <Wait className="hub-page" style={{ width: '100%' }}>
       <Title />
-      <div className="card" style={{ padding: 'clamp(20px, 4vw, 36px)', marginBottom: 16 }}>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 'clamp(40px, 8vw, 108px)' }}>{board}{board}</div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 14, marginTop: 24, paddingTop: 20, borderTop: '1px solid var(--border)' }}>
+      <div className="card" style={{ padding: 'clamp(20px, 4vw, 32px)', marginBottom: 16 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between' }}>{stat}{stat}</div>
+        <Sk h={10} r={9} style={{ marginTop: 27 }} />
+        <Sk w="min(300px, 80%)" h={14} style={{ marginTop: 40 }} />
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 14, marginTop: 22, paddingTop: 20, borderTop: '1px solid var(--border)' }}>
           <div style={{ flex: 1 }}><Sk w={130} h={18} /><Sk w="min(220px, 90%)" style={{ marginTop: 10 }} /></div>
           <Sk w={124} h={48} r="var(--radius-btn)" />
         </div>
