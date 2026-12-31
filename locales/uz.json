@@ -1849,22 +1849,5 @@
     "allTaken": "Bu bo'limda bellashuv uchun mavjud barcha testlarni topshirib bo'lgansiz. Birini qayta topshirish mumkin: faqat yangi natija hisobga olinadi.",
     "allTakenPro": "Bu bo'limdagi barcha bepul testlarni topshirib bo'lgansiz. Do'stingizda Pro bo'lsa, yuqoridagi belgini qo'ying. Yoki testni qayta topshiring: faqat yangi natija hisobga olinadi.",
     "takeAgain": "Qayta topshirish kodi"
-  },
-  "capy": {
-    "open": "Sayt bo'yicha yordamchi Capy’dan so'rash",
-    "role": "Sayt bo'yicha yordamchi",
-    "hello": "Salom, {{name}}! Men Capy. Saytda nima qayerda ekanini va qanday ishlashini mendan so'rang.",
-    "helloNoName": "Salom! Men Capy. Saytda nima qayerda ekanini va qanday ishlashini mendan so'rang.",
-    "q1": "Nimadan boshlayman?",
-    "q2": "Nima bepul, nima obuna bilan?",
-    "q3": "Speaking’ni qayerda mashq qilaman?",
-    "placeholder": "Capy’dan so'rang…",
-    "send": "Yuborish",
-    "close": "Yopish",
-    "reset": "Qaytadan boshlash",
-    "limit": "Bugungi savollar tugadi. Ertaga qaytib keling yoki support@ielts.camp manziliga yozing.",
-    "error": "Javob bera olmadim. Qayta urinib ko'ring.",
-    "note": "Capy faqat sayt haqida javob beradi, insho, ball va to'lovlaringizni ko'rmaydi. Chat saytda saqlanmaydi.",
-    "thinking": "Capy yozmoqda"
   }
 }

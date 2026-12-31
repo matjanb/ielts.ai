@@ -1849,22 +1849,5 @@
     "allTaken": "You have already taken every test available for this challenge. You can take one of them again: only the new attempt will count.",
     "allTakenPro": "You have already taken every free test in this section. If your friend has Pro, tick the box above. Or take a test again: only the new attempt will count.",
     "takeAgain": "Use a test I have taken"
-  },
-  "capy": {
-    "open": "Ask Capy, the site guide",
-    "role": "Site guide",
-    "hello": "Hi, {{name}}! I'm Capy. Ask me where things are on the site and how they work.",
-    "helloNoName": "Hi! I'm Capy. Ask me where things are on the site and how they work.",
-    "q1": "Where do I start?",
-    "q2": "What is free and what is paid?",
-    "q3": "Where can I practise speaking?",
-    "placeholder": "Ask Capy…",
-    "send": "Send",
-    "close": "Close",
-    "reset": "Start over",
-    "limit": "That's all the questions for today. Come back tomorrow, or write to support@ielts.camp.",
-    "error": "I couldn't answer. Please try again.",
-    "note": "Answers about the site only. Can't see your essays, scores or payments. Chats aren't saved on the site.",
-    "thinking": "Capy is typing"
   }
 }
