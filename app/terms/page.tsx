@@ -1,6 +1,11 @@
 import { LegalPage } from '@/components/sections/LegalPage'
+import { SITE_URL } from '@/lib/siteUrl'
 
-export const metadata = { title: 'Terms of Service · ielts.camp' }
+export const metadata = {
+  title: 'Terms of Service · ielts.camp',
+  description: 'The terms that govern the use of ielts.camp: accounts, subscriptions, acceptable use and liability.',
+  alternates: { canonical: `${SITE_URL}/terms` },
+}
 
 export default function TermsPage() {
   return (

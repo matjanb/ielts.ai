@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { PublicFooter, PublicHeader } from '@/components/landing/SiteChrome'
 import { CheckerHeader } from '@/components/checker/CheckerHeader'
 import { EssayCheckerForm } from '@/components/checker/EssayCheckerForm'
+import { SITE_URL } from '@/lib/siteUrl'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ielts.camp'
 
 export const metadata: Metadata = {
   title: 'Free AI IELTS Essay Checker — Instant Band Score',
@@ -16,6 +16,9 @@ export const metadata: Metadata = {
     description: 'Instant AI band score for your IELTS essay. Free, no login.',
     url: `${SITE_URL}/essay-checker`,
     type: 'website',
+    siteName: 'ielts.camp',
+    // a page with its own openGraph block does not inherit the picture, so it is named here
+    images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'ielts.camp: find out your IELTS band before the exam' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -36,7 +39,7 @@ export default function EssayCheckerPage() {
         <EssayCheckerForm />
 
         {/* Keyword-rich FAQ — helps ranking for "ielts essay checker / band score" */}
-        <section style={{ marginTop: 56 }}>
+        <section lang="en" style={{ marginTop: 56 }}>
           <h2 style={{ fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 18px' }}>
             About the IELTS essay band checker
           </h2>

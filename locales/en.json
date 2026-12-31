@@ -251,7 +251,8 @@
     "resendEmailLoading": "Sending…",
     "resendEmailSent": "Email sent! Check your inbox.",
     "errorEmailNotConfirmed": "Please confirm your email first. Check your inbox or spam folder.",
-    "minChars": "At least 8 characters"
+    "minChars": "At least 8 characters",
+    "errorLinkExpired": "This link is no longer valid. Sign in with your password or ask for a new link."
   },
   "onboarding": {
     "tgTitle": "One last step — connect the bot",
@@ -1396,11 +1397,11 @@
       "intro": "Each underline marks a place where you lose marks. Click it to see the fix and the rule.",
       "fixLabel": "show the fix",
       "e1t": "People is already plural",
-      "e1": "One person, many people. It takes no -s.",
+      "e1": "One person, many people. It takes no -\u2060s.",
       "e2t": "Agree is a verb",
       "e2": "It never takes am: I agree, I disagree.",
       "e3t": "Education is \"it\"",
-      "e3": "In the Present Simple, after he, she and it the verb takes -s: education gives.",
+      "e3": "In the Present Simple, after he, she and it the verb takes -\u2060s: education gives.",
       "e4t": "Depend takes on",
       "e4": "It is always depend on, never depend of.",
       "all": "All four found.",

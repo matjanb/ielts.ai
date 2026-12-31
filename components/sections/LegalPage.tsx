@@ -14,7 +14,8 @@ export function LegalPage({ title, updated, intro, sections }: {
       <PublicHeader />
 
       {/* Content */}
-      <article style={{ maxWidth: 760, margin: '0 auto', padding: '56px 24px 96px' }}>
+      {/* the legal text is English in every interface language: readers and translators need to know */}
+      <article lang="en" style={{ maxWidth: 760, margin: '0 auto', padding: '56px 24px 96px' }}>
         <h1 style={{ fontSize: 40, fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 8px' }}>{title}</h1>
         <p style={{ fontSize: 13, color: 'var(--text-3)', fontFamily: 'var(--font-mono)', margin: '0 0 28px' }}>
           Last updated {updated}

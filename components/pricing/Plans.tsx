@@ -62,7 +62,7 @@ export function PlanCards({ freeHref, proHref, onPro, initial = '3mo' }: {
       </div>
       <div className="pp-cards">
         <div className="pp-card">
-          <div className="pp-head"><h3>{t('plans.free')}</h3></div>
+          <div className="pp-head"><h2>{t('plans.free')}</h2></div>
           <div className="pp-price"><b>$0</b></div>
           <p className="pp-bill">{t('plans.freeSub')}</p>
           <ul className="pp-list">{FREE.map(k => <li key={k}><Tick />{t(`plans.${k}`)}</li>)}</ul>
@@ -70,7 +70,7 @@ export function PlanCards({ freeHref, proHref, onPro, initial = '3mo' }: {
         </div>
         <div className="pp-card pro">
           <div className="pp-head">
-            <h3>Pro</h3>
+            <h2>Pro</h2>
             {(plan.popular || plan.best) && <span className="pp-tag">{t(plan.popular ? 'pricing.popular' : 'pricing.bestValue')}</span>}
           </div>
           <div className="pp-price" aria-live="polite"><b>{money(plan.price / plan.months)}</b> {t('plans.perMonth')}</div>
