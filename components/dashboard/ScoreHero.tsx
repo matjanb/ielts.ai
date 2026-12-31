@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { Climb } from '@/components/landing/Doodles'
 
 // Top of the overview: where you are and where you are going, on one band
 // scale (the same scale as on the home page), and one "Start here" button.
@@ -40,6 +41,8 @@ export function ScoreHero({ current, target, startHref, startLabel }: { current:
           <div style={cap}>{t('dash.heroNow')}</div>
           <div style={{ ...stat, color: has ? 'var(--text)' : 'var(--text-3)' }}>{has ? current.toFixed(1) : '–'}</div>
         </div>
+        {/* the climber of the home page, on the way from one number to the other */}
+        <span className="ink cab-climb"><Climb /></span>
         <div style={{ textAlign: 'right' }}>
           <div style={cap}>{t('dash.heroGoal')}</div>
           <div style={{ ...stat, color: 'var(--accent)' }}>{target.toFixed(1)}</div>

@@ -13,6 +13,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { formatDate } from '@/lib/i18n/format'
 import { Sk } from '@/components/ui/Skeleton'
 import type { IeltsTest } from '@/lib/types/database'
+import { Empty } from '@/components/ui/Empty'
 
 const selectStyle: React.CSSProperties = {
   width: '100%', padding: '9px 12px', borderRadius: 10, fontSize: 13.5,
@@ -206,9 +207,7 @@ export default function MockTestsPage() {
           <div style={{ marginTop: 28, paddingTop: 24, borderTop: '1px solid var(--border)' }}>
             <h3 style={{ margin: '0 0 16px', fontSize: 16, fontWeight: 600, color: 'var(--text)' }}>{t('mock.previousAttempts')}</h3>
             {previousMocks.length === 0 ? (
-              <p style={{ fontSize: 13, color: 'var(--text-3)', lineHeight: 1.5, margin: 0 }}>
-                {t('mock.noPrevious')}
-              </p>
+              <Empty art="grad" text={t('mock.noPrevious')} />
             ) : (
               <div style={{ display: 'grid', gap: 4 }}>
                 {previousMocks.map((m, i) => (

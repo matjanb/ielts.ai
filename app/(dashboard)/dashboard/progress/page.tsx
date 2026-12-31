@@ -9,6 +9,7 @@ import { getStreakInfo } from '@/lib/services/streak'
 import { getUser } from '@/lib/services/auth'
 import { currentBands } from '@/lib/utils/currentBands'
 import { SkPage } from '@/components/ui/Skeleton'
+import { Empty } from '@/components/ui/Empty'
 
 /* ── Types ────────────────────────────────────────────────────────────────── */
 interface SkillRow { key: string; label: string; band: number; start: number; target: number; delta: number; sparkline: number[] }
@@ -354,9 +355,7 @@ function SkillBreakdown({ data }: { data: PageData }) {
     <div className="card" style={{ padding: 28 }}>
       <h3 style={{ margin: '0 0 18px', fontSize: 16, fontWeight: 600, color: 'var(--text)' }}>{t('progress.skillBreakdown')}</h3>
       {skills.length === 0 ? (
-        <p style={{ fontSize: 13, color: 'var(--text-3)', lineHeight: 1.5, margin: 0 }}>
-          {t('progress.skillEmpty')}
-        </p>
+        <Empty art="questions" text={t('progress.skillEmpty')} />
       ) : (
       <div style={{ display: 'grid', gap: 18 }}>
         {skills.map(s => {
@@ -476,10 +475,7 @@ function ActivityLog({ data }: { data: PageData }) {
         <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--text)' }}>{t('progress.activityLog')}</h3>
       </div>
       {events.length === 0 ? (
-        <div style={{ padding: '32px 16px', textAlign: 'center', color: 'var(--text-3)', fontSize: 13, lineHeight: 1.55 }}>
-          {t('progress.noActivity')}<br/>
-          <span style={{ fontSize: 12 }}>{t('progress.noActivitySub')}</span>
-        </div>
+        <Empty art="spy" title={t('progress.noActivity')} text={t('progress.noActivitySub')} />
       ) : (
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 4 }}>
         {events.map((e, i) => (

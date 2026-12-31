@@ -3,6 +3,7 @@ import { Inter, Geist_Mono, Lora } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { LanguageProvider } from '@/lib/i18n/LanguageContext'
+import { FestiveLayer } from '@/components/brand/Festive'
 
 // Inter for text and headings, Lora only for the italic phrase of a heading.
 // cyrillic-ext carries the Kazakh and Kyrgyz letters.
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <LanguageProvider>
             {children}
+            <FestiveLayer />
           </LanguageProvider>
         </ThemeProvider>
       </body>

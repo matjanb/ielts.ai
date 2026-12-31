@@ -21,6 +21,7 @@ import type { ReactNode } from 'react'
 
 const noopSubscribe = () => () => {}
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
+import { SnowToggle } from '@/components/brand/Festive'
 
 const RAIL_W = 56
 const EXPANDED_W = 240
@@ -571,6 +572,8 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
 
             {/* Language switcher */}
             <LanguageSwitcher />
+
+            <SnowToggle size={34} icon={15} />
 
             {/* Theme toggle */}
             <button

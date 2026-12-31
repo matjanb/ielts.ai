@@ -6,6 +6,7 @@ import { WORDS } from '@/lib/games/words'
 import { IDIOMS } from '@/lib/games/drills'
 import { Say } from '@/components/games/Say'
 import '@/components/games/games.css'
+import { Empty } from '@/components/ui/Empty'
 
 const ROWS = [
   ...WORDS.map(w => ({ word: w.word, kind: w.pos as string, definition: w.definition, example: w.example, topic: w.topic as string })),
@@ -25,7 +26,7 @@ export default function WordsPage() {
       <h1 style={{ fontSize: 32, margin: 0, color: 'var(--text)' }}>{t('words.title')}</h1>
       <p style={{ color: 'var(--text-2)', margin: '6px 0 0' }}>{t('words.sub', { n: String(ROWS.length) })}</p>
       <input type="search" className="input gm-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t('words.search')} aria-label={t('words.search')} />
-      {rows.length === 0 ? <p style={{ color: 'var(--text-2)' }}>{t('words.none')}</p> : (
+      {rows.length === 0 ? <Empty art="questions" text={t('words.none')} /> : (
         <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
           <table className="gm-table">
             <thead><tr><th>{t('words.word')}</th><th>{t('words.definition')}</th><th>{t('words.example')}</th><th>{t('words.topic')}</th><th>{t('words.sound')}</th></tr></thead>

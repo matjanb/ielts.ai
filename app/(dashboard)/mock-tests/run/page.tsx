@@ -15,6 +15,7 @@ import { ReadingExam } from '@/app/(dashboard)/reading/[testId]/page'
 import { MockWriting } from '@/components/mock/MockWriting'
 import { MockSpeaking } from '@/components/mock/MockSpeaking'
 import { clearSections } from '@/lib/mock/section'
+import { Grad } from '@/components/landing/Doodles'
 
 // IELTS order. A mock always includes Speaking (AI flow); the other three are
 // included only when the composer picked a test for them.
@@ -160,6 +161,7 @@ export default function MockRunPage() {
           textAlign: 'center', padding: 'clamp(24px, 6vw, 36px)', marginBottom: 16,
           background: 'var(--accent-soft)', borderColor: 'var(--accent)',
         }}>
+          <span className="ink" style={{ display: 'block', width: 104, margin: '0 auto 14px' }}><Grad /></span>
           <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)' }}>
             {t('mock.overallBand')}
           </div>

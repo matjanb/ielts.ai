@@ -8,6 +8,7 @@ import { formatDate } from '@/lib/i18n/format'
 import { SkRows } from '@/components/ui/Skeleton'
 import { CODE_LENGTH, cleanCode, type Outcome, type Result } from '@/lib/games/challenge'
 import '@/components/games/games.css'
+import { Empty } from '@/components/ui/Empty'
 
 interface Item {
   id: string; code: string; testId: string; title: string; type: 'reading' | 'listening'; createdAt: string
@@ -103,7 +104,7 @@ export default function ChallengePage() {
       <h2 style={{ ...title, margin: '32px 0 12px' }}>{t('challenge.list')}</h2>
       {failed && <p role="alert" style={{ color: 'var(--danger)' }}>{t('challenge.err_other')} <button type="button" className="btn" onClick={load}>{t('challenge.retry')}</button></p>}
       {!items && !failed && <SkRows n={3} h={96} />}
-      {items?.length === 0 && <div className="card" style={{ padding: 32, textAlign: 'center', color: 'var(--text-2)' }}>{t('challenge.empty')}</div>}
+      {items?.length === 0 && <div className="card"><Empty art="questions" text={t('challenge.empty')} /></div>}
       <div style={{ display: 'grid', gap: 12 }}>
         {items?.map(c => (
           <div key={c.id} className="card" style={{ padding: 20, display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between' }}>

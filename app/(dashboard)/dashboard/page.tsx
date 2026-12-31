@@ -14,6 +14,8 @@ import type { Profile } from '@/lib/types/database'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { FreeTierBanner } from '@/components/billing/FreeTierBanner'
 import { ScoreHero, Board } from '@/components/dashboard/ScoreHero'
+import { Reader, Plane, Buddy } from '@/components/landing/Doodles'
+import { formatWeekday } from '@/lib/i18n/format'
 import { getEntitlement } from '@/lib/services/entitlement'
 import { currentBands } from '@/lib/utils/currentBands'
 import { SkDashboard } from '@/components/ui/Skeleton'
@@ -63,80 +65,7 @@ function Ring({ value, size = 56, stroke = 5, label }: { value: number; size?: n
   )
 }
 
-// ── Band predictor arc ─────────────────────────────────────────────────────────
-function BandPredictor({ current = 0, target = 7.5 }: { current: number; target: number }) {
-  const { t } = useLanguage()
-  const MIN = 4, MAX = 9
-  const clamp = (v: number) => Math.max(MIN, Math.min(MAX, v))
-  const frac = (v: number) => (clamp(v) - MIN) / (MAX - MIN) // 0 (left) … 1 (right)
-  const curF = current > 0 ? frac(current) : 0
-  const tgtF = frac(target)
-
-  // Semicircular gauge geometry.
-  const W = 230, R = 96, cx = W / 2, cy = 116, stroke = 13
-  const polar = (f: number) => {
-    const a = Math.PI * (1 - f)
-    return { x: cx + Math.cos(a) * R, y: cy - Math.sin(a) * R }
-  }
-  const arc = (f0: number, f1: number) => {
-    const p0 = polar(f0), p1 = polar(f1)
-    // The whole gauge is a half circle, so no segment ever exceeds 180°: the SVG
-    // large-arc flag must stay 0 (1 threw the arc off the scale above band 6.5).
-    return `M${p0.x.toFixed(1)},${p0.y.toFixed(1)} A${R},${R} 0 0 1 ${p1.x.toFixed(1)},${p1.y.toFixed(1)}`
-  }
-  const tgt = polar(tgtF)
-  const reached = current >= target && current > 0
-  const gap = current > 0 && target > current ? +(target - current).toFixed(1) : 0
-
-  return (
-    <div className="card hub-card">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-3)' }}>{t('dash.overallBand')}</span>
-        {current > 0 && (
-          <span style={{ fontSize: 11, fontWeight: 700, color: reached ? 'var(--accent)' : 'var(--text-3)' }}>
-            {reached ? t('dash.targetReached') : t('dash.toTarget', { gap: gap.toFixed(1) })}
-          </span>
-        )}
-      </div>
-
-      <svg viewBox={`0 0 ${W} 150`} style={{ width: '100%', marginTop: 6 }}>
-        <defs>
-          <linearGradient id="bpg" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="var(--warn)"/>
-            <stop offset="55%" stopColor="var(--accent)"/>
-            <stop offset="100%" stopColor="var(--accent)"/>
-          </linearGradient>
-        </defs>
-        <path d={arc(0, 1)} stroke="var(--bg-soft)" strokeWidth={stroke} fill="none" strokeLinecap="round"/>
-        {curF > 0 && <path d={arc(0, curF)} stroke="url(#bpg)" strokeWidth={stroke} fill="none" strokeLinecap="round"/>}
-        {/* target marker — a clean dot on the arc; the value sits above it unless
-            it's at the far end (where it would collide with the 9.0 scale label) */}
-        <circle cx={tgt.x} cy={tgt.y} r={5} fill="var(--bg-elev)" stroke="var(--text)" strokeWidth={2.5}/>
-        {tgtF < 0.93 && tgtF > 0.07 && (
-          <text x={tgt.x} y={tgt.y - 13} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--text-2)">{target.toFixed(1)}</text>
-        )}
-        {/* centre value */}
-        <text x={cx} y={cy - 16} textAnchor="middle" fontFamily="var(--font-display)" fontSize="46" fontWeight="600" letterSpacing="-0.04em" fill="var(--accent)">
-          {current > 0 ? current.toFixed(1) : '—'}
-        </text>
-        <text x={cx} y={cy + 2} textAnchor="middle" fontSize="10" letterSpacing="0.06em" fill="var(--text-3)">{t('dash.band').toUpperCase()}</text>
-        {/* scale ends */}
-        <text x={polar(0).x} y={cy + 26} textAnchor="middle" fontSize="9" fill="var(--text-3)" fontFamily="var(--font-mono)">4.0</text>
-        <text x={polar(1).x} y={cy + 26} textAnchor="middle" fontSize="9" fill="var(--text-3)" fontFamily="var(--font-mono)">9.0</text>
-      </svg>
-    </div>
-  )
-}
-
 // ── Skill tile ─────────────────────────────────────────────────────────────────
-const SKILL_ICONS: Record<string, React.ReactNode> = {
-  listening: <><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3z"/><path d="M3 19a2 2 0 0 0 2 2h1v-6H3z"/></>,
-  reading:   <><path d="M4 4h7a3 3 0 0 1 3 3v13"/><path d="M20 4h-7a3 3 0 0 0-3 3"/><path d="M4 4v15a1 1 0 0 0 1 1h15"/></>,
-  writing:   <path d="M14 4l6 6L9 21H3v-6z"/>,
-  speaking:  <><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></>,
-  overall:   <><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></>,
-}
-
 const SKILL_HREFS: Record<string, string> = {
   listening: '/listening',
   reading:   '/reading',
@@ -147,35 +76,42 @@ const SKILL_HREFS: Record<string, string> = {
 
 const SKILL_MINUTES: Record<string, string> = { listening: '30', reading: '60', writing: '60', speaking: '11–14' }
 
-// One card per skill: what it tests, the exam format, your band as a small dot
-// board. For a free account the practice is shown blurred behind a Pro lock.
+// The picture on a skill card: one plain object per skill, drawn like the
+// stickers of the home page (navy outline, one soft colour inside).
+const SKILL_ART: Record<string, React.ReactNode> = {
+  listening: <><path fill="none" d="M9 29v-5a15 15 0 0 1 30 0v5"/><rect x="5" y="27" width="10" height="15" rx="4.5" fill="#92dfbc"/><rect x="33" y="27" width="10" height="15" rx="4.5" fill="#92dfbc"/></>,
+  reading:   <><path fill="#fffaf0" d="M24 13C19 9 12 9 6 11v25c6-2 13-2 18 2z"/><path fill="#ffc2d4" d="M24 13c5-4 12-4 18-2v25c-6-2-13-2-18 2z"/><path fill="none" d="M11 18c3-1 6-1 9 0M11 24c3-1 6-1 9 0M28 18c3-1 6-1 9 0M28 24c3-1 6-1 9 0"/></>,
+  writing:   <><path fill="#ffd66e" d="M31 7l10 10-21 21-10-10z"/><path fill="#fffaf0" d="M10 28l10 10-13 3z"/><path fill="#ff9db5" d="M31 7l3-3a3 3 0 0 1 4 0l6 6a3 3 0 0 1 0 4l-3 3z"/></>,
+  speaking:  <><rect x="17" y="4" width="14" height="25" rx="7" fill="#c7bbf7"/><path fill="none" d="M10 23a14 14 0 0 0 28 0M24 37v7M16 44h16M22 12h4M22 18h4"/></>,
+}
+const SKILL_TINT: Record<string, string> = { listening: 'var(--tile-g)', reading: 'var(--tile-r)', writing: 'var(--tile-y)', speaking: 'var(--tile-v)' }
+
+// One card per skill, each in its own soft colour: the picture, the name and
+// your band. For a free account the practice is shown blurred behind a Pro lock.
 function SkillTile({ skill, score, delta, locked }: { skill: string; score?: number; delta: number; locked: boolean }) {
   const { t } = useLanguage()
   const isPos = delta >= 0
   const skillLabel = t('dash.skill' + skill.charAt(0).toUpperCase() + skill.slice(1))
   return (
     <Link href={locked ? '/subscription' : SKILL_HREFS[skill] ?? '/dashboard'} className="skill-tile" style={{ textDecoration: 'none', display: 'block' }}>
-      <div className="card" style={{ padding: 20, position: 'relative', overflow: 'hidden', height: '100%' }}>
+      <div className="card" style={{ padding: 22, position: 'relative', overflow: 'hidden', height: '100%', minHeight: 178, background: SKILL_TINT[skill] }}>
         <div style={{ height: '100%', display: 'flex', flexDirection: 'column', filter: locked ? 'blur(4px)' : undefined, opacity: locked ? 0.55 : 1, pointerEvents: locked ? 'none' : undefined }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div className="nav-tile" style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--accent)', display: 'grid', placeItems: 'center', transition: 'transform .3s cubic-bezier(.3,1.6,.5,1)' }}>
-                <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="var(--accent-fg)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  {SKILL_ICONS[skill]}
-                </svg>
-              </div>
-              <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>{skillLabel}</span>
-            </div>
+          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 12 }}>
+            <span className="ink">
+              <svg className="nav-tile" width={46} height={46} viewBox="0 0 48 48" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transition: 'transform .3s cubic-bezier(.3,1.6,.5,1)' }}>
+                {SKILL_ART[skill]}
+              </svg>
+            </span>
             {delta !== 0 ? (
-              <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 999, background: 'var(--accent-soft)', color: 'var(--accent)' }}>
+              <span style={{ fontSize: 12, fontWeight: 600, padding: '3px 9px', borderRadius: 999, background: 'var(--bg-elev)', color: isPos ? 'var(--accent)' : 'var(--text-2)' }}>
                 {isPos ? '+' : ''}{delta.toFixed(1)}
               </span>
             ) : (
-              <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-3)', whiteSpace: 'nowrap' }}>{SKILL_MINUTES[skill]} {t('units.m')}</span>
+              <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-2)', whiteSpace: 'nowrap' }}>{SKILL_MINUTES[skill]} {t('units.m')}</span>
             )}
           </div>
-          <p style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--text-2)', margin: '0 0 14px', minHeight: '3em' }}>{t('dash.skillDesc_' + skill)}</p>
-          <div style={{ width: '100%', maxWidth: 150, marginTop: 'auto' }}><Board text={score && score > 0 ? score.toFixed(1) : '–'} label="" dim={!score} /></div>
+          <span style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)', marginBottom: 14 }}>{skillLabel}</span>
+          <div style={{ marginTop: 'auto' }}><Board text={score && score > 0 ? score.toFixed(1) : '–'} label="" dim={!score} /></div>
         </div>
         {locked && (
           <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center', padding: 16 }}>
@@ -197,8 +133,8 @@ function SkillTile({ skill, score, delta, locked }: { skill: string; score?: num
 // ── Streak card ────────────────────────────────────────────────────────────────
 const STREAK_MILESTONES = [7, 30, 100, 365]
 
-function StreakCard({ info }: { info: StreakInfo | null }) {
-  const { t } = useLanguage()
+function StreakCard({ info, week }: { info: StreakInfo | null; week: number[] }) {
+  const { t, language } = useLanguage()
   const streak = info?.current ?? 0
   const best = info?.best ?? 0
   const freezes = info?.freezes ?? 0
@@ -208,53 +144,64 @@ function StreakCard({ info }: { info: StreakInfo | null }) {
   const goalPct = dailyGoal > 0 ? Math.min(100, (dailyMinutes / dailyGoal) * 100) : 0
   const badge = [...STREAK_MILESTONES].reverse().find(m => streak >= m)
   const next = STREAK_MILESTONES.find(m => m > streak)
+  // The last seven days, today on the right: a filled circle is a day with study
+  const days = week.map((level, i) => {
+    const d = new Date(); d.setDate(d.getDate() - (week.length - 1 - i))
+    return { level, label: formatWeekday(d, language), today: i === week.length - 1 }
+  })
 
   return (
-    <div className="card" style={{ padding: 22 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ width: 44, height: 44, borderRadius: 12, background: 'color-mix(in srgb, var(--warn) 14%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, lineHeight: 1 }}>
-          <Flame size={22} color="var(--warn)" aria-hidden="true" />
+    <div className="card cab-streak" style={{ padding: 24 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <div style={{ width: 58, height: 58, borderRadius: '50%', flexShrink: 0, background: 'var(--bg-elev)', display: 'grid', placeItems: 'center' }}>
+          <Flame size={30} color="var(--warn)" fill={streak > 0 ? 'var(--warn)' : 'none'} fillOpacity={0.25} aria-hidden="true" />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 11, color: 'var(--text-3)', letterSpacing: '0.08em' }}>{t('dash.currentStreak')}</div>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginTop: 2, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 28, fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--text)' }}>{streak}</span>
-            <span style={{ fontSize: 13, color: 'var(--text-2)' }}>{t('dash.days')}</span>
-            {badge && <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: 'var(--accent-soft)', color: 'var(--accent)' }}>🏅 {badge}</span>}
+          <div style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--text-2)', letterSpacing: '0.09em', textTransform: 'uppercase' }}>{t('dash.currentStreak')}</div>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 2, flexWrap: 'wrap' }}>
+            <span style={{ fontSize: 44, fontWeight: 600, lineHeight: 1, letterSpacing: '-0.05em', fontVariantNumeric: 'tabular-nums', color: 'var(--text)' }}>{streak}</span>
+            <span style={{ fontSize: 15, fontWeight: 500, color: 'var(--text-2)' }}>{t('dash.dayStreak')}</span>
+            {badge && <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: 'var(--bg-elev)', color: 'var(--accent)' }}>🏅 {badge}</span>}
           </div>
         </div>
         {freezes > 0 && (
-          <div title={t('dash.freezesTip')} style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 3, fontSize: 13, fontWeight: 700, color: 'var(--info)', background: 'color-mix(in srgb, var(--info) 12%, transparent)', padding: '4px 9px', borderRadius: 999 }}>
+          <div title={t('dash.freezesTip')} style={{ flexShrink: 0, alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 3, fontSize: 13, fontWeight: 700, color: 'var(--info)', background: 'var(--bg-elev)', padding: '4px 9px', borderRadius: 999 }}>
             ❄️ {freezes}
           </div>
         )}
       </div>
 
-      <div style={{ display: 'flex', gap: 3, marginTop: 16 }}>
-        {Array.from({ length: 21 }).map((_, i) => (
-          <div key={i} style={{
-            flex: 1, height: 20, borderRadius: 3,
-            background: i === Math.min(streak, 20) && streak > 0 ? 'var(--warn)' : i < Math.min(streak, 20) ? 'var(--accent)' : 'var(--border)',
-          }}/>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 6, marginTop: 20 }}>
+        {days.map((d, i) => (
+          <div key={i} style={{ display: 'grid', justifyItems: 'center', gap: 6 }}>
+            <div style={{
+              width: 'min(100%, 38px)', aspectRatio: '1', borderRadius: '50%', display: 'grid', placeItems: 'center',
+              background: d.level > 0 ? 'var(--warn)' : 'var(--bg-elev)',
+              boxShadow: d.today ? '0 0 0 2px var(--bg-elev), 0 0 0 4px var(--warn)' : 'none',
+            }}>
+              {d.level > 0 && <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>}
+            </div>
+            <span style={{ fontSize: 11.5, fontWeight: d.today ? 700 : 500, color: d.today ? 'var(--text)' : 'var(--text-2)' }}>{d.label}</span>
+          </div>
         ))}
       </div>
 
       {/* Today's goal */}
-      <div style={{ marginTop: 14 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5, marginBottom: 5 }}>
-          <span style={{ color: todayDone ? 'var(--accent)' : 'var(--text-2)', fontWeight: 600 }}>
+      <div style={{ marginTop: 18 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, fontSize: 12.5, marginBottom: 6 }}>
+          <span style={{ color: todayDone ? 'var(--accent)' : 'var(--text)', fontWeight: 600 }}>
             {todayDone ? `✓ ${t('dash.todayDone')}` : t('dash.todayGoal', { mins: String(dailyGoal) })}
           </span>
-          <span style={{ color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' }}>{dailyMinutes}/{dailyGoal} {t('units.m')}</span>
+          <span style={{ color: 'var(--text-2)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{dailyMinutes}/{dailyGoal} {t('units.m')}</span>
         </div>
-        <div style={{ height: 5, background: 'var(--bg-soft)', borderRadius: 999, overflow: 'hidden' }}>
+        <div style={{ height: 7, background: 'var(--bg-elev)', borderRadius: 999, overflow: 'hidden' }}>
           <div style={{ height: '100%', width: `${goalPct}%`, background: todayDone ? 'var(--accent)' : 'var(--warn)', borderRadius: 999, transition: 'width .4s' }}/>
         </div>
       </div>
 
       {(best > 0 || next) && (
-        <div style={{ fontSize: 11, color: 'var(--text-3)', marginTop: 10 }}>
-          {best > 0 && <><Trophy size={13} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> {t('dash.bestStreak')}: <strong style={{ color: 'var(--text-2)' }}>{best}</strong></>}
+        <div style={{ fontSize: 12, color: 'var(--text-2)', marginTop: 12 }}>
+          {best > 0 && <><Trophy size={13} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> {t('dash.bestStreak')}: <strong style={{ color: 'var(--text)' }}>{best}</strong></>}
           {best > 0 && next && ' · '}
           {next && t('dash.toNextBadge', { n: String(next - streak) })}
         </div>
@@ -356,68 +303,52 @@ function TodayCard({ sessions, daily, note, onToggle }: { sessions: Session[]; d
           <span>{note}</span>
         </div>
       )}
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 8 }}>
+      <ol className="cab-steps">
         {sessions.map((s, i) => {
           const highlight = !s.done && (daily ? i === firstOpen : i === 0)
-          const icon = (
-            <div style={{ width: 34, height: 34, borderRadius: 9, flexShrink: 0, background: highlight ? 'var(--accent)' : 'var(--bg-elev)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke={highlight ? 'var(--accent-fg)' : 'var(--text-2)'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                {SKILL_ICONS[s.skill] ?? SKILL_ICONS.overall}
-              </svg>
-            </div>
-          )
-          const body = (
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 14, fontWeight: 500, color: 'var(--text)', textDecoration: s.done ? 'line-through' : 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.label}</div>
-              {s.meta
-                ? <div style={{ fontSize: 12, color: 'var(--text-3)' }}>{s.meta}{s.reason ? <> · <span style={{ color: 'var(--accent)' }}>{s.reason}</span></> : ''}</div>
-                : s.score != null && <div style={{ fontSize: 12, color: 'var(--text-3)' }}>{t('dash.last')}: {s.score.toFixed(1)}</div>}
-            </div>
-          )
-          const rowStyle: React.CSSProperties = {
-            display: 'flex', alignItems: 'center', gap: 12,
-            padding: '13px 16px', borderRadius: 12,
-            background: highlight ? 'var(--accent-soft)' : 'var(--bg-soft)',
-            border: highlight ? '1px solid var(--accent)' : '1px solid transparent',
-            opacity: s.done ? 0.6 : 1,
-          }
-
-          // Daily mode: checkbox toggles done; the rest links to the activity.
-          if (daily && onToggle) {
-            return (
-              <div key={i} style={rowStyle}>
-                <button onClick={() => onToggle(i)} aria-label="toggle" style={{
-                  width: 22, height: 22, borderRadius: 7, flexShrink: 0, cursor: 'pointer', padding: 0,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  background: s.done ? 'var(--accent)' : 'transparent',
-                  border: `1.5px solid ${s.done ? 'var(--accent)' : 'var(--border-strong)'}`,
-                }}>
-                  {s.done && <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="var(--accent-fg)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg>}
-                </button>
-                {icon}
-                <Link href={s.href} style={{ flex: 1, minWidth: 0, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 8 }}>
-                  {body}
-                  <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-                </Link>
-              </div>
-            )
-          }
-
-          // Fallback mode: whole row is a link.
+          const no = String(i + 1).padStart(2, '0')
+          const tick = <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
           return (
-            <Link key={i} href={s.href} style={{ textDecoration: 'none' }}>
-              <div style={rowStyle}>
-                {icon}
-                {body}
-                {highlight && <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 4l14 8-14 8z"/></svg>}
-              </div>
-            </Link>
+            <li key={i} data-done={!!s.done}>
+              {/* Daily mode: the numbered circle is also the "done" tick */}
+              {daily && onToggle
+                ? <button type="button" className="no" onClick={() => onToggle(i)} aria-pressed={!!s.done} aria-label={`${no} ✓`}>{s.done ? tick : no}</button>
+                : <span className="no">{no}</span>}
+              <Link href={s.href} style={{
+                display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, textDecoration: 'none', padding: '10px 14px', borderRadius: 14,
+                background: highlight ? 'var(--accent-soft)' : 'transparent', opacity: s.done ? 0.6 : 1,
+              }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: 15.5, fontWeight: 600, lineHeight: 1.35, color: 'var(--text)', textDecoration: s.done ? 'line-through' : 'none' }}>{s.label}</div>
+                  {s.meta
+                    ? <div style={{ fontSize: 13, color: 'var(--text-2)', marginTop: 2 }}>{s.meta}{s.reason ? <> · <span style={{ color: 'var(--accent)' }}>{s.reason}</span></> : ''}</div>
+                    : s.score != null && <div style={{ fontSize: 13, color: 'var(--text-2)', marginTop: 2 }}>{t('dash.last')}: {s.score.toFixed(1)}</div>}
+                </div>
+                <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke={highlight ? 'var(--accent)' : 'var(--text-3)'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }} aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </Link>
+            </li>
           )
         })}
-        {allDone && (
-          <div style={{ fontSize: 12.5, color: 'var(--accent)', textAlign: 'center', padding: '4px 0' }}>{t('plan.todayAllDone')}</div>
-        )}
-      </div>
+      </ol>
+      {allDone && (
+        <div style={{ fontSize: 13, color: 'var(--accent)', textAlign: 'center', padding: '14px 0 0' }}>{t('plan.todayAllDone')}</div>
+      )}
+    </div>
+  )
+}
+
+// ── Bro: the talking teacher, in the purple card of the home page ─────────────
+function BroCard() {
+  const { t } = useLanguage()
+  return (
+    <div className="cab-bro">
+      <span className="ink" style={{ width: 112 }}><Buddy /></span>
+      <h2 style={{ fontSize: 21, margin: '12px 0 0', letterSpacing: '-0.02em', color: 'var(--text)' }}>{t('bro.title')}</h2>
+      <p style={{ fontSize: 14.5, lineHeight: 1.55, margin: '6px 0 0', color: 'var(--text-2)' }}>{t('bro.intro')}</p>
+      <ul className="cab-chat" aria-hidden="true"><li lang="en">I am agree with this opinion.</li><li>{t('home.broSay')}</li></ul>
+      <Link href="/dashboard/bro" style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', minHeight: 46, marginTop: 18, padding: '0 24px', borderRadius: 'var(--radius-btn)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 15 }}>
+        {t('bro.start')} →
+      </Link>
     </div>
   )
 }
@@ -550,22 +481,25 @@ export default function DashboardPage() {
   }
 
   return (
-    <div style={{ padding: isMobile ? '20px 16px 80px' : '32px 32px 80px' }}>
-      {/* Free-tier nudge (hidden for subscribers) */}
-      <FreeTierBanner />
-
-      {/* Greeting */}
-      <div style={{ marginBottom: isMobile ? 20 : 28 }}>
-        <h1 style={{ fontSize: isMobile ? 25 : 30, letterSpacing: '-0.025em', margin: 0, fontWeight: 700, color: 'var(--text)' }}>
+    <div style={{ padding: isMobile ? '0 16px 80px' : '0 32px 80px' }}>
+      {/* Greeting, on the colours of the home page, with its reader and paper plane */}
+      <div className="cab-top" style={{ margin: isMobile ? '0 -16px 20px' : '0 -32px 28px', padding: isMobile ? '26px 16px 24px' : '40px 32px 36px' }}>
+        <span className="ink"><Plane /><Reader /></span>
+        <div className="txt">
+        <h1 style={{ fontSize: isMobile ? 27 : 40, lineHeight: 1.1, margin: 0, color: 'var(--text)' }}>
           {greetingTime},{' '}
-          <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', color: 'var(--accent)' }}>{name}.</span>
+          <em style={{ textDecoration: 'underline', textDecorationThickness: 2, textUnderlineOffset: '0.14em', textDecorationColor: 'color-mix(in srgb, var(--accent) 35%, transparent)' }}>{name}</em>
         </h1>
-        <p style={{ margin: '6px 0 0', fontSize: 15, color: 'var(--text-2)' }}>
+        <p style={{ margin: '10px 0 0', fontSize: isMobile ? 15 : 16.5, color: 'var(--text-2)' }}>
           {t('dash.targetBand')}{' '}
           <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{typeof target === 'number' ? target.toFixed(1) : target}</span>
           {streak > 0 && <> · <span style={{ color: 'var(--warn)', fontWeight: 600 }}><Flame size={14} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> {streak} {t('dash.dayStreak')}</span></>}
         </p>
+        </div>
       </div>
+
+      {/* Free-tier nudge (hidden for subscribers) */}
+      <FreeTierBanner />
 
       {/* Live score boards and the one next step */}
       {(() => {
@@ -577,7 +511,7 @@ export default function DashboardPage() {
       {/* Main grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16, marginBottom: 16 }}>
         <TodayCard sessions={todaySessions} daily={dailyMode} note={dailyMode && dailySummary ? whyToday(t, dailySummary) : undefined} onToggle={dailyMode ? toggleDaily : undefined} />
-        <BandPredictor current={overall} target={typeof target === 'number' ? target : 7.5} />
+        <BroCard />
       </div>
 
       {/* Skill tiles */}
@@ -589,7 +523,7 @@ export default function DashboardPage() {
 
       {/* Bottom grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16 }}>
-        <StreakCard info={streakInfo} />
+        <StreakCard info={streakInfo} week={heatmap.slice(-7)} />
         <CalendarStrip heatmap={heatmap} />
       </div>
     </div>

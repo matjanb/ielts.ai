@@ -399,3 +399,79 @@ a:hover > .nav-tile { transform: scale(1.1) }
   .cab-side:not([data-open="true"]) { transform: translateX(-100%) !important; }
   .cab-main { margin-left: 0 !important; }
 }
+
+/* ── Drawings outside the home page (cabinet, empty pages) ─── */
+.ink svg { display: block; pointer-events: none; overflow: visible; color: #071f4c }
+.dark .ink svg { filter: drop-shadow(0 0 .6px #dfe7ff) drop-shadow(0 0 .6px #dfe7ff) drop-shadow(0 0 .6px #dfe7ff) }
+
+/* ── New Year look (components/brand/Festive.tsx), 15 December to 14 January ─── */
+.dm { overflow: visible }
+.dm-hat { display: none }
+.festive .dm-hat { display: block }
+.snow-btn { color: var(--text-2); transition: background .15s, color .15s }
+.snow-btn:hover { background: var(--bg-soft); color: var(--text) }
+.snow-btn[aria-pressed=true] { color: #3b82f6 }
+.dark .snow-btn[aria-pressed=true] { color: #9cc3ff }
+.garland, .garland::after {
+  position: fixed; top: 0; left: 0; right: 0; height: 22px; z-index: 70; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='264' height='22'%3E%3Cpath d='M0 3q22 9 44 0t44 0 44 0 44 0 44 0 44 0' fill='none' stroke='%236b7280' stroke-width='1.4'/%3E%3Cg stroke='%236b7280' stroke-width='1.2'%3E%3Cpath d='M22 6v3M66 6v3M110 6v3M154 6v3M198 6v3M242 6v3'/%3E%3C/g%3E%3Cellipse cx='22' cy='14' rx='4' ry='5.4' fill='%23f6a83a'/%3E%3Cellipse cx='66' cy='14' rx='4' ry='5.4' fill='%233b9df8'/%3E%3Cellipse cx='110' cy='14' rx='4' ry='5.4' fill='%2353c46c'/%3E%3Cellipse cx='154' cy='14' rx='4' ry='5.4' fill='%23a880f0'/%3E%3Cellipse cx='198' cy='14' rx='4' ry='5.4' fill='%23ef5d6b'/%3E%3Cellipse cx='242' cy='14' rx='4' ry='5.4' fill='%23f3cf3d'/%3E%3C/svg%3E") repeat-x left top;
+}
+/* a soft glow over every bulb that breathes slowly */
+.garland::after {
+  content: ""; filter: blur(4px); opacity: .55; animation: garlandGlow 2.8s ease-in-out infinite alternate;
+}
+@keyframes garlandGlow { to { opacity: .15 } }
+.snow { position: fixed; inset: 0; z-index: 69; pointer-events: none; overflow: hidden }
+.snow i {
+  position: absolute; top: -12px; width: var(--s); height: var(--s); border-radius: 50%;
+  background: #b4cdf0;
+  animation: snowFall var(--t) linear var(--d) infinite;
+}
+.dark .snow i { background: #fff; box-shadow: 0 0 6px #ffffff66 }
+@keyframes snowFall { to { transform: translate(var(--x), calc(100vh + 24px)) } }
+@media (prefers-reduced-motion: reduce) { .snow { display: none } .garland::after { animation: none } }
+@media print { .snow, .garland { display: none } }
+
+/* ── Cabinet overview: the colour and the drawings of the home page ─── */
+.cab-top {
+  position: relative; overflow: hidden; border-bottom: 1px solid var(--border);
+  background: radial-gradient(ellipse 36% 90% at 78% 90%, #fbe5a9a8, transparent), radial-gradient(ellipse 30% 80% at 100% 30%, #ffc8db88, transparent), radial-gradient(ellipse 34% 90% at 55% 20%, #c5e8ff99, transparent), radial-gradient(ellipse 36% 80% at 0 0, #bcf0dc77, transparent);
+}
+.dark .cab-top { background: radial-gradient(ellipse 36% 90% at 78% 90%, #fbe5a912, transparent), radial-gradient(ellipse 30% 80% at 100% 30%, #ffc8db17, transparent), radial-gradient(ellipse 34% 90% at 55% 20%, #c5e8ff1c, transparent), radial-gradient(ellipse 36% 80% at 0 0, #bcf0dc14, transparent) }
+.cab-top .txt { position: relative; z-index: 1; padding-right: 330px }
+.cab-top .reader { position: absolute; right: 48px; bottom: 8px; width: 108px }
+.cab-top .plane { position: absolute; right: 176px; top: 16px; width: 150px }
+@media (max-width: 1100px) {
+  .cab-top .plane { display: none }
+  .cab-top .txt { padding-right: 124px }
+  .cab-top .reader { right: 20px; width: 92px }
+}
+@media (max-width: 560px) {
+  .cab-top .txt { padding-right: 70px }
+  .cab-top .reader { right: 6px; bottom: 4px; width: 64px }
+}
+.cab-climb { flex: none; width: clamp(92px, 26vw, 150px); margin: 0 auto -6px }
+.cab-steps { list-style: none; margin: 0; padding: 0 }
+.cab-steps > li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; padding-bottom: 20px }
+.cab-steps > li:last-child { padding-bottom: 0 }
+.cab-steps > li:not(:last-child)::before { content: ""; position: absolute; left: 16px; top: calc(50% + 10px); bottom: -8px; border-left: 2px dotted var(--border-strong) }
+.cab-steps .no {
+  display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 50%; position: relative; z-index: 1;
+  font: 600 13px var(--font-mono); color: var(--accent); background: var(--tile-v);
+}
+.cab-steps > li:nth-child(3n+2) .no { background: var(--tile-y) }
+.cab-steps > li:nth-child(3n) .no { background: var(--tile-g) }
+.cab-steps button.no { cursor: pointer; transition: transform .15s }
+.cab-steps button.no:hover { transform: scale(1.08) }
+.cab-steps > li[data-done=true] .no { background: var(--accent); color: var(--accent-fg) }
+.cab-bro {
+  display: flex; flex-direction: column; border-radius: var(--radius-lg); padding: 28px;
+  border: 1px solid color-mix(in srgb, var(--text) 7%, transparent); background: linear-gradient(140deg, #e8e4ff, #dfd5f6);
+}
+.dark .cab-bro { background: var(--tile-v) }
+.cab-chat { list-style: none; margin: auto 0 0; padding: 18px 0 0; display: grid; gap: 8px; font-size: 14.5px; color: var(--text) }
+.cab-chat li { justify-self: start; background: var(--bg); border-radius: 17px 17px 17px 3px; padding: 10px 15px; max-width: 88% }
+.cab-chat li:nth-child(odd) { justify-self: end; border-radius: 17px 17px 3px 17px; background: var(--accent); color: var(--accent-fg) }
+.cab-streak { background: linear-gradient(140deg, #fff4d9, #ffe6d3) }
+.dark .cab-streak { background: var(--tile-y) }
+@media (max-width: 768px) { .cab-bro { padding: 20px } }

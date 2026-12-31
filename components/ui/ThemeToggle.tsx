@@ -3,6 +3,7 @@
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { SnowToggle } from '@/components/brand/Festive'
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
@@ -16,6 +17,8 @@ export function ThemeToggle() {
   const isDark = theme === 'dark'
 
   return (
+    <>
+    <SnowToggle />
     <button
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label={t('common.toggleTheme')}
@@ -38,5 +41,6 @@ export function ThemeToggle() {
         </svg>
       )}
     </button>
+    </>
   )
 }
