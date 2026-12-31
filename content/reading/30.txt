@@ -99,7 +99,7 @@ Finnish pupils obtain better results than Canadian pupils. => NOT GIVEN ~ In Fin
 The results from schools without grades should be accepted without question. => NO ~ has to be treated with caution
 Supporters of grades have been asked to prove that they do no harm. => NO ~ We have never asked the same of a practice
 @GAP ONE WORD ONLY | summary | Schools without grades
-In the Canadian schools studied by Okoro, teachers produced a ___ on each piece of work instead of a mark. => report // comment ~ teachers write a short report on each piece of work
+In the Canadian schools studied by Okoro, teachers produced a ___ on each piece of work instead of a grade. => report // comment ~ teachers write a short report on each piece of work
 Grades were awarded only in the last ___. => year ~ only at the end of the final year
 At first the new system was tiring for teachers, and ___ were not convinced that it was a good idea. => parents ~ Parents were suspicious
 Later, pupils began to hand in improved versions of their work, which they would not do if they received a permanent ___ for each attempt. => mark // score ~ given a mark that cannot be altered

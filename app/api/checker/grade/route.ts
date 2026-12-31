@@ -103,7 +103,7 @@ export const POST = guarded(async (request: NextRequest) => {
   }
   if (claim.status === 'unavailable') return err('The checker is busy. Please try again in a moment.', 503)
 
-  const taskPrompt = (body.prompt ?? '').trim().slice(0, 500) ||
+  const taskPrompt = (typeof body.prompt === 'string' ? body.prompt : '').trim().slice(0, 500) ||
     `(Task ${taskType} question not provided — assess the response on its own merits.)`
 
   try {

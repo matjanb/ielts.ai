@@ -1,66 +1,76 @@
-1 skip
-2 6,7
+1 5
+en: The passage says that the "dark green leaves are oval and end in a point".
+ru: В тексте сказано: "dark green leaves are oval and end in a point", то есть листья овальные.
+kz: Мәтінде "dark green leaves are oval and end in a point" делінген, яғни жапырақтары сопақша.
+uz: Matnda "dark green leaves are oval and end in a point" deyilgan, ya'ni barglari oval shaklda.
+kg: Текстте "dark green leaves are oval and end in a point" деп айтылган, башкача айтканда, жалбырактары сүйрү.
+2 7,8
 en: "The fruit is encased in a fleshy husk", and "this husk splits into two halves" when the fruit is ripe.
 ru: "The fruit is encased in a fleshy husk", а у спелого плода "this husk splits into two halves", то есть раскрывается.
 kz: "The fruit is encased in a fleshy husk", жеміс піскенде "this husk splits into two halves", яғни ашылады.
 uz: "The fruit is encased in a fleshy husk", meva pishganda "this husk splits into two halves", ya'ni ochiladi.
 kg: "The fruit is encased in a fleshy husk", мөмө бышканда "this husk splits into two halves", башкача айтканда, ачылат.
-3 9
+3 10
 en: Nutmeg is "the former", and it is "produced from the dried seed"; mace comes from the aril.
 ru: Мускатный орех здесь "the former", его "produced from the dried seed", а мацис делают из ариллуса.
 kz: Мускат жаңғағы мұнда "the former", ол "produced from the dried seed", ал мацис арилден алынады.
 uz: Muskat yong'og'i bu yerda "the former", u "produced from the dried seed", matsis esa arildan olinadi.
 kg: Мускат жаңгагы бул жерде "the former", ал "produced from the dried seed", ал эми мацис арилден алынат.
-4 9
+4 10
 en: The two spices are "nutmeg and mace", and "the latter" is made "from the aril"; "the latter" means the second one.
 ru: Две пряности это "nutmeg and mace", и "the latter" делают "from the aril"; "the latter" значит вторая из двух.
 kz: Екі дәмдеуіш "nutmeg and mace", "the latter" дегені "from the aril" алынады; "the latter" екіншісі деген сөз.
 uz: Ikki ziravor "nutmeg and mace", "the latter" esa "from the aril" olinadi; "the latter" ikkinchisi degani.
 kg: Эки татымал "nutmeg and mace", "the latter" болсо "from the aril" алынат; "the latter" экинчиси дегенди билдирет.
-5 skip
+5 13
+en: The Arabs kept the origin secret, so "hardly anyone in Europe could say where it came from".
+ru: Арабы скрывали, откуда пряность, поэтому "hardly anyone in Europe could say where it came from".
+kz: Арабтар оның қайдан келетінін жасырған, сондықтан "hardly anyone in Europe could say where it came from".
+uz: Arablar uning qayerdan kelishini yashirgan, shuning uchun "hardly anyone in Europe could say where it came from".
+kg: Арабдар анын кайдан келерин жашырган, ошондуктан "hardly anyone in Europe could say where it came from".
 6 -
 en: The passage says that the VOC was the richest company in the world. Whether it was the first one is not mentioned.
 ru: Сказано, что VOC была самой богатой компанией мира. Была ли она первой, не сообщается.
 kz: VOC әлемдегі ең бай компания болғаны айтылған. Оның бірінші болған-болмағаны айтылмаған.
 uz: VOC dunyodagi eng boy kompaniya bo'lgani aytilgan. U birinchi bo'lganmi, aytilmagan.
 kg: VOC дүйнөдөгү эң бай компания болгону айтылган. Ал биринчи болгонбу, айтылган эмес.
-7 19,22,23
-en: The Dutch already "took over the Banda Islands"; only Run "was under the control of the British", and they got it in the trade.
-ru: Голландцы уже "took over the Banda Islands"; только Ран "was under the control of the British", и его они получили в обмен.
-kz: Голландтар "took over the Banda Islands"; тек Ран ғана "was under the control of the British", оны айырбаспен алған.
-uz: Gollandlar "took over the Banda Islands"; faqat Ran "was under the control of the British", uni ayirboshlab olishgan.
-kg: Голландиялыктар "took over the Banda Islands"; Ран гана "was under the control of the British", аны алмашып алышкан.
-8 11
+7 24,26
+en: Only Run "was under the control of the British", and the Treaty of Breda "left every nutmeg island in Dutch hands".
+ru: Только Ран "was under the control of the British", а договор в Бреде "left every nutmeg island in Dutch hands".
+kz: Тек Ран ғана "was under the control of the British", ал Бреда келісімі "left every nutmeg island in Dutch hands".
+uz: Faqat Run "was under the control of the British", Breda shartnomasi esa "left every nutmeg island in Dutch hands".
+kg: Ран гана "was under the control of the British", ал эми Бреда келишими "left every nutmeg island in Dutch hands".
+8 12
 en: "The Arabs were the exclusive importers of the spice to Europe"; to import is to bring in goods.
 ru: "The Arabs were the exclusive importers of the spice to Europe", то есть только они её и привозили.
 kz: "The Arabs were the exclusive importers of the spice to Europe", яғни оны тек солар әкелген.
 uz: "The Arabs were the exclusive importers of the spice to Europe", ya'ni uni faqat ular olib kelgan.
 kg: "The Arabs were the exclusive importers of the spice to Europe", башкача айтканда, аны ошолор гана алып келишкен.
-9 16,17
+9 18,19
 en: People "were dying of the plague", and "Doctors decided nutmeg held the cure".
 ru: Люди "were dying of the plague", и "Doctors decided nutmeg held the cure", то есть орех сочли лекарством.
 kz: Адамдар "were dying of the plague", ал "Doctors decided nutmeg held the cure", яғни оны ем деп санаған.
 uz: Odamlar "were dying of the plague", "Doctors decided nutmeg held the cure", ya'ni uni davo deb bilishgan.
 kg: Адамдар "were dying of the plague", ал эми "Doctors decided nutmeg held the cure", башкача айтканда, аны дары деп эсептешкен.
-10 21
+10 23
 en: The nutmeg for export was "covered with lime to make sure no fertile seed could be grown elsewhere".
 ru: Орехи покрывали известью: "covered with lime to make sure no fertile seed could be grown elsewhere".
 kz: Жаңғақты әкпен қаптаған: "covered with lime to make sure no fertile seed could be grown elsewhere".
 uz: Yong'oqni ohak bilan qoplashgan: "covered with lime to make sure no fertile seed could be grown elsewhere".
 kg: Жаңгакты акиташ менен капташкан: "covered with lime to make sure no fertile seed could be grown elsewhere".
-11 22,23,24
+11 24,25,26
 en: The Dutch offered to swap "the island of Run for a distant island in North America", and the British agreed.
 ru: Голландцы предложили обмен: "the island of Run for a distant island in North America", и британцы согласились.
 kz: Голландтар айырбас ұсынған: "the island of Run for a distant island in North America", британдықтар келіскен.
 uz: Gollandlar ayirboshlashni taklif qilgan: "the island of Run for a distant island in North America", inglizlar rozi bo'lgan.
 kg: Голландиялыктар алмашууну сунушташкан: "the island of Run for a distant island in North America", британдар макул болушкан.
-12 26
+12 28
 en: Poivre "successfully smuggled nutmeg plants to safety in Mauritius"; "smuggled" matches "secretly taken".
 ru: Пуавр "successfully smuggled nutmeg plants to safety in Mauritius"; "smuggled" соответствует "secretly taken".
 kz: Пуавр "successfully smuggled nutmeg plants to safety in Mauritius"; "smuggled" сөзі "secretly taken" дегенге сәйкес.
 uz: Puavr "successfully smuggled nutmeg plants to safety in Mauritius"; "smuggled" so'zi "secretly taken" iborasiga mos.
 kg: Пуавр "successfully smuggled nutmeg plants to safety in Mauritius"; "smuggled" сөзү "secretly taken" дегенге туура келет.
-13 27
+13 29
 en: An eruption "caused a tsunami that wiped out half the nutmeg groves"; "wiped out" matches "destroyed".
 ru: Извержение "caused a tsunami that wiped out half the nutmeg groves"; "wiped out" соответствует "destroyed".
 kz: Атқылау "caused a tsunami that wiped out half the nutmeg groves"; "wiped out" тіркесі "destroyed" дегенге сәйкес.
@@ -78,24 +88,24 @@ ru: Названы безопасность, желание "to free the time pe
 kz: Қауіпсіздік, "to free the time people spend driving" және "greater travel autonomy" аталған.
 uz: Xavfsizlik, "to free the time people spend driving" va "greater travel autonomy" sanab o'tilgan.
 kg: Коопсуздук, "to free the time people spend driving" жана "greater travel autonomy" аталган.
-16 21
+16 22
 en: Drivers can "select one that best suits their needs for a particular journey"; "best suits" matches "most appropriate".
 ru: Водители смогут "select one that best suits their needs for a particular journey"; "best suits" соответствует "most appropriate".
 kz: Жүргізушілер "select one that best suits their needs for a particular journey" алады; "best suits" тіркесі "most appropriate" дегенге сәйкес.
 uz: Haydovchilar "select one that best suits their needs for a particular journey" oladi; "best suits" iborasi "most appropriate" iborasiga mos.
 kg: Айдоочулар "select one that best suits their needs for a particular journey" алышат; "best suits" деген "most appropriate" дегенге туура келет.
-17 25
+17 26
 en: The challenges "can most probably be conquered within the next 10 years", and this is the estimate.
 ru: Трудности "can most probably be conquered within the next 10 years", это и есть оценка срока.
 kz: Қиындықтар "can most probably be conquered within the next 10 years", мерзімнің болжамы осы.
 uz: Qiyinchiliklar "can most probably be conquered within the next 10 years", muddat bahosi shu.
 kg: Кыйынчылыктар "can most probably be conquered within the next 10 years", мөөнөттүн болжолу ушул.
-18 19
-en: People may own fewer cars, but "average annual mileage would double", so each car may wear out and be replaced sooner.
-ru: Машин в собственности станет меньше, но "average annual mileage would double", значит, менять их, вероятно, придётся чаще.
-kz: Меншіктегі көлік азаяды, бірақ "average annual mileage would double", сондықтан оларды жиірек ауыстыру керек болуы мүмкін.
-uz: Shaxsiy mashinalar kamayadi, lekin "average annual mileage would double", shuning uchun ularni tez-tez almashtirish kerak bo'lishi mumkin.
-kg: Менчик унаалар азаят, бирок "average annual mileage would double", ошондуктан аларды тез-тез алмаштыруу керек болушу мүмкүн.
+18 20
+en: If cars wear out sooner, "factories might go on building as many of them as they do today".
+ru: Если машины изнашиваются быстрее, "factories might go on building as many of them as they do today", то есть выпуск не изменится.
+kz: Көліктер тезірек тозса, "factories might go on building as many of them as they do today", яғни шығарылатын саны өзгермейді.
+uz: Mashinalar tezroq eskirsa, "factories might go on building as many of them as they do today", ya'ni ishlab chiqarish soni o'zgarmaydi.
+kg: Унаалар тезирээк эскирсе, "factories might go on building as many of them as they do today", башкача айтканда, чыгарылган саны өзгөрбөйт.
 19 11
 en: "More than 90 percent of road collisions involve human error as a contributory factor"; "collisions" matches "accidents".
 ru: "More than 90 percent of road collisions involve human error as a contributory factor"; "collisions" соответствует "accidents".
@@ -132,13 +142,13 @@ ru: Те, кому трудно водить, получат "significantly grea
 kz: Көлік жүргізу қиын адамдар "significantly greater travel autonomy" алады; "autonomy" дербестік деген сөз.
 uz: Mashina haydash qiyin bo'lganlar "significantly greater travel autonomy" oladi; "autonomy" mustaqillik degani.
 kg: Унаа айдоо кыйын болгондор "significantly greater travel autonomy" алышат; "autonomy" өз алдынчалык дегенди билдирет.
-25 24
+25 25
 en: Changes may be needed "for communities to trust and accept automated vehicles"; "trust" matches "confidence".
 ru: Нужны перемены, "for communities to trust and accept automated vehicles"; "trust" соответствует "confidence".
 kz: Өзгеріс қажет, "for communities to trust and accept automated vehicles"; "trust" сөзі "confidence" дегенге сәйкес.
 uz: O'zgarish kerak, "for communities to trust and accept automated vehicles"; "trust" so'zi "confidence" so'ziga mos.
 kg: Өзгөрүү керек, "for communities to trust and accept automated vehicles"; "trust" сөзү "confidence" дегенге туура келет.
-26 24
+26 25
 en: The vehicle must work well "in the infinite range of traffic, weather and road situations it might encounter".
 ru: Машина должна надёжно работать "in the infinite range of traffic, weather and road situations it might encounter".
 kz: Көлік сенімді жұмыс істеуі керек: "in the infinite range of traffic, weather and road situations it might encounter".
@@ -174,7 +184,7 @@ ru: Каждое определение "tends to reflect the field of endeavour
 kz: Әр анықтама "tends to reflect the field of endeavour of each pioneer", яғни оның кәсібіне байланысты.
 uz: Har bir ta'rif "tends to reflect the field of endeavour of each pioneer", ya'ni uning kasbiga bog'liq.
 kg: Ар бир аныктама "tends to reflect the field of endeavour of each pioneer", башкача айтканда, анын кесибине жараша.
-32 33
+32 34
 en: He is interested in "how a fresh interpretation, even of a well-travelled route, can give its readers new insights".
 ru: Ему интересно, "how a fresh interpretation, even of a well-travelled route, can give its readers new insights".
 kz: Оны мынау қызықтырады: "how a fresh interpretation, even of a well-travelled route, can give its readers new insights".
@@ -187,12 +197,17 @@ kz: Тесиджер екі көлік түрін салыстырады: "If I'
 uz: Tesijer ikki transport turini solishtiradi: "If I'd gone across by camel when I could have gone by car".
 kg: Тесижер эки унаа түрүн салыштырат: "If I'd gone across by camel when I could have gone by car".
 34 10
-en: Fleming talks of the moment "when the explorer returns to the existence he has left behind with his loved ones".
-ru: Флеминг говорит о миге, "when the explorer returns to the existence he has left behind with his loved ones".
-kz: Флеминг мына сәт туралы айтады: "when the explorer returns to the existence he has left behind with his loved ones".
-uz: Fleming shu lahza haqida gapiradi: "when the explorer returns to the existence he has left behind with his loved ones".
-kg: Флеминг мына бул учур жөнүндө айтат: "when the explorer returns to the existence he has left behind with his loved ones".
-35 skip
+en: Fleming talks of the return home "and of how small and strange it seems to him at first"; this is about feelings.
+ru: Флеминг говорит о возвращении домой "and of how small and strange it seems to him at first"; это и есть чувства.
+kz: Флеминг үйге қайту туралы айтады, "and of how small and strange it seems to him at first"; бұл сезімдер туралы.
+uz: Fleming uyga qaytish haqida gapiradi, "and of how small and strange it seems to him at first"; bu his-tuyg'ular haqida.
+kg: Флеминг үйгө кайтуу жөнүндө айтат, "and of how small and strange it seems to him at first"; бул сезимдер жөнүндө.
+35 19
+en: He "has spent much of his life defending the rights of tribal peoples", so he worked for particular groups.
+ru: Он "has spent much of his life defending the rights of tribal peoples", то есть работал ради определённых народов.
+kz: Ол "has spent much of his life defending the rights of tribal peoples", яғни белгілі бір халықтар үшін еңбек еткен.
+uz: U "has spent much of his life defending the rights of tribal peoples", ya'ni ma'lum xalqlar uchun ishlagan.
+kg: Ал "has spent much of his life defending the rights of tribal peoples", башкача айтканда, белгилүү бир элдер үчүн эмгектенген.
 36 21
 en: For Thesiger, information mattered "regardless of any great self-discovery", so learning about oneself was not essential.
 ru: Для Тесиджера важны сведения, "regardless of any great self-discovery", то есть познавать себя не обязательно.
@@ -211,5 +226,15 @@ ru: Автор говорит: "I've done a great many expeditions and each one 
 kz: Автордың сөзі: "I've done a great many expeditions and each one was unique"; "a great many" тіркесі "a large number" дегенге сәйкес.
 uz: Muallif aytadi: "I've done a great many expeditions and each one was unique"; "a great many" iborasi "a large number" iborasiga mos.
 kg: Автордун сөзү: "I've done a great many expeditions and each one was unique"; "a great many" деген "a large number" дегенге туура келет.
-39 skip
-40 skip
+39 27
+en: He lived with "isolated groups of people" and with 'uncontacted' tribes "who had never met an outsider before me".
+ru: Он жил с "isolated groups of people" и с племенами, "who had never met an outsider before me".
+kz: Ол "isolated groups of people" арасында және "who had never met an outsider before me" тайпалармен бірге тұрған.
+uz: U "isolated groups of people" orasida va "who had never met an outsider before me" qabilalar bilan yashagan.
+kg: Ал "isolated groups of people" арасында жана "who had never met an outsider before me" уруулар менен жашаган.
+40 32
+en: "The land surface of our planet has been mapped", and only details are left, "such as the way a buffalo grazes".
+ru: "The land surface of our planet has been mapped", остались только детали, "such as the way a buffalo grazes".
+kz: "The land surface of our planet has been mapped", тек ұсақ мәселелер қалды, "such as the way a buffalo grazes".
+uz: "The land surface of our planet has been mapped", faqat mayda savollar qoldi, "such as the way a buffalo grazes".
+kg: "The land surface of our planet has been mapped", майда суроолор гана калды, "such as the way a buffalo grazes".

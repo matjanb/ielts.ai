@@ -142,13 +142,18 @@ ru: "AI already has some input into how resources are used in our National Healt
 kz: "AI already has some input into how resources are used in our National Health Service"; "some" сөзі "limited" дегенге сәйкес.
 uz: "AI already has some input into how resources are used in our National Health Service"; "some" so'zi "limited" so'ziga mos.
 kg: "AI already has some input into how resources are used in our National Health Service"; "some" сөзү "limited" дегенге туура келет.
-25 41,42
-en: In the health service "we'd be depriving some humans of the control they presently enjoy"; there these people are the medical staff.
-ru: В здравоохранении "we'd be depriving some humans of the control they presently enjoy"; здесь это медицинские работники.
-kz: Денсаулық сақтауда "we'd be depriving some humans of the control they presently enjoy"; мұнда олар медицина қызметкерлері.
-uz: Sog'liqni saqlashda "we'd be depriving some humans of the control they presently enjoy"; bu yerda ular tibbiyot xodimlari.
-kg: Саламаттык сактоодо "we'd be depriving some humans of the control they presently enjoy"; бул жерде алар медицина кызматкерлери.
-26 skip
+25 ~41,42
+en: The people who would lose control are "the senior doctors who take these decisions today", so they are medical practitioners.
+ru: Контроль потеряют "the senior doctors who take these decisions today", то есть врачи.
+kz: Бақылаудан "the senior doctors who take these decisions today" айырылады, яғни дәрігерлер.
+uz: Nazoratni "the senior doctors who take these decisions today" yo'qotadi, ya'ni shifokorlar.
+kg: Көзөмөлдөн "the senior doctors who take these decisions today" ажырайт, башкача айтканда, дарыгерлер.
+26 ~42
+en: Doctors would lose "the control they presently enjoy" over decisions; this is their professional authority.
+ru: Врачи потеряли бы "the control they presently enjoy" над решениями; это и есть их профессиональная власть.
+kz: Дәрігерлер шешімге қатысты "the control they presently enjoy" дегеннен айырылар еді; бұл олардың кәсіби билігі.
+uz: Shifokorlar qarorlar ustidan "the control they presently enjoy" degan narsani yo'qotardi; bu ularning kasbiy vakolati.
+kg: Дарыгерлер чечимдерге карата "the control they presently enjoy" дегенден ажырамак; бул алардын кесиптик бийлиги.
 27 -
 en: The passage says that Leonardo died 500 years ago and that he is called a genius. It does not say when people first did so.
 ru: Сказано, что Леонардо умер 500 лет назад и что его зовут гением. Когда его так назвали впервые, не сообщается.

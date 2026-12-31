@@ -22,20 +22,25 @@ ru: Продукты с обычных ферм "treated with something like 17 
 kz: Кәдімгі ферма өнімдері "treated with something like 17 different pesticides", яғни химикаттың түрі көп.
 uz: Oddiy ferma mahsulotlari "treated with something like 17 different pesticides", ya'ni kimyoviy moddalar turi ko'p.
 kg: Кадимки ферманын азыктары "treated with something like 17 different pesticides", башкача айтканда, химикаттын түрү көп.
-5 skip
+5 19
+en: The varieties in shops "were picked because they can stand such long journeys", not for their taste.
+ru: Сорта для магазинов "were picked because they can stand such long journeys", а не за вкус.
+kz: Дүкендегі сорттар дәмі үшін емес, "were picked because they can stand such long journeys", яғни ұзақ жолға шыдайтыны үшін таңдалған.
+uz: Do'kondagi navlar ta'mi uchun emas, "were picked because they can stand such long journeys", ya'ni uzoq yo'lga chidagani uchun tanlangan.
+kg: Дүкөндөгү сорттор даамы үчүн эмес, "were picked because they can stand such long journeys", башкача айтканда, узак жолго чыдаганы үчүн тандалган.
 6 18
 en: "80% of the price I pay goes to wholesalers and transport companies, not the producers", so producers get little.
 ru: "80% of the price I pay goes to wholesalers and transport companies, not the producers", то есть фермерам достаётся мало.
 kz: "80% of the price I pay goes to wholesalers and transport companies, not the producers", яғни өндірушілерге аз тиеді.
 uz: "80% of the price I pay goes to wholesalers and transport companies, not the producers", ya'ni yetishtiruvchilarga kam tegadi.
 kg: "80% of the price I pay goes to wholesalers and transport companies, not the producers", башкача айтканда, өндүрүүчүлөргө аз тиет.
-7 21
+7 22
 en: "You can select crop varieties for their flavour", not for how well they survive transport.
 ru: "You can select crop varieties for their flavour", а не за то, как они переносят перевозку.
 kz: "You can select crop varieties for their flavour", тасымалға төзімділігі үшін емес.
 uz: "You can select crop varieties for their flavour", tashishga chidamliligi uchun emas.
 kg: "You can select crop varieties for their flavour", ташууга чыдамдуулугу үчүн эмес.
-8 5,25
+8 5,27
 en: There is a "rooftop farm" in Paris, and elsewhere people grow "mushrooms in underground carparks".
 ru: В Париже есть "rooftop farm", то есть ферма на крыше, а в других местах растят "mushrooms in underground carparks".
 kz: Парижде "rooftop farm", яғни шатырдағы ферма бар, ал басқа жерде "mushrooms in underground carparks" өсіреді.
@@ -47,14 +52,24 @@ ru: Сказано, что оборудование лёгкое и недоро
 kz: Жабдықтың жеңіл әрі арзан екені айтылған. Оны қолдан жасауға бола ма, айтылмаған.
 uz: Uskuna yengil va arzon ekani aytilgan. Uni qo'lda yasash mumkinmi, aytilmagan.
 kg: Жабдуу жеңил жана арзан экени айтылган. Аны колдон жасоого болобу, айтылган эмес.
-10 skip
-11 28
+10 24
+en: The method "needs less electricity than any other way of growing the same crops"; the statement says the opposite.
+ru: Этот способ "needs less electricity than any other way of growing the same crops", а в утверждении сказано наоборот.
+kz: Бұл әдіс "needs less electricity than any other way of growing the same crops", ал тұжырымда керісінше айтылған.
+uz: Bu usul "needs less electricity than any other way of growing the same crops", tasdiqda esa aksi aytilgan.
+kg: Бул ыкма "needs less electricity than any other way of growing the same crops", ал эми ырастоодо тескерисинче айтылган.
+11 30
 en: The prices "are lower than soil-based organic growers", so this produce is cheaper than organic food grown in soil.
 ru: Цены "are lower than soil-based organic growers", то есть ниже, чем у органических ферм с обычной почвой.
 kz: Бағасы "are lower than soil-based organic growers", яғни топырақта өсірілген органикалық өнімнен арзан.
 uz: Narxlari "are lower than soil-based organic growers", ya'ni tuproqda yetishtirilgan organik mahsulotdan arzon.
 kg: Баасы "are lower than soil-based organic growers", башкача айтканда, топуракта өстүрүлгөн органикалык азыктан арзан.
-12 skip
+12 35
+en: "nearly everything we grow has its season", so most produce cannot be grown all year round.
+ru: "nearly everything we grow has its season", то есть круглый год большую часть урожая не вырастить.
+kz: "nearly everything we grow has its season", яғни өнімнің көбін жыл бойы өсіру мүмкін емес.
+uz: "nearly everything we grow has its season", ya'ni hosilning ko'pini yil bo'yi yetishtirib bo'lmaydi.
+kg: "nearly everything we grow has its season", башкача айтканда, түшүмдүн көбүн жыл бою өстүрүүгө болбойт.
 13 -
 en: The passage says that beans need a lot of space and give little. It does not say how long they take to grow.
 ru: Сказано, что бобы занимают много места и дают мало урожая. Сколько времени они растут, не сообщается.
@@ -91,49 +106,49 @@ ru: "Some people even call these junk trees": это и есть другое н
 kz: "Some people even call these junk trees": екінші атауы осы.
 uz: "Some people even call these junk trees": ikkinchi nomi shu.
 kg: "Some people even call these junk trees": экинчи аталышы ушул.
-19 20,21
-en: A Salvage Cut deals with "the many pests and pathogens visiting forests", and pathogens cause disease.
-ru: Salvage Cut применяют из-за "the many pests and pathogens visiting forests", а патогены вызывают болезни.
-kz: Salvage Cut "the many pests and pathogens visiting forests" үшін қолданылады, ал патогендер ауру тудырады.
-uz: Salvage Cut "the many pests and pathogens visiting forests" uchun qo'llanadi, patogenlar esa kasallik keltiradi.
-kg: Salvage Cut "the many pests and pathogens visiting forests" үчүн колдонулат, ал эми патогендер оору жаратат.
-20 22,24
-en: It can create "a two-tier forest so that there are two harvests", so money comes in at different times.
-ru: Так можно получить "a two-tier forest so that there are two harvests", то есть доход придёт не один раз.
-kz: Осылайша "a two-tier forest so that there are two harvests" алуға болады, яғни табыс бір рет қана түспейді.
-uz: Shunday qilib "a two-tier forest so that there are two harvests" olish mumkin, ya'ni daromad bir marta emas.
-kg: Ошентип "a two-tier forest so that there are two harvests" алууга болот, башкача айтканда, киреше бир эле жолу түшпөйт.
-21 22,23
+19 22
+en: In a Salvage Cut "the trees that are already infected or dying are taken out"; infected trees are diseased.
+ru: При Salvage Cut "the trees that are already infected or dying are taken out"; заражённые деревья и есть больные.
+kz: Salvage Cut кезінде "the trees that are already infected or dying are taken out"; жұқтырған ағаштар ауру ағаштар деген сөз.
+uz: Salvage Cut paytida "the trees that are already infected or dying are taken out"; zararlangan daraxtlar kasal daraxtlardir.
+kg: Salvage Cut учурунда "the trees that are already infected or dying are taken out"; жуктурган дарактар оорулуу дарактар дегенди билдирет.
+20 23,25
+en: There are two harvests, "with money coming in more than once over ten years or longer".
+ru: Урожая два, "with money coming in more than once over ten years or longer", то есть доход идёт много лет.
+kz: Екі рет өнім алынады, "with money coming in more than once over ten years or longer", яғни табыс көп жыл бойы түседі.
+uz: Hosil ikki marta olinadi, "with money coming in more than once over ten years or longer", ya'ni daromad ko'p yil davomida keladi.
+kg: Түшүм эки жолу алынат, "with money coming in more than once over ten years or longer", башкача айтканда, киреше көп жыл бою түшөт.
+21 23,24
 en: This cut "leaves a young forest where all trees are at a similar point in their growth".
 ru: Такая рубка "leaves a young forest where all trees are at a similar point in their growth", то есть деревья почти ровесники.
 kz: Мұндай кесу "leaves a young forest where all trees are at a similar point in their growth", яғни ағаштар шамалас жаста.
 uz: Bunday kesish "leaves a young forest where all trees are at a similar point in their growth", ya'ni daraxtlar deyarli tengdosh.
 kg: Мындай кыюу "leaves a young forest where all trees are at a similar point in their growth", башкача айтканда, бак-дарактар дээрлик теңтуш.
-22 25
+22 26
 en: The passage speaks of "dead wood removal for fire prevention"; "prevention" matches "avoid the possibility".
 ru: Говорится о "dead wood removal for fire prevention"; "prevention" соответствует "avoid the possibility".
 kz: Мәтінде "dead wood removal for fire prevention" туралы айтылған; "prevention" сөзі "avoid the possibility" дегенге сәйкес.
 uz: Matnda "dead wood removal for fire prevention" haqida aytilgan; "prevention" so'zi "avoid the possibility" iborasiga mos.
 kg: Текстте "dead wood removal for fire prevention" жөнүндө айтылган; "prevention" сөзү "avoid the possibility" дегенге туура келет.
-23 27
+23 28
 en: The tops of cut trees should stay "so that their nutrients cycle back into the soil".
 ru: Верхушки срубленных деревьев оставляют, "so that their nutrients cycle back into the soil", и почва становится лучше.
 kz: Кесілген ағаштардың ұшын қалдырады, "so that their nutrients cycle back into the soil", сонда топырақ жақсарады.
 uz: Kesilgan daraxtlarning uchi qoldiriladi, "so that their nutrients cycle back into the soil", shunda tuproq yaxshilanadi.
 kg: Кыйылган дарактардын учу калтырылат, "so that their nutrients cycle back into the soil", ошондо топурак жакшырат.
-24 28
+24 29
 en: "Trees with many cavities are extremely important habitats" for woodpeckers, bats and small mammals.
 ru: "Trees with many cavities are extremely important habitats" для дятлов, летучих мышей и мелких зверей.
 kz: "Trees with many cavities are extremely important habitats": оларда тоқылдақ, жарқанат және ұсақ аңдар тіршілік етеді.
 uz: "Trees with many cavities are extremely important habitats": ularda qizilishton, ko'rshapalak va mayda hayvonlar yashaydi.
 kg: "Trees with many cavities are extremely important habitats": аларда тоңкулдак, жарганат жана майда жаныбарлар жашайт.
-25 29
+25 30
 en: "Many species like hawthorn provide food for wildlife"; "wildlife" means animals and insects.
 ru: "Many species like hawthorn provide food for wildlife"; "wildlife" это дикие животные и насекомые.
 kz: "Many species like hawthorn provide food for wildlife"; "wildlife" жабайы аңдар мен жәндіктер дегенді білдіреді.
 uz: "Many species like hawthorn provide food for wildlife"; "wildlife" yovvoyi hayvonlar va hasharotlar degani.
 kg: "Many species like hawthorn provide food for wildlife"; "wildlife" жапайы жаныбарлар менен курт-кумурскалар дегенди билдирет.
-26 30
+26 31
 en: They should be kept: "rare species of trees in a forest should also stay behind as they add to its structural diversity".
 ru: Их нужно оставить: "rare species of trees in a forest should also stay behind as they add to its structural diversity".
 kz: Оларды қалдыру керек: "rare species of trees in a forest should also stay behind as they add to its structural diversity".
@@ -188,11 +203,11 @@ kz: Мұндай заттар "might lead to explosions"; "lead to" тіркес
 uz: Bunday moddalar "might lead to explosions"; "lead to" iborasi "cause" so'ziga mos.
 kg: Мындай заттар "might lead to explosions"; "lead to" деген "cause" дегенге туура келет.
 35 21,22
-en: Krag asks about "those that fail or go bankrupt" and says that they "are probably not going to spend money" on this.
-ru: Краг спрашивает о "those that fail or go bankrupt" и говорит, что они "are probably not going to spend money" на это.
-kz: Краг "those that fail or go bankrupt" туралы сұрап, олар бұған "are probably not going to spend money" дейді.
-uz: Krag "those that fail or go bankrupt" haqida so'rab, ular bunga "are probably not going to spend money" deydi.
-kg: Краг "those that fail or go bankrupt" тууралуу сурап, алар буга "are probably not going to spend money" дейт.
+en: Krag asks about "the operators that fail or go bankrupt" and says that they "are probably not going to spend money" on this.
+ru: Краг спрашивает о "the operators that fail or go bankrupt" и говорит, что они "are probably not going to spend money" на это.
+kz: Краг "the operators that fail or go bankrupt" туралы сұрап, олар бұған "are probably not going to spend money" дейді.
+uz: Krag "the operators that fail or go bankrupt" haqida so'raydi va ular bunga "are probably not going to spend money" deydi.
+kg: Краг "the operators that fail or go bankrupt" жөнүндө сурап, алар буга "are probably not going to spend money" дейт.
 36 25
 en: Sorge says: "If you knew precisely where everything was, you would almost never have a problem".
 ru: Сордж говорит: "If you knew precisely where everything was, you would almost never have a problem".
@@ -206,11 +221,11 @@ kz: Джа ғарыштың "free and useful for generations to come" болға
 uz: Ja koinot "free and useful for generations to come" bo'lishini xohlaydi, ya'ni hammaga ochiq va kelajak uchun saqlangan.
 kg: Жа космостун "free and useful for generations to come" болушун каалайт, башкача айтканда, баарына ачык жана келечекке сакталган.
 38 20
-en: Krag says that "only about half of all missions have abided by this 25-year goal", so the other half ignore it.
-ru: Краг говорит: "only about half of all missions have abided by this 25-year goal", то есть другая половина его не соблюдает.
-kz: Краг айтады: "only about half of all missions have abided by this 25-year goal", яғни қалған жартысы оны сақтамайды.
-uz: Krag aytadi: "only about half of all missions have abided by this 25-year goal", ya'ni qolgan yarmi unga amal qilmaydi.
-kg: Краг айтат: "only about half of all missions have abided by this 25-year goal", башкача айтканда, калган жарымы аны сактабайт.
+en: Krag says that "only about half of all missions have met the goal", so the other half ignore it.
+ru: Краг говорит: "only about half of all missions have met the goal", то есть другая половина его не соблюдает.
+kz: Краг "only about half of all missions have met the goal" дейді, яғни қалған жартысы оны орындамайды.
+uz: Krag "only about half of all missions have met the goal" deydi, ya'ni qolgan yarmi unga amal qilmaydi.
+kg: Краг "only about half of all missions have met the goal" дейт, башкача айтканда, калган жарымы аны аткарбайт.
 39 31,33
 en: In Jah's database US and Russian sources give "two completely different orbits for the same object".
 ru: В базе Джа источники США и России дают "two completely different orbits for the same object".

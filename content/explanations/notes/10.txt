@@ -119,12 +119,17 @@ kz: Луккадағы ғимараттар "as houses, a salt depot and a priso
 uz: Lukkadagi binolar "as houses, a salt depot and a prison" bo'lgan, ya'ni u yerda tuz saqlashgan.
 kg: Луккадагы имараттар "as houses, a salt depot and a prison" болгон, башкача айтканда, ал жерде туз сакташкан.
 21 17
-en: The ruins are "embedded in the various shops and residences surrounding the public square"; residences are homes.
-ru: Руины "embedded in the various shops and residences surrounding the public square", то есть в магазинах и жилых домах.
-kz: Қирандылар "embedded in the various shops and residences surrounding the public square", яғни дүкендер мен үйлердің ішінде.
-uz: Xarobalar "embedded in the various shops and residences surrounding the public square", ya'ni do'kon va uylar ichida.
-kg: Урандылар "embedded in the various shops and residences surrounding the public square", башкача айтканда, дүкөндөр менен үйлөрдүн ичинде.
-22 skip
+en: The ruins are "embedded in the various shops and homes surrounding the public square".
+ru: Руины "embedded in the various shops and homes surrounding the public square", то есть вошли в магазины и дома вокруг площади.
+kz: Қирандылар "embedded in the various shops and homes surrounding the public square", яғни алаңның айналасындағы дүкендер мен үйлерге кіріп кеткен.
+uz: Xarobalar "embedded in the various shops and homes surrounding the public square", ya'ni maydon atrofidagi do'kon va uylarga singib ketgan.
+kg: Урандылар "embedded in the various shops and homes surrounding the public square", башкача айтканда, аянттын айланасындагы дүкөндөргө жана үйлөргө кирип кеткен.
+22 17
+en: The remains are part of "the various shops and homes surrounding the public square"; shops are the first gap, homes the second.
+ru: Остатки вошли в "the various shops and homes surrounding the public square": магазины это первый пропуск, дома второй.
+kz: Қалдықтар "the various shops and homes surrounding the public square" құрамына кірген: дүкендер бірінші бос орын, үйлер екінші.
+uz: Qoldiqlar "the various shops and homes surrounding the public square" tarkibiga kirgan: do'konlar birinchi bo'sh joy, uylar ikkinchisi.
+kg: Калдыктар "the various shops and homes surrounding the public square" курамына кирген: дүкөндөр биринчи бош орун, үйлөр экинчиси.
 23 20,21
 en: Many are "situated in suburban areas", so "they may not be as accessible to the general public".
 ru: Многие "situated in suburban areas", поэтому "they may not be as accessible to the general public".
