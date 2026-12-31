@@ -14,6 +14,8 @@ export interface Question {
   /** A sentence under the prompt, with the answer blanked out. */
   hint?: string
   answer: string
+  /** Typed answers that mean the same: not the word we want, but not a mistake either. */
+  near?: string[]
   /** Choice games; absent when the student types the answer. */
   options?: string[]
   /** The word read aloud in the dictation game. */
@@ -36,22 +38,38 @@ export function shuffle<T>(list: readonly T[], random: () => number = Math.rando
 export const blank = (sentence: string, part: string) =>
   sentence.replace(new RegExp(`\\b${part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'), '______')
 
-/** Case, outer spaces and double spaces never make an answer wrong. */
-export const isRight = (given: string, answer: string) =>
-  given.trim().replace(/\s+/g, ' ').toLowerCase() === answer.toLowerCase()
+// The bank is written in British English; IELTS accepts American spelling too.
+const AMERICAN: Record<string, string> = {
+  color: 'colour', colors: 'colours', neighborhood: 'neighbourhood', program: 'programme',
+  mechanize: 'mechanise', computerize: 'computerise', advisor: 'adviser',
+}
+const clean = (typed: string) => {
+  const word = typed.trim().replace(/\s+/g, ' ').toLowerCase()
+  return AMERICAN[word] ?? word
+}
+
+/** Case, extra spaces and American spelling never make an answer wrong. */
+export const isRight = (given: string, answer: string) => clean(given) === clean(answer)
+
+export const judge = (given: string, q: Question): 'right' | 'near' | 'wrong' =>
+  isRight(given, q.answer) ? 'right' : q.near?.some(n => isRight(given, n)) ? 'near' : 'wrong'
+
+/** Synonyms of a word, whichever of the two the bank lists them under. */
+const sameMeaning = (word: string, synonyms: string[]) =>
+  [...synonyms, ...WORDS.filter(o => o.synonyms.includes(word)).map(o => o.word)]
 
 export function buildRound(game: Exclude<GameId, 'five'>, random: () => number = Math.random): Question[] {
   const mix = <T,>(l: readonly T[]) => shuffle(l, random)
   const pick = <T,>(l: readonly T[]) => mix(l).slice(0, ROUND_SIZE)
   switch (game) {
     case 'guess':
-      return pick(WORDS).map(w => ({ prompt: w.definition, hint: blank(w.example, w.word), answer: w.word }))
+      return pick(WORDS).map(w => ({ prompt: w.definition, hint: blank(w.example, w.word), answer: w.word, near: sameMeaning(w.word, w.synonyms) }))
     case 'spelling':
       return pick(WORDS).map(w => ({ prompt: w.definition, say: w.word, answer: w.word, note: w.example }))
     case 'synonyms':
-      return pick(WORDS).map(w => {
+      return pick(WORDS.filter(w => w.synonyms.length)).map(w => {
         const own = new Set([w.word, ...w.synonyms])
-        const others = WORDS.filter(o => o.pos === w.pos && o.topic !== w.topic && o.synonyms.every(s => !own.has(s)))
+        const others = WORDS.filter(o => o.pos === w.pos && o.topic !== w.topic && o.synonyms.length > 0 && o.synonyms.every(s => !own.has(s)))
         const wrong = [...new Set(mix(others).map(o => o.synonyms[0]))].slice(0, 3)
         return { prompt: w.word, answer: w.synonyms[0], options: mix([w.synonyms[0], ...wrong]), note: w.definition }
       })
@@ -86,4 +104,9 @@ export function markGuess(guess: string, answer: string): Mark[] {
 }
 
 /** A free account plays one round of each game a day. `played` maps game → day. */
-export const canPlayFree = (played: Partial<Record<GameId, string>>, game: GameId, today: string) => played[game] !== today
+export type Played = Partial<Record<GameId, string>>
+export const canPlayFree = (played: Played | undefined, game: GameId, today: string) => played?.[game] !== today
+
+/** The days of every account that plays in this browser, with one more round marked. */
+export const dayMarked = (store: Record<string, Played>, account: string, game: GameId, today: string): Record<string, Played> =>
+  ({ ...store, [account]: { ...store[account], [game]: today } })

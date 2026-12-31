@@ -91,5 +91,5 @@ export const VERBS: VerbSet[] = [
   v('The new bridge is ___ built now.', 'being', 'been', 'be', 'was'),
   v('He suggested ___ a break.', 'taking', 'to take', 'take', 'taken'),
   v('The figures ___ fallen since May.', 'have', 'has', 'was', 'is'),
-  v('My family ___ from Almaty.', 'comes', 'come', 'coming', 'are come'),
+  v('My sister ___ from Almaty.', 'comes', 'come', 'coming', 'are come'),
 ]

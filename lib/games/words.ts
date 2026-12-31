@@ -21,7 +21,7 @@ export const WORDS: Word[] = [
   w('education', 'assess', 'verb', 'To judge the quality or level of something', 'Examiners assess your writing on four criteria.', 'evaluate', 'judge'),
   w('education', 'lecture', 'noun', 'A long talk to teach a group of people', 'The morning lecture was about ancient trade.', 'talk', 'presentation'),
   w('education', 'mentor', 'noun', 'An experienced person who guides a newer one', 'My first mentor taught me how to plan an essay.', 'adviser', 'coach'),
-  w('environment', 'water', 'noun', 'The clear liquid that all living things need', 'Many villages still have no clean water.', 'H2O', 'liquid'),
+  w('environment', 'water', 'noun', 'The clear liquid that all living things need', 'Many villages still have no clean water.'),
   w('environment', 'habitat', 'noun', 'The natural home of an animal or plant', 'Logging destroys the habitat of many birds.', 'home', 'environment'),
   w('environment', 'emission', 'noun', 'Gas or other substance sent into the air', 'Each emission from the factory is now measured.', 'discharge', 'release'),
   w('environment', 'sustainable', 'adjective', 'Able to continue without harming the future', 'Cycling is a sustainable way to travel.', 'renewable', 'eco-friendly'),

@@ -19,7 +19,7 @@ const LOOK: Record<GameId, { mark: string; d: string }> = {
 
 export default function GamesPage() {
   const { t } = useLanguage()
-  const { subscribed, canPlay } = useAccess()
+  const { free, canPlay } = useAccess()
   return (
     <div className="hub-page">
       <h1 style={{ fontSize: 32, margin: 0, color: 'var(--text)' }}>{t('games.title')}</h1>
@@ -35,7 +35,7 @@ export default function GamesPage() {
             <p>{t(`games.${id}-desc`)}</p>
             <div className="gm-go">
               <span>{t('games.play')} →</span>
-              {subscribed === false && <span>{t(canPlay(id) ? 'games.freeLeft' : 'games.freeUsed')}</span>}
+              {free && <span>{t(canPlay(id) ? 'games.freeLeft' : 'games.freeUsed')}</span>}
             </div>
           </Link>
         ))}

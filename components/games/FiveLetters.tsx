@@ -3,25 +3,33 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { markGuess, TRIES, type Mark } from '@/lib/games/engine'
+// This file is itself loaded only when the letter game starts, with the word list.
+import { isKnownWord } from '@/lib/games/fiveWords'
 
 const ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']
 const RANK: Record<Mark, number> = { miss: 1, near: 2, hit: 3 }
 
 /** Guess a hidden five-letter word in six tries; the colours say how close. */
-export function FiveLetters({ answer, onDone }: { answer: string; onDone: (won: boolean) => void }) {
+export function FiveLetters({ answer, onFirstAnswer, onDone }: { answer: string; onFirstAnswer: () => void; onDone: (won: boolean) => void }) {
   const { t } = useLanguage()
   const [guesses, setGuesses] = useState<string[]>([])
   const [now, setNow] = useState('')
+  const [unknown, setUnknown] = useState('')
   const won = guesses.at(-1) === answer
   const over = won || guesses.length === TRIES
 
   const press = useCallback((key: string) => {
     if (over) return
     if (key === 'Enter') {
-      if (now.length === 5) { setGuesses(g => [...g, now]); setNow('') }
+      if (now.length !== 5) return
+      // A row is spent only on a real word.
+      if (!isKnownWord(now)) return setUnknown(now)
+      if (guesses.length === 0) onFirstAnswer()
+      setGuesses(g => [...g, now]); setNow('')
     } else if (key === 'Backspace') setNow(n => n.slice(0, -1))
     else if (/^[a-z]$/i.test(key)) setNow(n => (n + key.toLowerCase()).slice(0, 5))
-  }, [now, over])
+    setUnknown('')
+  }, [now, over, guesses.length, onFirstAnswer])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -60,6 +68,8 @@ export function FiveLetters({ answer, onDone }: { answer: string; onDone: (won: 
           )
         })}
       </div>
+
+      <div role="status">{unknown && <div className="gm-result near">{t('games.unknownWord', { word: unknown.toUpperCase() })}</div>}</div>
 
       <div role="status" className="sr-only">
         {guesses.length > 0 && !over && markGuess(guesses[guesses.length - 1], answer).map((m, i) => `${guesses[guesses.length - 1][i]} ${t('games.mark_' + m)}`).join(', ')}

@@ -2,20 +2,21 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
-import { isRight, type Question } from '@/lib/games/engine'
+import { judge, type Question } from '@/lib/games/engine'
 import { Say, speak } from './Say'
 
 /** Ten questions one after another, typed or chosen from four. */
-export function Quiz({ questions, onDone }: { questions: Question[]; onDone: (score: number) => void }) {
+export function Quiz({ questions, onFirstAnswer, onDone }: { questions: Question[]; onFirstAnswer: () => void; onDone: (score: number) => void }) {
   const { t } = useLanguage()
   const [at, setAt] = useState(0)
   const [typed, setTyped] = useState('')
   const [given, setGiven] = useState<string | null>(null)
+  const [near, setNear] = useState(false)
   const [score, setScore] = useState(0)
   const [streak, setStreak] = useState(0)
   const q = questions[at]
   const answered = given !== null
-  const right = answered && isRight(given, q.answer)
+  const right = answered && judge(given, q) === 'right'
   const nextRef = useRef<HTMLButtonElement>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
 
@@ -25,7 +26,12 @@ export function Quiz({ questions, onDone }: { questions: Question[]; onDone: (sc
 
   const answer = (value: string) => {
     if (answered || !value.trim()) return
-    const ok = isRight(value, q.answer)
+    const verdict = judge(value, q)
+    // A true synonym costs nothing: the student looks for the exact word.
+    if (verdict === 'near') return setNear(true)
+    if (at === 0) onFirstAnswer()
+    const ok = verdict === 'right'
+    setNear(false)
     setGiven(value)
     setScore(s => s + (ok ? 1 : 0))
     setStreak(s => (ok ? s + 1 : 0))
@@ -33,7 +39,7 @@ export function Quiz({ questions, onDone }: { questions: Question[]; onDone: (sc
 
   const next = () => {
     if (at + 1 === questions.length) return onDone(score)
-    setAt(at + 1); setTyped(''); setGiven(null)
+    setAt(at + 1); setTyped(''); setGiven(null); setNear(false)
     const word = questions[at + 1].say
     if (word) speak(word)
   }
@@ -55,8 +61,9 @@ export function Quiz({ questions, onDone }: { questions: Question[]; onDone: (sc
       ) : (
         // Enter checks the answer, and the next Enter moves on.
         <form onSubmit={e => { e.preventDefault(); if (answered) next(); else answer(typed) }}>
-          <input key={at} className="input gm-input" value={typed} onChange={e => setTyped(e.target.value)} readOnly={answered}
+          <input key={at} className="input gm-input" value={typed} onChange={e => { setTyped(e.target.value); setNear(false) }} readOnly={answered}
             placeholder={t('games.typeWord')} aria-label={t('games.typeWord')} autoFocus autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} />
+          <div role="status">{near && <div className="gm-result near">{t('games.near', { word: typed.trim() })}</div>}</div>
           {!answered && <button className="btn btn-primary" type="submit" disabled={!typed.trim()} style={{ marginTop: 12 }}>{t('games.check')}</button>}
         </form>
       )}

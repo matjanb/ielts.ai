@@ -21,6 +21,7 @@
 .gm-result { border-radius: var(--radius); padding: 14px 16px; text-align: left; line-height: 1.55; color: var(--text); }
 .gm-result.right { background: var(--mark-g); }
 .gm-result.wrong { background: var(--mark-r); }
+.gm-result.near { background: var(--mark-y); margin-top: 12px; }
 .gm-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .gm-board { display: grid; gap: 6px; justify-content: center; }
 .gm-row { display: grid; grid-template-columns: repeat(5, 54px); gap: 6px; }
