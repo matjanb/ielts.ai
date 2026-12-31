@@ -214,6 +214,14 @@ input, textarea, select { font: inherit; color: inherit; }
   transition: border-color .15s;
 }
 .input:focus { border-color: var(--accent); }
+/* A list: our own arrow, with room between it and the rounded edge */
+select.input, select.sel {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237a8494' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
 
 /* ── Card ────────────────────────────────────────────────── */
 .card {

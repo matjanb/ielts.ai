@@ -34,7 +34,7 @@ export function LanguageSwitcher() {
         onClick={() => setOpen(o => !o)}
         style={{
           display: 'flex', alignItems: 'center', gap: 6,
-          padding: '6px 10px', borderRadius: 8,
+          padding: '6px 12px', borderRadius: 'var(--radius-btn)',
           fontSize: 13, fontWeight: 600,
           color: 'var(--text-2)',
           border: '1px solid var(--border-strong)',

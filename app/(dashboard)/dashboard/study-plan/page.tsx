@@ -273,7 +273,7 @@ export default function StudyPlanPage() {
         </div>
 
         <Link href={taskHref(task)} style={{
-          flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 8,
+          flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 'var(--radius-btn)',
           fontSize: 12, fontWeight: 600, color: 'var(--accent)', background: 'var(--accent-soft)', textDecoration: 'none',
         }}>
           {t('plan.start')} <ArrowRight size={12} />
@@ -307,7 +307,7 @@ export default function StudyPlanPage() {
         </div>
 
         <Link href={task.route} style={{
-          flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 8,
+          flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 'var(--radius-btn)',
           fontSize: 12, fontWeight: 600, color: 'var(--accent)', background: 'var(--accent-soft)', textDecoration: 'none',
         }}>
           {t('plan.start')} <ArrowRight size={12} />

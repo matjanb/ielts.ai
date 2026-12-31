@@ -161,7 +161,7 @@ export default function MockTestsPage() {
         <div className="card" style={{ padding: 28 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
             <h3 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: 'var(--text)' }}>{t('mock.buildMock')}</h3>
-            <button onClick={autoFill} style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent)', background: 'var(--accent-soft)', border: '1px solid var(--accent)', borderRadius: 8, padding: '5px 12px', cursor: 'pointer' }}>
+            <button onClick={autoFill} style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent)', background: 'var(--accent-soft)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-btn)', padding: '5px 12px', cursor: 'pointer' }}>
               {t('mock.autoPick')}
             </button>
           </div>
@@ -177,7 +177,7 @@ export default function MockTestsPage() {
                 {load === 'wait' ? <Sk h={39} r={10} /> : row.tests.length === 0 ? (
                   <div style={{ fontSize: 13, color: 'var(--text-3)' }}>{t(load === 'error' ? 'mock.loadError' : 'mock.noTests')}</div>
                 ) : (
-                  <select value={row.value} onChange={e => row.set(e.target.value)} style={selectStyle}>
+                  <select value={row.value} onChange={e => row.set(e.target.value)} className="sel" style={selectStyle}>
                     {row.tests.map(t => <option key={t.id} value={t.id}>{t.title}</option>)}
                   </select>
                 )}
@@ -195,7 +195,7 @@ export default function MockTestsPage() {
           </div>
 
           <button onClick={startMock} disabled={!canStart || starting} style={{
-            marginTop: 22, width: '100%', padding: '12px', borderRadius: 10, fontSize: 14, fontWeight: 700,
+            marginTop: 22, width: '100%', padding: '12px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700,
             background: canStart ? 'var(--accent)' : 'var(--bg-soft)', color: canStart ? 'var(--accent-fg)' : 'var(--text-3)',
             border: 'none', cursor: canStart && !starting ? 'pointer' : 'default', opacity: starting ? 0.7 : 1,
           }}>

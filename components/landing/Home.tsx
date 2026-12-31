@@ -62,7 +62,7 @@ function EssayWindow() {
 }
 
 /** One question from each part of the exam, with the answer explained. */
-function TryPart() {
+function TryPart({ href }: { href: string }) {
   const { t } = useLanguage()
   const [part, setPart] = useState(1)
   const [picked, setPicked] = useState<(number | null)[]>([null, null, null, null])
@@ -84,7 +84,7 @@ function TryPart() {
 
   return (
     <div className="hm-card">
-      <div className="hd"><h3>{t('home.tryPart')}</h3><Link className="hm-more" href="/signup" onClick={forgetPlan}>{t('home.all')} →</Link></div>
+      <div className="hd"><h3>{t('home.tryPart')}</h3><Link className="hm-more" href={href} onClick={forgetPlan}>{t('home.all')} →</Link></div>
       <div className="hm-tabs" role="tablist" onKeyDown={onKey} aria-label={t('home.tryPart')}>{tasks.map((x, i) => (
         <button key={x.part} type="button" role="tab" id={`hm-tab-${i}`} aria-selected={i === part} tabIndex={i === part ? 0 : -1} aria-controls="hm-task" lang="en" onClick={() => setPart(i)}>{name(x.part)}</button>
       ))}</div>
@@ -199,7 +199,7 @@ export function Home() {
         <div className="hm-w pad">
           <h2><Em k="home.partsT" /></h2>
           <div className="two">
-            <TryPart />
+            <TryPart href={start} />
             <Scale href={start} />
             <div className="hm-card wide">
               <div className="hd"><h3>{t('home.mockT')}</h3><Link className="hm-more" href={start} onClick={forgetPlan}>{t('home.mockGo')} →</Link></div>

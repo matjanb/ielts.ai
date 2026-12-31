@@ -19,11 +19,11 @@ const BANDS = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9]
 
 const primaryBtn = {
   display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 18px',
-  borderRadius: 10, fontSize: 14, fontWeight: 600, border: 'none', cursor: 'pointer',
+  borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 600, border: 'none', cursor: 'pointer',
 } as const
 
 const inputCls =
-  'w-full px-3.5 py-2.5 rounded-lg text-sm border border-[var(--border-strong)] bg-[var(--bg-elev)] text-[var(--text)] outline-none transition-colors focus:border-[var(--accent)]'
+  'w-full px-3.5 py-2.5 rounded-[10px] text-sm border border-[var(--border-strong)] bg-[var(--bg-elev)] text-[var(--text)] outline-none transition-colors focus:border-[var(--accent)]'
 const labelCls = 'block text-xs font-medium text-[var(--text-2)] mb-1.5'
 
 function SectionHeader({ title, desc }: { title: string; desc?: string }) {
@@ -149,7 +149,7 @@ export default function SettingsPage() {
       <div style={{ maxWidth: 720, margin: '0 auto' }} className="space-y-5">
 
         {/* Page header */}
-        <div style={{ marginBottom: 4 }}>
+        <div style={{ marginBottom: 12 }}>
           <h1 style={{ fontSize: 30, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--text)', margin: 0 }}>
             {t('dashboard.settings')}
           </h1>
@@ -167,7 +167,7 @@ export default function SettingsPage() {
 
             <div style={{ maxWidth: 220 }}>
               <label className={labelCls}>{t('plan.targetBand')}</label>
-              <select value={targetBand} onChange={e => setTargetBand(parseFloat(e.target.value))} className={inputCls} style={{ cursor: 'pointer' }}>
+              <select value={targetBand} onChange={e => setTargetBand(parseFloat(e.target.value))} className={inputCls + ' sel'} style={{ cursor: 'pointer' }}>
                 {BANDS.map(b => <option key={b} value={b}>{b.toFixed(1)}</option>)}
               </select>
             </div>
@@ -234,7 +234,7 @@ export default function SettingsPage() {
             </div>
             {subscription === 'free' ? (
               <Link href="/subscription" style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 10,
+                display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 'var(--radius-btn)',
                 fontSize: 14, fontWeight: 600, textDecoration: 'none',
                 border: '1px solid var(--border-strong)', color: 'var(--text)',
               }}>
@@ -245,7 +245,7 @@ export default function SettingsPage() {
               // Paid users go to Paddle's customer portal (cancel, card, invoices),
               // not back to the pricing page.
               <button type="button" onClick={manageBilling} disabled={portalLoading} style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 10,
+                display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 'var(--radius-btn)',
                 fontSize: 14, fontWeight: 600, background: 'none', cursor: portalLoading ? 'wait' : 'pointer',
                 border: '1px solid var(--border-strong)', color: 'var(--text)',
               }}>

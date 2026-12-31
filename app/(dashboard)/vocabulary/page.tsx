@@ -309,7 +309,7 @@ export default function VocabularyPage() {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={{ fontSize: 11, color: 'var(--text-3)' }}>{Math.round(pct)}% {t('vocab.complete')}</span>
                 <button onClick={() => studyDeck(d)} disabled={starting} style={{
-                  padding: '5px 10px', borderRadius: 8, fontSize: 12, fontWeight: 600,
+                  padding: '5px 10px', borderRadius: 'var(--radius-btn)', fontSize: 12, fontWeight: 600,
                   background: 'var(--bg-soft)', color: 'var(--text)', border: '1px solid var(--border)',
                   cursor: starting ? 'default' : 'pointer', display: 'flex', alignItems: 'center', gap: 6,
                 }}>
