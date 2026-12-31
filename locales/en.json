@@ -456,7 +456,7 @@
     "exit": "Back",
     "error": {
       "mic": "Bro cannot hear you. Allow the microphone in your browser and try again.",
-      "limit": "That is enough Bro for today. Come back tomorrow.",
+      "limit": "Too many rounds in a row. Take a breather and come back in ten minutes.",
       "network": "The connection dropped. Try again."
     }
   },
@@ -537,7 +537,7 @@
     "noAudio": "No audio file attached to this section",
     "resultsTitle": "Listening Results",
     "overallBand": "Overall Band Score",
-    "rawScore": "Raw Score",
+    "rawScore": "Correct answers",
     "sectionBreakdown": "Section Breakdown",
     "yourAnswer2": "Your answer",
     "correctAnswer": "Correct answer",
@@ -571,7 +571,7 @@
     "backToDashboard": "Back to Dashboard",
     "retakeTest": "Retake Test",
     "overallBand": "Overall Band Score",
-    "rawScore": "Raw Score",
+    "rawScore": "Correct answers",
     "yourAnswer2": "Your answer",
     "correctAnswer": "Correct answer",
     "failedToLoad": "Failed to load test",
