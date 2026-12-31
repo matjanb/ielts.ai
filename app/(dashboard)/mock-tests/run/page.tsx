@@ -99,14 +99,17 @@ export default function MockRunPage() {
   // The server dedupes on the mock id (so an F5 of this screen can't append a
   // duplicate history row) and keeps no overall for partial mocks, whose 1-2
   // section average isn't a real IELTS overall.
-  const record = useCallback(async (m: CurrentMock, overallBand?: number) => {
+  const record = useCallback(async (m: CurrentMock, finished?: Partial<Record<MockSkill, number>>) => {
     // Another tab may have signed in as somebody else since the page opened.
     const { user } = await getUser()
     if (!user || user.id !== userId) throw new OtherAccount()
     const res = await fetch('/api/mock/overall', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mockId: m.id, overall: overallBand, skills: stepsOf(m), essays: m.essays }),
+      body: JSON.stringify({
+        mockId: m.id, startedAt: m.startedAt, skills: stepsOf(m), essays: m.essays,
+        bands: finished, tests: { listening: m.listeningTestId, reading: m.readingTestId },
+      }),
     })
     if (!res.ok) throw new Error(`mock result ${res.status}`)
   }, [userId])
@@ -116,12 +119,12 @@ export default function MockRunPage() {
     if (!mock || overall == null) return
     setSaveFailed(false)
     setSaving(true)
-    record(mock, overall).catch(e => {
+    record(mock, bands).catch(e => {
       // The mock stays under its owner's key; the page opens again for whoever is signed in now.
       if (e instanceof OtherAccount) window.location.reload()
       else setSaveFailed(true)
     }).finally(() => setSaving(false))
-  }, [mock, overall, record])
+  }, [mock, overall, bands, record])
   useEffect(() => {
     if (!allDone || overall == null || savedRef.current) return
     savedRef.current = true

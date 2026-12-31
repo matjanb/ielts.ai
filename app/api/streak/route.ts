@@ -10,12 +10,13 @@ const DAILY_MIN = 5      // minutes for a day to count toward the streak
 const DAILY_GOAL = 15    // the daily target shown to the user
 const FREEZE_CAP = 3     // max freezes a user can bank
 const AWARD_EVERY = 7    // earn one freeze per 7-day streak
+const MAX_PAGES = 20     // 20,000 sessions in 200 days: more is not a student
 const PAGE = 1000        // the database returns at most this many rows per query
 
 /** Every session since `since`, read page by page. `null` when a page cannot be read. */
 async function sessionsSince(db: ReturnType<typeof createAdminClient>, userId: string, since: string) {
   const all: { created_at: string; duration_minutes: number }[] = []
-  for (let from = 0; ; from += PAGE) {
+  for (let from = 0; from < MAX_PAGES * PAGE; from += PAGE) {
     const { data, error } = await db.from('study_sessions').select('created_at, duration_minutes')
       .eq('user_id', userId).gte('created_at', since)
       // A fixed order, so that the pages do not overlap.
@@ -28,6 +29,7 @@ async function sessionsSince(db: ReturnType<typeof createAdminClient>, userId: s
     all.push(...data)
     if (data.length < PAGE) return all
   }
+  return all
 }
 
 // Computes the streak AND maintains freezes (auto-spend on a missed day, award on

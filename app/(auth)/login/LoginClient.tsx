@@ -23,8 +23,9 @@ export default function LoginClient() {
 
   useEffect(() => {
     const urlError = searchParams.get('error')
-    if (urlError) setError(decodeURIComponent(urlError))
-  }, [searchParams])
+    // The address bar can hold any text, so only our own words are shown.
+    if (urlError) setError(t(urlError === 'link' ? 'auth.resetExpiredTitle' : 'auth.errorGeneric'))
+  }, [searchParams, t])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()

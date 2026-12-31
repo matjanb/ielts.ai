@@ -74,7 +74,9 @@ async function linkByChat(db: Db, chatId: number) {
 
 async function textsFor(db: Db, userId: string | null): Promise<TgTexts> {
   if (!userId) return tgTexts(null)
-  const { data } = await db.from('profiles').select('preferred_language').eq('id', userId).maybeSingle()
+  const { data, error } = await db.from('profiles').select('preferred_language').eq('id', userId).maybeSingle()
+  // An answer in English is better than none.
+  if (error) console.error('[telegram/webhook] language', error.message)
   return tgTexts(data?.preferred_language)
 }
 

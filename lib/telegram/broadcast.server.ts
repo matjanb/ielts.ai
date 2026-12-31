@@ -84,12 +84,13 @@ export async function runBroadcast(
     const { error } = await db.from('agent_messages').insert(rows)
     if (error) console.error('[broadcast] agent_messages insert failed:', error.message)
   }
-  await db.from('telegram_broadcasts').update({
+  const { error: doneError } = await db.from('telegram_broadcasts').update({
     status: 'sent',
     sent_at: new Date().toISOString(),
     sent_count: sent,
     failed_count: failed,
   }).eq('id', opts.broadcastId)
+  if (doneError) console.error('[broadcast] result not saved:', doneError.message)
 
   return { sent, failed }
 }

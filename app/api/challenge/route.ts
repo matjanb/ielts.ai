@@ -1,3 +1,4 @@
+import { firstName } from '@/lib/utils/firstName'
 import { randomInt } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -44,7 +45,7 @@ export const GET = guarded(async () => {
     const mine = resultFor((attempts.data ?? []) as Attempt[], user.id, r.test_id, r.created_at)
     const theirs = otherId ? resultFor((attempts.data ?? []) as Attempt[], otherId, r.test_id, r.created_at) : null
     // Only the first name leaves the server.
-    const name = profiles.data?.find(p => p.id === otherId)?.full_name?.trim().split(/\s+/)[0] ?? null
+    const name = firstName(profiles.data?.find(p => p.id === otherId)?.full_name)
     return {
       id: r.id, code: r.code, testId: r.test_id, title: test?.title ?? '', type: test?.type ?? 'reading',
       createdAt: r.created_at, joined: !!otherId, friend: name,

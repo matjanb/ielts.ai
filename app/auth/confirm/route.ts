@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
   const next = safeNextPath(searchParams.get('next'))
 
   if (!tokenHash || !type) {
-    return NextResponse.redirect(`${origin}/login?error=invalid_confirmation_link`)
+    return NextResponse.redirect(`${origin}/login?error=link`)
   }
 
   try {
@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash })
     if (error) {
       console.error('[auth/confirm] verifyOtp error:', error.message)
-      return NextResponse.redirect(`${origin}/login?error=${encodeURIComponent(error.message)}`)
+      return NextResponse.redirect(`${origin}/login?error=link`)
     }
 
     // Email-confirm signups never pass through /auth/callback, so referral +

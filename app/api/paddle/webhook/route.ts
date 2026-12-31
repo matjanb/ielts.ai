@@ -42,6 +42,36 @@ function planFromEvent(data: any): string | undefined {
   return undefined
 }
 
+type Subscription = {
+  id: string
+  status: string
+  custom_data: { user_id?: string } | null
+  items?: unknown[]
+  current_billing_period: { ends_at?: string } | null
+}
+
+/**
+ * Another subscription of the same account that is still paid for. The end or the
+ * refund of one must not close what the student pays for with the other.
+ */
+async function otherAccess(userId: string, customerId: string | undefined, exceptId: unknown): Promise<{ plan: string; expiresAt: string } | null> {
+  if (!customerId) return null
+  try {
+    const subs = await paddle<Subscription[]>(`/subscriptions?customer_id=${encodeURIComponent(customerId)}&status=active&per_page=200`)
+    let best: { plan: string; expiresAt: string } | null = null
+    for (const s of Array.isArray(subs) ? subs : []) {
+      const plan = planFromEvent(s)
+      const expiresAt = s.current_billing_period?.ends_at
+      if (s.id === exceptId || s.status !== 'active' || s.custom_data?.user_id !== userId || !plan || !expiresAt) continue
+      if (Date.parse(expiresAt) > Math.max(Date.now(), best ? Date.parse(best.expiresAt) : 0)) best = { plan, expiresAt }
+    }
+    return best
+  } catch (e) {
+    await reportError(`paddle webhook: could not look for a second subscription of ${userId}, check it by hand`, e)
+    return null
+  }
+}
+
 export async function POST(request: NextRequest) {
   const secret = process.env.PADDLE_WEBHOOK_SECRET
   if (!secret) return NextResponse.json({ error: 'Paddle not configured' }, { status: 503 })
@@ -171,15 +201,18 @@ export async function POST(request: NextRequest) {
     }
 
     const nowIso = new Date().toISOString()
+    const other = boughtFor ? await otherAccess(boughtFor, customerId, data.subscription_id) : null
     // Live column is still `stripe_customer_id` (see setStatus note above).
     const { data: updated, error } = await admin
       .from('profiles')
-      .update({ subscription_status: 'free', subscription_expires_at: nowIso, updated_at: nowIso })
+      .update(other
+        ? { subscription_status: 'pro', subscription_expires_at: other.expiresAt, subscription_plan: other.plan, updated_at: nowIso }
+        : { subscription_status: 'free', subscription_expires_at: nowIso, updated_at: nowIso })
       .eq(boughtFor ? 'id' : 'stripe_customer_id', boughtFor ?? customerId)
       .select('id')
     if (error) throw new Error(`refund revoke failed: ${error.message}`)
     // Nobody: e.g. the account was deleted. The charges are stopped all the same.
-    console.info(`[paddle/webhook] ${action} adjustment ${data?.id}: access revoked for ${updated?.length ?? 0} profile(s)`)
+    console.info(`[paddle/webhook] ${action} adjustment ${data?.id}: access ${other ? 'kept by another subscription' : 'revoked'} for ${updated?.length ?? 0} profile(s)`)
 
     await cancelRefundedSubscription(data?.subscription_id, String(data?.id))
   }
@@ -216,7 +249,17 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const data = event?.data ?? {}
+    let data = event?.data ?? {}
+    // Events can arrive late or out of order: an old "active" must not reopen a
+    // subscription that has ended since. Paddle's present answer decides.
+    if (String(event?.event_type).startsWith('subscription.') && typeof data.id === 'string') {
+      try {
+        const now = await paddle<Subscription>(`/subscriptions/${encodeURIComponent(data.id)}`)
+        if (now?.id === data.id) data = { ...data, ...now }
+      } catch (e) {
+        await reportError('paddle webhook: the subscription could not be read, its event was used as it came', e)
+      }
+    }
     // user_id is attached as custom data at checkout time.
     const userId: string | undefined = data.custom_data?.user_id
     const customerId = typeof data.customer_id === 'string' ? data.customer_id : undefined
@@ -285,8 +328,16 @@ export async function POST(request: NextRequest) {
       await handleAdjustment(data)
     }
 
+    // Closes this subscription's access, unless another one is still paid for.
+    const close = async (userId: string, status: 'free' | 'cancelled', expiresAt: string | undefined) => {
+      const other = await otherAccess(userId, customerId, data.id)
+      if (other) await setStatus(userId, 'pro', { customerId, ...other, source: 'paddle' })
+      else await setStatus(userId, status, { customerId, expiresAt, plan, source: 'paddle' })
+    }
+
     if (userId) {
-      switch (event.event_type) {
+      const ended = String(event.event_type).startsWith('subscription.') && data.status === 'canceled'
+      switch (ended ? 'subscription.canceled' : event.event_type) {
         case 'subscription.created':
         case 'subscription.activated':
         case 'transaction.completed':
@@ -304,7 +355,7 @@ export async function POST(request: NextRequest) {
             await requireKnownPrice(userId)
             await setStatus(userId, 'pro', { customerId, expiresAt: grantExpiry(), plan, source: 'paddle', paid: true })
           } else {
-            await setStatus(userId, 'cancelled', { customerId, expiresAt: plan ? paddlePeriodEnd : undefined, plan, source: 'paddle' })
+            await close(userId, 'cancelled', plan ? paddlePeriodEnd : undefined)
           }
           break
         }
@@ -313,12 +364,7 @@ export async function POST(request: NextRequest) {
           if (!plan) { console.error(`[paddle/webhook] ${data.id ?? ''} ended with an unknown price: access unchanged`); break }
           // Fires when the subscription truly ends. Use Paddle's period end (now
           // in the past); if absent, end access now. Either way it lapses.
-          await setStatus(userId, 'free', {
-            customerId,
-            expiresAt: paddlePeriodEnd ?? new Date().toISOString(),
-            plan,
-            source: 'paddle',
-          })
+          await close(userId, 'free', paddlePeriodEnd ?? new Date().toISOString())
           break
         default:
           break

@@ -26,9 +26,10 @@ export async function GET(request: NextRequest) {
   const oauthErrorDescription = searchParams.get('error_description')
   if (oauthError) {
     console.error('[auth/callback] OAuth provider error:', oauthError, oauthErrorDescription)
-    return NextResponse.redirect(
-      `${origin}/login?error=${encodeURIComponent(oauthErrorDescription ?? oauthError)}`
-    )
+    // "Cancel" on Google's page is a choice, not an error.
+    const code = searchParams.get('error_code')
+    const cancelled = oauthError === 'access_denied' && !code
+    return NextResponse.redirect(`${origin}/login${cancelled ? '' : code === 'otp_expired' ? '?error=link' : '?error=auth_error'}`)
   }
 
   const code = searchParams.get('code')
@@ -59,9 +60,7 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code)
     if (error) {
       console.error('[auth/callback] exchangeCodeForSession error:', error.message, error)
-      return NextResponse.redirect(
-        `${origin}/login?error=${encodeURIComponent(error.message)}`
-      )
+      return NextResponse.redirect(`${origin}/login?error=auth_error`)
     }
 
     // Referral attribution (first-touch). Covers email-confirm and OAuth — the
