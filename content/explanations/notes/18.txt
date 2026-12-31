@@ -1,23 +1,28 @@
-1 skip
-2 9
+1 7
+en: The writer calls the idea that "commuters should waltz to the office" pleasant, but says that nobody is suggesting it.
+ru: Идея, что "commuters should waltz to the office", названа приятной, но автор её не предлагает.
+kz: "commuters should waltz to the office" деген ой жағымды делінген, бірақ автор оны ұсынбайды.
+uz: "commuters should waltz to the office" degan fikr yoqimli deyilgan, lekin muallif buni taklif qilmaydi.
+kg: "commuters should waltz to the office" деген ой жагымдуу делген, бирок автор аны сунуштабайт.
+2 10
 en: The "medieval builders improvised through intimate knowledge of materials", while designs are "now stored in media technologies".
 ru: "medieval builders improvised through intimate knowledge of materials", а теперь проекты "now stored in media technologies".
 kz: "medieval builders improvised through intimate knowledge of materials", ал қазір жобалар "now stored in media technologies".
 uz: "medieval builders improvised through intimate knowledge of materials", hozir esa loyihalar "now stored in media technologies".
 kg: "medieval builders improvised through intimate knowledge of materials", ал эми азыр долбоорлор "now stored in media technologies".
-3 19
+3 22
 en: "Choreography shares with engineering the aim of designing patterns of movement"; "aim" matches "objective".
 ru: "Choreography shares with engineering the aim of designing patterns of movement"; "aim" соответствует "objective".
 kz: "Choreography shares with engineering the aim of designing patterns of movement"; "aim" сөзі "objective" дегенге сәйкес.
 uz: "Choreography shares with engineering the aim of designing patterns of movement"; "aim" so'zi "objective" so'ziga mos.
 kg: "Choreography shares with engineering the aim of designing patterns of movement"; "aim" сөзү "objective" дегенге туура келет.
-4 12
+4 13
 en: The designers "failed to account for street cafes needing awnings in the hot sun", so they forgot about the weather.
 ru: Проектировщики "failed to account for street cafes needing awnings in the hot sun", то есть забыли о жаре.
 kz: Жобалаушылар "failed to account for street cafes needing awnings in the hot sun", яғни ыстықты ұмытқан.
 uz: Loyihachilar "failed to account for street cafes needing awnings in the hot sun", ya'ni issiqni unutgan.
 kg: Долбоорчулар "failed to account for street cafes needing awnings in the hot sun", башкача айтканда, ысыкты унутушкан.
-5 14,16
+5 15,19
 en: Guard rails led to "dangerous crossings", so "Many are now being removed"; "removed" matches "reversed".
 ru: Ограждения привели к "dangerous crossings", поэтому "Many are now being removed"; "removed" соответствует "reversed".
 kz: Қоршаулар "dangerous crossings" тудырған, сондықтан "Many are now being removed"; "removed" сөзі "reversed" дегенге сәйкес.
@@ -29,34 +34,49 @@ ru: Нужны перемены, "to make travel around cities healthier", то 
 kz: Өзгеріс қажет, "to make travel around cities healthier", яғни көлік адамдардың өмірі мен денсаулығына әсер етеді.
 uz: O'zgarish kerak, "to make travel around cities healthier", ya'ni transport odamlar hayoti va sog'lig'iga ta'sir qiladi.
 kg: Өзгөрүү керек, "to make travel around cities healthier", башкача айтканда, транспорт адамдардын жашоосуна жана ден соолугуна таасир этет.
-7 14
+7 15
 en: Guard rails "were an engineering solution to pedestrian safety", so they were meant to protect people on foot.
 ru: Ограждения "were an engineering solution to pedestrian safety", то есть должны были защищать пешеходов.
 kz: Қоршаулар "were an engineering solution to pedestrian safety", яғни жаяу жүргіншілерді қорғауы керек болған.
 uz: To'siqlar "were an engineering solution to pedestrian safety", ya'ni piyodalarni himoya qilishi kerak edi.
 kg: Тосмолор "were an engineering solution to pedestrian safety", башкача айтканда, жөө жүргүнчүлөрдү коргошу керек болчу.
-8 skip
-9 skip
-10 skip
-11 14
-en: The rail "introduces psychological barriers, and encourages dangerous crossings", so some people take risks.
-ru: Ограждение "introduces psychological barriers, and encourages dangerous crossings", то есть люди начинают рисковать.
-kz: Қоршау "introduces psychological barriers, and encourages dangerous crossings", яғни адамдар тәуекелге барады.
-uz: To'siq "introduces psychological barriers, and encourages dangerous crossings", ya'ni odamlar tavakkal qiladi.
-kg: Тосмо "introduces psychological barriers, and encourages dangerous crossings", башкача айтканда, адамдар тобокелге барышат.
-12 15
+8 15
+en: The rails made people safer and "also kept the traffic flowing", so vehicles were not held up.
+ru: Ограждения защищали людей и "also kept the traffic flowing", то есть не мешали машинам.
+kz: Қоршаулар адамдарды қорғады және "also kept the traffic flowing", яғни көліктерге кедергі болмады.
+uz: To'siqlar odamlarni himoya qildi va "also kept the traffic flowing", ya'ni mashinalarga xalal bermadi.
+kg: Тосмолор адамдарды коргоду жана "also kept the traffic flowing", башкача айтканда, унааларга тоскоол болгон жок.
+9 16
+en: At the access points people "cross one carriageway, wait in the middle and then cross the other".
+ru: У переходов люди "cross one carriageway, wait in the middle and then cross the other", то есть идут по одной полосе движения.
+kz: Өткелдерде адамдар "cross one carriageway, wait in the middle and then cross the other", яғни жолды бөліп өтеді.
+uz: O'tish joylarida odamlar "cross one carriageway, wait in the middle and then cross the other", ya'ni yo'lni bo'lib o'tadi.
+kg: Өтмөктөрдө адамдар "cross one carriageway, wait in the middle and then cross the other", башкача айтканда, жолду бөлүп өтүшөт.
+10 17
+en: The psychological barriers are greatest "for those who are the least mobile".
+ru: Психологические преграды сильнее всего "for those who are the least mobile", то есть для тех, кому трудно ходить.
+kz: Психологиялық кедергілер "for those who are the least mobile" үшін ең күшті, яғни жүруі қиын адамдар үшін.
+uz: Psixologik to'siqlar "for those who are the least mobile" uchun eng kuchli, ya'ni yurishi qiyin odamlar uchun.
+kg: Психологиялык тоскоолдуктар "for those who are the least mobile" үчүн эң күчтүү, башкача айтканда, басуусу кыйын адамдар үчүн.
+11 17
+en: The rails introduce barriers and the design "encourages dangerous crossings".
+ru: Ограждения создают преграды, и всё это "encourages dangerous crossings", то есть люди переходят опасно.
+kz: Қоршаулар кедергі жасайды, мұның бәрі "encourages dangerous crossings", яғни адамдар жолды қауіпті өтеді.
+uz: To'siqlar xalal beradi va bularning hammasi "encourages dangerous crossings", ya'ni odamlar yo'lni xavfli kesib o'tadi.
+kg: Тосмолор тоскоолдук жаратат, мунун баары "encourages dangerous crossings", башкача айтканда, адамдар жолду коркунучтуу өтүшөт.
+12 18
 en: "They divide communities and decrease opportunities for healthy transport"; "divide" matches "separate".
 ru: "They divide communities and decrease opportunities for healthy transport"; "divide" соответствует "separate".
 kz: "They divide communities and decrease opportunities for healthy transport"; "divide" сөзі "separate" дегенге сәйкес.
 uz: "They divide communities and decrease opportunities for healthy transport"; "divide" so'zi "separate" so'ziga mos.
 kg: "They divide communities and decrease opportunities for healthy transport"; "divide" сөзү "separate" дегенге туура келет.
-13 15
+13 18
 en: They "decrease opportunities for healthy transport", so walking and similar ways of travel become harder.
 ru: Они "decrease opportunities for healthy transport", то есть ходить пешком и подобное становится труднее.
 kz: Олар "decrease opportunities for healthy transport", яғни жаяу жүру сияқты тәсілдер қиындайды.
 uz: Ular "decrease opportunities for healthy transport", ya'ni piyoda yurish kabi usullar qiyinlashadi.
 kg: Алар "decrease opportunities for healthy transport", башкача айтканда, жөө басуу сыяктуу жолдор кыйындайт.
-14 16
+14 17
 en: Shapiro hopes that "genetic modifications could prevent mass extinctions in the future"; "prevent" matches "avoided".
 ru: "genetic modifications could prevent mass extinctions in the future"; "prevent" соответствует "avoided".
 kz: "genetic modifications could prevent mass extinctions in the future"; "prevent" сөзі "avoided" дегенге сәйкес.
@@ -80,21 +100,31 @@ ru: Назван точный день: этот вид "came to an end on 1 Sep
 kz: Нақты күні аталған: бұл түр "came to an end on 1 September 1914", яғни жойылған.
 uz: Aniq kuni aytilgan: bu tur "came to an end on 1 September 1914", ya'ni yo'q bo'lgan.
 kg: Так күнү аталган: бул түр "came to an end on 1 September 1914", башкача айтканда, жок болгон.
-18 skip
-19 skip
-20 14
+18 13
+en: Church's team "is working out which genetic traits made it possible for mammoths to survive so far north".
+ru: Команда Чёрча "is working out which genetic traits made it possible for mammoths to survive so far north".
+kz: Чёрчтің тобы "is working out which genetic traits made it possible for mammoths to survive so far north" мәселесін зерттеп жүр.
+uz: Chyorch jamoasi "is working out which genetic traits made it possible for mammoths to survive so far north" ustida ishlayapti.
+kg: Чёрчтун тобу "is working out which genetic traits made it possible for mammoths to survive so far north" маселесин изилдеп жүрөт.
+19 15
+en: Smaller ears, thicker hair and more fat are "all of them ways of cutting down heat loss".
+ru: Маленькие уши, густая шерсть и жир это "all of them ways of cutting down heat loss".
+kz: Кішкентай құлақ, қалың жүн және май "all of them ways of cutting down heat loss".
+uz: Kichik quloqlar, qalin jun va yog' "all of them ways of cutting down heat loss".
+kg: Кичинекей кулак, калың жүн жана май "all of them ways of cutting down heat loss".
+20 15
 en: "Necessary adaptations include smaller ears, thicker hair"; "smaller" matches "of a reduced size".
 ru: "Necessary adaptations include smaller ears, thicker hair"; "smaller" соответствует "of a reduced size".
 kz: "Necessary adaptations include smaller ears, thicker hair"; "smaller" сөзі "of a reduced size" дегенге сәйкес.
 uz: "Necessary adaptations include smaller ears, thicker hair"; "smaller" so'zi "of a reduced size" iborasiga mos.
 kg: "Necessary adaptations include smaller ears, thicker hair"; "smaller" сөзү "of a reduced size" дегенге туура келет.
-21 14
+21 15
 en: The list ends with "extra insulating fat"; "extra" matches "more".
 ru: Список завершает "extra insulating fat"; "extra" соответствует "more".
 kz: Тізім "extra insulating fat" деп аяқталады; "extra" сөзі "more" дегенге сәйкес.
 uz: Ro'yxat "extra insulating fat" bilan tugaydi; "extra" so'zi "more" so'ziga mos.
 kg: Тизме "extra insulating fat" менен бүтөт; "extra" сөзү "more" дегенге туура келет.
-22 15
+22 16
 en: Large mammals in the tundra "could also reduce carbon emissions"; "reduce" matches "decrease".
 ru: Крупные животные в тундре "could also reduce carbon emissions"; "reduce" соответствует "decrease".
 kz: Тундрадағы ірі жануарлар "could also reduce carbon emissions"; "reduce" сөзі "decrease" дегенге сәйкес.
@@ -106,7 +136,7 @@ ru: В части об Арчере сказано, что "thylacines would hav
 kz: Арчер туралы бөлімде "thylacines would have prevented this spread" делінген, яғни тасмания шайтандарының ісігі тарамас еді.
 uz: Archer haqidagi qismda "thylacines would have prevented this spread" deyilgan, ya'ni tasmaniya iblislari orasida o'sma tarqalmas edi.
 kg: Арчер жөнүндөгү бөлүктө "thylacines would have prevented this spread" деп айтылган, башкача айтканда, тасмания шайтандарынын шишиги тарамак эмес.
-24 16
+24 17
 en: Shapiro wants to use the technology to "help understand why species went extinct", so to look at the causes.
 ru: Шапиро хочет, чтобы технология "help understand why species went extinct", то есть помогла найти причины.
 kz: Шапиро бұл технология "help understand why species went extinct" үшін керек дейді, яғни себептерін табуға.
@@ -118,42 +148,67 @@ ru: Новый голубь мог бы "re-establish forest disturbance, creati
 kz: Жаңа кептер "re-establish forest disturbance, creating habitat necessary for many other native species", яғни орманды жаңартар еді.
 uz: Yangi kaptar "re-establish forest disturbance, creating habitat necessary for many other native species", ya'ni o'rmonni yangilar edi.
 kg: Жаңы көгүчкөн "re-establish forest disturbance, creating habitat necessary for many other native species", башкача айтканда, токойду жаңыртмак.
-26 skip
+26 18
+en: Shapiro says that we must save threatened species and that "we are not doing nearly enough of that".
+ru: Шапиро говорит, что надо спасать виды под угрозой, а "we are not doing nearly enough of that".
+kz: Шапиро жойылып бара жатқан түрлерді сақтау керек дейді, ал "we are not doing nearly enough of that".
+uz: Shapiro xavf ostidagi turlarni saqlash kerak deydi, lekin "we are not doing nearly enough of that".
+kg: Шапиро коркунучтагы түрлөрдү сактоо керек дейт, бирок "we are not doing nearly enough of that".
 27 5
 en: Laughter gives scientists "rich resources for studying human psychology", so it is valuable for research.
 ru: Смех даёт учёным "rich resources for studying human psychology", то есть полезен для исследований.
 kz: Күлкі ғалымдарға "rich resources for studying human psychology" береді, яғни зерттеуге құнды.
 uz: Kulgi olimlarga "rich resources for studying human psychology" beradi, ya'ni tadqiqot uchun qimmatli.
 kg: Күлкү окумуштууларга "rich resources for studying human psychology" берет, башкача айтканда, изилдөө үчүн баалуу.
-28 skip
-29 10,12
+28 8
+en: Douglass wanted viewers to feel that they were "sharing the joke with everyone around them", so he knew that humour is better in a group.
+ru: Дуглас хотел, чтобы зрители чувствовали, что они "sharing the joke with everyone around them", то есть смеются вместе с другими.
+kz: Дуглас көрермендер "sharing the joke with everyone around them" деп сезінсін деді, яғни көппен бірге күлудің маңызын түсінді.
+uz: Duglas tomoshabinlar "sharing the joke with everyone around them" deb his qilishini xohladi, ya'ni birga kulish muhimligini tushundi.
+kg: Дуглас көрүүчүлөр "sharing the joke with everyone around them" деп сезсин деди, башкача айтканда, чогуу күлүүнүн маанисин түшүндү.
+29 11,13
 en: Listeners came "from 24 diverse societies", and "worldwide, people's guesses were correct approximately 60% of the time".
 ru: Слушатели были "from 24 diverse societies", и "worldwide, people's guesses were correct approximately 60% of the time".
 kz: Тыңдаушылар "from 24 diverse societies" болған, "worldwide, people's guesses were correct approximately 60% of the time", яғни нәтиже ұқсас.
 uz: Tinglovchilar "from 24 diverse societies" bo'lgan, "worldwide, people's guesses were correct approximately 60% of the time", ya'ni natija o'xshash.
 kg: Угуучулар "from 24 diverse societies" болушкан, "worldwide, people's guesses were correct approximately 60% of the time", башкача айтканда, жыйынтык окшош.
-30 skip
-31 skip
-32 skip
-33 25
+30 17
+en: First a student "was teased by the others", then he "took a turn at teasing them", so the roles changed.
+ru: Сначала студент "was teased by the others", потом он "took a turn at teasing them", то есть роли менялись.
+kz: Алдымен студент "was teased by the others", кейін ол "took a turn at teasing them", яғни рөлдер ауысты.
+uz: Avval talaba "was teased by the others", keyin u "took a turn at teasing them", ya'ni rollar almashdi.
+kg: Адегенде студент "was teased by the others", кийин ал "took a turn at teasing them", башкача айтканда, ролдор алмашты.
+31 19
+en: High-status people "laughed in the same dominant way whichever part they were playing", so their laugh always shows who they are.
+ru: Люди с высоким статусом "laughed in the same dominant way whichever part they were playing", поэтому их всегда можно узнать по смеху.
+kz: Мәртебесі жоғары адамдар "laughed in the same dominant way whichever part they were playing", сондықтан оларды күлкісінен әрқашан тануға болады.
+uz: Yuqori mavqeli odamlar "laughed in the same dominant way whichever part they were playing", shuning uchun ularni kulgisidan doim tanish mumkin.
+kg: Жогорку статустагы адамдар "laughed in the same dominant way whichever part they were playing", ошондуктан аларды күлкүсүнөн дайыма таанууга болот.
+32 ~24
+en: The videos were for "either humour, contentment, or neutral feelings"; all of these are kinds of emotion.
+ru: Видео вызывали "either humour, contentment, or neutral feelings"; всё это виды эмоций.
+kz: Бейнелер "either humour, contentment, or neutral feelings" тудырды; мұның бәрі эмоция түрлері.
+uz: Videolar "either humour, contentment, or neutral feelings" uyg'otdi; bularning hammasi hissiyot turlari.
+kg: Видеолор "either humour, contentment, or neutral feelings" жаратты; мунун баары эмоциянын түрлөрү.
+33 28
 en: Mr. Bean is a comedy, and its viewers "ended up spending significantly more time working on the task".
 ru: Мистер Бин это комедия, и её зрители "ended up spending significantly more time working on the task".
 kz: Мистер Бин комедия, оны көргендер "ended up spending significantly more time working on the task", яғни ұзағырақ жұмыс істеген.
 uz: Mister Bin komediya, uni ko'rganlar "ended up spending significantly more time working on the task", ya'ni uzoqroq ishlagan.
 kg: Мистер Бин комедия, аны көргөндөр "ended up spending significantly more time working on the task", башкача айтканда, узагыраак иштешкен.
-34 26,27
+34 29,30
 en: They did "long multiplication questions by hand", and this is called a "tedious task"; "tedious" means boring.
 ru: Они решали "long multiplication questions by hand", и это названо "tedious task"; "tedious" значит скучный.
 kz: Олар "long multiplication questions by hand" шығарған, бұл "tedious task" деп аталған; "tedious" зеріктіретін деген сөз, қызықсыз.
 uz: Ular "long multiplication questions by hand" yechgan, bu "tedious task" deb atalgan; "tedious" zerikarli degani.
 kg: Алар "long multiplication questions by hand" чыгарышкан, бул "tedious task" деп аталган; "tedious" зериктирүүчү дегенди билдирет.
-35 28
+35 31
 en: The passage says that "humour has been found to help relieve stress"; "relieve" matches "reduces" and "stress" is close to anxiety.
 ru: "humour has been found to help relieve stress"; "relieve" соответствует "reduces", а "stress" близок к тревоге.
 kz: "humour has been found to help relieve stress"; "relieve" сөзі "reduces" дегенге сәйкес, ал "stress" мазасыздыққа жақын.
 uz: "humour has been found to help relieve stress"; "relieve" so'zi "reduces" so'ziga mos, "stress" esa xavotirga yaqin.
 kg: "humour has been found to help relieve stress"; "relieve" сөзү "reduces" дегенге туура келет, ал эми "stress" тынчсызданууга жакын.
-36 29
+36 32
 en: They say that humour is "not only enjoyable but more importantly, energising", and this means stimulating.
 ru: Они пишут, что юмор "not only enjoyable but more importantly, energising", то есть бодрит.
 kz: Олар юмор "not only enjoyable but more importantly, energising" дейді, яғни сергітеді.
@@ -165,14 +220,19 @@ ru: Приведена одна цифра для всех ответов. См�
 kz: Барлық жауапқа бір ғана сан берілген. Достар мен бейтаныстардың күлкісі бөлек салыстырылмаған.
 uz: Barcha javoblar uchun bitta raqam berilgan. Do'stlar va notanishlar kulgisi alohida solishtirilmagan.
 kg: Бардык жоопко бир гана сан берилген. Достор менен бейтааныштардын күлкүсү өзүнчө салыштырылган эмес.
-38 skip
-39 25
+38 18
+en: High-status people laughed in a dominant way "just as the team had expected", so the prediction was right.
+ru: Люди с высоким статусом смеялись властно, "just as the team had expected", то есть прогноз сбылся.
+kz: Мәртебесі жоғары адамдар "just as the team had expected" күлді, яғни болжам дұрыс шықты.
+uz: Yuqori mavqeli odamlar "just as the team had expected" kuldi, ya'ni taxmin to'g'ri chiqdi.
+kg: Жогорку статустагы адамдар "just as the team had expected" күлүштү, башкача айтканда, божомол туура чыкты.
+39 27,28
 en: One group was "spending significantly more time working on the task", so the time was not fixed.
 ru: Одна группа работала дольше, "spending significantly more time working on the task", то есть время не ограничивали.
 kz: Бір топ ұзағырақ жұмыс істеген, "spending significantly more time working on the task", яғни уақыт шектелмеген.
 uz: Bir guruh uzoqroq ishlagan, "spending significantly more time working on the task", ya'ni vaqt cheklanmagan.
 kg: Бир топ узагыраак иштеген, "spending significantly more time working on the task", башкача айтканда, убакыт чектелген эмес.
-40 28,29
+40 31,32
 en: As a rule, "the traditional view implies that individuals should avoid things such as humour", but they found that it helps.
 ru: "the traditional view implies that individuals should avoid things such as humour", а они выяснили, что юмор помогает.
 kz: "the traditional view implies that individuals should avoid things such as humour", ал олар юмордың көмектесетінін анықтаған.

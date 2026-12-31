@@ -1,10 +1,24 @@
--- Built by content/reading-fixes.mjs. Texts of Reading passages and questions, one key that now
--- takes the plural too. Students' answers are not touched. Everything or nothing: a phrase that is not there
+-- Built by content/reading-fixes.mjs. Texts of Reading passages and questions, five keys
+-- (four take more ways to write the answer, one was wrong). Students' answers are not touched. Everything or nothing: a phrase that is not there
 -- exactly once stops the whole script, so running it twice changes nothing.
 do $fix$
 declare r record; n int;
 begin
   for r in select * from (values
+('c1000000-0000-0000-0000-000000000002', 'Unable to make flame for themselves, the earliest', 'Unable to make flame for themselves, and with no idea that this was within their power, the earliest'),
+('c1000000-0000-0000-0000-000000000014', 'causing the phosphorus to self-combust.', 'causing the phosphorus to self-combust. A rival device, the Instantaneous Lightbox, had splints that caught fire when they were dipped in a small bottle of acid.'),
+('c1000000-0000-0000-0000-000000000016', 'It went on to extol the myth that without zoos these animals will', 'It listed a number of endangered animals and went on to extol the myth that without zoos they will'),
+('c1000000-0000-0000-0000-000000000023', 'The World Zoo Conservation Strategy (WZCS, September 1993).', 'The World Zoo Conservation Strategy (WZCS, September 1993), a document that sets out which zoos are fit for the task.'),
+('c1000000-0000-0000-0000-000000000024', 'Robin Hill Adventure Park on the Isle of Wight was', 'The federation in Britain has been no more careful: one of its members, Robin Hill Adventure Park on the Isle of Wight, was'),
+('c1000000-0000-0000-0000-000000000022', 'the international conference at London Zoo was held 30 years ago', 'the first international conference on breeding endangered species was held at London Zoo 30 years ago'),
+('c1000000-0000-0000-0000-000000000032', 'The ability to prefabricate building sections led', 'In the 1960s, the ability to prefabricate building sections led'),
+('c1000000-0000-0000-0000-000000000013', 'the Diamond Match Company pioneered book matches.', 'the Diamond Match Company pioneered book matches. A brewery soon had its name printed on ten million of them, and other firms copied the idea.'),
+('c1000000-0000-0000-0000-000000000015', 'tipped with potassium chlorate.', 'tipped with potassium chlorate. Walker had the recipe from William Congreve, a maker of army rockets.'),
+('c1000000-0000-0000-0000-000000000036', 'Such rapid and uncontrolled growth helped', 'Meanwhile, the new industries drew people from the countryside into the towns in great numbers, and this rapid and uncontrolled growth helped'),
+('c1000000-0000-0000-0000-000000000036', 'helped to turn parts of cities into slums.', 'left whole districts overcrowded, dirty and poor.'),
+('c1000000-0000-0000-0000-000000000037', 'A new style known as Modernism emerged.', 'A new style known as Modernism emerged. Its followers wanted a building to be plain and to do its job, so ornament of every kind was stripped away.'),
+('c1000000-0000-0000-0000-000000000038', 'were among the most influential architects.', 'were among the most influential architects. However, the slump of the 1930s and then the war left little money for building, and it was only after 1950 that their ideas were widely put into practice.'),
+('c1000000-0000-0000-0000-000000000040', 'made possible by light steel frames and safe passenger lifts.', 'made possible by light steel frames and safe passenger lifts. Both were developed because space in the cities was running out and more people had to be housed on a smaller area of ground.'),
 ('c1900000-0000-0000-0000-000000000025', 'led to angry voices in the Senate.', 'led to angry voices in the Senate, which demanded punishment for the men behind them.'),
 ('c1900000-0000-0000-0000-000000000020', 'the local coastline and sailing routes.', 'the local coastline and sailing routes, so they could easily slip away from any fleet sent after them.'),
 ('c1900000-0000-0000-0000-000000000020', 'Caught in a trap, a slow merchant ship laden with goods had', 'Pirates waited for their victims there, and a slow merchant ship laden with goods had'),
@@ -32,6 +46,19 @@ begin
 ('c1800000-0000-0000-0000-000000000076', 'regulated by clocks and basins', 'regulated by locks and basins'),
 ('c1800000-0000-0000-0000-000000000065', 'we''d be depriving some humans of the control they presently enjoy.', 'we''d be depriving some humans, such as the senior doctors who take these decisions today, of the control they presently enjoy.'),
 ('c1800000-0000-0000-0000-000000001022', 'embedded in the various shops and residences surrounding', 'embedded in the various shops and homes surrounding'),
+('c1500000-0000-0000-0000-000000001801', 'Dance might hold some of the answers.', 'Dance might hold some of the answers. Nobody is suggesting that commuters should waltz to the office, pleasant as that sounds.'),
+('c1500000-0000-0000-0000-000000001806', 'has a major impact on whether they are sustainable.', 'has a major impact on whether they are sustainable and on how well the people in them live.'),
+('c1500000-0000-0000-0000-000000001829', 'people''s guesses were correct approximately 60% of the time.', 'people''s guesses were correct approximately 60% of the time, and the figure was much the same from one society to the next.'),
+('c1500000-0000-0000-0000-000000001839', 'based on provided profiles.', 'based on provided profiles. They were free to stop whenever they wanted.'),
+('c1500000-0000-0000-0000-000000001840', 'We suggest that humour is not only enjoyable but more importantly, energising.', '''We suggest that humour is not only enjoyable but more importantly, energising.'''),
+('c1500000-0000-0000-0000-000000001808', 'an engineering solution to pedestrian safety that makes crossings feel longer, introduces psychological barriers, and encourages', 'an engineering solution to pedestrian safety that also kept the traffic flowing. They steer people towards fixed access points, where the usual way over is to cross one carriageway, wait in the middle and then cross the other. This makes crossings feel longer, introduces psychological barriers, above all for those who are the least mobile, and encourages'),
+('c1500000-0000-0000-0000-000000001818', 'the main way mammoths and Asian elephants differ.', 'the main way mammoths and Asian elephants differ. His team is working out which genetic traits made it possible for mammoths to survive so far north.'),
+('c1500000-0000-0000-0000-000000001819', 'and extra insulating fat.', 'and extra insulating fat, all of them ways of cutting down heat loss.'),
+('c1500000-0000-0000-0000-000000001826', 'than to bring back an extinct one.', 'than to bring back an extinct one, and in her view we are not doing nearly enough of that.'),
+('c1500000-0000-0000-0000-000000001828', 'so started recording his own laugh tracks.', 'so started recording his own laugh tracks. He wanted people on their sofas to feel that they were sitting in a full theatre and sharing the joke with everyone around them.'),
+('c1500000-0000-0000-0000-000000001830', 'and two high-status members.', 'and two high-status members. Each student was teased by the others in the group and then took a turn at teasing them.'),
+('c1500000-0000-0000-0000-000000001831', 'based on their position of power.', 'based on their position of power, whereas high-status individuals laughed in the same dominant way whichever part they were playing.'),
+('c1500000-0000-0000-0000-000000001838', 'Analysis revealed that high-status', 'Analysis revealed that, just as the team had expected, high-status'),
 ('c1500000-0000-0000-0000-000000001701', 'The tree produces small, yellow,', 'Its dark green leaves are oval and end in a point. The tree produces small, yellow,'),
 ('c1500000-0000-0000-0000-000000001705', 'the Arabs were the exclusive importers of the spice to Europe.', 'the Arabs were the exclusive importers of the spice to Europe. They sold it to Venetian merchants at a high price and kept its origin to themselves, so hardly anyone in Europe could say where it came from.'),
 ('c1500000-0000-0000-0000-000000001707', 'took over the Banda Islands.', 'took over almost all of the Banda Islands.'),
@@ -51,6 +78,10 @@ begin
     if n <> 1 then raise exception 'passage of %: "%" is not there once', r.q, r.a; end if;
   end loop;
   for r in select * from (values
+('c1000000-0000-0000-0000-000000000002', 'that they could not create fire', 'that they could create fire'),
+('c1000000-0000-0000-0000-000000000016', 'London Zoo''''s', 'London Zoo''s'),
+('c1000000-0000-0000-0000-000000000025', 'the writer''''s response to Colin Tudge''''s prediction', 'the writer''s response to Colin Tudge''s prediction'),
+('c1500000-0000-0000-0000-000000001831', 'In the fifth paragraph, what did', 'What did'),
 ('c1900000-0000-0000-0000-000000000024', 'to Rome resulted in calls for punishment.', 'to Rome resulted in calls for ___ (25) for the pirates responsible.'),
 ('c1900000-0000-0000-0000-000000000025', 'Attacks on vessels transporting grain to Rome', 'Attacks on vessels transporting ___ (24) to Rome'),
 ('c1900000-0000-0000-0000-000000000067', 'in the field of mathematics.', 'in the field of mathematics because no other woman won the Fields Medal in her lifetime.'),
@@ -115,7 +146,11 @@ begin
     if n <> 1 then raise exception 'question %: "%" is not there once', r.q, r.a; end if;
   end loop;
   for r in select * from (values
-('c1900000-0000-0000-0000-000000000046', 'railway', 'railway(s)')
+('c1900000-0000-0000-0000-000000000046', 'railway', 'railway(s)'),
+('c1500000-0000-0000-0000-000000001832', 'G', 'F'),
+('c1000000-0000-0000-0000-000000000029', 'timber and stone', 'timber and stone // stone and timber // timber, stone'),
+('c1000000-0000-0000-0000-000000000035', 'co-existence of styles', 'Post Modern // Postmodern // co-existence of styles'),
+('c1500000-0000-0000-0000-000000001821', 'insulating fat', 'insulating fat // fat')
   ) v(q, a, b) loop
     update public.questions x set correct_answer = r.b where x.id = r.q::uuid and x.correct_answer = r.a;
     get diagnostics n = row_count;
