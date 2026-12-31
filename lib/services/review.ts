@@ -36,7 +36,7 @@ export async function loadAttemptReview(testId: string, attemptId: string): Prom
   })
   // The database client reports a failed read as "no rows". Every question of a
   // graded attempt has a saved answer, so an empty list means the read failed.
-  if (!attempt || questions.length === 0 || answers.length === 0) throw new Error('attempt not loaded')
+  if (!attempt || attempt.test_id !== testId || questions.length === 0 || answers.length === 0) throw new Error('attempt not loaded')
   return {
     score: attempt.total_score ?? 0,
     band: attempt.band_score ?? 0,

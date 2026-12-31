@@ -528,6 +528,7 @@ export type Database = {
           country: string | null
           created_at: string
           current_level: Database["public"]["Enums"]["current_level"] | null
+          exam_date: string | null
           free_mock_started_at: string | null
           free_mock_used: boolean
           full_name: string | null
@@ -555,6 +556,7 @@ export type Database = {
           country?: string | null
           created_at?: string
           current_level?: Database["public"]["Enums"]["current_level"] | null
+          exam_date?: string | null
           free_mock_started_at?: string | null
           free_mock_used?: boolean
           full_name?: string | null
@@ -582,6 +584,7 @@ export type Database = {
           country?: string | null
           created_at?: string
           current_level?: Database["public"]["Enums"]["current_level"] | null
+          exam_date?: string | null
           free_mock_started_at?: string | null
           free_mock_used?: boolean
           full_name?: string | null
@@ -1331,7 +1334,7 @@ export type Database = {
     }
     Functions: {
       can_open_test: { Args: { p_test_id: string }; Returns: boolean }
-      claim_guest_essays: { Args: { p_token_hash: string; p_user: string }; Returns: number }
+      claim_guest_essays: { Args: { p_token_hash: string; p_user: string }; Returns: string[] }
       admin_crm_students: {
         Args: { p_user?: string | null }
         Returns: {

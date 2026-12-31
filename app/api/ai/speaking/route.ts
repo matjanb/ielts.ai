@@ -63,7 +63,7 @@ const JSON_SHAPE = `Return ONLY a JSON object with exactly this shape:
 
 function buildSystemPrompt(hasAudio: boolean, fluencySummary: string): string {
   const pronInstruction = hasAudio
-    ? `You have been given the ACTUAL AUDIO of the candidate speaking. Judge Pronunciation directly from it (individual sounds, word/sentence stress, intonation, rhythm, intelligibility). An accent by itself does not lower the band, only what makes the listener work does: name the words or sounds that were unclear. If you can name none, the band is 7 or higher. Let the audio also inform Fluency & Coherence (hesitation, pace, smoothness). Judge Lexical Resource and Grammar from the transcript.`
+    ? `You have been given the ACTUAL AUDIO of the candidate speaking. Judge Pronunciation directly from it (individual sounds, word/sentence stress, intonation, rhythm, intelligibility). An accent by itself does not lower the band, only what makes the listener work does: name the words or sounds that were unclear. If there is enough English speech to judge and you can name none, the band is 7 or higher; silence, noise or another language never earns that. Let the audio also inform Fluency & Coherence (hesitation, pace, smoothness). Judge Lexical Resource and Grammar from the transcript.`
     : `No audio is available, so judge Pronunciation conservatively from fluency/coherence signals and clearly flag in pronunciation_notes that it is estimated from text only. Never invent a confident pronunciation band.`
 
   return `${EXAMINER_PERSONA}

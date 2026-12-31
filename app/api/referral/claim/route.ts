@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server'
 import { getApiUser, guarded } from '@/lib/api/helpers'
 import { attributeReferral } from '@/lib/services/referral.server'
 import { attributeUtm } from '@/lib/analytics/track.server'
-import { claimGuestEssays } from '@/lib/services/guestEssays.server'
 
 export const runtime = 'nodejs'
 
@@ -14,6 +13,5 @@ export const POST = guarded(async () => {
   if (!user) return NextResponse.json({ ok: false }, { status: 401 })
   await attributeReferral(user.id)
   await attributeUtm(user.id)
-  await claimGuestEssays(user.id)
   return NextResponse.json({ ok: true })
 })

@@ -1,5 +1,5 @@
 -- An essay checked on /essay-checker before sign-up waits here, already graded, and
--- moves into the new account. Without it the page promises a full breakdown that is
+-- moves into the account when the student opens it there. Without it the page promises a full breakdown that is
 -- nowhere to be found, and a second grading would cost a second OpenAI call.
 -- The browser holds a random token in an httpOnly cookie, the table only its hash.
 -- What nobody claims is deleted after 7 days.
@@ -20,7 +20,7 @@ grant select, insert, delete on public.guest_essays to service_role;
 -- One statement: an essay is either still waiting or in the account, never lost
 -- between the two and never in it twice.
 create or replace function public.claim_guest_essays(p_token_hash text, p_user uuid)
-returns integer
+returns setof uuid
 language sql
 security invoker
 set search_path = ''
@@ -36,9 +36,9 @@ as $$
     select p_user, m.created_at, e.task_type, e.prompt, e.content, e.word_count, e.band_score,
        e.task_achievement, e.coherence_cohesion, e.lexical_resource, e.grammatical_accuracy, e.ai_feedback
     from moved m cross join lateral jsonb_populate_record(null::public.writing_submissions, m.essay) e
-    returning 1
+    returning id, created_at
   )
-  select count(*)::integer from saved;
+  select id from saved order by created_at desc;
 $$;
 revoke all on function public.claim_guest_essays(text, uuid) from public, anon, authenticated;
 grant execute on function public.claim_guest_essays(text, uuid) to service_role;

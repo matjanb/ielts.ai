@@ -122,3 +122,9 @@ export async function getStudyStreak(userId: string): Promise<number> {
 
   return streak
 }
+
+/** The exam day from Settings, YYYY-MM-DD; null clears it. The daily plan, the study plan and Strategy count from it. */
+export async function saveExamDate(userId: string, examDate: string | null) {
+  const { error } = await db().from('profiles').update({ exam_date: examDate, updated_at: new Date().toISOString() }).eq('id', userId)
+  return { error }
+}

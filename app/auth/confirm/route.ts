@@ -4,7 +4,6 @@ import { cookies } from 'next/headers'
 import { NextResponse, type NextRequest } from 'next/server'
 import { safeNextPath } from '@/lib/security'
 import { attributeUtm } from '@/lib/analytics/track.server'
-import { claimGuestEssays } from '@/lib/services/guestEssays.server'
 import { attributeReferral } from '@/lib/services/referral.server'
 
 function getOrigin(request: NextRequest): string {
@@ -60,7 +59,7 @@ export async function GET(request: NextRequest) {
     // must happen here — this was why signup_completed undercounted 14×.
     if (type === 'signup' || type === 'email') {
       const { data: { user } } = await supabase.auth.getUser()
-      if (user) { await attributeReferral(user.id); await attributeUtm(user.id); await claimGuestEssays(user.id) }
+      if (user) { await attributeReferral(user.id); await attributeUtm(user.id) }
     }
 
     return NextResponse.redirect(`${origin}${next}`)
