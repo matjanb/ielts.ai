@@ -1,11 +1,13 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 import enBase from '../../locales/en.json'
+import { LANGS, htmlLang, isLocalized, localePath, splitLocale, type Language } from './paths'
+import { translate, type Translations } from './translate'
 
-export type Language = 'en' | 'ru' | 'kz' | 'uz' | 'kg'
-
-type Translations = Record<string, unknown>
+export { htmlLang }
+export type { Language }
 
 // English is bundled synchronously so the very first paint already has real
 // strings (never raw keys) and acts as the fallback for any missing key.
@@ -34,16 +36,6 @@ async function loadTranslations(lang: Language): Promise<Translations> {
   }
 }
 
-function resolve(obj: Translations, key: string): string {
-  const parts = key.split('.')
-  let cur: unknown = obj
-  for (const part of parts) {
-    if (cur == null || typeof cur !== 'object') return key
-    cur = (cur as Record<string, unknown>)[part]
-  }
-  return typeof cur === 'string' ? cur : key
-}
-
 /**
  * Copies the language chosen in this browser to the student's profile: the coach,
  * the emails and Telegram read it there. Most students choose it on the home page,
@@ -57,8 +49,6 @@ export async function saveLanguage(userId: string) {
   const { error } = await createClient().from('profiles').update({ preferred_language: lang }).eq('id', userId)
   if (!error) localStorage.setItem(SAVED_KEY, saved)
 }
-
-const LANGS: Language[] = ['en', 'ru', 'kz', 'uz', 'kg']
 
 /**
  * First visit, nothing chosen yet: go by the languages the browser asks for, in
@@ -76,24 +66,45 @@ function browserLanguage(): Language {
   return DEFAULT_LANG
 }
 
-/** The code a browser and a screen reader know: ours for Kazakh and Kyrgyz are the countries'. */
-export const htmlLang = (language: Language): string => language === 'kz' ? 'kk' : language === 'kg' ? 'ky' : language
+/** Hands texts the server already sent to the provider above, so it does not fetch them again. */
+const AdoptContext = createContext<((lang: Language, ready: Translations) => void) | null>(null)
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>(DEFAULT_LANG)
   const [translations, setTranslations] = useState<Translations>(EN)
+  const pathname = usePathname()
+  const router = useRouter()
+  // the language whose texts are on the screen or on their way
+  const current = useRef<Language>(DEFAULT_LANG)
 
+  const show = useCallback((lang: Language, ready?: Translations) => {
+    if (current.current === lang) return
+    current.current = lang
+    setLanguageState(lang)
+    if (ready) setTranslations(ready)
+    else if (lang === 'en') setTranslations(EN)
+    // a slow answer must not replace a language chosen after it
+    else loadTranslations(lang).then(loaded => { if (current.current === lang) setTranslations(loaded) })
+  }, [])
+
+  // On every page: which language is this visitor's? An address that names one
+  // (/ru, /kz/pricing) decides. Elsewhere it is the one chosen in this browser,
+  // and on a first visit the one the browser asks for.
   useEffect(() => {
+    const { lang: inAddress, path } = splitLocale(pathname)
     const saved = localStorage.getItem(STORAGE_KEY) as Language | null
     const chosen = saved && LANGS.includes(saved) ? saved : null
-    const initial = chosen ?? browserLanguage()
+    const lang = inAddress !== 'en' ? inAddress : chosen ?? browserLanguage()
     // kept, so that the profile (coach, emails) later gets the same language as the screen
-    if (!chosen) localStorage.setItem(STORAGE_KEY, initial)
-    // syncing the persisted language choice on mount (localStorage is client-only)
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLanguageState(initial)
-    if (initial !== 'en') loadTranslations(initial).then(setTranslations)
-  }, [])
+    if (lang !== chosen) localStorage.setItem(STORAGE_KEY, lang)
+    show(lang)
+    // The home page and the prices have an address in every language: a visitor
+    // who reads Russian is taken from /pricing to /ru/pricing, the page a search
+    // engine knows as the Russian one.
+    if (inAddress === 'en' && lang !== 'en' && isLocalized(path)) {
+      router.replace(localePath(lang, path) + window.location.search + window.location.hash)
+    }
+  }, [pathname, router, show])
 
   // Screen readers and the browser's own translation go by this.
   useEffect(() => {
@@ -101,10 +112,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language])
 
   function setLanguage(lang: Language) {
-    setLanguageState(lang)
     localStorage.setItem(STORAGE_KEY, lang)
-    if (lang === 'en') setTranslations(EN)
-    else loadTranslations(lang).then(setTranslations)
+    show(lang)
     // Best-effort profile sync: server-side coach messages (evening digest,
     // later Telegram) have no access to localStorage, so the choice must live
     // in the profile too. Never blocks the UI switch.
@@ -115,24 +124,41 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         if (data.user) await saveLanguage(data.user.id)
       } catch { /* signed out or offline — localStorage still has it */ }
     })()
+    // On a page with an address in every language, the choice changes the address
+    const { path } = splitLocale(pathname)
+    const address = localePath(lang, path)
+    if (isLocalized(path) && address !== pathname) router.push(address + window.location.search + window.location.hash)
   }
 
-  function t(key: string, params?: Record<string, string>): string {
-    let value = resolve(translations, key)
-    // Fall back to English for any key missing in the active locale, so a
-    // missing translation never leaks the raw key (e.g. "dashboard.vocabulary").
-    if (value === key) value = resolve(EN, key)
-    if (params) {
-      value = Object.entries(params).reduce(
-        (str, [k, v]) => str.replace(`{{${k}}}`, v),
-        value
-      )
-    }
-    return value
-  }
+  const t = (key: string, params?: Record<string, string>) => translate(translations, EN, key, params)
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, translations, t }}>
+      <AdoptContext.Provider value={show}>{children}</AdoptContext.Provider>
+    </LanguageContext.Provider>
+  )
+}
+
+/**
+ * For a page whose address names its language (/ru, /kz/pricing). The server has
+ * rendered it in that language and sent the texts along, so nothing is fetched
+ * and no English shows first. Choosing another language goes to that address.
+ */
+export function AddressLanguage({ language, translations, children }: { language: Language; translations: Translations; children: ReactNode }) {
+  const above = useContext(LanguageContext)
+  const adopt = useContext(AdoptContext)
+  if (!above) throw new Error('AddressLanguage must be used inside LanguageProvider')
+
+  // the pages after this one (sign-up, the cabinet) open in the same language
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, language)
+    adopt?.(language, translations)
+  }, [adopt, language, translations])
+
+  const t = (key: string, params?: Record<string, string>) => translate(translations, EN, key, params)
+
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage: above.setLanguage, translations, t }}>
       {children}
     </LanguageContext.Provider>
   )
@@ -142,4 +168,10 @@ export function useLanguage(): LanguageContextValue {
   const ctx = useContext(LanguageContext)
   if (!ctx) throw new Error('useLanguage must be used inside LanguageProvider')
   return ctx
+}
+
+/** Links to pages that have an address in every language: `to('/pricing')` is '/ru/pricing' for a Russian reader. */
+export function useLocalePath(): (path: string) => string {
+  const { language } = useLanguage()
+  return (path: string) => localePath(language, path)
 }

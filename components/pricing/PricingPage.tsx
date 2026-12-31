@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { savePendingPlan } from '@/lib/pendingPlan'
@@ -12,9 +11,6 @@ export function PricingPage() {
   const { t } = useLanguage()
   const signedIn = useSignedIn()
   const start = signedIn ? '/dashboard' : '/signup'
-
-  // The tab's name comes from the server in English; the language is known only here
-  useEffect(() => { document.title = `${t('nav.pricing')} · ielts.camp` }, [t])
 
   return (
     <div className="hm">

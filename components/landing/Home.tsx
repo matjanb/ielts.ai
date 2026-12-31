@@ -6,7 +6,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { useLanguage, useLocalePath } from '@/lib/i18n/LanguageContext'
 import { PLANS } from '@/lib/pricing'
 import { savePendingPlan } from '@/lib/pendingPlan'
 import { Buddy, Camp, City, Climb, Grad, Plane, Questions, Reader, Sculpture, Silk, Spy, Train } from './Doodles'
@@ -161,6 +161,7 @@ function Prices({ signedIn }: { signedIn: boolean }) {
 
 export function Home() {
   const { t } = useLanguage()
+  const to = useLocalePath()
   const signedIn = useSignedIn()
   const start = signedIn ? '/dashboard' : '/signup'
   const numbers = [['92', 'n1'], ['11 000+', 'n2'], [t('home.n3v'), 'n3'], ['4', 'n4']]
@@ -254,7 +255,7 @@ export function Home() {
           <h2><Em k="home.priceT" /></h2>
           <p className="price-sub">{t('home.priceSub')}</p>
           <Prices signedIn={signedIn} />
-          <p className="free">{t('home.free')} <Link className="hm-more" href="/pricing">{t('plans.compare')} →</Link></p>
+          <p className="free">{t('home.free')} <Link className="hm-more" href={to('/pricing')}>{t('plans.compare')} →</Link></p>
         </div>
       </section>
 

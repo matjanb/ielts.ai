@@ -4,7 +4,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { useLanguage, useLocalePath } from '@/lib/i18n/LanguageContext'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
@@ -31,11 +31,14 @@ export function useSignedIn() {
 }
 
 function Logo() {
-  return <Link className="hm-logo" href="/" aria-label="ielts.camp"><DotMark size={27} /><Wordmark /></Link>
+  const to = useLocalePath()
+  return <Link className="hm-logo" href={to('/')} aria-label="ielts.camp"><DotMark size={27} /><Wordmark /></Link>
 }
 
 export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pricing' }) {
   const { t } = useLanguage()
+  // the home page and the prices have an address in every language
+  const to = useLocalePath()
   const [open, setOpen] = useState(false)
   const nav = useRef<HTMLElement>(null), burger = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -58,10 +61,10 @@ export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pric
       <div className="hm-w">
         <Logo />
         <nav ref={nav} id="hm-nav" className={open ? 'open' : undefined} aria-label={t('land.nav.label')} onClick={e => { if ((e.target as HTMLElement).closest('a')) setOpen(false) }}>
-          <Link href="/#parts">{t('land.nav.tasks')}</Link>
-          <Link href="/#how">{t('home.navPlan')}</Link>
-          <Link href="/#bro">{t('home.navBro')}</Link>
-          <Link href="/pricing" aria-current={page === 'pricing' ? 'page' : undefined}>{t('nav.pricing')}</Link>
+          <Link href={to('/#parts')}>{t('land.nav.tasks')}</Link>
+          <Link href={to('/#how')}>{t('home.navPlan')}</Link>
+          <Link href={to('/#bro')}>{t('home.navBro')}</Link>
+          <Link href={to('/pricing')} aria-current={page === 'pricing' ? 'page' : undefined}>{t('nav.pricing')}</Link>
           <Link className="only-menu" href="/essay-checker">{t('nav.essayChecker')}</Link>
           <a className="only-menu" href={SCHOOLS_MAIL}>{t('footer.navSchools')}</a>
           <Link className={signedIn ? 'only-menu' : undefined} href={account[0]}>{t(account[1])}</Link>
@@ -77,11 +80,12 @@ export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pric
 
 export function SiteFooter() {
   const { t } = useLanguage()
+  const to = useLocalePath()
   return (
     <footer className="hm-foot"><div className="hm-w">
       <ul>
         <li><Link href="/essay-checker">{t('nav.essayChecker')}</Link></li>
-        <li><Link href="/pricing">{t('nav.pricing')}</Link></li>
+        <li><Link href={to('/pricing')}>{t('nav.pricing')}</Link></li>
         <li><a href={SCHOOLS_MAIL}>{t('footer.navSchools')}</a></li>
         <li><a href={SUPPORT_MAIL}>{t('footer.navContact')}</a></li>
         <li><Link href="/privacy">{t('footer.navPrivacy')}</Link></li>

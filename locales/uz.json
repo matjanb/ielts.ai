@@ -1730,7 +1730,9 @@
     "priv4": "Roʻyxatdan oʻtmasdan tekshirilgan insho va uning tahlili 7 kungacha saqlanadi. Shu muddatda roʻyxatdan oʻtib, tahlilni ochmasangiz, ular oʻchiriladi.",
     "priv5": "Sizni boshqa saytlarda kuzatish uchun reklama tarmoqlaridan foydalanmaymiz. Maʼlumotlaringizni koʻrsatish, tuzatish yoki oʻchirishni soʻrashingiz mumkin: {{email}} manziliga yozing.",
     "privNote": "Bu qisqacha mazmun. Quyidagi ingliz tilidagi toʻliq matn amal qiladi.",
-    "priv6": "Xosting, tahlil, SI va toʻlov xizmatlari faqat ishi uchun zarur maʼlumotlarni oladi. Maʼlumotlaringiz boshqa mamlakatlarda saqlanishi va qayta ishlanishi mumkin."
+    "priv6": "Xosting, tahlil, SI va toʻlov xizmatlari faqat ishi uchun zarur maʼlumotlarni oladi. Maʼlumotlaringiz boshqa mamlakatlarda saqlanishi va qayta ishlanishi mumkin.",
+    "metaTitle": "Narxlar · ielts.camp",
+    "metaDesc": "Bepul boshlang: SI tekshiradigan IELTS toʻliq sinov testi. Pro barcha testlar, mashqlar va tekshiruvni cheklovsiz ochadi."
   },
   "home": {
     "sub": "IELTSni uyda topshirib koʻring. Sunʼiy intellekt inshoingiz va ogʻzaki javobingizni tahlil qilib, imtihongacha mashgʻulot rejasini taklif qiladi.",
@@ -1809,7 +1811,11 @@
     "pricePer": "{{full}} oʻrniga. Bu oyiga {{per}}.",
     "free": "Writing va Speaking tekshiriladigan birinchi toʻliq test hamda dastlabki 3 ta Reading va 3 ta Listening testi bepul. Karta kerak emas.",
     "faqT": "*Savollaringiz* qoldimi?",
-    "broAsk": "Inglizcha «choynak» qanday boʻladi?"
+    "broAsk": "Inglizcha «choynak» qanday boʻladi?",
+    "metaTitle": "SI tekshiradigan IELTS sinov testlari | ielts.camp",
+    "metaDesc": "IELTS toʻliq sinov testini uyda topshiring: Listening, Reading, Writing va Speaking kompyuter formatida. SI inshoingiz va ogʻzaki javobingizni tekshirib, dars rejasini tuzadi.",
+    "ogTitle": "ielts.camp: IELTS ballingizni imtihondan oldin bilib oling",
+    "ogDesc": "Toʻliq sinov testlari uyda. SI inshoingiz va ogʻzaki javobingizni tekshiradi."
   },
   "units": {
     "h": "soat",
