@@ -54,10 +54,12 @@ type Subscription = {
  * Another subscription of the same account that is still paid for. The end or the
  * refund of one must not close what the student pays for with the other.
  */
-async function otherAccess(userId: string, customerId: string | undefined, exceptId: unknown): Promise<{ plan: string; expiresAt: string } | null> {
-  if (!customerId) return null
+async function otherAccess(userId: string, customerIds: (string | null | undefined)[], exceptId: unknown): Promise<{ plan: string; expiresAt: string } | null> {
+  const ids = [...new Set(customerIds)].filter(id => id?.startsWith('ctm_'))
+  if (!ids.length) return null
   try {
-    const subs = await paddle<Subscription[]>(`/subscriptions?customer_id=${encodeURIComponent(customerId)}&status=active&per_page=200`)
+    // Several customers when somebody paid for this account under another email.
+    const subs = await paddle<Subscription[]>(`/subscriptions?customer_id=${encodeURIComponent(ids.join(','))}&status=active&per_page=200`)
     let best: { plan: string; expiresAt: string } | null = null
     for (const s of Array.isArray(subs) ? subs : []) {
       const plan = planFromEvent(s)
@@ -99,6 +101,13 @@ export async function POST(request: NextRequest) {
       if (claimErr.code === '23505') return NextResponse.json({ received: true, duplicate: true })
       console.error('[paddle/webhook] dedup insert error', claimErr)
     }
+  }
+
+  async function payerOf(userId: string) {
+    const { data: payer, error } = await admin.from('profiles')
+      .select('subscription_source, subscription_plan, subscription_expires_at, stripe_customer_id').eq('id', userId).maybeSingle()
+    if (error) throw new Error(`profile read failed: ${error.message}`)
+    return payer
   }
 
   // Apply a profile change. `expiresAt` is written verbatim when provided
@@ -181,34 +190,27 @@ export async function POST(request: NextRequest) {
       return
     }
 
-    const customerId = typeof data?.customer_id === 'string' ? data.customer_id : undefined
-    if (!customerId) {
-      // Nothing to match on; retrying won't help. Log loudly for manual follow-up.
-      console.error(`[paddle/webhook] ${action} adjustment ${data?.id} has no customer_id — revoke access manually`)
+    // Only the subscription says which account it was bought for. The customer does
+    // not: anyone can pay under a student's email, and a refund of that payment must
+    // not close the student's own Pro. A failed read throws, so that Paddle repeats it.
+    const sub = typeof data?.subscription_id === 'string'
+      ? await paddle<{ custom_data: { user_id?: string } | null }>(`/subscriptions/${encodeURIComponent(data.subscription_id)}`)
+      : null
+    const boughtFor = sub?.custom_data?.user_id
+    if (!boughtFor) {
+      await reportError(`paddle webhook: ${action} ${data?.id} names no account, close its access by hand`, new Error(String(data?.customer_id)))
+      await cancelRefundedSubscription(data?.subscription_id, String(data?.id))
       return
     }
 
-    // The subscription says which account it was bought for; the customer may be
-    // another account's (see setStatus), so it is only the second choice.
-    let boughtFor: string | undefined
-    if (typeof data?.subscription_id === 'string') {
-      try {
-        const sub = await paddle<{ custom_data: { user_id?: string } | null }>(`/subscriptions/${encodeURIComponent(data.subscription_id)}`)
-        boughtFor = sub.custom_data?.user_id
-      } catch (e) {
-        await reportError(`paddle webhook: ${action} ${data?.id}, the account was found by its customer only`, e)
-      }
-    }
-
     const nowIso = new Date().toISOString()
-    const other = boughtFor ? await otherAccess(boughtFor, customerId, data.subscription_id) : null
-    // Live column is still `stripe_customer_id` (see setStatus note above).
+    const other = await otherAccess(boughtFor, [data?.customer_id, (await payerOf(boughtFor))?.stripe_customer_id], data.subscription_id)
     const { data: updated, error } = await admin
       .from('profiles')
       .update(other
         ? { subscription_status: 'pro', subscription_expires_at: other.expiresAt, subscription_plan: other.plan, updated_at: nowIso }
         : { subscription_status: 'free', subscription_expires_at: nowIso, updated_at: nowIso })
-      .eq(boughtFor ? 'id' : 'stripe_customer_id', boughtFor ?? customerId)
+      .eq('id', boughtFor)
       .select('id')
     if (error) throw new Error(`refund revoke failed: ${error.message}`)
     // Nobody: e.g. the account was deleted. The charges are stopped all the same.
@@ -242,9 +244,9 @@ export async function POST(request: NextRequest) {
       }
       const json = await res.json().catch(() => null)
       // May also mean it was already cancelled by hand — check in Paddle.
-      console.error(`[paddle/webhook] cancel ${subscriptionId} failed (${res.status} ${json?.error?.code ?? ''}) — cancel manually in Paddle`)
+      await reportError(`paddle webhook: ${subscriptionId} was refunded but not cancelled, cancel it by hand in Paddle`, { status: res.status, message: json?.error?.code })
     } catch (e) {
-      console.error(`[paddle/webhook] cancel ${subscriptionId} request error — cancel manually in Paddle`, e)
+      await reportError(`paddle webhook: ${subscriptionId} was refunded but not cancelled, cancel it by hand in Paddle`, e)
     }
   }
 
@@ -299,8 +301,7 @@ export async function POST(request: NextRequest) {
     // old price missing from the settings is our mistake, and we still get the alert.
     const requireKnownPrice = async (userId: string) => {
       if (plan) return
-      const { data: payer, error } = await admin.from('profiles').select('subscription_source, subscription_plan, stripe_customer_id').eq('id', userId).maybeSingle()
-      if (error) throw new Error(`profile read failed: ${error.message}`)
+      const payer = await payerOf(userId)
       const goesOn = event.event_type === 'subscription.updated' && paddlePeriodEnd && payer?.subscription_source === 'paddle' && payer.stripe_customer_id === customerId
       const current = goesOn ? payer.subscription_plan : null
       if (!current || !(current in PLAN_DAYS)) throw new Error(`unknown price in ${event.event_type} ${data.id ?? ''}: no access given`)
@@ -321,8 +322,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Refunds and chargebacks arrive as Paddle "adjustments". An adjustment carries
-    // NO custom_data, so we can't use userId here — we find the account by the
-    // Paddle customer id that transaction/subscription events stored earlier.
+    // NO custom_data, so we can't use userId here: its subscription names the account.
     // Without this branch a refunded buyer kept Pro until the period ran out.
     if (event.event_type === 'adjustment.created' || event.event_type === 'adjustment.updated') {
       await handleAdjustment(data)
@@ -330,9 +330,28 @@ export async function POST(request: NextRequest) {
 
     // Closes this subscription's access, unless another one is still paid for.
     const close = async (userId: string, status: 'free' | 'cancelled', expiresAt: string | undefined) => {
-      const other = await otherAccess(userId, customerId, data.id)
-      if (other) await setStatus(userId, 'pro', { customerId, ...other, source: 'paddle' })
-      else await setStatus(userId, status, { customerId, expiresAt, plan, source: 'paddle' })
+      const other = await otherAccess(userId, [customerId, (await payerOf(userId))?.stripe_customer_id], data.id)
+      if (other) await setStatus(userId, 'pro', { ...other, source: 'paddle' })
+      else await setStatus(userId, status, { expiresAt, plan, source: 'paddle' })
+    }
+
+    // The account is named by the browser of whoever pays, so a payment only ever
+    // adds: it never shortens access that is already paid for, and never puts its
+    // own customer in the place of the one whose subscription is running.
+    const grant = async (userId: string) => {
+      await requireKnownPrice(userId)
+      const payer = await payerOf(userId)
+      const until = payer?.subscription_expires_at ?? ''
+      const expiresAt = grantExpiry()
+      const longer = Date.parse(until) > Date.parse(expiresAt)
+      const taken = Date.parse(until) > Date.now() && payer?.stripe_customer_id?.startsWith('ctm_') && customerId && payer.stripe_customer_id !== customerId
+      if (taken) await reportError(`paddle webhook: a second customer pays for ${userId}, its charges must be stopped by hand if the account is deleted`, new Error(customerId))
+      await setStatus(userId, 'pro', {
+        customerId: taken ? undefined : customerId,
+        ...(longer ? {} : { expiresAt, plan }),
+        source: 'paddle',
+        paid: true,
+      })
     }
 
     if (userId) {
@@ -341,8 +360,7 @@ export async function POST(request: NextRequest) {
         case 'subscription.created':
         case 'subscription.activated':
         case 'transaction.completed':
-          await requireKnownPrice(userId)
-          await setStatus(userId, 'pro', { customerId, expiresAt: grantExpiry(), plan, source: 'paddle', paid: true })
+          await grant(userId)
           await recordPromo()
           await logEventForUser('purchase_completed', userId, { plan, event_type: event.event_type })
           break
@@ -352,8 +370,7 @@ export async function POST(request: NextRequest) {
           // but keep Paddle's period end so access lasts until it actually ends.
           const active = data.status === 'active'
           if (active) {
-            await requireKnownPrice(userId)
-            await setStatus(userId, 'pro', { customerId, expiresAt: grantExpiry(), plan, source: 'paddle', paid: true })
+            await grant(userId)
           } else {
             await close(userId, 'cancelled', plan ? paddlePeriodEnd : undefined)
           }
@@ -369,6 +386,9 @@ export async function POST(request: NextRequest) {
         default:
           break
       }
+    } else if (event.event_type === 'transaction.completed') {
+      // Money came in and nobody got anything for it.
+      await reportError(`paddle webhook: payment ${data.id ?? ''} names no account`, new Error(String(customerId)))
     }
   } catch (e) {
     await reportError(`paddle webhook: ${event?.event_type ?? 'unknown event'}`, e)

@@ -17,7 +17,7 @@ export const POST = guarded(async () => {
 
   const admin = createAdminClient()
   const { data: profile, error: profileErr } = await admin
-    .from('profiles').select('id, stripe_customer_id, subscription_status').eq('id', user.id).maybeSingle()
+    .from('profiles').select('id, stripe_customer_id, subscription_status, subscription_source').eq('id', user.id).maybeSingle()
   if (profileErr) {
     await reportError('account deletion: profile not read', profileErr)
     return err('Could not delete the account. Please try again.', 500)

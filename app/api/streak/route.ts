@@ -10,7 +10,7 @@ const DAILY_MIN = 5      // minutes for a day to count toward the streak
 const DAILY_GOAL = 15    // the daily target shown to the user
 const FREEZE_CAP = 3     // max freezes a user can bank
 const AWARD_EVERY = 7    // earn one freeze per 7-day streak
-const MAX_PAGES = 20     // 20,000 sessions in 200 days: more is not a student
+const MAX_PAGES = 10     // 10,000 sessions in 200 days: more is not a student
 const PAGE = 1000        // the database returns at most this many rows per query
 
 /** Every session since `since`, read page by page. `null` when a page cannot be read. */

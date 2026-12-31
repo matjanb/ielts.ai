@@ -36,7 +36,7 @@ a contrast between what was measured and what people reported => F ~ a large maj
 an explanation of why beds are less profitable than seats => B ~ whereas a bed can be sold only once
 a change in attitude that nobody had expected => D ~ Then came something that no one had planned
 a source of ideas in another country => G ~ inspired by the capsule hotels of Japan
-an advantage that is enjoyed by a rival form of transport => E ~ is not taxed at all
+a tax advantage that is enjoyed by a rival form of transport => E ~ is not taxed at all
 the purchase of equipment that was no longer required => A ~ had just bought forty-two of the unwanted sleeping cars
 @MATCH Look at the following statements and the list of people below. Match each statement with the correct person, A or B. NB You may use any letter more than once.
 A=Kurt Leitner
@@ -47,7 +47,7 @@ The future of night trains is in the hands of politicians. => B ~ decisions abou
 Another company had offered a service on more routes than was sensible. => A ~ running too many trains on too many routes
 @GAP ONE WORD ONLY | sentences
 Trains that cross borders may have to change ___ several times. => locomotives ~ may need three locomotives
-At night, passenger trains have to compete with ___ for the use of the tracks. => freight ~ the tracks are wanted for freight and for repairs
+At night, passenger trains have to compete with ___ for the use of the tracks. => freight // repairs ~ the tracks are wanted for freight and for repairs
 The Norwegian volunteers were often woken when the train slowed down or stopped, but not by regular ___. => movement ~ steady movement did not disturb them
 ### hard | The country that never was
 Nostalgia was once a disease. Now it is a business, a comfort and a political weapon

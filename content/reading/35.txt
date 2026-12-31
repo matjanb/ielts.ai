@@ -11,12 +11,12 @@ The new product might itself have disappeared in the middle of the twentieth cen
 Indigo can be obtained from several different plants. => TRUE ~ from the leaves of a surprising number of plants
 The colour of the leaves shows how much dye they contain. => FALSE ~ nothing about them suggests what they contain
 Cloth is already blue when it is taken out of the vat. => FALSE ~ comes out the same colour
-Woad produced a stronger blue than Indian indigo. => FALSE ~ the Indian plant contained far more of the dye
+Woad contained more dye than the Indian plant. => FALSE ~ the Indian plant contained far more of the dye
 Eliza Lucas refused to give indigo seeds to other farmers. => FALSE ~ She shared the seed with her neighbours
 The inquiry in Bengal decided that the peasants should be paid more. => NOT GIVEN ~ was followed by an official inquiry
 Baeyer's method of making indigo was too costly to be used in industry. => TRUE ~ much too expensive to be of practical use
 @GAP ONE WORD ONLY | notes | Indigo through the ages
-Peru: a piece of ___ was dyed about six thousand years ago => cotton ~ Cotton cloth found at Huaca Prieta
+Peru: a piece of ___ was dyed about six thousand years ago => cotton // cloth ~ Cotton cloth found at Huaca Prieta
 Making the dye: ___ is mixed into the liquid by beating it => air ~ beaten vigorously to mix air into it
 England: the queen found the ___ of woad unpleasant => smell ~ The smell of fermenting leaves was so offensive
 Bengal: peasants had to grow indigo in place of ___ => rice ~ on land that they needed for rice

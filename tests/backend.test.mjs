@@ -838,9 +838,42 @@ test('paying under another account\'s email opens Pro, and a refund closes only 
   assert.ok(Date.parse(me.subscription_expires_at) <= Date.now())
   assert.equal(owner.subscription_expires_at, '2099-01-01T00:00:00Z')
   assert.deepEqual(fake.posts, [['/subscriptions/sub_7/cancel', { effective_from: 'immediately' }]])
-  // Without a subscription the customer decides, as before.
+  // A payment that names no account touches nobody, but its charges stop, and we hear about it.
+  fake.alerts.length = 0
+  fake.subs = { id: 'sub_8', custom_data: null }
+  assert.equal(await refund({ subscription_id: 'sub_8' }), 200)
   assert.equal(await refund({}), 200)
-  assert.ok(Date.parse(owner.subscription_expires_at) <= Date.now())
+  assert.equal(owner.subscription_expires_at, '2099-01-01T00:00:00Z')
+  assert.deepEqual([fake.alerts.length, fake.posts.length], [2, 2])
+  // Paddle does not answer: it sends the refund again.
+  fake.paddleDown = true
+  assert.equal(await refund({ subscription_id: 'sub_7' }), 500)
+})
+test('a payment made in a student\'s name by somebody else takes nothing away', async () => {
+  const [me] = fake.tables.profiles
+  Object.assign(me, { subscription_status: 'pro', subscription_source: 'paddle', subscription_plan: '12mo', subscription_expires_at: '2099-06-01T00:00:00Z', stripe_customer_id: 'ctm_1' })
+  assert.equal(await paddleEvent('subscription.created', 'pri_new', { status: 'active', customer_id: 'ctm_2' }), 200)
+  assert.deepEqual([me.subscription_plan, me.subscription_expires_at, me.stripe_customer_id, fake.alerts.length], ['12mo', '2099-06-01T00:00:00Z', 'ctm_1', 1])
+  // Its end leaves the student's own subscription, found by the student's own customer.
+  fake.subs = [{ id: 'sub_1', status: 'active', custom_data: { user_id: 'u1' }, items: [{ price: { id: 'pri_old3' } }], current_billing_period: { ends_at: '2099-06-01T00:00:00Z' } }]
+  assert.equal(await paddleEvent('subscription.canceled', 'pri_new', { status: 'canceled', customer_id: 'ctm_2', current_billing_period: null }), 200)
+  assert.deepEqual([me.subscription_status, me.subscription_expires_at, me.stripe_customer_id], ['pro', '2099-06-01T00:00:00Z', 'ctm_1'])
+  // Once nothing runs, a new customer is taken as before.
+  Object.assign(me, { subscription_expires_at: '2026-01-01T00:00:00Z' })
+  await paddleEvent('subscription.created', 'pri_new', { status: 'active', customer_id: 'ctm_3' })
+  assert.deepEqual([me.subscription_expires_at, me.stripe_customer_id], ['2099-01-01T00:00:00Z', 'ctm_3'])
+})
+test('money that names no account is reported', async () => {
+  assert.equal(await paddleEvent('transaction.completed', 'pri_new', { custom_data: null }), 200)
+  assert.equal(fake.alerts.length, 1)
+  assert.equal(fake.tables.profiles[0].subscription_status, 'free')
+})
+test('an account whose Paddle customer we do not know is not deleted while it pays', async () => {
+  Object.assign(fake.tables.profiles[0], { subscription_status: 'pro', subscription_source: 'paddle' })
+  assert.equal((await deleteAccount()).status, 502)
+  assert.deepEqual(fake.deleted, [])
+  fake.tables.profiles[0].subscription_status = 'free'
+  assert.equal((await deleteAccount()).status, 200)
 })
 test('the end or refund of one subscription leaves the other one open', async () => {
   const [me] = fake.tables.profiles

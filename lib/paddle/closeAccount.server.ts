@@ -11,12 +11,17 @@ interface BillingProfile {
   /** Historic column name; it holds the Paddle customer id (see the webhook). */
   stripe_customer_id: string | null
   subscription_status: string | null
+  subscription_source: string | null
 }
 
 /** Throws when the charges could not be stopped: the account must then stay. */
 export async function stopCharges(profile: BillingProfile): Promise<void> {
   const customerId = profile.stripe_customer_id
-  if (!customerId?.startsWith('ctm_')) return
+  if (!customerId?.startsWith('ctm_')) {
+    // Paid under another account's email: the subscription runs, but we do not know its customer.
+    if (profile.subscription_source === 'paddle' && profile.subscription_status !== 'free') throw new Error('the Paddle customer is not known')
+    return
+  }
   if (!process.env.PADDLE_API_KEY) {
     // 'free' means Paddle told us the subscription has ended.
     if (profile.subscription_status === 'free') return

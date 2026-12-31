@@ -3,6 +3,7 @@ import openai from '@/lib/openai/client'
 import { MODELS } from '@/lib/openai/models'
 import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
+import { firstName } from '@/lib/utils/firstName'
 import type { RoastMode } from '@/lib/ai/roastMode'
 
 type Lang = 'en' | 'ru' | 'kz' | 'ky' | 'uz'
@@ -22,6 +23,30 @@ type StrategyContext = {
   timeline: string | null
   themes: string[]
   hasData: boolean
+}
+
+const SKILLS = ['listening', 'reading', 'writing', 'speaking'] as const
+const text = (v: unknown, max: number) => typeof v === 'string' && v.trim() ? v.replace(/\s+/g, ' ').trim().slice(0, max) : null
+const number = (v: unknown, max: number) => typeof v === 'number' && v >= 0 && v <= max ? v : null
+
+/** Only numbers, known words and short texts from the browser reach the instructions. */
+function cleanContext(raw: unknown): StrategyContext | null {
+  if (!raw || typeof raw !== 'object') return null
+  const c = raw as Record<string, unknown>
+  const bands = (c.perSkill ?? {}) as Record<string, unknown>
+  return {
+    name: firstName(typeof c.name === 'string' ? c.name : null),
+    targetBand: number(c.targetBand, 9),
+    overall: number(c.overall, 9),
+    perSkill: Object.fromEntries(SKILLS.flatMap(s => { const b = number(bands[s], 9); return b === null ? [] : [[s, b]] })),
+    weakestSkill: SKILLS.find(s => s === c.weakestSkill) ?? null,
+    trend: (['up', 'flat', 'down'] as const).find(x => x === c.trend) ?? null,
+    streakDays: number(c.streakDays, 10_000),
+    dailyMinutes: number(c.dailyMinutes, 1440),
+    timeline: text(c.timeline, 60),
+    themes: (Array.isArray(c.themes) ? c.themes : []).slice(0, 4).flatMap(x => text(x, 300) ?? []),
+    hasData: c.hasData === true,
+  }
 }
 
 function buildContextBlock(ctx: StrategyContext | null | undefined, lang: Lang): string {
@@ -85,8 +110,8 @@ export const POST = guarded(async (request: NextRequest) => {
 
   if (contentType.includes('application/json')) {
     const body = await request.json()
-    offerSdp = body.sdp ?? ''
-    strategyContext = body.context ?? null
+    offerSdp = typeof body.sdp === 'string' ? body.sdp : ''
+    strategyContext = cleanContext(body.context)
     if (['en', 'ru', 'kz', 'ky', 'uz'].includes(body.lang)) lang = body.lang
   } else {
     offerSdp = await request.text()

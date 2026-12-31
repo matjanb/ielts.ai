@@ -20,7 +20,7 @@ Early railway signals: a signal with a missing red glass looked ___ => white ~ t
 Early railway signals: the mistake was believed to have caused a ___ => collision ~ at least one serious collision was attributed to this cause
 Potts's third light: had the same purpose as a ___ that had been used in Cleveland => bell ~ It did what the bell in Cleveland had done
 Japan: the lights look blue because the same ___ was once used for two colours => word ~ the traditional word for blue once covered both colours
-Syracuse: a set of lights was damaged when ___ were thrown at it => stones ~ their children threw stones at the lamp
+Syracuse: children attacked a set of lights with ___ => stones ~ their children threw stones at the lamp
 Drachten: ___ became less frequent when the lights were removed => accidents ~ the number of accidents fell
 Drachten: such schemes have been criticised by people who are ___ => blind ~ groups representing blind people
 ### hard | The pen and the keyboard
@@ -36,13 +36,13 @@ G What are schools to do? Several have gone back on their earlier decisions. Mor
 a suggestion that a slower method can encourage thought => B ~ is therefore forced to select, to summarise and to rephrase
 a benefit of technology for a particular group => F ~ was not a loss but a rescue
 an example of a change of policy that was later reversed => G ~ have since restored it
-the idea that imperfect work can be useful => D ~ the untidiness of the children's efforts was the secret
+the idea that variation between attempts helps learning => D ~ the untidiness of the children's efforts was the secret
 a weakness of products designed for use at home => E ~ What is missing is the opportunity to go wrong
 a contrast between reactions to a decision in different places => A ~ The announcement caused little excitement at home
 @GAP NO MORE THAN TWO WORDS | sentences
 After the study of 2014, some professors no longer allowed ___ in their classes. => laptops ~ a number of professors banned laptops
 When children write on a tablet, there is not enough ___ between the pen and the screen. => resistance ~ the surface offers so little resistance
-The problem was largely solved by covering the screen with ___. => plastic film ~ A sheet of plastic film that made the screen feel rougher
+The problem was largely solved by covering the screen with ___. => (plastic) film ~ A sheet of plastic film that made the screen feel rougher
 The pupils who wrote fastest were those who used a ___ of joined and separate letters. => mixture ~ had invented a mixture of their own
 @MC
 Q: What does Hoffmann conclude from her research into note-taking?
@@ -108,4 +108,4 @@ Ideas about authenticity were developed in countries where buildings are made of
 In other places they are made of materials that do not last. The mosque of Djenné, for example, is covered with new ___ every year. => mud ~ plastered with fresh mud every year
 This is done during a ___ in which everyone takes part. => festival ~ in a festival that takes a single day
 What is preserved there is not the material itself but a ___ that is passed from one generation to the next. => skill ~ not an object but a skill
-According to the conference at Nara, authenticity may depend on the ___ of a building, and also on tradition and spirit. => use ~ authenticity may lie in such things as use, tradition and spirit
+According to the conference at Nara, authenticity may depend on the ___ of a building, and also on tradition and spirit. => use // substance ~ authenticity may lie in such things as use, tradition and spirit
