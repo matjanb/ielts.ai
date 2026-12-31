@@ -416,7 +416,12 @@ a:hover > .nav-tile { transform: scale(1.1) }
 /* One short string of four lamps over the logo, hung evenly: it comes in at the
    left edge, dips at each lamp and leaves at the width of the cabinet's menu. */
 :root { --garland: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='17' viewBox='0 0 240 17'%3E%3Cpath d='M-24 1.5q24 7 48 0t48 0 48 0 48 0 48 0 48 0' fill='none' stroke='%236b7280' stroke-width='1.3'/%3E%3Cpath d='M48 5v2M96 5v2M144 5v2M192 5v2' stroke='%236b7280' stroke-width='1.2'/%3E%3Cellipse cx='48' cy='11' rx='3.5' ry='4.6' fill='%23f6a83a'/%3E%3Cellipse cx='96' cy='11' rx='3.5' ry='4.6' fill='%233b9df8'/%3E%3Cellipse cx='144' cy='11' rx='3.5' ry='4.6' fill='%2353c46c'/%3E%3Cellipse cx='192' cy='11' rx='3.5' ry='4.6' fill='%23a779f0'/%3E%3C/svg%3E") }
-.garland, /* The lamps twinkle a little: a soft glow lights two of the four, fades, then
+.garland { position: fixed; top: 0; left: 0; width: 240px; height: 17px; z-index: 49; pointer-events: none; background: var(--garland) no-repeat }
+/* The cabinet's side menu lies over the garland, so it carries its own piece of
+   it, drawn from the same left edge; the logo and its hat stay in front. */
+.festive .cab-side::before { content: ""; position: absolute; top: 0; left: 0; width: 240px; height: 17px; pointer-events: none; background: var(--garland) no-repeat }
+.festive .cab-side a:has(.dm) { position: relative; z-index: 1 }
+/* The lamps twinkle a little: a soft glow lights two of the four, fades, then
    lights the other two. The picture holds both pairs side by side and slides
    over while it is dark. */
 .garland::after, .festive .cab-side::after {
