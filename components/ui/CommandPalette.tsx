@@ -90,11 +90,11 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     if (e.key === 'ArrowDown') { e.preventDefault(); setHighlighted(h => Math.min(h + 1, filtered.length - 1)) }
     if (e.key === 'ArrowUp')   { e.preventDefault(); setHighlighted(h => Math.max(h - 1, 0)) }
     if (e.key === 'Enter' && filtered[highlighted]) go(filtered[highlighted].href)
-    if (e.key === 'Escape') onClose()
   }
 
-  // Tab stays inside the search while it is open: the page behind is covered.
+  // Escape closes from any place in the search, and Tab stays inside it: the page behind is covered.
   const trapTab = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape') { onClose(); return }
     if (e.key !== 'Tab') return
     const stops = e.currentTarget.querySelectorAll<HTMLElement>('input, button')
     const first = stops[0], last = stops[stops.length - 1]

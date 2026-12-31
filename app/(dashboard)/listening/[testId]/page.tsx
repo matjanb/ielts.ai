@@ -142,10 +142,12 @@ function AudioPlayer({
             width: 32, height: 32, borderRadius: 16, background: '#fff', border: '1px solid var(--border-strong)',
             display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0,
             animation: autoPlayBlocked ? 'pulse 1.2s ease-in-out infinite' : 'none',
+            // the ring stays when motion is switched off: it is the only sign that the sound has not started
+            outline: autoPlayBlocked ? '3px solid var(--exam-btn)' : undefined, outlineOffset: 2,
           }}>
             {playing ? <Pause size={14} stroke="#000" /> : <Play size={14} stroke="#000" />}
           </button>
-          <button type="button" onClick={toggleMute} aria-label={t(muted ? 'listening.unmute' : 'listening.mute')} aria-pressed={muted} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 6, margin: -4, flexShrink: 0 }}>
+          <button type="button" onClick={toggleMute} aria-label={t(muted ? 'listening.unmute' : 'listening.mute')} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 6, margin: -4, flexShrink: 0 }}>
             {muted ? <VolumeX size={16} stroke="#c00" /> : <Volume2 size={16} stroke="var(--text-2)" />}
           </button>
           <input
@@ -2277,7 +2279,10 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
   const answeredCount = Object.values(answers).filter(Boolean).length
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+    // Any touch that is not the Submit button itself takes the armed "submit
+    // with blanks" back, so a stray tap minutes later cannot hand the test in.
+    <div onPointerDownCapture={e => { if (confirmBlank && !(e.target as Element).closest('[data-submit]')) setConfirmBlank(false) }}
+      style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
 
       {/* ── Section transition toast ── */}
       {sectionToast && (
@@ -2315,7 +2320,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
           {!mockId ? <TestTimer totalSeconds={1800} onExpire={handleTimeExpire} />
             : checkStartedAt != null ? <ExamClock seconds={checkLeft} warnAt={30} label={isMobile ? undefined : t('mockExam.check')} />
             : audioLeft != null && <ExamClock seconds={audioLeft + LISTENING_CHECK_SECONDS} />}
-          <button onClick={() => requestSubmit(questions.length - answeredCount)} disabled={submitting}
+          <button data-submit type="button" onBlur={() => setConfirmBlank(false)} onClick={() => requestSubmit(questions.length - answeredCount)} disabled={submitting}
             style={{ padding: '5px 14px', background: confirmBlank ? '#c0392b' : 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
             {submitting ? t('listening.submitting') : confirmBlank ? t('common.submitBlankConfirm', { n: String(questions.length - answeredCount) }) : t('listening.submitTest')}
           </button>

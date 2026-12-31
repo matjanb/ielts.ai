@@ -1,5 +1,6 @@
 import { Clock } from 'lucide-react'
 import { formatClock } from '@/lib/mock/timing'
+import { TimeLeftNote } from '@/components/test/TimeLeftNote'
 
 export function ExamClock({ seconds, label, warnAt = 300 }: { seconds: number; label?: string; warnAt?: number }) {
   const urgent = seconds < warnAt
@@ -12,6 +13,7 @@ export function ExamClock({ seconds, label, warnAt = 300 }: { seconds: number; l
       <Clock size={13} strokeWidth={2.2} />
       {label && <span style={{ fontWeight: 600 }}>{label}</span>}
       {formatClock(seconds)}
+      <TimeLeftNote seconds={seconds} />
     </span>
   )
 }

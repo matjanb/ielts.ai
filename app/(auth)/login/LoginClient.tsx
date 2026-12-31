@@ -174,7 +174,7 @@ export default function LoginClient() {
                 onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
                 onBlur={e => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
               />
-              <button type="button" onClick={() => setShowPassword(s => !s)} aria-label={t(showPassword ? 'auth.hidePassword' : 'auth.showPassword')} aria-pressed={showPassword}
+              <button type="button" onClick={() => setShowPassword(s => !s)} aria-label={t(showPassword ? 'auth.hidePassword' : 'auth.showPassword')}
                 style={{ position: 'absolute', right: 4, top: '50%', transform: 'translateY(-50%)', width: 36, height: 36, display: 'grid', placeItems: 'center', color: 'var(--text-2)', background: 'none', border: 'none', borderRadius: 8, cursor: 'pointer' }}>
                 {showPassword ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}
               </button>

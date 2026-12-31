@@ -42,7 +42,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ toast }}>
       {children}
-      <div role="status" style={{
+      <div role="status" aria-atomic="false" style={{
         position: 'fixed', bottom: 20, right: 20, zIndex: 200,
         display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-end',
         pointerEvents: 'none',

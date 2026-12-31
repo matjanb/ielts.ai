@@ -138,6 +138,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   const [isMobile, setIsMobile] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
+  const sideMenu = useRef<HTMLElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
 
   // The open drawer takes the focus and gives it back; Escape closes it.
@@ -259,6 +260,14 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
     return () => {
       clearTimeout(t)
       document.removeEventListener('mousedown', onClick)
+      // The item that held the focus is gone with this menu, and no blur comes for
+      // it: fold the side menu here, unless the focus or the pointer is still in it.
+      requestAnimationFrame(() => {
+        const side = sideMenu.current
+        if (!side || side.contains(document.activeElement) || side.matches(':hover')) return
+        if (hoverTimer.current) clearTimeout(hoverTimer.current)
+        setHover(false)
+      })
       document.removeEventListener('keydown', onKey)
     }
   }, [userMenuOpen])
@@ -354,9 +363,11 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
         aria-label={t('home.menu')}
         onMouseEnter={isMobile ? undefined : onEnter}
         onMouseLeave={isMobile ? undefined : onLeave}
-        // folded to icons, the menu opens for the keyboard as it does for the mouse
-        onFocus={isMobile ? undefined : onEnter}
-        onBlur={isMobile ? undefined : onLeave}
+        // Folded to icons, the menu opens for the keyboard as it does for the mouse:
+        // only for focus that came by keyboard, and it never folds under the pointer.
+        ref={sideMenu}
+        onFocus={isMobile ? undefined : e => { if (e.target.matches(':focus-visible')) onEnter() }}
+        onBlur={isMobile ? undefined : e => { if (!e.currentTarget.matches(':hover')) onLeave() }}
         style={{
           position: 'fixed', top: 0, left: 0, bottom: 0,
           zIndex: isMobile ? 50 : 55,

@@ -8,9 +8,9 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
-import { createClient } from '@/lib/supabase/client'
 import { savePendingPlan } from '@/lib/pendingPlan'
 import './home.css'
+import { hasSessionCookie } from '@/lib/utils/sessionCookie'
 
 export const SCHOOLS_MAIL = 'mailto:schools@ielts.camp?subject=ielts.camp%20for%20schools'
 
@@ -18,7 +18,13 @@ export const SCHOOLS_MAIL = 'mailto:schools@ielts.camp?subject=ielts.camp%20for%
 export function useSignedIn() {
   const [signedIn, setSignedIn] = useState(false)
   useEffect(() => {
-    createClient().auth.getSession().then(({ data }) => setSignedIn(!!data.session)).catch(() => {})
+    // A guest has no session cookie, so the sign-in code (64 KB) is not fetched
+    // for them at all; with a cookie, the session itself is still checked.
+    if (!hasSessionCookie()) return
+    import('@/lib/supabase/client')
+      .then(({ createClient }) => createClient().auth.getSession())
+      .then(({ data }) => setSignedIn(!!data.session))
+      .catch(() => {})
   }, [])
   return signedIn
 }

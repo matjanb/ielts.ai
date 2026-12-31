@@ -235,7 +235,7 @@ export default function SignupPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword(s => !s)}
-                aria-label={t(showPassword ? 'auth.hidePassword' : 'auth.showPassword')} aria-pressed={showPassword}
+                aria-label={t(showPassword ? 'auth.hidePassword' : 'auth.showPassword')}
                 className="absolute right-1 top-1/2 -translate-y-1/2 grid place-items-center w-9 h-9 rounded-lg text-[var(--text-2)]"
               >
                 {showPassword ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}

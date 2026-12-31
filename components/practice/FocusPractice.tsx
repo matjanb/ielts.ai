@@ -91,7 +91,7 @@ export function FocusPractice({ skill }: { skill: 'reading' | 'listening' }) {
         </div>
         <div>
           <h3 style={{ margin: 0, fontSize: 17, fontWeight: 700, color: 'var(--text)' }}>{t('practice.focusTitle')}</h3>
-          <p style={{ margin: '2px 0 0', fontSize: 12.5, color: 'var(--text-3)' }}>{t('practice.focusSub')}</p>
+          <p style={{ margin: '2px 0 0', fontSize: 12.5, color: 'var(--text-3)' }}>{t(locked ? 'subscription.lockedPractice' : 'practice.focusSub')}</p>
         </div>
       </div>
 

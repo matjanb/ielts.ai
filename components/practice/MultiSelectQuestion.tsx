@@ -80,7 +80,7 @@ export function MultiSelectQuestion({
         </span>
       </div>
 
-      {stem && <p style={{ margin: '0 0 10px', fontSize: 14, lineHeight: 1.55, color: 'var(--text)', fontWeight: 500 }}>{stem}</p>}
+      {stem && <p lang="en" style={{ margin: '0 0 10px', fontSize: 14, lineHeight: 1.55, color: 'var(--text)', fontWeight: 500 }}>{stem}</p>}
 
       {singleImage && (
         <TestImage src={singleImage} alt="Question image" style={{ borderRadius: 10, border: '1px solid var(--border)', marginBottom: 10 }} />
@@ -111,7 +111,7 @@ export function MultiSelectQuestion({
                 fontSize: 11, fontWeight: 800, background: c.fg === 'var(--text)' ? 'var(--bg-soft)' : c.border, color: c.fg === 'var(--text)' ? 'var(--text-2)' : 'var(--accent-fg)' }}>
                 {opt.letter}
               </span>
-              {opt.text && opt.text !== opt.letter && <span style={{ marginTop: 1 }}>{opt.text}</span>}
+              {opt.text && opt.text !== opt.letter && <span lang="en" style={{ marginTop: 1 }}>{opt.text}</span>}
             </button>
           )
         })}

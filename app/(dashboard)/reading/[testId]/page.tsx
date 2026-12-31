@@ -92,7 +92,7 @@ function ReadingQuestion({
   if (question.question_type === 'true_false') {
     return (
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-        <select aria-label={name} value={answer} onChange={e => onChange(e.target.value)}
+        <select lang="en" aria-label={name} value={answer} onChange={e => onChange(e.target.value)}
           style={{ ...selectStyle, flexShrink: 0 }}
           onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
           onBlur={e => (e.currentTarget.style.borderColor = 'var(--field-line)')}
@@ -147,7 +147,7 @@ function ReadingQuestion({
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         <p lang="en" style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.6, margin: 0 }}>{qText}</p>
-        <select aria-label={name} value={answer} onChange={e => onChange(e.target.value)} style={{ ...selectStyle, maxWidth: '100%' }}
+        <select lang="en" aria-label={name} value={answer} onChange={e => onChange(e.target.value)} style={{ ...selectStyle, maxWidth: '100%' }}
           onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
           onBlur={e => (e.currentTarget.style.borderColor = 'var(--field-line)')}
         >
@@ -165,7 +165,7 @@ function ReadingQuestion({
         <TestImage src={question.image_url} alt="Question diagram" style={{ borderRadius: 10, border: '1px solid var(--border)' }} />
       )}
       <p lang="en" style={{ fontSize: 14, color: 'var(--text)', lineHeight: 1.55, margin: 0 }}>{qText}</p>
-      <input type="text" aria-label={name} value={answer} onChange={e => onChange(e.target.value)}
+      <input type="text" lang="en" aria-label={name} value={answer} onChange={e => onChange(e.target.value)}
         placeholder={t('reading.typeAnswer')}
         style={{ padding: '9px 12px', borderRadius: 8, fontSize: 15, border: '1px solid var(--field-line)', background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none' }}
         onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
@@ -504,7 +504,10 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
   const questionGroups = groupQuestions(passageQuestions)
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+    // Any touch that is not the Submit button itself takes the armed "submit
+    // with blanks" back, so a stray tap minutes later cannot hand the test in.
+    <div onPointerDownCapture={e => { if (confirmBlank && !(e.target as Element).closest('[data-submit]')) setConfirmBlank(false) }}
+      style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
 
       {/* Grading failed: retry banner */}
       {submitError && (
@@ -529,7 +532,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
         <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 10 : 14, flexShrink: 0 }}>
           {!isMobile && <span style={{ fontSize: 11, opacity: 0.7 }}>{answeredCount}/{totalQuestions} {t('reading.answered')}</span>}
           {mockId ? <ExamClock seconds={examLeft} /> : <Timer totalSeconds={READING_SECONDS} onExpire={handleTimeExpire} />}
-          <button onClick={() => requestSubmit(totalQuestions - answeredCount)} disabled={submitting}
+          <button data-submit type="button" onBlur={() => setConfirmBlank(false)} onClick={() => requestSubmit(totalQuestions - answeredCount)} disabled={submitting}
             style={{ padding: '5px 14px', background: confirmBlank ? '#c0392b' : 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
             {submitting ? t('reading.submitting') : confirmBlank ? t('common.submitBlankConfirm', { n: String(totalQuestions - answeredCount) }) : t('reading.reviewSubmit')}
           </button>
