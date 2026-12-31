@@ -416,7 +416,9 @@ a:hover > .nav-tile { transform: scale(1.1) }
 /* One short string of four lamps over the logo, hung evenly: it comes in at the
    left edge, dips at each lamp and leaves at the width of the cabinet's menu. */
 :root { --garland: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='17' viewBox='0 0 240 17'%3E%3Cpath d='M-24 1.5q24 7 48 0t48 0 48 0 48 0 48 0 48 0' fill='none' stroke='%236b7280' stroke-width='1.3'/%3E%3Cpath d='M48 5v2M96 5v2M144 5v2M192 5v2' stroke='%236b7280' stroke-width='1.2'/%3E%3Cellipse cx='48' cy='11' rx='3.5' ry='4.6' fill='%23f6a83a'/%3E%3Cellipse cx='96' cy='11' rx='3.5' ry='4.6' fill='%233b9df8'/%3E%3Cellipse cx='144' cy='11' rx='3.5' ry='4.6' fill='%2353c46c'/%3E%3Cellipse cx='192' cy='11' rx='3.5' ry='4.6' fill='%23a779f0'/%3E%3C/svg%3E") }
-.garland { position: fixed; top: 0; left: 0; width: 240px; height: 17px; z-index: 49; pointer-events: none; background: var(--garland) no-repeat }
+/* Outside the cabinet the garland runs the whole width of the window: the same
+   lamps every 48px, six colours in turn, the first lamp clear of the corner. */
+.garland { position: fixed; top: 0; left: 0; right: 0; height: 17px; z-index: 49; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='17'%3E%3Cpath d='M0 1.5q24 7 48 0t48 0 48 0 48 0 48 0 48 0' fill='none' stroke='%236b7280' stroke-width='1.3'/%3E%3Cpath d='M24 5v2M72 5v2M120 5v2M168 5v2M216 5v2M264 5v2' stroke='%236b7280' stroke-width='1.2'/%3E%3Cellipse cx='24' cy='11' rx='3.5' ry='4.6' fill='%23f6a83a'/%3E%3Cellipse cx='72' cy='11' rx='3.5' ry='4.6' fill='%233b9df8'/%3E%3Cellipse cx='120' cy='11' rx='3.5' ry='4.6' fill='%2353c46c'/%3E%3Cellipse cx='168' cy='11' rx='3.5' ry='4.6' fill='%23a779f0'/%3E%3Cellipse cx='216' cy='11' rx='3.5' ry='4.6' fill='%23e5565b'/%3E%3Cellipse cx='264' cy='11' rx='3.5' ry='4.6' fill='%23f2cf3f'/%3E%3C/svg%3E") 24px 0 repeat-x; clip-path: inset(0 0 0 5px) }
 /* The cabinet's side menu lies over the garland, so it carries its own piece of
    it, drawn from the same left edge; the logo and its hat stay in front. */
 .festive .cab-side::before { content: ""; position: absolute; top: 0; left: 0; width: 240px; height: 17px; pointer-events: none; background: var(--garland) no-repeat }
@@ -429,7 +431,12 @@ a:hover > .nav-tile { transform: scale(1.1) }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='17'%3E%3Cellipse cx='48' cy='11' rx='4.6' ry='5.6' fill='%23ffc56b'/%3E%3Cellipse cx='144' cy='11' rx='4.6' ry='5.6' fill='%237fe39a'/%3E%3Cellipse cx='336' cy='11' rx='4.6' ry='5.6' fill='%2374bcff'/%3E%3Cellipse cx='432' cy='11' rx='4.6' ry='5.6' fill='%23c3a2ff'/%3E%3C/svg%3E") no-repeat; filter: blur(2.5px); opacity: 0;
   animation: garlandTwinkle 3.6s ease-in-out infinite;
 }
-.garland::after { position: fixed }
+/* On the long garland every second lamp glows, then the ones between them */
+.garland::after { position: fixed; width: auto; right: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='17'%3E%3Cellipse cx='24' cy='11' rx='4.6' ry='5.6' fill='%23fff1c4'/%3E%3C/svg%3E") 24px 0 repeat-x; animation-name: garlandTwinkleRow }
+@keyframes garlandTwinkleRow {
+  0% { opacity: 0; background-position-x: 24px } 25% { opacity: .85 } 49.9% { opacity: 0; background-position-x: 24px }
+  50% { opacity: 0; background-position-x: 72px } 75% { opacity: .85 } 100% { opacity: 0; background-position-x: 72px }
+}
 @keyframes garlandTwinkle {
   0% { opacity: 0; background-position-x: 0 } 25% { opacity: .95 } 49.9% { opacity: 0; background-position-x: 0 }
   50% { opacity: 0; background-position-x: -240px } 75% { opacity: .95 } 100% { opacity: 0; background-position-x: -240px }
@@ -551,5 +558,5 @@ a:hover > .nav-tile { transform: scale(1.1) }
 
 /* Empty page: drawing beside the hint, and both centred once they stack on a phone */
 @media (max-width: 600px) { .empty-hint { flex-direction: column; text-align: center } }
-/* In the cabinet on a computer the garland belongs to the side menu alone, folded or not */
-@media (min-width: 769px) { :root:has(.cab-side) .garland { display: none } }
+/* In the cabinet the garland belongs to the side menu alone, folded or not */
+:root:has(.cab-side) .garland { display: none }
