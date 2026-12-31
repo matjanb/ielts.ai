@@ -10,6 +10,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { questionTypeLabel, type PracticeGroup } from '@/lib/services/tests'
 import { QuestionRenderer } from './QuestionRenderer'
 import { MultiSelectQuestion } from './MultiSelectQuestion'
+import { PassageText } from '@/components/test/PassageText'
 import { groupQuestions } from '@/lib/utils/multiSelect'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
 import { LoadError } from '@/components/ui/LoadError'
@@ -19,15 +20,6 @@ import { SkQuestions } from '@/components/ui/Skeleton'
 // chosen on the Reading/Listening hub (weak-spot list) and passed as ?type=…;
 // there is no separate config screen.
 const DRILL_SIZE = 10
-
-function PassageBlock({ text }: { text: string }) {
-  const lines = text.replace(/\\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean)
-  return (
-    <div style={{ fontSize: 13.5, lineHeight: 1.6, color: 'var(--text-2)', display: 'flex', flexDirection: 'column', gap: 8 }}>
-      {lines.map((l, i) => <p key={i} style={{ margin: 0, fontWeight: i === 0 ? 700 : 400, color: i === 0 ? 'var(--text)' : 'var(--text-2)' }}>{l}</p>)}
-    </div>
-  )
-}
 
 export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
   const router = useRouter()
@@ -50,6 +42,7 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
   // type we send the user back to the hub (where types are chosen).
   const [failed, setFailed] = useState(false)
   const started = useRef(false)
+  const openedAt = useRef(0)
   useEffect(() => {
     if (started.current) return
     started.current = true
@@ -72,13 +65,17 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
       } catch { setFailed(true) }
       setGroups(set)
       setLoading(false)
+      openedAt.current = Date.now()
       window.scrollTo({ top: 0 })
     })()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  const minutes = useRef(1)
   function finish() {
     setDone(true)
+    // The time really spent; a page left open counts for 3 minutes a question at most.
+    minutes.current = Math.min(allQuestions.length * 3, Math.max(1, Math.round((Date.now() - openedAt.current) / 60_000)))
     logTime()
     window.scrollTo({ top: 0 })
   }
@@ -88,7 +85,7 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
     try {
       const { user } = await getUser()
       if (!user) throw new Error('signed out')
-      await logStudySession(user.id, skill, Math.max(1, Math.round(allQuestions.length * 0.75)), 'drill')
+      await logStudySession(user.id, skill, minutes.current, 'drill')
     } catch { setTimeLost(true) }
   }
 
@@ -111,8 +108,14 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
     )
   }
 
+  const button = { padding: '9px 18px', borderRadius: 'var(--radius-btn)', fontSize: 13, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer' }
+  const empty = !Object.values(answers).some(Boolean)
+  const action = done
+    ? <button type="button" onClick={() => window.location.reload()} style={button}>{t('practice.newDrill')}</button>
+    : <button type="button" onClick={finish} disabled={empty} style={{ ...button, ...(empty ? { opacity: 0.5, cursor: 'default' } : {}) }}>{t('practice.checkAnswers')}</button>
+
   return (
-    <div style={{ padding: '24px 32px 80px', maxWidth: 860, margin: '0 auto' }}>
+    <div style={{ padding: '24px clamp(16px, 4vw, 32px) 80px', width: '100%', maxWidth: 860, minWidth: 0, margin: '0 auto' }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18, gap: 16, flexWrap: 'wrap' }}>
         <div>
@@ -121,9 +124,7 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
             {type && questionTypeLabel(type)} · {done ? `${t('practice.score')}: ${score} / ${allQuestions.length}` : `${allQuestions.length} ${t('practice.questionsWord')}`}
           </h1>
         </div>
-        {done
-          ? <Link href={`/${skill}`} style={{ padding: '9px 18px', borderRadius: 'var(--radius-btn)', fontSize: 13, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', textDecoration: 'none' }}>{t('practice.newDrill')}</Link>
-          : <button onClick={finish} style={{ padding: '9px 18px', borderRadius: 'var(--radius-btn)', fontSize: 13, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer' }}>{t('practice.checkAnswers')}</button>}
+        {action}
       </div>
 
       {timeLost && (
@@ -143,7 +144,7 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
             )}
             {skill === 'reading' && g.passage && (
               <div style={{ marginBottom: 14, padding: 14, background: 'var(--bg-soft)', borderRadius: 8, maxHeight: 260, overflow: 'auto' }}>
-                <PassageBlock text={g.passage} />
+                <PassageText text={g.passage} />
               </div>
             )}
 
@@ -169,6 +170,7 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
           </div>
         ))}
       </div>
+      <div style={{ marginTop: 20, display: 'flex', justifyContent: 'flex-end' }}>{action}</div>
     </div>
   )
 }

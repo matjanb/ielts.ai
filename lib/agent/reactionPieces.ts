@@ -283,7 +283,7 @@ export const REACTION_PIECES: Record<ReactionLocale, ReactionPieceSet> = {
   uz: {
     greetingsNamed: [
       '{name},',
-      "Xo'p, {name} —",
+      "Xoʻp, {name} —",
       '{name}, qisqacha:',
     ],
     greetingsPlain: [
@@ -292,37 +292,37 @@ export const REACTION_PIECES: Record<ReactionLocale, ReactionPieceSet> = {
     ],
     observations: {
       progress: [
-        "{module} o'sdi: {prev} → {band}.",
-        "{module} bo'yicha progress bor — {band} (avval {prev}).",
-        "{module}: o'tgan testga nisbatan {delta}, hozir {band}.",
+        "{module} oʻsdi: {prev} → {band}.",
+        "{module} boʻyicha progress bor — {band} (avval {prev}).",
+        "{module}: oʻtgan testga nisbatan {delta}, hozir {band}.",
       ],
       decline: [
         '{module} bugun pasaydi: {prev} edi, {band} boʻldi.',
         '{module}: {band} — avvalgi {prev} dan past.',
       ],
       plateau: [
-        "{module} {band} darajasida turibdi — o'tgan safargidek.",
+        "{module} {band} darajasida turibdi — oʻtgan safargidek.",
         '{module}: yana {band}.',
       ],
       first_test: [
         'Birinchi {module} testi tugadi: {band}.',
-        "{module} bo'yicha boshlang'ich nuqta — {band}.",
+        "{module} boʻyicha boshlangʻich nuqta — {band}.",
       ],
     },
     plateauStreak: [
       '{module}: ketma-ket {streak}-chi test {band} darajasida.',
-      "{module} bo'yicha {streak} test ketma-ket {band}.",
+      "{module} boʻyicha {streak} test ketma-ket {band}.",
     ],
     closers: {
       celebrate: [
-        "Zo'r sur'at — to'xtama!",
+        "Zoʻr surʼat — toʻxtama!",
         'Bu haqiqiy oldinga qadam.',
         'Shu tarzda davom et.',
       ],
       support: [
-        "Bo'ladi. Bitta test hech narsani hal qilmaydi.",
+        "Boʻladi. Bitta test hech narsani hal qilmaydi.",
         'Keyingi safar qaytarib olasan — asos bor.',
-        "Bu ko'rsatkich emas. Eng muhimi — mashq qilyapsan.",
+        "Bu koʻrsatkich emas. Eng muhimi — mashq qilyapsan.",
       ],
       steady: [
         'Barqarorlik yaxshi. Endi yuqoriga koʻtarilaylik.',
@@ -330,9 +330,9 @@ export const REACTION_PIECES: Record<ReactionLocale, ReactionPieceSet> = {
         'Asos bor — endi aniq ish kerak.',
       ],
       welcome: [
-        "Yaxshi boshlanish — endi boshlang'ich nuqta bor.",
+        "Yaxshi boshlanish — endi boshlangʻich nuqta bor.",
         'Eng qiyin qadam — boshlash. U qilindi.',
-        "Endi qayerdan boshlashimiz ma'lum.",
+        "Endi qayerdan boshlashimiz maʼlum.",
       ],
     },
   },
