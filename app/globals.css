@@ -524,6 +524,11 @@ input[aria-label^="Question"]:focus-visible, select[aria-label^="Question"]:focu
   outline: 2px solid var(--accent) !important; outline-offset: 2px !important; border-radius: 3px;
 }
 
+/* A test that is done: a tick and the best band beside its card, a link to that result */
+.test-done { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 54px; padding: 0 10px; border-radius: 12px; text-decoration: none; background: var(--accent-soft); color: var(--accent); border: 1px solid transparent; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.test-done:hover { border-color: var(--accent); }
+.test-done:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 /* After a Reading or Listening result: the list on the left, the next steps on the right */
 .result-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .result-nav > :first-child { margin-right: auto; }
@@ -534,7 +539,7 @@ input[aria-label^="Question"]:focus-visible, select[aria-label^="Question"]:focu
 .submit-review { margin: auto; padding: 0; border: 0; background: transparent; max-width: min(640px, calc(100vw - 24px)); width: 100%; max-height: calc(100dvh - 24px); color: var(--text); }
 .submit-review::backdrop { background: rgb(8 12 24 / .55); }
 .submit-review-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-lg); overflow-y: auto; max-height: calc(100dvh - 24px); }
-.submit-review-card h2 { margin: 0 0 6px; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; }
+.submit-review-card h2 { user-select: none; margin: 0 0 6px; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; }
 .submit-review-sum { margin: 0; font-size: 15px; font-weight: 600; color: var(--text-2); }
 .submit-review-sum[data-empty=true] { color: var(--danger); }
 .submit-review-hint { margin: 4px 0 0; font-size: 13.5px; color: var(--text-2); }

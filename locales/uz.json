@@ -786,7 +786,8 @@
     "min": "daq",
     "questions40": "40 savol",
     "tasks2": "2 topshiriq",
-    "qTypeAccuracy": "Savol turlari boʻyicha aniqlik"
+    "qTypeAccuracy": "Savol turlari boʻyicha aniqlik",
+    "resultOf": "Topshirilgan. Eng yaxshi natija: ball {{band}}, 40 tadan {{n}} tasi toʻgʻri. Natijani ochish"
   },
   "writingHub": {
     "nextFallback": "Writing testi 1",
@@ -1065,7 +1066,10 @@
     "telegramConnect": "Telegram ulash",
     "telegramDisconnect": "Uzish",
     "telegramOpen": "Botni ochish",
-    "telegramCodeHint": "Botni ochib, Start bosing — yoki unga shu kodni yuboring:"
+    "telegramCodeHint": "Botni ochib, Start bosing — yoki unga shu kodni yuboring:",
+    "examDate": "Imtihon sanasi",
+    "examDateHint": "Kunlik topshiriqlar va oʻquv rejasi kunlarni shu sanadan hisoblaydi. Sana hali aniq boʻlmasa, boʻsh qoldiring.",
+    "examDateClear": "Sanani olib tashlash"
   },
   "wtest": {
     "words": "soʻz",

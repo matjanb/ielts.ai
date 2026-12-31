@@ -2175,10 +2175,8 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
     }
 
     if (mockId) { onComplete?.(band); return }
-    const sectionParam = encodeURIComponent(JSON.stringify(sections))
-    router.push(
-      `/listening/${testId}/results?score=${score}&band=${band}&sections=${sectionParam}&attempt=${finalAttempt ?? ''}`
-    )
+    // The result page reads the score from the saved attempt, so the address carries only its id.
+    router.push(`/listening/${testId}/results?attempt=${finalAttempt ?? ''}`)
   }
 
   // ── Render ──────────────────────────────────────────────────────────────────

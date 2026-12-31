@@ -8,7 +8,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
-import { getProfile, updateProfile } from '@/lib/services/user'
+import { getProfile, updateProfile, saveExamDate } from '@/lib/services/user'
 import { getUser, getSessionUserId, updatePassword, passwordErrorKey, signOut } from '@/lib/services/auth'
 import { openBillingPortal } from '@/lib/paddle/client'
 import { isSubscriptionActive } from '@/lib/subscription'
@@ -44,6 +44,10 @@ export default function SettingsPage() {
   // Profile
   const [fullName, setFullName]     = useState('')
   const [targetBand, setTargetBand] = useState<number>(7.5)
+  // YYYY-MM-DD, empty when the student has no date yet.
+  const [examDate, setExamDate] = useState('')
+  // The student's own today: an exam cannot be set in the past.
+  const [today] = useState(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` })
   const [email, setEmail]           = useState('')
   const [subscription, setSubscription] = useState('free')
   // What the student can open now, by the same rule the server and the menu use.
@@ -87,6 +91,7 @@ export default function SettingsPage() {
         setHasPro(isSubscriptionActive(profile))
         setHasBilling(!!profile.stripe_customer_id?.startsWith('ctm_'))
         if (typeof profile.target_band_score === 'number') setTargetBand(profile.target_band_score)
+        setExamDate(profile.exam_date ?? '')
       }
       setLoading(false)
     }
@@ -112,7 +117,9 @@ export default function SettingsPage() {
         full_name: fullName,
         target_band_score: targetBand,
       })
-      if (updateError) setError(updateError.message)
+      // The exam day is saved by its own call: the daily plan and the study plan count from it.
+      const dateError = updateError ? null : (await saveExamDate(user.id, examDate || null)).error
+      if (updateError || dateError) setError((updateError ?? dateError)!.message)
       else { setSaved(true); setTimeout(() => setSaved(false), 3000) }
     } catch {
       setError(t('wtest.networkError'))
@@ -196,6 +203,15 @@ export default function SettingsPage() {
               <select id="set-band" value={targetBand} onChange={e => setTargetBand(parseFloat(e.target.value))} className={inputCls + ' sel'} style={{ cursor: 'pointer' }}>
                 {BANDS.map(b => <option key={b} value={b}>{b.toFixed(1)}</option>)}
               </select>
+            </div>
+
+            <div style={{ maxWidth: 320 }}>
+              <label htmlFor="set-exam" className={labelCls}>{t('settings.examDate')}</label>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <input id="set-exam" type="date" value={examDate} min={today} onChange={e => setExamDate(e.target.value)} aria-describedby="set-exam-hint" className={inputCls} style={{ maxWidth: 200 }} />
+                {examDate && <button type="button" onClick={() => setExamDate('')} style={{ fontSize: 13, fontWeight: 600, color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer', padding: '6px 4px' }}>{t('settings.examDateClear')}</button>}
+              </div>
+              <p id="set-exam-hint" style={{ fontSize: 12, color: 'var(--text-2)', margin: '6px 0 0' }}>{t('settings.examDateHint')}</p>
             </div>
 
             <div>

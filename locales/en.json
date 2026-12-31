@@ -825,7 +825,8 @@
     "min": "min",
     "questions40": "40 questions",
     "tasks2": "2 tasks",
-    "qTypeAccuracy": "Question type accuracy"
+    "qTypeAccuracy": "Question type accuracy",
+    "resultOf": "Done. Best result: band {{band}}, {{n}} of 40 correct. Open the result"
   },
   "writingHub": {
     "nextFallback": "Writing Test 1",
@@ -1104,7 +1105,10 @@
     "telegramConnect": "Connect Telegram",
     "telegramDisconnect": "Disconnect",
     "telegramOpen": "Open the bot",
-    "telegramCodeHint": "Open the bot and press Start — or send it this code:"
+    "telegramCodeHint": "Open the bot and press Start — or send it this code:",
+    "examDate": "Exam date",
+    "examDateHint": "Daily tasks and the study plan count the days from it. Leave it empty if you have no date yet.",
+    "examDateClear": "Clear the date"
   },
   "wtest": {
     "words": "words",

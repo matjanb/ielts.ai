@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getReadingTests } from '@/lib/services/tests'
 import { getEntitlement } from '@/lib/services/entitlement'
+import { getSessionUserId } from '@/lib/services/auth'
+import { getBestAttempts, type BestAttempt } from '@/lib/services/attempts'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { SkillHubHeader, TestCard } from '@/components/dashboard/SkillHub'
 import { FocusPractice } from '@/components/practice/FocusPractice'
@@ -16,15 +18,19 @@ export default function ReadingIndexPage() {
   const [state, setState] = useState<'wait' | 'ok' | 'error'>('wait')
   // null until known: no badges flash for subscribers.
   const [subscribed, setSubscribed] = useState<boolean | null>(null)
+  // The best handed-in attempt at each test; empty until read, and if the read fails the list simply has no ticks.
+  const [best, setBest] = useState<Record<string, BestAttempt>>({})
 
   const load = useCallback(() => {
     getReadingTests().then(list => { setTests(list); setState('ok') }).catch(() => setState('error'))
     // Plan unknown: the list stays without "free" and "locked" marks.
     getEntitlement().then(ent => setSubscribed(ent.subscribed)).catch(() => {})
+    getSessionUserId().then(id => id ? getBestAttempts(id) : {}).then(setBest).catch(() => {})
   }, [])
   useEffect(load, [load])
 
-  const firstTest = tests[0]
+  // "Next test" is the first one not done yet that this student may open.
+  const firstTest = tests.find(test => !best[test.id] && (subscribed !== false || test.is_free)) ?? tests[0]
   const startHref = firstTest ? `/reading/${firstTest.id}` : null
 
   return (
@@ -66,6 +72,7 @@ export default function ReadingIndexPage() {
                 questionsLabel={t('hub.questions40')}
                 timeLabel={`60 ${t('hub.min')}`}
                 access={subscribed === false ? (test.is_free ? 'free' : 'locked') : undefined}
+                done={best[test.id] && { band: best[test.id].band, score: best[test.id].score, href: `/reading/${test.id}/results?attempt=${best[test.id].attemptId}` }}
               />
             ))}
           </div>

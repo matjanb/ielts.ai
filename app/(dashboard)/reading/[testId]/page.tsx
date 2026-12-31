@@ -437,7 +437,8 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
     }
 
     if (mockId) { onComplete?.(band); return }
-    router.push(`/reading/${testId}/results?score=${score}&band=${band}&sections=${encodeURIComponent(JSON.stringify(sections))}&attempt=${finalAttempt ?? ''}`)
+    // The result page reads the score from the saved attempt, so the address carries only its id.
+    router.push(`/reading/${testId}/results?attempt=${finalAttempt ?? ''}`)
   }
 
   if (loading) return <SkTestStart />

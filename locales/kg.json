@@ -825,7 +825,8 @@
     "min": "мүн",
     "questions40": "40 суроо",
     "tasks2": "2 тапшырма",
-    "qTypeAccuracy": "Суроо түрү боюнча тактык"
+    "qTypeAccuracy": "Суроо түрү боюнча тактык",
+    "resultOf": "Тапшырылды. Эң жакшы натыйжа: балл {{band}}, 40тан {{n}} туура. Натыйжаны ачуу"
   },
   "writingHub": {
     "nextFallback": "Writing тести 1",
@@ -1104,7 +1105,10 @@
     "telegramConnect": "Telegram кошуу",
     "telegramDisconnect": "Ажыратуу",
     "telegramOpen": "Ботту ачуу",
-    "telegramCodeHint": "Ботту ачып, Start басыңыз — же ага ушул кодду жөнөтүңүз:"
+    "telegramCodeHint": "Ботту ачып, Start басыңыз — же ага ушул кодду жөнөтүңүз:",
+    "examDate": "Экзамен күнү",
+    "examDateHint": "Күнүмдүк тапшырмалар менен окуу планы күндөрдү ушул күндөн эсептейт. Күнү азырынча белгисиз болсо, бош калтырыңыз.",
+    "examDateClear": "Күндү өчүрүү"
   },
   "wtest": {
     "words": "сөз",

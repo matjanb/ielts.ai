@@ -825,7 +825,8 @@
     "min": "мин",
     "questions40": "40 вопросов",
     "tasks2": "2 задания",
-    "qTypeAccuracy": "Точность по типам вопросов"
+    "qTypeAccuracy": "Точность по типам вопросов",
+    "resultOf": "Пройден. Лучший результат: балл {{band}}, верно {{n}} из 40. Открыть результат"
   },
   "writingHub": {
     "nextFallback": "Тест Writing 1",
@@ -1104,7 +1105,10 @@
     "telegramConnect": "Подключить Telegram",
     "telegramDisconnect": "Отключить",
     "telegramOpen": "Открыть бота",
-    "telegramCodeHint": "Откройте бота и нажмите Start — или отправьте ему этот код:"
+    "telegramCodeHint": "Откройте бота и нажмите Start — или отправьте ему этот код:",
+    "examDate": "Дата экзамена",
+    "examDateHint": "От неё считают дни ежедневные задания и учебный план. Оставьте пустым, если даты пока нет.",
+    "examDateClear": "Убрать дату"
   },
   "wtest": {
     "words": "слов",

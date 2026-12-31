@@ -825,7 +825,8 @@
     "min": "мин",
     "questions40": "40 сұрақ",
     "tasks2": "2 тапсырма",
-    "qTypeAccuracy": "Сұрақ түрлері бойынша дәлдік"
+    "qTypeAccuracy": "Сұрақ түрлері бойынша дәлдік",
+    "resultOf": "Тапсырылды. Үздік нәтиже: балл {{band}}, 40-тан {{n}} дұрыс. Нәтижені ашу"
   },
   "writingHub": {
     "nextFallback": "Writing тесті 1",
@@ -1104,7 +1105,10 @@
     "telegramConnect": "Telegram қосу",
     "telegramDisconnect": "Ажырату",
     "telegramOpen": "Ботты ашу",
-    "telegramCodeHint": "Ботты ашып, Start басыңыз — немесе оған осы кодты жіберіңіз:"
+    "telegramCodeHint": "Ботты ашып, Start басыңыз — немесе оған осы кодты жіберіңіз:",
+    "examDate": "Емтихан күні",
+    "examDateHint": "Күнделікті тапсырмалар мен оқу жоспары күндерді осы күннен есептейді. Күні әлі белгісіз болса, бос қалдырыңыз.",
+    "examDateClear": "Күнді өшіру"
   },
   "wtest": {
     "words": "сөз",
