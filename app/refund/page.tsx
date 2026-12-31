@@ -1,9 +1,10 @@
 import { LegalPage } from '@/components/sections/LegalPage'
+import { SITE_URL } from '@/lib/siteUrl'
 
 export const metadata = {
   title: 'Refund Policy · ielts.camp',
   description: 'When and how ielts.camp refunds a subscription payment.',
-  alternates: { canonical: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ielts.camp'}/refund` },
+  alternates: { canonical: `${SITE_URL}/refund` },
 }
 
 export default function RefundPolicyPage() {

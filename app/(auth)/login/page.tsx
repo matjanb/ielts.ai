@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import LoginClient from './LoginClient'
+import { SITE_URL } from '@/lib/siteUrl'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ielts.camp'
 
 export const metadata: Metadata = {
   title: 'Sign in · ielts.camp',

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { Home } from '@/components/landing/Home'
 import { TrackView } from '@/components/analytics/TrackView'
+import { SITE_URL } from '@/lib/siteUrl'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ielts.camp'
 
 export const metadata: Metadata = {
   title: 'IELTS practice tests with AI marking | ielts.camp',

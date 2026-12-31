@@ -7,15 +7,20 @@ import { Eye, EyeOff } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { signIn, signInWithGoogle, resendConfirmation } from '@/lib/services/auth'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
+import { useEarlyInput } from '@/lib/hooks/useEarlyInput'
+
+// Why the student was sent back here, taken from ?error= in the address.
+type UrlErrorKind = 'link' | 'other'
 
 // Reads ?error= from the address. It sits in its own Suspense so that the form
-// itself is part of the page the server sends.
-function UrlError({ onError }: { onError: (text: string) => void }) {
-  const searchParams = useSearchParams()
+// itself is part of the page the server sends. The text from the address is
+// never shown: anyone can write an address, so a link could put any words on
+// our sign-in page. Only its kind is used.
+function UrlError({ onKind }: { onKind: (kind: UrlErrorKind) => void }) {
+  const code = useSearchParams().get('error')
   useEffect(() => {
-    const urlError = searchParams.get('error')
-    if (urlError) onError(decodeURIComponent(urlError))
-  }, [searchParams, onError])
+    if (code) onKind(/expired|invalid|otp|confirmation|no_code/i.test(code) ? 'link' : 'other')
+  }, [code, onKind])
   return null
 }
 
@@ -27,6 +32,11 @@ export default function LoginClient() {
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [urlError, setUrlError] = useState<UrlErrorKind | null>(null)
+  const emailRef = useEarlyInput(setEmail)
+  const passwordRef = useEarlyInput(setPassword)
+  // a sign-in error wins over the reason in the address
+  const shownError = error || (urlError ? t(urlError === 'link' ? 'auth.errorLinkExpired' : 'auth.errorGeneric') : '')
   const [emailNotConfirmed, setEmailNotConfirmed] = useState(false)
   const [resendLoading, setResendLoading] = useState(false)
   const [resendSuccess, setResendSuccess] = useState(false)
@@ -34,6 +44,7 @@ export default function LoginClient() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
+    setUrlError(null)
     setEmailNotConfirmed(false)
     setResendSuccess(false)
     setLoading(true)
@@ -76,7 +87,7 @@ export default function LoginClient() {
 
   return (
     <div style={{ width: '100%', maxWidth: 440 }}>
-      <Suspense fallback={null}><UrlError onError={setError} /></Suspense>
+      <Suspense fallback={null}><UrlError onKind={setUrlError} /></Suspense>
       {/* Logo */}
       <div style={{ textAlign: 'center', marginBottom: 28 }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, letterSpacing: '-0.02em', fontSize: 18, marginBottom: 20 }}>
@@ -125,9 +136,9 @@ export default function LoginClient() {
 
         {/* Form */}
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          {error && (
+          {shownError && (
             <div style={{ padding: '12px 14px', borderRadius: 10, background: 'color-mix(in srgb, var(--danger) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)', fontSize: 13, color: 'var(--danger)' }}>
-              {error}
+              {shownError}
             </div>
           )}
 
@@ -148,7 +159,7 @@ export default function LoginClient() {
             <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: 'var(--text-3)', letterSpacing: '0.06em', marginBottom: 6 }}>
               {t('auth.emailLabel').toUpperCase()}
             </label>
-            <input type="email" value={email} onChange={e => setEmail(e.target.value)} required
+            <input ref={emailRef} type="email" value={email} onChange={e => setEmail(e.target.value)} required
               placeholder="you@example.com"
               style={{ width: '100%', padding: '11px 14px', borderRadius: 8, fontSize: 14, border: '1px solid var(--border-strong)', background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none', boxSizing: 'border-box' }}
               onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
@@ -166,7 +177,7 @@ export default function LoginClient() {
               </Link>
             </div>
             <div style={{ position: 'relative' }}>
-              <input type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} required
+              <input ref={passwordRef} type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} required
                 placeholder="••••••••"
                 style={{ width: '100%', padding: '11px 42px 11px 14px', borderRadius: 8, fontSize: 14, border: '1px solid var(--border-strong)', background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none', boxSizing: 'border-box' }}
                 onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
+import { SITE_URL } from '@/lib/siteUrl'
 
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ielts.camp'
+const base = SITE_URL
 
 // Public, indexable pages. The essay checker is high priority — it's the
 // SEO lead-magnet we want ranking for "ielts essay checker" queries.

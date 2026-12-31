@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { Eye, EyeOff, Mail } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { track } from '@/lib/analytics/track'
+import { useEarlyInput } from '@/lib/hooks/useEarlyInput'
 import { signUp, signInWithGoogle, resendConfirmation } from '@/lib/services/auth'
 
 export default function SignupPage() {
@@ -15,6 +16,10 @@ export default function SignupPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
+  const nameRef = useEarlyInput(setName)
+  const emailRef = useEarlyInput(setEmail)
+  const passwordRef = useEarlyInput(setPassword)
+  const confirmRef = useEarlyInput(setConfirmPassword)
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -184,6 +189,7 @@ export default function SignupPage() {
               {t('auth.nameLabel')}
             </label>
             <input
+              ref={nameRef}
               type="text"
               value={name}
               onChange={e => setName(e.target.value)}
@@ -198,6 +204,7 @@ export default function SignupPage() {
               {t('auth.emailLabel')}
             </label>
             <input
+              ref={emailRef}
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
@@ -213,6 +220,7 @@ export default function SignupPage() {
             </label>
             <div className="relative">
               <input
+                ref={passwordRef}
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={e => setPassword(e.target.value)}
@@ -236,6 +244,7 @@ export default function SignupPage() {
               {t('auth.confirmPasswordLabel')}
             </label>
             <input
+              ref={confirmRef}
               type="password"
               value={confirmPassword}
               onChange={e => setConfirmPassword(e.target.value)}

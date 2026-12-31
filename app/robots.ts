@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
+import { SITE_URL } from '@/lib/siteUrl'
 
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ielts.camp'
+const base = SITE_URL
 
 // Allow public pages; keep the app, admin and APIs out of the index.
 export default function robots(): MetadataRoute.Robots {

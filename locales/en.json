@@ -251,7 +251,8 @@
     "resendEmailLoading": "Sending…",
     "resendEmailSent": "Email sent! Check your inbox.",
     "errorEmailNotConfirmed": "Please confirm your email first. Check your inbox or spam folder.",
-    "minChars": "At least 8 characters"
+    "minChars": "At least 8 characters",
+    "errorLinkExpired": "This link is no longer valid. Sign in with your password or ask for a new link."
   },
   "onboarding": {
     "tgTitle": "One last step — connect the bot",

@@ -4,6 +4,7 @@ import './globals.css'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { LanguageProvider } from '@/lib/i18n/LanguageContext'
 import { FestiveLayer } from '@/components/brand/Festive'
+import { SITE_URL } from '@/lib/siteUrl'
 
 // Inter for text and headings, Lora only for the italic phrase of a heading.
 // cyrillic-ext carries the Kazakh and Kyrgyz letters.
@@ -19,7 +20,6 @@ export const viewport: Viewport = {
   themeColor: '#faf9f5',
 }
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ielts.camp'
 
 export const metadata: Metadata = {
   // relative addresses in the tags below (the preview picture) are built from this
@@ -27,9 +27,8 @@ export const metadata: Metadata = {
   title: 'ielts.camp',
   description: 'Mock tests, daily drills and a personal AI coach across Listening, Reading, Writing, Speaking. Built around the real computer-based IELTS Academic format.',
   keywords: ['IELTS', 'AI', 'preparation', 'band score', 'mock test', 'writing', 'speaking'],
+  // no title or description here: each page's own are used for its link preview
   openGraph: {
-    title: 'ielts.camp — AI-powered IELTS prep',
-    description: 'Your shortest path to Band 8+',
     type: 'website',
     siteName: 'ielts.camp',
   },

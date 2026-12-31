@@ -251,7 +251,8 @@
     "resendEmailLoading": "Yuborilmoqda…",
     "resendEmailSent": "Xat yuborildi! Kiruvchi xatlarni tekshiring.",
     "errorEmailNotConfirmed": "Avval elektron pochtangizni tasdiqlang. Kiruvchi xatlar yoki spam papkasini tekshiring.",
-    "minChars": "Kamida 8 ta belgi"
+    "minChars": "Kamida 8 ta belgi",
+    "errorLinkExpired": "Bu havola endi ishlamaydi. Parol bilan kiring yoki yangi havola soʻrang."
   },
   "bro": {
     "title": "Bro, IELTS o'qituvchisi",
