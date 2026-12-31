@@ -24,16 +24,24 @@ const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 const STORAGE_KEY = 'ielts-ai-lang'
 const SAVED_KEY = 'ielts-ai-lang-saved'
+// Set only when the visitor picks a language in the menu. STORAGE_KEY alone may
+// come from the browser's settings or from the address of a page they opened.
+const PICKED_KEY = 'ielts-ai-lang-picked'
 const DEFAULT_LANG: Language = 'en'
 
-async function loadTranslations(lang: Language): Promise<Translations> {
+/** The texts of a language, or null when the file did not load (offline, a new release mid-visit). */
+async function loadTranslations(lang: Language): Promise<Translations | null> {
   try {
     const mod = await import(`../../locales/${lang}.json`)
     return mod.default as Translations
   } catch {
-    const mod = await import('../../locales/en.json')
-    return mod.default as Translations
+    return null
   }
+}
+
+const stored = (key: string): Language | null => {
+  const value = localStorage.getItem(key) as Language | null
+  return value && LANGS.includes(value) ? value : null
 }
 
 /**
@@ -74,34 +82,46 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [translations, setTranslations] = useState<Translations>(EN)
   const pathname = usePathname()
   const router = useRouter()
-  // the language whose texts are on the screen or on their way
-  const current = useRef<Language>(DEFAULT_LANG)
+  // the language whose texts are on the screen or on their way; null after a failed load
+  const current = useRef<Language | null>(DEFAULT_LANG)
 
   const show = useCallback((lang: Language, ready?: Translations) => {
-    if (current.current === lang) return
+    if (current.current === lang) {
+      // texts the server sent are always good to have, e.g. after a load that failed
+      if (ready) setTranslations(ready)
+      return
+    }
     current.current = lang
     setLanguageState(lang)
     if (ready) setTranslations(ready)
     else if (lang === 'en') setTranslations(EN)
-    // a slow answer must not replace a language chosen after it
-    else loadTranslations(lang).then(loaded => { if (current.current === lang) setTranslations(loaded) })
+    else loadTranslations(lang).then(loaded => {
+      // a slow answer must not replace a language chosen after it
+      if (current.current !== lang) return
+      if (loaded) setTranslations(loaded)
+      // not loaded: the next page or the next press on the language tries again
+      else current.current = null
+    })
   }, [])
 
-  // On every page: which language is this visitor's? An address that names one
-  // (/ru, /kz/pricing) decides. Elsewhere it is the one chosen in this browser,
-  // and on a first visit the one the browser asks for.
+  // On every page: which language is this visitor's? One they picked in the menu
+  // comes first. Without it, an address that names a language (/ru, /kz/pricing)
+  // decides; elsewhere the language kept in this browser, and on a first visit
+  // the one the browser asks for.
   useEffect(() => {
     const { lang: inAddress, path } = splitLocale(pathname)
-    const saved = localStorage.getItem(STORAGE_KEY) as Language | null
-    const chosen = saved && LANGS.includes(saved) ? saved : null
-    const lang = inAddress !== 'en' ? inAddress : chosen ?? browserLanguage()
+    const kept = stored(STORAGE_KEY)
+    const lang = stored(PICKED_KEY) ?? (inAddress !== 'en' ? inAddress : kept ?? browserLanguage())
     // kept, so that the profile (coach, emails) later gets the same language as the screen
-    if (lang !== chosen) localStorage.setItem(STORAGE_KEY, lang)
+    if (lang !== kept) localStorage.setItem(STORAGE_KEY, lang)
+    // the language is known only in the browser: the server cannot send it with the page
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     show(lang)
     // The home page and the prices have an address in every language: a visitor
     // who reads Russian is taken from /pricing to /ru/pricing, the page a search
-    // engine knows as the Russian one.
-    if (inAddress === 'en' && lang !== 'en' && isLocalized(path)) {
+    // engine knows as the Russian one; one who picked Kazakh and opens a link to
+    // /ru is taken to /kz.
+    if (isLocalized(path) && lang !== inAddress) {
       router.replace(localePath(lang, path) + window.location.search + window.location.hash)
     }
   }, [pathname, router, show])
@@ -113,6 +133,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   function setLanguage(lang: Language) {
     localStorage.setItem(STORAGE_KEY, lang)
+    localStorage.setItem(PICKED_KEY, lang)
     show(lang)
     // Best-effort profile sync: server-side coach messages (evening digest,
     // later Telegram) have no access to localStorage, so the choice must live
@@ -124,10 +145,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         if (data.user) await saveLanguage(data.user.id)
       } catch { /* signed out or offline — localStorage still has it */ }
     })()
-    // On a page with an address in every language, the choice changes the address
+    // On a page with an address in every language, the choice changes the address.
+    // Always, even to the address already open: that cancels a move to another
+    // language still on its way. In place of the page, so Back leaves the site's
+    // page and does not walk through the languages; the reader stays where they
+    // were on the page.
     const { path } = splitLocale(pathname)
-    const address = localePath(lang, path)
-    if (isLocalized(path) && address !== pathname) router.push(address + window.location.search + window.location.hash)
+    if (isLocalized(path)) router.replace(localePath(lang, path) + window.location.search + window.location.hash, { scroll: false })
   }
 
   const t = (key: string, params?: Record<string, string>) => translate(translations, EN, key, params)
@@ -149,10 +173,15 @@ export function AddressLanguage({ language, translations, children }: { language
   const adopt = useContext(AdoptContext)
   if (!above) throw new Error('AddressLanguage must be used inside LanguageProvider')
 
-  // the pages after this one (sign-up, the cabinet) open in the same language
+  // The pages after this one (sign-up, the cabinet) open in the same language.
+  // Not for a visitor who picked another language in the menu: the provider
+  // above is taking them to this page in theirs.
   useEffect(() => {
+    const picked = stored(PICKED_KEY)
+    if (picked && picked !== language) return
     localStorage.setItem(STORAGE_KEY, language)
     adopt?.(language, translations)
+    document.documentElement.lang = htmlLang(language)
   }, [adopt, language, translations])
 
   const t = (key: string, params?: Record<string, string>) => translate(translations, EN, key, params)
