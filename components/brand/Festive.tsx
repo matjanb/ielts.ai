@@ -36,10 +36,13 @@ export function FestiveLayer() {
   const season = useSeason(), snow = useSnowOn()
   const quiet = QUIET.test(usePathname() ?? '')
 
+  // "festive" puts the hat on the logo; "garland-on" lets the side menu draw its piece of the garland
   useEffect(() => {
-    document.documentElement.classList.toggle('festive', season)
-    return () => document.documentElement.classList.remove('festive')
-  }, [season])
+    const root = document.documentElement.classList
+    root.toggle('festive', season)
+    root.toggle('garland-on', season && !quiet)
+    return () => root.remove('festive', 'garland-on')
+  }, [season, quiet])
 
   if (!season || quiet) return null
   return (

@@ -412,10 +412,12 @@ a:hover > .nav-tile { transform: scale(1.1) }
 .snow-btn:hover { background: var(--bg-soft); color: var(--text) }
 .snow-btn[aria-pressed=true] { color: #3b82f6 }
 .dark .snow-btn[aria-pressed=true] { color: #9cc3ff }
-.garland, .garland::after {
-  position: fixed; top: 0; left: 0; right: 0; height: 22px; z-index: 49; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='264' height='22'%3E%3Cpath d='M0 3q22 9 44 0t44 0 44 0 44 0 44 0 44 0' fill='none' stroke='%236b7280' stroke-width='1.4'/%3E%3Cg stroke='%236b7280' stroke-width='1.2'%3E%3Cpath d='M22 6v3M66 6v3M110 6v3M154 6v3M198 6v3M242 6v3'/%3E%3C/g%3E%3Cellipse cx='22' cy='14' rx='4' ry='5.4' fill='%23f6a83a'/%3E%3Cellipse cx='66' cy='14' rx='4' ry='5.4' fill='%233b9df8'/%3E%3Cellipse cx='110' cy='14' rx='4' ry='5.4' fill='%2353c46c'/%3E%3Cellipse cx='154' cy='14' rx='4' ry='5.4' fill='%23a880f0'/%3E%3Cellipse cx='198' cy='14' rx='4' ry='5.4' fill='%23ef5d6b'/%3E%3Cellipse cx='242' cy='14' rx='4' ry='5.4' fill='%23f3cf3d'/%3E%3C/svg%3E") repeat-x left top;
-}
+:root { --garland: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='264' height='22'%3E%3Cpath d='M0 3q22 9 44 0t44 0 44 0 44 0 44 0 44 0' fill='none' stroke='%236b7280' stroke-width='1.4'/%3E%3Cg stroke='%236b7280' stroke-width='1.2'%3E%3Cpath d='M22 6v3M66 6v3M110 6v3M154 6v3M198 6v3M242 6v3'/%3E%3C/g%3E%3Cellipse cx='22' cy='14' rx='4' ry='5.4' fill='%23f6a83a'/%3E%3Cellipse cx='66' cy='14' rx='4' ry='5.4' fill='%233b9df8'/%3E%3Cellipse cx='110' cy='14' rx='4' ry='5.4' fill='%2353c46c'/%3E%3Cellipse cx='154' cy='14' rx='4' ry='5.4' fill='%23a880f0'/%3E%3Cellipse cx='198' cy='14' rx='4' ry='5.4' fill='%23ef5d6b'/%3E%3Cellipse cx='242' cy='14' rx='4' ry='5.4' fill='%23f3cf3d'/%3E%3C/svg%3E") repeat-x left top }
+.garland, .garland::after { position: fixed; top: 0; left: 0; right: 0; height: 22px; z-index: 49; pointer-events: none; background: var(--garland) }
+/* The cabinet's side menu lies over the garland, so it carries its own piece of
+   it, drawn from the same left edge; the logo and its hat stay in front. */
+.garland-on .cab-side::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 22px; pointer-events: none; background: var(--garland) }
+.garland-on .cab-side a:has(.dm) { position: relative; z-index: 1 }
 /* Both sit under the cabinet's side menu (z-index 50 and up), so the hat on its
    logo is never behind a bulb. A soft glow over every bulb breathes slowly. */
 .garland::after {
