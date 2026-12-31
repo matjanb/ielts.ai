@@ -85,7 +85,9 @@ function fakeDb(tables, files) {
       insert: row => { kind = 'insert'; action = () => {
         if (name === 'anon_checker_usage' && rows.some(r => r.ip_hash === row.ip_hash && r.day === row.day)) return { code: '23505' }
         const added = { id: `row${nextId++}`, created_at: new Date().toISOString(), ...row }; rows.push(added); return [added] }; return q },
-      update: patch => { kind = 'update'; action = () => rows.filter(match).map(r => Object.assign(r, patch)); return q },
+      update: patch => { kind = 'update'; action = () => {
+        if (patch.stripe_customer_id && rows.some(r => !match(r) && r.stripe_customer_id === patch.stripe_customer_id)) return { code: '23505' }
+        return rows.filter(match).map(r => Object.assign(r, patch)) }; return q },
       delete: () => { kind = 'delete'; action = () => { const gone = rows.filter(match); tables[name] = null; rows.splice(0, rows.length, ...rows.filter(r => !gone.includes(r))); tables[name] = rows; return gone }; return q },
       then: (ok, bad) => new Promise(r => setImmediate(r)).then(() => {
         // `fails(table, kind)` breaks single calls, e.g. a write but not the read before it.
@@ -823,16 +825,22 @@ test('a price that is not ours gives no access in any event, and we hear about i
   assert.equal(fake.tables.profiles[0].subscription_expires_at, null)
 })
 
-test('a refund closes only the account it was bought for, also when two accounts share a Paddle customer', async () => {
-  Object.assign(fake.tables.profiles[0], { stripe_customer_id: 'ctm_1', subscription_expires_at: '2099-01-01T00:00:00Z' })
-  fake.tables.profiles.push({ id: 'u2', stripe_customer_id: 'ctm_1', subscription_expires_at: '2099-01-01T00:00:00Z' })
+test('paying under another account\'s email opens Pro, and a refund closes only that purchase', async () => {
+  const [me] = fake.tables.profiles
+  const owner = { id: 'u2', stripe_customer_id: 'ctm_1', subscription_expires_at: '2099-01-01T00:00:00Z' }
+  fake.tables.profiles.push(owner)
+  assert.equal(await paddleEvent('subscription.updated', 'pri_new', { status: 'active', customer_id: 'ctm_1' }), 200)
+  assert.deepEqual([me.subscription_status, me.stripe_customer_id, owner.stripe_customer_id, fake.alerts.length], ['pro', null, 'ctm_1', 1])
+
   const refund = data => paddleEvent('adjustment.updated', 'pri_new', { action: 'refund', status: 'approved', type: 'full', customer_id: 'ctm_1', custom_data: null, ...data })
-  assert.equal(await refund({}), 500)                       // whose it is, is not known: nobody loses Pro
   fake.subs = { id: 'sub_7', custom_data: { user_id: 'u1' } }
   assert.equal(await refund({ subscription_id: 'sub_7' }), 200)
-  assert.ok(Date.parse(fake.tables.profiles[0].subscription_expires_at) <= Date.now())
-  assert.equal(fake.tables.profiles[1].subscription_expires_at, '2099-01-01T00:00:00Z')
+  assert.ok(Date.parse(me.subscription_expires_at) <= Date.now())
+  assert.equal(owner.subscription_expires_at, '2099-01-01T00:00:00Z')
   assert.deepEqual(fake.posts, [['/subscriptions/sub_7/cancel', { effective_from: 'immediately' }]])
+  // Without a subscription the customer decides, as before.
+  assert.equal(await refund({}), 200)
+  assert.ok(Date.parse(owner.subscription_expires_at) <= Date.now())
 })
 test('the billing portal stays closed for a customer who is somebody else too', async () => {
   subscribe()

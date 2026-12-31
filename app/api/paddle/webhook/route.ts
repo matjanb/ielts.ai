@@ -101,8 +101,16 @@ export async function POST(request: NextRequest) {
     // A silently failed update here means a paid user without access — the
     // worst failure mode this route has. Throw so the caller returns 5xx and
     // Paddle retries the event.
-    const { data: updated, error } = await admin
-      .from('profiles').update(patch).eq('id', userId).select('id')
+    const save = () => admin.from('profiles').update(patch).eq('id', userId).select('id')
+    let { data: updated, error } = await save()
+    // Paddle finds the customer by the email typed at the checkout, and one customer
+    // belongs to one account here. A payment under another account's email opens Pro
+    // all the same; the customer, its invoices and its portal stay where they are.
+    if (error?.code === '23505' && patch.stripe_customer_id) {
+      await reportError('paddle webhook: a customer paid for a second account', new Error(opts.customerId))
+      delete patch.stripe_customer_id
+      ;({ data: updated, error } = await save())
+    }
     if (error) throw new Error(`profiles update failed: ${error.message}`)
     if (!updated?.length && status !== 'pro') {
       // The account was deleted, and deletion cancels the subscription: there is
@@ -150,17 +158,16 @@ export async function POST(request: NextRequest) {
       return
     }
 
-    const { data: matches, error: matchErr } = await admin
-      .from('profiles').select('id').eq('stripe_customer_id', customerId)
-    if (matchErr) throw new Error(`refund lookup failed: ${matchErr.message}`)
-    let refunded = matches.map(m => m.id)
-    // Paddle finds the customer by the email typed at the checkout, so two accounts
-    // can share one. Then only the account that this subscription was bought for loses access.
-    if (refunded.length > 1) {
-      if (typeof data?.subscription_id !== 'string') throw new Error(`${action} ${data?.id}: several accounts share customer ${customerId}`)
-      const sub = await paddle<{ custom_data: { user_id?: string } | null }>(`/subscriptions/${encodeURIComponent(data.subscription_id)}`)
-      refunded = refunded.filter(id => id === sub.custom_data?.user_id)
-      if (!refunded.length) throw new Error(`${action} ${data?.id}: the refunded account is not known`)
+    // The subscription says which account it was bought for; the customer may be
+    // another account's (see setStatus), so it is only the second choice.
+    let boughtFor: string | undefined
+    if (typeof data?.subscription_id === 'string') {
+      try {
+        const sub = await paddle<{ custom_data: { user_id?: string } | null }>(`/subscriptions/${encodeURIComponent(data.subscription_id)}`)
+        boughtFor = sub.custom_data?.user_id
+      } catch (e) {
+        await reportError(`paddle webhook: ${action} ${data?.id}, the account was found by its customer only`, e)
+      }
     }
 
     const nowIso = new Date().toISOString()
@@ -168,7 +175,7 @@ export async function POST(request: NextRequest) {
     const { data: updated, error } = await admin
       .from('profiles')
       .update({ subscription_status: 'free', subscription_expires_at: nowIso, updated_at: nowIso })
-      .in('id', refunded)
+      .eq(boughtFor ? 'id' : 'stripe_customer_id', boughtFor ?? customerId)
       .select('id')
     if (error) throw new Error(`refund revoke failed: ${error.message}`)
     // Nobody: e.g. the account was deleted. The charges are stopped all the same.
