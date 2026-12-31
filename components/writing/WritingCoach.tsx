@@ -5,7 +5,7 @@ import { Sparkles, RefreshCw } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
 import { Sk, SkLines } from '@/components/ui/Skeleton'
-import { getUser } from '@/lib/services/auth'
+import { getSessionUserId } from '@/lib/services/auth'
 
 interface Coach { focus: string; tips: string[] }
 
@@ -20,19 +20,18 @@ export function WritingCoach() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [empty, setEmpty] = useState(false)
-  const [uid, setUid] = useState<string | null>(null)
 
   // Show the last generated advice (cached) so it persists without re-spending.
   useEffect(() => {
     let alive = true
     // the old key had no owner: it goes, whoever it belonged to
     try { localStorage.removeItem(OLD_KEY) } catch { /* ignore */ }
-    getUser().then(({ user }) => {
-      if (!alive || !user) return
-      setUid(user.id)
+    getSessionUserId().then(uid => {
+      if (!alive || !uid) return
       try {
-        const raw = localStorage.getItem(keyFor(user.id))
-        if (raw) setData(JSON.parse(raw))
+        const raw = localStorage.getItem(keyFor(uid))
+        // advice asked for in the meantime is newer than the saved copy
+        if (raw) { const saved = JSON.parse(raw) as Coach; setData(d => d ?? saved) }
       } catch { /* ignore */ }
     }).catch(() => { /* no saved advice shown; the button still works */ })
     return () => { alive = false }
@@ -44,9 +43,11 @@ export function WritingCoach() {
       const res = await fetch('/api/ai/writing-coach', { method: 'POST' })
       if (redirectToPaywallOn403(res)) return
       const d = await res.json()
-      if (!res.ok) { setError(res.status === 503 ? t('common.unavailable') : d.error ?? t('writingCoach.error')); return }
+      if (!res.ok) { setError(res.status === 503 ? t('common.unavailable') : res.status >= 500 ? t('writingCoach.error') : d.error ?? t('writingCoach.error')); return }
       if (d.empty) { setEmpty(true); setData(null); return }
       setData(d)
+      // whose advice this is, asked at the moment of saving: another tab may have changed the account
+      const uid = await getSessionUserId().catch(() => null)
       if (uid) try { localStorage.setItem(keyFor(uid), JSON.stringify(d)) } catch { /* ignore */ }
     } catch { setError(t('writingCoach.error')) }
     finally { setLoading(false) }

@@ -9,10 +9,9 @@ import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { getProfile, updateProfile } from '@/lib/services/user'
-import { getUser, updatePassword, passwordErrorKey, signOut } from '@/lib/services/auth'
+import { getUser, getSessionUserId, updatePassword, passwordErrorKey, signOut } from '@/lib/services/auth'
 import { openBillingPortal } from '@/lib/paddle/client'
-import { getEntitlement } from '@/lib/services/entitlement'
-import { createClient } from '@/lib/supabase/client'
+import { isSubscriptionActive } from '@/lib/subscription'
 import { TelegramConnect } from '@/components/agent/TelegramConnect'
 import { SkPage } from '@/components/ui/Skeleton'
 
@@ -47,9 +46,13 @@ export default function SettingsPage() {
   const [targetBand, setTargetBand] = useState<number>(7.5)
   const [email, setEmail]           = useState('')
   const [subscription, setSubscription] = useState('free')
-  // What the student can open now, the same answer the menu shows. The stored
-  // status alone is wrong for access given by an admin and for a plan that ran out.
+  // What the student can open now, by the same rule the server and the menu use.
+  // The stored status alone is wrong for access given by an admin and for a plan
+  // that ran out.
   const [hasPro, setHasPro] = useState(false)
+  // A Paddle customer has cards, invoices and maybe a live subscription to manage,
+  // whether or not the access is still open.
+  const [hasBilling, setHasBilling] = useState(false)
   const [loading, setLoading]       = useState(true)
   const [saving, setSaving]         = useState(false)
   const [saved, setSaved]           = useState(false)
@@ -80,9 +83,9 @@ export default function SettingsPage() {
       const profile = await getProfile(user.id)
       if (profile) {
         setFullName(profile.full_name ?? '')
-        const status = profile.subscription_status ?? 'free'
-        setSubscription(status)
-        setHasPro(await getEntitlement().then(e => e.subscribed, () => status !== 'free'))
+        setSubscription(profile.subscription_status ?? 'free')
+        setHasPro(isSubscriptionActive(profile))
+        setHasBilling(!!profile.stripe_customer_id?.startsWith('ctm_'))
         if (typeof profile.target_band_score === 'number') setTargetBand(profile.target_band_score)
       }
       setLoading(false)
@@ -145,10 +148,14 @@ export default function SettingsPage() {
         setDeleting(false)
         return
       }
-      // The account is gone on the server. If the sign-in service does not answer
-      // now, the browser still drops its own copy of the session.
-      const out = await signOut().catch(() => ({ error: true }))
-      if (out.error) await createClient().auth.signOut({ scope: 'local' }).catch(() => {})
+      // The account is gone on the server. What this browser kept for it goes too:
+      // drafts of essays and saved advice are stored under the account's id.
+      const uid = await getSessionUserId().catch(() => null)
+      if (uid) try {
+        Object.keys(localStorage).filter(k => k.includes(`:${uid}`)).forEach(k => localStorage.removeItem(k))
+      } catch { /* storage closed: nothing to clear */ }
+      // The way out is the home page whether or not the sign-in service answers.
+      await signOut().catch(() => {})
       window.location.href = '/'
     } catch {
       setDeleteError(t('wtest.networkError'))
@@ -251,28 +258,30 @@ export default function SettingsPage() {
                 {hasPro ? t('freeTier.planPro') : t('freeTier.planFree')}
               </span>
             </div>
-            {!hasPro ? (
-              <Link href="/subscription" style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 'var(--radius-btn)',
-                fontSize: 14, fontWeight: 600, textDecoration: 'none',
-                border: '1px solid var(--border-strong)', color: 'var(--text)',
-              }}>
-                {t('settings.upgrade')}
-                <ExternalLink size={13} />
-              </Link>
-            ) : subscription !== 'free' && (
-              // Paid users go to Paddle's customer portal (cancel, card, invoices),
-              // not back to the pricing page. Access given without a payment has
-              // nothing to manage there.
-              <button type="button" onClick={manageBilling} disabled={portalLoading} style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 'var(--radius-btn)',
-                fontSize: 14, fontWeight: 600, background: 'none', cursor: portalLoading ? 'wait' : 'pointer',
-                border: '1px solid var(--border-strong)', color: 'var(--text)',
-              }}>
-                {portalLoading ? <span className="is-wait">{t('settings.manage')}</span> : t('settings.manage')}
-                <ExternalLink size={13} />
-              </button>
-            )}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              {!hasPro && (
+                <Link href="/subscription" style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 'var(--radius-btn)',
+                  fontSize: 14, fontWeight: 600, textDecoration: 'none',
+                  border: '1px solid var(--border-strong)', color: 'var(--text)',
+                }}>
+                  {t('settings.upgrade')}
+                  <ExternalLink size={13} />
+                </Link>
+              )}
+              {/* Paddle's customer portal: cancel, card, invoices. Shown to anyone who
+                  has paid, also after the access ran out: a subscription may still be live. */}
+              {hasBilling && (
+                <button type="button" onClick={manageBilling} disabled={portalLoading} style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 'var(--radius-btn)',
+                  fontSize: 14, fontWeight: 600, background: 'none', cursor: portalLoading ? 'wait' : 'pointer',
+                  border: '1px solid var(--border-strong)', color: 'var(--text)',
+                }}>
+                  {portalLoading ? <span className="is-wait">{t('settings.manage')}</span> : t('settings.manage')}
+                  <ExternalLink size={13} />
+                </button>
+              )}
+            </div>
           </div>
           {subscription !== 'free' && (
             <div style={{ marginTop: 12, fontSize: 13 }}>

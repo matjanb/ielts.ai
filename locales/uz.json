@@ -76,7 +76,7 @@
   "howItWorks": {
     "sectionBadge": "Oddiy jarayon",
     "sectionTitle": "Hozirgi darajangizdan maqsadingizga qadar",
-    "sectionSubtitle": "Maqsadli IELTS balingizga apаradigan uch aniq qadam.",
+    "sectionSubtitle": "Maqsadli IELTS balingizga olib boradigan uchta aniq qadam.",
     "step1Number": "01",
     "step1Title": "Diagnostika testini topshiring",
     "step1Desc": "Bepul baholashdan boshlang. Biz to'rtta bo'lim bo'yicha joriy ko'nikma darajangiz va zaif tomonlaringizni aniqlaymiz.",
@@ -251,7 +251,7 @@
     "resendEmailLoading": "Yuborilmoqda…",
     "resendEmailSent": "Xat yuborildi! Kiruvchi xatlarni tekshiring.",
     "errorEmailNotConfirmed": "Avval elektron pochtangizni tasdiqlang. Kiruvchi xatlar yoki spam papkasini tekshiring.",
-    "minChars": "Kamida 8 belgi"
+    "minChars": "Kamida 8 ta belgi"
   },
   "bro": {
     "title": "Bro, IELTS o'qituvchisi",
@@ -288,7 +288,7 @@
     "reading": "O'qish",
     "listening": "Tinglash",
     "speaking": "Gapirish",
-    "mockTests": "Mashq testlari",
+    "mockTests": "Sinov testlari",
     "studyPlan": "O'quv rejasi",
     "roast": "Strategiya",
     "bro": "Bro",
@@ -308,36 +308,36 @@
     "challenge": "Bellashuv"
   },
   "onboarding": {
-    "tgTitle": "Oxirgi qadam — botni ulab ol",
+    "tgTitle": "Oxirgi qadam — botni ulang",
     "tgSubtitle": "Eslatmalar, natijalar va tayyorgarlik rejasi — to'g'ridan-to'g'ri Telegramda.",
-    "tgBonus": "Ulaganing uchun +2 bepul esse tekshiruvi",
+    "tgBonus": "Ulaganingiz uchun +2 bepul insho tekshiruvi",
     "tgB1": "Strik uzilmasligi uchun eslatmalar",
     "tgB2": "Ballar tayyor bo'lishi bilan keladi",
     "tgB3": "Maqsadli balga eng qisqa yo'l",
     "tgConnect": "Telegramni ulash",
-    "tgWaiting": "Botni kutyapmiz… Telegramda Start bos",
+    "tgWaiting": "Botni kutyapmiz… Telegramda Start bosing",
     "tgConnected": "Ulandi! +2 tekshiruv qo'shildi",
     "tgSkip": "Keyinroq",
-    "ahaEyebrow": "1-qadam — darajangni bilib ol",
-    "ahaTitle": "IELTS balingni hoziroq bilib ol",
-    "ahaSubtitle": "Quyidagi mavzuda inglizcha 3–4 ta gap yoz — AI imtihonchi Writing balingni taxminan 30 soniyada baholaydi.",
-    "ahaMiniPromptLabel": "Mavzuing",
+    "ahaEyebrow": "1-qadam — darajangizni bilib oling",
+    "ahaTitle": "IELTS ballingizni hoziroq bilib oling",
+    "ahaSubtitle": "Quyidagi mavzuda inglizcha 3–4 ta gap yozing — SI imtihonchi Writing ballingizni taxminan 30 soniyada baholaydi.",
+    "ahaMiniPromptLabel": "Mavzuingiz",
     "ahaHaveEssay": "Tayyor essem bor — uni joylayman",
-    "ahaWriteMini": "Esse yo'qmi? Bir necha gap yoz",
-    "ahaPlaceholderMini": "Bu yerga inglizcha 3–4 ta gap yoz…",
-    "ahaPlaceholderEssay": "IELTS Task 1 yoki Task 2 essengni shu yerga joyla…",
+    "ahaWriteMini": "Insho yo'qmi? Bir necha gap yozing",
+    "ahaPlaceholderMini": "Bu yerga inglizcha 3–4 ta gap yozing…",
+    "ahaPlaceholderEssay": "IELTS Task 1 yoki Task 2 inshongizni shu yerga joylang…",
     "ahaWordsMore": "Yana {{n}} ta so'z",
     "ahaCheck": "Balimni ko'rsat",
-    "ahaChecking": "Imtihonchi matningni o'qimoqda…",
+    "ahaChecking": "Imtihonchi matningizni o'qimoqda…",
     "ahaSkip": "Hozircha o'tkazib yuborish",
     "ahaRetry": "Qayta urinish",
-    "resultEyebrow": "Taxminiy Writing baling",
+    "resultEyebrow": "Taxminiy Writing ballingiz",
     "resultMiniNote": "Qisqa namuna bo'yicha baho — to'liq esse aniqroq natija beradi.",
     "resultIssuesTitle": "Biz payqagan xatolar",
     "resultFixLabel": "Tuzatish:",
     "resultTipTitle": "Ko'tarilishning eng tez yo'li",
     "resultContinue": "Davom etish — rejamni sozlash",
-    "surveyBandLead": "Hozir taxminan {{band}}. Maqsading qanday?",
+    "surveyBandLead": "Hozir taxminan {{band}}. Maqsadingiz qanday?",
     "stepOf": "{{current}} / {{total}}",
     "next": "Davom etish",
     "back": "Orqaga",
@@ -377,11 +377,12 @@
     "q7Opt4": "Kuniga 3+ soat",
     "planReady": "O'quv rejangiz tayyor!",
     "planSubtitle": "Javoblaringiz asosida maqsadli rejangizni tuzamiz.",
-    "step": "Qadam"
+    "step": "Qadam",
+    "checkFailed": "Matnni tekshirib bo'lmadi. Qayta urinib ko'ring."
   },
   "subscription": {
-    "title": "Cheksiz AI-tayyorgarlikni oching",
-    "subtitle": "Bepul — bitta to'liq mock. Obuna cheksiz mashq, testlar va AI qiladigan hamma narsani ochadi.",
+    "title": "Cheksiz SI tayyorgarligini oching",
+    "subtitle": "Bepul — bitta to'liq sinov testi. Obuna cheksiz mashqni, testlarni va SI siz uchun qiladigan hamma narsani ochadi.",
     "monthly": "Oylik",
     "yearly": "Yillik",
     "saveLabel": "2 oy bepul",
@@ -466,7 +467,8 @@
     "loadFailedNote": "Server bilan aloqa yo'q. Natijalaringiz va javoblaringiz saqlangan.",
     "reload": "Qayta urinish",
     "dailyLimit": "Bugungi limit tugadi. Ertaga qaytib keling.",
-    "networkError": "Aloqa yo‘q. Qaytadan urinib ko‘ring."
+    "networkError": "Aloqa yo‘q. Qaytadan urinib ko‘ring.",
+    "unavailable": "Xizmat vaqtincha ishlamayapti. Bir daqiqadan so'ng qayta urinib ko'ring."
   },
   "listening": {
     "title": "Tinglash Testlari",
@@ -557,7 +559,7 @@
     "back": "Orqaga",
     "startBadge": "Bepul diagnostika",
     "startTitle": "IELTS darajangizni aniqlang",
-    "startSubtitle": "Bepul 7 daqiqalik diagnostika testini topshing. Biz kuchli tomonlaringizni aniqlab, zaif joylarni topiб, maqsadli balingizga erishish uchun shaxsiylashtirilgan reja tuzamiz.",
+    "startSubtitle": "Bepul 7 daqiqalik diagnostika testini topshiring. Biz kuchli tomonlaringizni aniqlab, zaif joylaringizni topib, maqsadli balingizga erishish uchun shaxsiy reja tuzamiz.",
     "startFeature1": "Joriy IELTS darajangizni aniqlang",
     "startFeature2": "SI asosida o'quv rejasini oling",
     "startFeature3": "Maqsadli balingizga qarab rivojlaning",
@@ -677,7 +679,7 @@
     "band": "ball",
     "freezesTip": "Strik muzlatish — o'tkazib yuborilgan kunni saqlaydi",
     "todayDone": "Bugun bajarildi",
-    "todayGoal": "Bugun strik olish uchun {{mins}} daqiqa mashq qil",
+    "todayGoal": "Bugun strik olish uchun {{mins}} daqiqa mashq qiling",
     "bestStreak": "Rekord",
     "toNextBadge": "belgigacha {{n}}",
     "heroNow": "Hozirgi balingiz",
@@ -693,7 +695,8 @@
     "skillDesc_writing": "Task 1 va Task 2, to‘rtta rasmiy mezon bo‘yicha aniq tuzatishlar bilan baholanadi.",
     "skillDesc_speaking": "SI imtihonchi bilan uch qism: ravonlik, lug‘at, grammatika va talaffuz baholanadi.",
     "proLocked": "Pro bilan ochiladi",
-    "proCta": "Pro’ga o‘tish"
+    "proCta": "Pro’ga o‘tish",
+    "heroPartial": "To'rtta qismning hammasi hali baholanmagan. Qolganlarini topshiring, shunda umumiy ball aniqroq bo'ladi."
   },
   "speak": {
     "readyTitle": "To‘liq gapirish testi",
@@ -714,7 +717,7 @@
     "strengths": "KUCHLI TOMONLAR",
     "improve": "NIMANI YAXSHILASH",
     "nextBand": "KEYINGI BALLGA YETISH UCHUN",
-    "examiner": "AI imtihon oluvchi",
+    "examiner": "SI imtihon oluvchi",
     "endTest": "Tugatish",
     "partIntro": "Tanishuv",
     "partLong": "Monolog",
@@ -762,7 +765,8 @@
     "youSpeak": "Tinglayapman…",
     "goAhead": "Gapiravering — shunchaki javob bering",
     "endScore": "Tugatib, ballni olish",
-    "realtimeError": "Imtihon oluvchiga ulana olmadim. Qayta urinib ko‘ring."
+    "realtimeError": "Imtihon oluvchiga ulanib bo‘lmadi. Qayta urinib ko‘ring.",
+    "scoreFailed": "Javobni baholab bo'lmadi. Qayta urinib ko'ring."
   },
   "hub": {
     "currentBand": "joriy ball",
@@ -823,8 +827,8 @@
     "qrType": "Javobni kiriting",
     "qrCorrect": "To‘g‘ri javob",
     "chooseN": "{{n}} ta tanlang",
-    "focusTitle": "Zaif joylaringni mashq qil",
-    "focusSub": "Savol turini bos — mashq darhol boshlanadi",
+    "focusTitle": "Zaif joylaringizni mashq qiling",
+    "focusSub": "Savol turini bosing — mashq darhol boshlanadi",
     "focusBadge": "Fokus",
     "notTried": "Hali urinilmagan",
     "go": "Mashq qilish"
@@ -833,14 +837,14 @@
     "eyebrow": "To‘liq IELTS Academic sinov",
     "duration": "2 soat 45 daqiqa.",
     "tagline": "Haqiqiy imtihondek.",
-    "intro": "Listening, Reading, Writing va AI bilan Speaking suhbatidan to‘liq sinov yig‘ing. Qoidalar kompyuter imtihonidagidek: umumiy vaqt, yozuvlar bir marta ijro etiladi, pauzasiz.",
+    "intro": "Listening, Reading, Writing va SI bilan Speaking suhbatidan to‘liq sinov testini yig‘ing. Qoidalar kompyuter imtihonidagidek: umumiy vaqt, yozuvlar bir marta ijro etiladi, pauzasiz.",
     "resume": "Sinovni davom ettirish",
     "tasks": "topshiriq",
     "questions": "savol",
     "buildMock": "Sinov yig‘ish",
     "autoPick": "Avto tanlash",
     "noTests": "Hozircha test yo‘q.",
-    "aiSpeaking": "AI Speaking sessiyasi (1–3 qism)",
+    "aiSpeaking": "SI bilan Speaking sessiyasi (1–3 qism)",
     "startMock": "Sinovni boshlash",
     "previousAttempts": "Oldingi urinishlar",
     "noPrevious": "Hozircha tugatilgan test yo‘q. Ball tarixini shu yerda kuzatish uchun testni yakunlang.",
@@ -942,7 +946,7 @@
     "thisWeek": "shu hafta",
     "vsLastWk": "o‘tgan haftaga",
     "completed": "yakunlandi",
-    "aiFeedback": "AI tahlil",
+    "aiFeedback": "SI tahlili",
     "noneYet": "hozircha yo‘q",
     "day": "kun",
     "days": "kun",
@@ -957,7 +961,7 @@
     "noActivitySub": "Tarixni ko‘rish uchun insho yuboring yoki sinov testini bajaring.",
     "submittedWriting": "Writing Task {{n}} inshosi yuborildi",
     "mockCompleted": "Sinov testi yakunlandi",
-    "bandFeedbackReady": "ball · AI tahlil tayyor",
+    "bandFeedbackReady": "ball · SI tahlili tayyor",
     "pendingReview": "Tekshirilmoqda",
     "submitted": "Yuborildi",
     "today": "Bugun",
@@ -999,7 +1003,8 @@
     "skillVocab": "Lug‘at",
     "skillMixed": "Aralash",
     "tasksDoneShort": "bugun bajarildi",
-    "targetChanged": "Maqsadli ballingiz endi {{band}}. Rejani yangi maqsadingizga moslash uchun qayta yarating."
+    "targetChanged": "Maqsadli ballingiz endi {{band}}. Rejani yangi maqsadingizga moslash uchun qayta yarating.",
+    "toggleTask": "Topshiriqni bajarilgan deb belgilash"
   },
   "settings": {
     "subtitle": "Profil, sozlamalar va obunani boshqaring.",
@@ -1036,18 +1041,18 @@
     "deleteForever": "Ha, butunlay o'chirish",
     "deleteFailed": "Hisobni o'chirib bo'lmadi.",
     "telegramTitle": "Telegram-murabbiy",
-    "telegramDesc": "AI-murabbiyning kechki tahlillarini Telegramda ol",
+    "telegramDesc": "SI-murabbiyning kechki tahlillarini Telegramda oling",
     "telegramLinked": "Telegram ulangan — kechki tahlillar chatga keladi",
     "telegramConnect": "Telegram ulash",
     "telegramDisconnect": "Uzish",
     "telegramOpen": "Botni ochish",
-    "telegramCodeHint": "Botni ochib, Start bos — yoki unga shu kodni yubor:"
+    "telegramCodeHint": "Botni ochib, Start bosing — yoki unga shu kodni yuboring:"
   },
   "wtest": {
     "words": "so‘z",
     "wordsMin": "so‘z minimum",
     "analysing": "Tahlil…",
-    "submit": "AI baholashiga yuborish",
+    "submit": "SI baholashiga yuborish",
     "spend": "Bu topshiriqqa taxminan {{min}} daqiqa sarflang.",
     "openFigure": "Rasmni to'liq hajmda ochish",
     "loadingTask": "Topshiriq yuklanmoqda…",
@@ -1064,7 +1069,7 @@
     "analysingEssay": "Insho tahlil qilinmoqda…",
     "failed": "Fikr-mulohaza olib bo‘lmadi.",
     "networkError": "Tarmoq xatosi. Qayta urinib ko‘ring.",
-    "aiExaminer": "AI IMTIHONCHI",
+    "aiExaminer": "SI IMTIHONCHI",
     "overallBand": "UMUMIY BALL",
     "critTask": "Topshiriqqa javob",
     "critCoherence": "Bog‘lanish va izchillik",
@@ -1082,7 +1087,7 @@
     "graded": "Tekshirildi",
     "backToEssay": "Essega",
     "viewResult": "Natija",
-    "yourEssay": "Sening esseng",
+    "yourEssay": "Sizning inshongiz",
     "submitShort": "Yuborish"
   },
   "daily": {
@@ -1117,29 +1122,29 @@
     "whyWeekLow": "Bu hafta barcha ko‘nikmalarni bir tekis rivojlantiradi, {{skills}}ga ozgina ko‘proq."
   },
   "writingFocus": {
-    "title": "Yozuvdagi zaif joylaring",
-    "sub": "Esselaring bo'yicha 4 mezon o'rtacha bali",
+    "title": "Yozuvdagi zaif joylaringiz",
+    "sub": "Insholaringiz bo'yicha 4 mezonning o'rtacha bali",
     "badge": "Fokus",
     "cta": "Esse yozish",
-    "empty": "Birinchi essengni yoz — bu yerda 4 mezon bo'yicha zaif joylaring chiqadi.",
-    "tipTask": "Topshiriqning har bir qismiga javob ber va har bir fikrni aniq misol bilan rivojlantir.",
+    "empty": "Birinchi inshongizni yozing — bu yerda 4 mezon bo'yicha zaif joylaringiz chiqadi.",
+    "tipTask": "Topshiriqning har bir qismiga javob bering va har bir fikrni aniq misol bilan rivojlantiring.",
     "tipCoherence": "Aniq paragraflar (har birida bitta fikr) va xilma-xil aniq bog'lovchilar.",
-    "tipLexical": "Aniq, kam uchraydigan leksika va to'g'ri birikmalar; takrordan saqlan.",
-    "tipGrammar": "Oddiy va murakkab gaplarni aralashtir, xatolarni tekshir."
+    "tipLexical": "Aniq, kam uchraydigan leksika va to'g'ri birikmalar; takrordan saqlaning.",
+    "tipGrammar": "Oddiy va murakkab gaplarni aralashtiring, xatolarni tekshiring."
   },
   "writingCoach": {
-    "title": "AI murabbiy",
-    "sub": "Ballaring va takrorlanuvchi xatolaringga asoslangan maslahat",
+    "title": "SI murabbiy",
+    "sub": "Ballaringiz va takrorlanuvchi xatolaringizga asoslangan maslahat",
     "button": "Maslahat olish",
     "refresh": "Yangilash",
-    "loading": "Esselaringni tahlil qilyapman…",
-    "empty": "Avval esse yozib, tekshir — keyin shaxsiy maslahat olasan.",
+    "loading": "Insholaringizni tahlil qilyapman…",
+    "empty": "Avval insho yozib, tekshiring — keyin shaxsiy maslahat olasiz.",
     "focusLabel": "Fokus",
-    "error": "Bo'lmadi. Qayta urinib ko'r."
+    "error": "Bo'lmadi. Qayta urinib ko'ring."
   },
   "writingHistory": {
-    "title": "Esselaring",
-    "sub": "O'tgan ishlar — to'liq tahlilni ko'rish uchun istalganini och",
+    "title": "Insholaringiz",
+    "sub": "O'tgan ishlar — to'liq tahlilni ko'rish uchun istalganini oching",
     "empty": "Bu yerda tekshirilgan esselar paydo bo'ladi.",
     "noPrompt": "Topshiriq matnisiz esse"
   },
@@ -1237,7 +1242,7 @@
     "b2Title": "Sinf tahlili",
     "b2Desc": "Har bir o'quvchining ball dinamikasi, zaif ko'nikmalari va o'qish vaqtini kuzating.",
     "b3Title": "O'qituvchi vositalari",
-    "b3Desc": "Sinov testlarini tayinlang, AI fikr-mulohazasini ko'ring va natijalarni CSV ga eksport qiling.",
+    "b3Desc": "Sinov testlarini tayinlang, SI fikr-mulohazasini ko'ring va natijalarni CSV ga eksport qiling.",
     "statSchools": "maktab",
     "statStudents": "o'quvchi",
     "statBandGain": "o'rtacha ball o'sishi"
@@ -1331,18 +1336,18 @@
   "freeTier": {
     "freeBadge": "Bepul",
     "bannerTitle": "Bepul sinov testingiz tayyor",
-    "bannerBody": "Bitta to'liq sinov mock topshiring — 4 bo'lim, Writing va Speaking haqiqiy AI-baholash bilan. Bepul, kartasiz. Bir marta.",
-    "bannerCta": "Bepul mock boshlash",
-    "usedTitle": "Cheksiz AI-baholashni oching",
-    "usedBody": "Bepul mock-dan foydalandingiz. Cheksiz mock-testlar, Writing va Speaking AI-baholash, strateg va shaxsiy o'quv rejasi uchun obuna bo'ling.",
+    "bannerBody": "Bitta to'liq sinov testini topshiring — 4 bo'lim, Writing va Speakingni SI tekshiradi. Bepul, kartasiz. Bir marta.",
+    "bannerCta": "Bepul testni boshlash",
+    "usedTitle": "Cheksiz SI tekshiruvini oching",
+    "usedBody": "Bepul sinov testidan foydalandingiz. Cheksiz sinov testlari, Writing va Speakingni SI tekshirishi, strateg va shaxsiy o'quv rejasi uchun obuna bo'ling.",
     "usedCta": "Tariflarni ko'rish",
     "navLock": "Obuna orqali mavjud",
     "planFree": "Bepul reja",
     "planPro": "Pro reja",
     "upgrade": "Pro-ga o'tish",
-    "resumeTitle": "Bepul mokingiz kutmoqda",
-    "resumeBody": "Bepul mokni boshladingiz, lekin tugatmadingiz. To‘xtagan joyingizdan davom eting — tugatilgan bo‘limlar saqlangan.",
-    "resumeCta": "Mokni davom ettirish"
+    "resumeTitle": "Bepul sinov testingiz kutmoqda",
+    "resumeBody": "Bepul sinov testini boshladingiz, lekin tugatmadingiz. To‘xtagan joyingizdan davom eting — tugatilgan bo‘limlar saqlangan.",
+    "resumeCta": "Testni davom ettirish"
   },
   "land": {
     "cta": "Ballimni bilish",
@@ -1482,7 +1487,7 @@
     "toMini": "Insho yo‘qmi? Bir necha gap yozing",
     "analysing": "Tekshirilmoqda…",
     "addMore": "Yana {{n}} ta so‘z qo‘shing",
-    "submit": "Balimni bilish",
+    "submit": "Ballimni bilish",
     "limitT": "Bugungi bepul tekshiruvlar tugadi",
     "limitS": "Insholarni tekshirishda davom etish va to‘liq tahlilni ko‘rish uchun bepul ro‘yxatdan o‘ting.",
     "band": "Taxminiy umumiy ball",
@@ -1703,7 +1708,7 @@
     "left": "{{n}} daqiqa qoldi. Bajarilgan topshiriqlarni belgilang.",
     "done": "Bugungi ish tugadi. Ertagacha!",
     "bro": "Tanishing, Bro",
-    "broP": "Ingliz tilini mashq qilish uchun suhbatdoshingiz. Suhbatni davom ettiradi va fikrni qanday qilib tabiiyroq ifodalashni aytib beradi. Birinchi suhbat bepul.",
+    "broP": "Oʻnta inglizcha soʻzni ovoz chiqarib soʻrab, xatolaringizni hazilga aylantiradi. Birinchi raund bepul.",
     "broSay": "Deyarli toʻgʻri! Am soʻzini olib tashlab koʻring. Shunchaki I agree deyish mumkin.",
     "t1": "Insho tahlili",
     "t1p": "Toʻrtta mezon boʻyicha ball, tuzatishlar va har bir xatoga qoida.",
@@ -1858,6 +1863,6 @@
     "friendProNote": "Unda faqat bepul testlardan emas, barcha testlardan tanlaymiz.",
     "allTaken": "Bu bo'limda bellashuv uchun mavjud barcha testlarni topshirib bo'lgansiz. Birini qayta topshirish mumkin: faqat yangi natija hisobga olinadi.",
     "allTakenPro": "Bu bo'limdagi barcha bepul testlarni topshirib bo'lgansiz. Do'stingizda Pro bo'lsa, yuqoridagi belgini qo'ying. Yoki testni qayta topshiring: faqat yangi natija hisobga olinadi.",
-    "takeAgain": "Qayta topshirish kodi"
+    "takeAgain": "Topshirgan testimni olish"
   }
 }

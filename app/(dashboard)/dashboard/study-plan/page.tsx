@@ -178,7 +178,7 @@ export default function StudyPlanPage() {
       const res = await fetch('/api/ai/study-plan', { method: 'POST' })
       if (redirectToPaywallOn403(res)) return
       const data = await res.json()
-      if (!res.ok) setError(res.status === 503 ? t('common.unavailable') : data.error ?? t('plan.failed'))
+      if (!res.ok) setError(res.status === 503 ? t('common.unavailable') : res.status >= 500 ? t('plan.failed') : data.error ?? t('plan.failed'))
       else {
         const sp = data as StudyPlan
         setPlan(sp)

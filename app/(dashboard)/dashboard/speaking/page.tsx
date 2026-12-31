@@ -456,7 +456,7 @@ function SpeakingExam() {
         body: JSON.stringify({ turns, sessionId: sid, durationMinutes, audioPath, fluencyMetrics, topic: 'Live speaking test' }),
       })
       const data = await res.json()
-      if (!res.ok) setError(res.status === 503 ? t('common.unavailable') : data.error ?? t('speak.scoreFailed'))
+      if (!res.ok) setError(res.status === 503 ? t('common.unavailable') : res.status >= 500 ? t('speak.scoreFailed') : data.error ?? t('speak.scoreFailed'))
       else { setResult(data); setPhase('feedback') }
     } catch { setError(t('common.networkError')) }
     finally { setGrading(false) }

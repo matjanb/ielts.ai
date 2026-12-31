@@ -162,7 +162,7 @@ function SubscriptionContent() {
         background: 'var(--bg-elev)',
       }}>
         {/* Anyone signed in has a cabinet to go back to, with a plan or without */}
-        {profile ? (
+        {profile || email ? (
           <Link href="/dashboard" style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-2)', fontSize: 14, textDecoration: 'none' }}>
             <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M11 19l-7-7 7-7"/>

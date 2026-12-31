@@ -251,7 +251,7 @@
     "resendEmailLoading": "Sending…",
     "resendEmailSent": "Email sent! Check your inbox.",
     "errorEmailNotConfirmed": "Please confirm your email first. Check your inbox or spam folder.",
-    "minChars": "Min. 8 characters"
+    "minChars": "At least 8 characters"
   },
   "onboarding": {
     "tgTitle": "One last step — connect the bot",
@@ -323,11 +323,12 @@
     "q7Opt4": "3+ hours",
     "planReady": "Your study plan is ready!",
     "planSubtitle": "Based on your answers, we've built a personalised plan to reach your goal.",
-    "step": "Step"
+    "step": "Step",
+    "checkFailed": "We couldn’t check your text. Please try again."
   },
   "subscription": {
     "title": "Unlock unlimited AI prep",
-    "subtitle": "Your free trial is one full mock. A plan unlocks unlimited practice, tests and everything the AI does for you.",
+    "subtitle": "One full mock test is free. A plan unlocks every test, unlimited practice and everything the AI does for you.",
     "monthly": "Monthly",
     "yearly": "Yearly",
     "saveLabel": "2 months free",
@@ -505,7 +506,8 @@
     "loadFailedNote": "The connection to our server failed. Your results and answers are safe.",
     "reload": "Try again",
     "dailyLimit": "You have reached today's limit. Please come back tomorrow.",
-    "networkError": "No connection. Please try again."
+    "networkError": "No connection. Please try again.",
+    "unavailable": "The service is temporarily unavailable. Please try again in a minute."
   },
   "listening": {
     "title": "Listening Tests",
@@ -726,13 +728,14 @@
     "heroDone": "Goal reached. You can set a new one in settings.",
     "startHere": "Start here",
     "startBtn": "Start",
-    "startMock": "A full mock test shows your real band in all four parts.",
+    "startMock": "A full mock test estimates your band in all four parts.",
     "skillDesc_listening": "Four recordings, each played once. Every answer is checked with the line that proves it.",
     "skillDesc_reading": "Three long texts and every question type, checked as soon as you finish.",
     "skillDesc_writing": "Task 1 and Task 2, graded on the four official criteria with exact fixes.",
     "skillDesc_speaking": "Three parts with an AI examiner, scored on fluency, vocabulary, grammar and pronunciation.",
     "proLocked": "Opens with Pro",
-    "proCta": "Go Pro"
+    "proCta": "Go Pro",
+    "heroPartial": "Not all four parts have a score yet. Take the rest and your overall band will be more accurate."
   },
   "speak": {
     "readyTitle": "Full speaking test",
@@ -801,7 +804,8 @@
     "youSpeak": "Listening…",
     "goAhead": "Go ahead — just speak",
     "endScore": "End test & get my band",
-    "realtimeError": "Could not reach the examiner. Please try again."
+    "realtimeError": "Could not reach the examiner. Please try again.",
+    "scoreFailed": "We couldn’t score your answer. Please try again."
   },
   "hub": {
     "currentBand": "current band",
@@ -1038,7 +1042,8 @@
     "skillVocab": "Vocabulary",
     "skillMixed": "Mixed",
     "tasksDoneShort": "done today",
-    "targetChanged": "Your target band is now {{band}}. Regenerate to refresh the plan for your new goal."
+    "targetChanged": "Your target band is now {{band}}. Regenerate to refresh the plan for your new goal.",
+    "toggleTask": "Mark the task as done"
   },
   "settings": {
     "subtitle": "Manage your profile, preferences, and subscription.",
@@ -1099,7 +1104,7 @@
     "placeholder": "Start writing your response here…",
     "autoSaved": "Draft saved on this device",
     "notSaved": "Draft not saved. Copy your text before you leave.",
-    "otherChecking": "Task {{n}} is being checked. You can send this one after it.",
+    "otherChecking": "Task {{n}} is being checked. You can submit this one when it is done.",
     "analysingEssay": "Analysing essay…",
     "failed": "Failed to get feedback.",
     "networkError": "Network error. Please try again.",
@@ -1703,7 +1708,7 @@
     "left": "{{n}} minutes left. Tick off the tasks you have done.",
     "done": "That’s all for today. See you tomorrow!",
     "bro": "Meet Bro",
-    "broP": "Your partner for English practice. He keeps the conversation going and suggests how to say things more naturally. The first conversation is free.",
+    "broP": "He asks you ten English words out loud and jokes about your mistakes. The first round is free.",
     "broSay": "Almost! Try dropping “am”. You can simply say “I agree”.",
     "t1": "Essay review",
     "t1p": "A band for each of the four criteria, corrections and a rule for every mistake.",

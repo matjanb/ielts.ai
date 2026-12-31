@@ -90,7 +90,7 @@ function OnboardingContent() {
       })
       if (res.status === 429) { skipToSurvey(); return } // check pool exhausted — never trap
       const data = await res.json()
-      if (!res.ok) { setCheckError(res.status === 503 ? t('common.unavailable') : data.error ?? t('onboarding.checkFailed')); return }
+      if (!res.ok) { setCheckError(res.status === 503 ? t('common.unavailable') : res.status >= 500 ? t('onboarding.checkFailed') : data.error ?? t('onboarding.checkFailed')); return }
       setResult(data as CheckResult)
       setPhase('result')
       // Suggest a target the examiner result makes emotionally concrete.
