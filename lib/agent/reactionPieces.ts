@@ -297,7 +297,7 @@ export const REACTION_PIECES: Record<ReactionLocale, ReactionPieceSet> = {
         "{module}: o'tgan testga nisbatan {delta}, hozir {band}.",
       ],
       decline: [
-        '{module} bugun pasaydi: {prev} edi, {band} bo‘ldi.',
+        '{module} bugun pasaydi: {prev} edi, {band} boʻldi.',
         '{module}: {band} — avvalgi {prev} dan past.',
       ],
       plateau: [
@@ -325,7 +325,7 @@ export const REACTION_PIECES: Record<ReactionLocale, ReactionPieceSet> = {
         "Bu ko'rsatkich emas. Eng muhimi — mashq qilyapsan.",
       ],
       steady: [
-        'Barqarorlik yaxshi. Endi yuqoriga ko‘tarilaylik.',
+        'Barqarorlik yaxshi. Endi yuqoriga koʻtarilaylik.',
         'Darajani ushlab turibsan. Endi uni siljitaylik.',
         'Asos bor — endi aniq ish kerak.',
       ],

@@ -170,18 +170,18 @@ function drawSphere(
 const MODES: { id: RoastMode; Icon: LucideIcon; label: Record<Lang, string>; desc: Record<Lang, string> }[] = [
   {
     id: 'polite', Icon: Compass,
-    label: { en: 'Supportive', ru: 'Поддержка',  kz: 'Қолдау',     ky: 'Колдоо',     uz: 'Qo‘llab' },
+    label: { en: 'Supportive', ru: 'Поддержка',  kz: 'Қолдау',     ky: 'Колдоо',     uz: 'Qoʻllab' },
     desc:  { en: 'Warm, motivating mentor', ru: 'Тёплый, мотивирующий ментор', kz: 'Жылы, ынталандырушы ментор', ky: 'Жылуу, шыктандыруучу ментор', uz: 'Iliq, ilhomlantiruvchi murabbiy' },
   },
   {
     id: 'roast', Icon: Target,
     label: { en: 'Tough love', ru: 'Жёстко',      kz: 'Қатал',      ky: 'Катуу',      uz: 'Qattiq' },
-    desc:  { en: 'Blunt & direct, still a plan', ru: 'Прямо и без воды, но всегда план', kz: 'Тура әрі ашық, бірақ әрқашан жоспар', ky: 'Түз жана ачык, бирок ар дайым план', uz: 'To‘g‘ridan-to‘g‘ri, lekin doim reja' },
+    desc:  { en: 'Blunt & direct, still a plan', ru: 'Прямо и без воды, но всегда план', kz: 'Тура әрі ашық, бірақ әрқашан жоспар', ky: 'Түз жана ачык, бирок ар дайым план', uz: 'Toʻgʻridan-toʻgʻri, lekin doim reja' },
   },
   {
     id: 'savage', Icon: Skull,
     label: { en: 'No filter', ru: 'Без цензуры', kz: 'Цензурасыз', ky: 'Цензурасыз', uz: 'Sensorsiz' },
-    desc:  { en: '18+ brutal — real plan under the swearing', ru: '18+ жёстко — но под матом реальный план', kz: '18+ қатал — боқтықтың астында нақты жоспар', ky: '18+ катуу — сөгүнүүнүн астында чыныгы план', uz: '18+ shafqatsiz — so‘kinish ostida real reja' },
+    desc:  { en: '18+ brutal — real plan under the swearing', ru: '18+ жёстко — но под матом реальный план', kz: '18+ қатал — боқтықтың астында нақты жоспар', ky: '18+ катуу — сөгүнүүнүн астында чыныгы план', uz: '18+ shafqatsiz — soʻkinish ostida real reja' },
   },
 ]
 
@@ -202,9 +202,9 @@ function ReadyScreen({ mode, onModeChange, onStart, lang }: {
   const DESC: Record<Lang, string> = {
     en: 'Your personal IELTS strategist. It reads your real scores, finds your weak spots, and builds your study plan — live, by voice.',
     ru: 'Ваш личный IELTS-стратег. Смотрит ваши реальные баллы, находит слабые места и строит план обучения — вживую, голосом.',
-    kz: 'Сіздің жеке IELTS-стратегіңіз. Нақты баллдарыңызды қарап, әлсіз тұстарыңызды тауып, оқу жоспарыңызды құрады — тікелей, дауыспен.',
+    kz: 'Сіздің жеке IELTS-стратегіңіз. Нақты балл нәтижелеріңізді қарап, әлсіз тұстарыңызды тауып, оқу жоспарыңызды құрады — тікелей, дауыспен.',
     ky: 'Сиздин жеке IELTS-стратегиңиз. Чыныгы баллдарыңызды карап, алсыз жактарыңызды таап, окуу планыңызды түзөт — түз эфирде, үн менен.',
-    uz: "Shaxsiy IELTS strategingiz. Real ballaringizni ko‘rib, zaif tomonlaringizni topadi va o‘quv rejangizni tuzadi — jonli, ovoz orqali.",
+    uz: "Shaxsiy IELTS strategingiz. Real ballaringizni koʻrib, zaif tomonlaringizni topadi va oʻquv rejangizni tuzadi — jonli, ovoz orqali.",
   }
   const START: Record<Lang, string> = { en: 'Start session', ru: 'Начать сессию', kz: 'Сессияны бастау', ky: 'Сессияны баштоо', uz: 'Sessiyani boshlash' }
   const PICK: Record<Lang, string> = { en: 'Pick a mode', ru: 'Выберите режим', kz: 'Режим таңдаңыз', ky: 'Режим тандаңыз', uz: 'Rejim tanlang' }
