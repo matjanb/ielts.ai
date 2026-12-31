@@ -1,21 +1,25 @@
 import type { ReactNode } from 'react'
 import { PublicFooter, PublicHeader } from '@/components/landing/SiteChrome'
+import { LegalSummary } from './LegalSummary'
 
 interface Section { heading: string; body: ReactNode }
 
-export function LegalPage({ title, updated, intro, sections }: {
+export function LegalPage({ title, updated, intro, sections, summary = false }: {
   title: string
   updated: string
   intro: string
   sections: Section[]
+  /** Payment and refund terms in short, in the reader's language, above the legal text. */
+  summary?: boolean
 }) {
   return (
     <div style={{ minHeight: 'var(--full-h)', background: 'var(--bg)', color: 'var(--text)' }}>
       <PublicHeader />
 
-      {/* Content */}
+      <main style={{ maxWidth: 760, margin: '0 auto', padding: '56px 24px 96px' }}>
+      {summary && <LegalSummary />}
       {/* the legal text is English in every interface language: readers and translators need to know */}
-      <article lang="en" style={{ maxWidth: 760, margin: '0 auto', padding: '56px 24px 96px' }}>
+      <article lang="en">
         <h1 style={{ fontSize: 40, fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 8px' }}>{title}</h1>
         <p style={{ fontSize: 13, color: 'var(--text-3)', fontFamily: 'var(--font-mono)', margin: '0 0 28px' }}>
           Last updated {updated}
@@ -36,6 +40,7 @@ export function LegalPage({ title, updated, intro, sections }: {
           <a href="mailto:hello@ielts.camp" style={{ color: 'var(--accent)', textDecoration: 'none' }}>hello@ielts.camp</a>.
         </div>
       </article>
+      </main>
       <PublicFooter />
     </div>
   )

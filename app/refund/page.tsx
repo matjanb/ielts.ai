@@ -10,6 +10,7 @@ export const metadata = {
 export default function RefundPolicyPage() {
   return (
     <LegalPage
+      summary
       title="Refund Policy"
       updated="21 December 2026"
       intro="This Refund Policy explains when refunds may be available for subscriptions purchased through IELTS Camp. By purchasing a subscription, you agree to this policy."

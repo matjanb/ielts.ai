@@ -10,6 +10,7 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <LegalPage
+      summary
       title="Terms of Service"
       updated="2 June 2026"
       intro="These Terms of Service govern your access to and use of IELTS Camp. By creating an account, accessing the platform, or using any of our services, you agree to be bound by these Terms."

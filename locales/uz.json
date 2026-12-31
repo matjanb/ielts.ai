@@ -1695,7 +1695,13 @@
     "q6": "Muddatni keyin almashtirsa boʻladimi?",
     "a6": "Ha. support@ielts.camp manziliga yozing, ikkinchi obunasiz almashtiramiz.",
     "q7": "Men oʻqituvchiman. Sinfim uchun nima bor?",
-    "a7": "schools@ielts.camp manziliga nechta oʻquvchingiz borligini yozing. Sinf uchun foydalanish haqida javob beramiz."
+    "a7": "schools@ielts.camp manziliga nechta oʻquvchingiz borligini yozing. Sinf uchun foydalanish haqida javob beramiz.",
+    "sumTitle": "Qisqacha: toʻlov va pulni qaytarish",
+    "sum1": "Toʻlov Paddle orqali oʻtadi. Obunani bekor qilmaguningizcha, u har bir toʻlangan muddat oxirida oʻzi uzaytiriladi.",
+    "sum2": "Obunani istalgan vaqtda sozlamalarda bekor qilish mumkin. Kirish huquqi toʻlangan muddat oxirigacha saqlanadi.",
+    "sum3": "Xariddan keyin 7 kun ichida soʻrasangiz, birinchi toʻlovni sababini soʻramay toʻliq qaytaramiz. {{email}} manziliga yozing.",
+    "sum4": "Uzaytirish uchun olingan toʻlov qaytarilmaydi, shuning uchun obunani uzaytirish sanasidan oldin bekor qiling. Ikki marta yoki xato yechilgan toʻlovni, shuningdek qonun talab qilgan har qanday toʻlovni qaytaramiz.",
+    "sumNote": "Bu qisqacha mazmun. Quyidagi ingliz tilidagi toʻliq matn amal qiladi."
   },
   "home": {
     "sub": "IELTSni uyda topshirib koʻring. Sunʼiy intellekt inshoingiz va ogʻzaki javobingizni tahlil qilib, imtihongacha mashgʻulot rejasini taklif qiladi.",
