@@ -58,21 +58,25 @@ export interface VocabStats {
 
 /* ── Reads ──────────────────────────────────────────────────────────────── */
 
+/** The rows, or an exception: a failed read must not look like "nothing learned yet". */
+function rowsOf<T>({ data, error }: { data: T[] | null; error: unknown }): T[] {
+  if (error) throw error
+  return data ?? []
+}
+
 export async function getDecks(): Promise<VocabDeck[]> {
-  const { data } = await db()
+  return rowsOf(await db()
     .from('vocabulary_decks')
     .select('*')
-    .order('sort_order', { ascending: true })
-  return (data ?? []) as VocabDeck[]
+    .order('sort_order', { ascending: true })) as VocabDeck[]
 }
 
 export async function getDeckWords(deckId: string): Promise<VocabWord[]> {
-  const { data } = await db()
+  return rowsOf(await db()
     .from('vocabulary_words')
     .select('*')
     .eq('deck_id', deckId)
-    .order('band_level', { ascending: true })
-  return data ?? []
+    .order('band_level', { ascending: true }))
 }
 
 /** Decks + per-deck total / learned / due counts for the given user (null = signed out). */
@@ -82,11 +86,11 @@ export async function getDecksWithStats(userId: string | null): Promise<DeckWith
     db().from('vocabulary_words').select('id, deck_id'),
     userId
       ? db().from('user_vocabulary').select('word_id, status, due_at').eq('user_id', userId)
-      : Promise.resolve({ data: [] as any[] }),
+      : Promise.resolve({ data: [] as any[], error: null }),
   ])
 
-  const words: { id: string; deck_id: string }[] = wordsRes.data ?? []
-  const progress: { word_id: string; status: VocabStatus; due_at: string }[] = progRes.data ?? []
+  const words: { id: string; deck_id: string }[] = rowsOf(wordsRes)
+  const progress: { word_id: string; status: VocabStatus; due_at: string }[] = rowsOf<any>(progRes)
 
   const wordToDeck = new Map(words.map(w => [w.id, w.deck_id]))
   const now = Date.now()
@@ -115,14 +119,14 @@ export async function getDecksWithStats(userId: string | null): Promise<DeckWith
 
 export async function getStats(userId: string | null): Promise<VocabStats> {
   const wordsRes = await db().from('vocabulary_words').select('id', { count: 'exact', head: true })
+  if (wordsRes.error) throw wordsRes.error
   const total = wordsRes.count ?? 0
   if (!userId) return { total, learned: 0, learning: 0, dueToday: 0, retention: 0 }
 
-  const { data } = await db()
+  const rows = rowsOf(await db()
     .from('user_vocabulary')
     .select('status, due_at')
-    .eq('user_id', userId)
-  const rows = (data ?? []) as { status: VocabStatus; due_at: string }[]
+    .eq('user_id', userId)) as { status: VocabStatus; due_at: string }[]
 
   const now = Date.now()
   const learned = rows.filter(r => r.status === 'learned').length
@@ -141,11 +145,12 @@ export async function getStudyQueue(userId: string | null, deckId: string, limit
   const words = await getDeckWords(deckId)
   if (!userId || words.length === 0) return words.slice(0, limit)
 
-  const { data } = await db()
+  const { data, error } = await db()
     .from('user_vocabulary')
     .select('word_id, due_at')
     .eq('user_id', userId)
     .in('word_id', words.map(w => w.id))
+  if (error) throw error
   const dueAt = new Map<string, number>((data ?? []).map((r: any) => [r.word_id, new Date(r.due_at).getTime()]))
 
   const now = Date.now()
@@ -162,26 +167,28 @@ export async function getStudyQueue(userId: string | null, deckId: string, limit
 /** Cross-deck review queue: words already seen and now due, soonest first. */
 export async function getDueQueue(userId: string | null, limit = 20): Promise<VocabWord[]> {
   if (!userId) return []
-  const { data } = await db()
+  const { data, error } = await db()
     .from('user_vocabulary')
     .select('due_at, vocabulary_words(*)')
     .eq('user_id', userId)
     .lte('due_at', new Date().toISOString())
     .order('due_at', { ascending: true })
     .limit(limit)
+  if (error) throw error
   return (data ?? []).filter((r: any) => r.vocabulary_words).map((r: any) => r.vocabulary_words)
 }
 
 /** Recently learned words (status='learned', most recently reviewed). */
 export async function getRecentlyLearned(userId: string | null, limit = 8): Promise<(VocabWord & { repetitions: number })[]> {
   if (!userId) return []
-  const { data } = await db()
+  const { data, error } = await db()
     .from('user_vocabulary')
     .select('word_id, repetitions, reviewed_at, vocabulary_words(*)')
     .eq('user_id', userId)
     .eq('status', 'learned')
     .order('reviewed_at', { ascending: false })
     .limit(limit)
+  if (error) throw error
   return (data ?? [])
     .filter((r: any) => r.vocabulary_words)
     .map((r: any) => ({ ...r.vocabulary_words, repetitions: r.repetitions }))
@@ -223,15 +230,17 @@ function computeNext(prev: VocabProgress | null, result: SrsResult) {
 }
 
 export async function reviewWord(userId: string, wordId: string, result: SrsResult): Promise<void> {
-  const { data: prev } = await db()
+  const { data: prev, error } = await db()
     .from('user_vocabulary')
     .select('*')
     .eq('user_id', userId)
     .eq('word_id', wordId)
     .maybeSingle()
 
+  if (error) throw error // counting from zero would wipe what is known about this word
+
   const next = computeNext((prev ?? null) as VocabProgress | null, result)
-  await db()
+  const { error: saveError } = await db()
     .from('user_vocabulary')
     .upsert(
       {
@@ -243,4 +252,5 @@ export async function reviewWord(userId: string, wordId: string, result: SrsResu
       },
       { onConflict: 'user_id,word_id' }
     )
+  if (saveError) throw saveError
 }

@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/client'
+import { signInDown } from '@/lib/supabase/signInDown'
 
 export async function signUp(email: string, password: string, fullName: string) {
   console.log('[auth] signUp — Supabase URL:', process.env.NEXT_PUBLIC_SUPABASE_URL ?? '(missing)')
@@ -69,9 +70,11 @@ export async function signOut() {
   return { error }
 }
 
+/** `user: null` means signed out. Throws when the sign-in service does not answer. */
 export async function getUser() {
   const supabase = createClient()
   const { data: { user }, error } = await supabase.auth.getUser()
+  if (signInDown(error)) throw error
   return { user, error }
 }
 

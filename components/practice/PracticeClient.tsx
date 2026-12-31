@@ -11,6 +11,8 @@ import { questionTypeLabel, type PracticeGroup } from '@/lib/services/tests'
 import { QuestionRenderer } from './QuestionRenderer'
 import { MultiSelectQuestion } from './MultiSelectQuestion'
 import { groupQuestions } from '@/lib/utils/multiSelect'
+import { redirectToPaywallOn403 } from '@/lib/paywall'
+import { LoadError } from '@/components/ui/LoadError'
 import { SkQuestions } from '@/components/ui/Skeleton'
 
 // Each focused drill is a fixed, fast 10-question set of one type. The type is
@@ -46,6 +48,7 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
 
   // On load: read the type from the URL, fetch the drill, and start. With no
   // type we send the user back to the hub (where types are chosen).
+  const [failed, setFailed] = useState(false)
   const started = useRef(false)
   useEffect(() => {
     if (started.current) return
@@ -54,7 +57,7 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
     if (!wanted) { router.replace(`/${skill}`); return }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time drill init
     setType(wanted)
-    getUser().then(({ user }) => setUserId(user?.id ?? null))
+    getUser().then(({ user }) => setUserId(user?.id ?? null)).catch(() => { /* only the study time is not recorded */ })
 
     ;(async () => {
       let set: PracticeGroup[] = []
@@ -64,8 +67,10 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ skill, questionType: wanted, difficulty: 'any', limit: DRILL_SIZE }),
         })
-        if (res.ok) set = (await res.json()).groups ?? []
-      } catch { /* leave empty → "no match" view */ }
+        if (redirectToPaywallOn403(res)) return
+        if (!res.ok) throw new Error(`practice set ${res.status}`)
+        set = (await res.json()).groups ?? []
+      } catch { setFailed(true) }
       setGroups(set)
       setLoading(false)
       window.scrollTo({ top: 0 })
@@ -86,6 +91,10 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
 
   if (loading) {
     return <SkQuestions note={t('practice.building')} />
+  }
+
+  if (failed) {
+    return <div className="hub-page"><div className="card"><LoadError onRetry={() => window.location.reload()} /></div></div>
   }
 
   if (groups.length === 0) {

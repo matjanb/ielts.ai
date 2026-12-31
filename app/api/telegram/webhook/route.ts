@@ -42,7 +42,11 @@ export async function POST(req: NextRequest) {
   try {
     /* eslint-disable @typescript-eslint/no-explicit-any */
     const u = update as any
-    if (u.message) await handleMessage(db, u.message)
+    if (u.message) await handleMessage(db, u.message).catch(async e => {
+      // Silence or "no such code" would be wrong when the database is down.
+      if (u.message.chat?.id) await sendTelegramMessage(u.message.chat.id, tgTexts(u.message.from?.language_code).tryAgain)
+      throw e
+    })
     else if (u.callback_query) await handleCallback(db, u.callback_query)
     else if (u.message_reaction) await handleReaction(db, u.message_reaction)
     /* eslint-enable @typescript-eslint/no-explicit-any */
@@ -55,11 +59,12 @@ export async function POST(req: NextRequest) {
 }
 
 async function linkByChat(db: Db, chatId: number) {
-  const { data } = await db
+  const { data, error } = await db
     .from('telegram_links')
     .select('user_id, telegram_chat_id')
     .eq('telegram_chat_id', chatId)
     .maybeSingle()
+  if (error) throw error
   return data ?? null
 }
 
@@ -88,23 +93,25 @@ async function handleMessage(db: Db, message: any): Promise<void> {
         await sendTelegramMessage(chatId, tgTexts(null).badCode)
         return
       }
-      const { data: match } = await db
+      const { data: match, error: matchError } = await db
         .from('telegram_links')
         .select('user_id, link_code_expires_at')
         .eq('link_code', candidate)
         .maybeSingle()
+      if (matchError) throw matchError
       if (match && match.link_code_expires_at && new Date(match.link_code_expires_at) > new Date()) {
-        await db.from('telegram_links').update({
+        const { error: linkError } = await db.from('telegram_links').update({
           telegram_chat_id: chatId,
           linked_at: new Date().toISOString(),
           link_code: null,
           link_code_expires_at: null,
           paused_at: null,
         }).eq('user_id', match.user_id)
+        if (linkError) throw linkError
         const t = await textsFor(db, match.user_id)
         // Free accounts get the bonus/expectations welcome; the "evening
         // reviews at 20:00" promise is only true for subscribers.
-        const subscribed = await hasActiveSubscription(match.user_id).catch(() => false)
+        const subscribed = await hasActiveSubscription(match.user_id).catch(e => { console.error('[telegram/webhook] plan', e); return false })
         await sendTelegramMessage(chatId, subscribed ? t.linked : t.linkedFree)
         return
       }

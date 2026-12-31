@@ -46,7 +46,7 @@ export default function MockRunPage() {
 
   useEffect(() => {
     let active = true
-    getUser().then(async ({ user }) => {
+    getUser().catch(() => ({ user: null })).then(async ({ user }) => {
       const m = loadCurrentMock()
       // Resume after a refresh: sections completed in THIS mock come from the
       // stored mock record (authoritative for writing/speaking, whose

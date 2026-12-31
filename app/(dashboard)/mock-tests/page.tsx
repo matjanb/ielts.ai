@@ -85,16 +85,17 @@ export default function MockTestsPage() {
   }
 
   const [starting, setStarting] = useState(false)
+  const [startFailed, setStartFailed] = useState(false)
 
   async function startMock() {
     if (starting) return
-    setStarting(true)
+    setStarting(true); setStartFailed(false)
     try {
       // Server claims the single free mock (atomic). Subscribers always pass;
       // a free user who already used theirs is sent to the paywall.
       const res = await fetch('/api/mock/start', { method: 'POST' })
       if (redirectToPaywallOn403(res)) return
-      if (!res.ok) { setStarting(false); return }
+      if (!res.ok) { setStartFailed(true); setStarting(false); return }
       const mock: CurrentMock = {
         id: (globalThis.crypto?.randomUUID?.() ?? String(Date.now())),
         startedAt: new Date().toISOString(),
@@ -108,7 +109,7 @@ export default function MockTestsPage() {
       saveCurrentMock(mock)
       router.push('/mock-tests/run')
     } catch {
-      setStarting(false)
+      setStartFailed(true); setStarting(false)
     }
   }
 
@@ -202,6 +203,7 @@ export default function MockTestsPage() {
           }}>
             {starting ? '…' : t('mock.startMock')}
           </button>
+          {startFailed && <p role="alert" style={{ margin: '10px 0 0', fontSize: 13.5, color: 'var(--danger)' }}>{t('common.loadFailedNote')}</p>}
 
           {/* Previous mocks — real completed attempts */}
           <div style={{ marginTop: 28, paddingTop: 24, borderTop: '1px solid var(--border)' }}>

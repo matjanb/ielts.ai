@@ -17,6 +17,8 @@ const server = plan => {
   return f
 }
 
+const wait = ms => new Promise(r => setTimeout(r, ms))
+
 test('a quick read is sent once', async () => {
   const s = server([[1, 200]])
   assert.equal((await hedged(s, opts)('u')).status, 200)
@@ -61,4 +63,25 @@ test('the caller can cancel', async () => {
   const p = hedged(server([[10_000, 200]]), opts)('u', { signal: c.signal })
   c.abort()
   await assert.rejects(p, { name: 'AbortError' })
+})
+
+test('the body of a failed answer can still be read when the other copies break', async () => {
+  let n = 0
+  const send = (_u, { signal }) => ++n === 1
+    ? wait(30).then(() => new Response(new ReadableStream({ start(c) { signal.addEventListener('abort', () => c.error(new DOMException('x', 'AbortError'))); setTimeout(() => { try { c.enqueue(new TextEncoder().encode('down')); c.close() } catch {} }, 60) } }), { status: 522 }))
+    : wait(40).then(() => { throw new TypeError('network') })
+  const res = await hedged(send, { resendAfter: 10, maxSends: 2, giveUp: 500 })('u')
+  assert.equal(res.status, 522)
+  assert.equal(await res.text(), 'down')
+})
+
+test('signing a link counts as a read; renewing the sign-in is sent once, with a limit', async () => {
+  let calls = 0
+  const hang = (_u, init) => { calls++; return new Promise((_, no) => init.signal.addEventListener('abort', () => no(init.signal.reason))) }
+  const o = { resendAfter: 10, maxSends: 3, giveUp: 60 }
+  await assert.rejects(hedged(hang, o)('https://x/storage/v1/object/sign/test-audio', { method: 'POST' }))
+  assert.equal(calls, 3)
+  calls = 0
+  await assert.rejects(hedged(hang, o)('https://x/auth/v1/token?grant_type=refresh_token', { method: 'POST' }))
+  assert.equal(calls, 1)
 })

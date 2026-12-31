@@ -390,11 +390,11 @@ export default function DashboardPage() {
     try { done = JSON.parse(localStorage.getItem(doneKey) ?? '[]') } catch { /* ignore */ }
     setDailyTasks(tasks.map((task, i) => ({ task, done: !!done[i] })))
     setPlanState('ok')
-  }).catch(e => { console.error('[dashboard] plan failed', e); setPlanState('error') }), [])
+  }).catch(e => { console.error('[dashboard] plan failed', e); setPlanState(s => s === 'ok' ? s : 'error') }), [])
 
   const loadStreak = useCallback(() => getStreakInfo()
     .then(info => { setStreakInfo(info); setStreakState('ok') })
-    .catch(e => { console.error('[dashboard] streak failed', e); setStreakState('error') }), [])
+    .catch(e => { console.error('[dashboard] streak failed', e); setStreakState(s => s === 'ok' ? s : 'error') }), [])
 
   const load = useCallback(async () => {
     try {

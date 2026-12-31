@@ -1,7 +1,9 @@
 // The road to the database sometimes swallows one request for ten seconds or
 // more while its neighbours answer at once. A read that has been silent for
 // three seconds is therefore sent again, and the first good answer wins.
-// Writes are never repeated: that could save something twice.
+// Writes are never repeated: that could save something twice. Two POST requests
+// are special: signing a link to a recording changes nothing, so it counts as a
+// read, and renewing the sign-in is sent once but not waited for forever.
 
 const RESEND_AFTER_MS = 3_000
 const MAX_SENDS = 3
@@ -15,7 +17,10 @@ export function hedged(
 ): Fetch {
   return (input, init) => {
     const method = (init?.method ?? (input instanceof Request ? input.method : 'GET')).toUpperCase()
-    if (method !== 'GET' && method !== 'HEAD') return send(input, init)
+    const url = input instanceof Request ? input.url : String(input)
+    if (url.includes('/auth/v1/token')) return send(input, { ...init, signal: init?.signal ?? AbortSignal.timeout(giveUp) })
+    const reads = method === 'GET' || method === 'HEAD' || (method === 'POST' && url.includes('/storage/v1/object/sign/'))
+    if (!reads) return send(input, init)
 
     return new Promise<Response>((resolve, reject) => {
       const outer = init?.signal
@@ -23,7 +28,8 @@ export function hedged(
       let waiting = 0
       let done = false
       let resend: ReturnType<typeof setTimeout> | undefined
-      let badAnswer: Response | undefined
+      let bad: { answer: Response; control: AbortController } | undefined
+      const takeBad = () => finish(() => resolve(bad!.answer), bad!.control)
 
       const finish = (settle: () => void, keep?: AbortController) => {
         if (done) return
@@ -50,13 +56,13 @@ export function hedged(
           res => {
             waiting--
             // A server failure is accepted only when no other copy may still succeed.
-            if (res.status >= 500 && waiting > 0) { badAnswer = res; return }
+            if (res.status >= 500 && waiting > 0) { bad = { answer: res, control }; return }
             finish(() => resolve(res), control)
           },
           error => {
             waiting--
             if (waiting > 0) return
-            if (badAnswer) finish(() => resolve(badAnswer!))
+            if (bad) takeBad()
             else finish(() => reject(error))
           },
         )
@@ -64,7 +70,7 @@ export function hedged(
 
       // An AbortError: the database client does not start its own repeats after it.
       const deadline = setTimeout(
-        () => finish(() => reject(new DOMException('The database did not answer in time', 'AbortError'))),
+        () => bad ? takeBad() : finish(() => reject(new DOMException('The database did not answer in time', 'AbortError'))),
         giveUp,
       )
       if (outer?.aborted) return finish(() => reject(outer.reason))

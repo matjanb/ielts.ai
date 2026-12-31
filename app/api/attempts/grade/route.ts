@@ -45,11 +45,12 @@ export async function POST(request: NextRequest) {
   // response was lost must get their result back on retry, not a 403 (their
   // usage was already metered by the first request).
   if (typeof body.attemptId === 'string' && body.attemptId) {
-    const { data: prior } = await createAdminClient()
+    const { data: prior, error: priorError } = await createAdminClient()
       .from('user_attempts')
       .select('id, user_id, test_id, completed_at')
       .eq('id', body.attemptId)
       .maybeSingle()
+    if (priorError) return unavailable()
     if (prior && prior.user_id === user.id && prior.test_id === testId && prior.completed_at) {
       try {
         const result = await gradeAttempt({

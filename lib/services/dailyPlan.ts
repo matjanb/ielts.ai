@@ -39,8 +39,8 @@ export async function getDailyPlanContext(userId: string): Promise<DailyPlanCont
     db().from('diagnostic_data').select('daily_study_time, weakest_skills, exam_date').eq('user_id', userId).maybeSingle(),
     db().from('onboarding_data').select('daily_hours, focus_skills, timeline').eq('user_id', userId).maybeSingle(),
     db().from('band_score_history').select('skill, score, recorded_at').eq('user_id', userId).order('recorded_at', { ascending: false }).limit(60),
-    getSubskillAccuracy(userId, 'reading').catch(() => []),
-    getSubskillAccuracy(userId, 'listening').catch(() => []),
+    getSubskillAccuracy(userId, 'reading'),
+    getSubskillAccuracy(userId, 'listening'),
   ])
 
   // A plan made without these would look personal and be a guess.

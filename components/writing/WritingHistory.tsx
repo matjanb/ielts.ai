@@ -6,6 +6,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { formatDate } from '@/lib/i18n/format'
 import { createClient } from '@/lib/supabase/client'
 import { getUser } from '@/lib/services/auth'
+import { LoadError } from '@/components/ui/LoadError'
 import { SampleComparison } from './SampleComparison'
 import { WritingFeedback, type FeedbackResult } from './WritingFeedback'
 
@@ -45,6 +46,8 @@ export function WritingHistory() {
   const { t, language } = useLanguage()
   const [rows, setRows] = useState<Submission[]>([])
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
   const [open, setOpen] = useState<Submission | null>(null)
 
   useEffect(() => {
@@ -52,20 +55,22 @@ export function WritingHistory() {
     async function load() {
       const { user } = await getUser()
       if (!user) { if (alive) setLoading(false); return }
-      const { data } = await createClient()
+      const { data, error } = await createClient()
         .from('writing_submissions')
         .select('id, task_type, prompt, content, band_score, task_achievement, coherence_cohesion, lexical_resource, grammatical_accuracy, ai_feedback, created_at')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(30)
+      if (error) throw error
       if (!alive) return
       setRows((data ?? []) as Submission[])
       setLoading(false)
     }
-    load()
+    load().catch(() => { if (alive) { setFailed(true); setLoading(false) } })
     return () => { alive = false }
-  }, [])
+  }, [tries])
 
+  if (failed) return <div className="card"><LoadError onRetry={() => { setFailed(false); setLoading(true); setTries(n => n + 1) }} /></div>
   // Nothing is drawn while loading: a student with no essays would see the page jump.
   if (loading || rows.length === 0) return null
 

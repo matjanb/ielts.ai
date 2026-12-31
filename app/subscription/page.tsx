@@ -1,5 +1,6 @@
 'use client'
 
+import { LoadError } from '@/components/ui/LoadError'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -76,12 +77,14 @@ function SubscriptionContent() {
   useEffect(() => { track('paywall_viewed') }, [])
 
   // Someone with access sees their plan here instead of the checkout.
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
   useEffect(() => {
     getUser().then(async ({ user }) => {
       setEmail(user?.email ?? '')
       setProfile(user ? await getProfile(user.id) : null)
-    }).catch(() => setProfile(null))
-  }, [])
+    }).catch(() => setFailed(true)) // the plan is unknown: do not offer to buy it again
+  }, [tries])
 
   // Open the Paddle overlay checkout for the chosen plan, applying a promo
   // discount when one has been validated. Paddle would happily sell a second
@@ -214,6 +217,8 @@ function SubscriptionContent() {
             )}
           </section>
         )}
+
+        {failed && <div className="card"><LoadError onRetry={() => { setFailed(false); setTries(n => n + 1) }} /></div>}
 
         {profile !== undefined && !subscribed && <>
         <PlanCards key={initialPlan} initial={initialPlan} freeHref="/dashboard" onPro={handleCheckout} />

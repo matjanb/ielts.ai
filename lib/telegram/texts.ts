@@ -11,6 +11,7 @@ export type TgTexts = {
   linkedFree: string
   linkPrompt: string
   badCode: string
+  tryAgain: string
   freeText: string
   // Ack for a free-text reply after a recent broadcast (their answer is
   // relayed to the admins, so "reviews only" would be wrong here).
@@ -33,6 +34,7 @@ export const TG_TEXTS: Record<TgLocale, TgTexts> = {
     linkedFree: `✅ Linked! +2 free essay checks added. I'll ping you with reminders and your results. The full evening AI review is part of full access: ${SITE}/subscription`,
     linkPrompt: `To link your account, open ${SITE}/dashboard/settings and press "Connect Telegram" — then send me the code.`,
     badCode: 'That code doesn\'t match or has expired. Grab a fresh one in the site settings.',
+    tryAgain: 'Something went wrong on our side. Please send that again in a minute.',
     freeText: `I only send reviews for now 🙂 For a real conversation the site is better — the full AI coach lives there: ${SITE}/dashboard`,
     replyAck: 'Got it — I\'ve passed your answer to the team. Thank you! 🙌',
     snoozeAck: 'Okay, resting today 👌 Back tomorrow.',
@@ -49,6 +51,7 @@ export const TG_TEXTS: Record<TgLocale, TgTexts> = {
     linkedFree: `✅ Подключено! +2 бесплатные проверки эссе начислены. Буду присылать напоминания и твои результаты. Полный вечерний AI-разбор — в полном доступе: ${SITE}/subscription`,
     linkPrompt: `Чтобы привязать аккаунт, открой ${SITE}/dashboard/settings, нажми «Подключить Telegram» и пришли мне код.`,
     badCode: 'Код не подошёл или истёк. Возьми свежий в настройках на сайте.',
+    tryAgain: 'Что-то сломалось у нас. Отправь это ещё раз через минуту.',
     freeText: `Я пока только присылаю разборы 🙂 Поговорить лучше на сайте — там полный AI-тренер: ${SITE}/dashboard`,
     replyAck: 'Принял и передал команде — спасибо! 🙌',
     snoozeAck: 'Ок, сегодня отдыхаем 👌 Вернусь завтра.',
@@ -65,6 +68,7 @@ export const TG_TEXTS: Record<TgLocale, TgTexts> = {
     linkedFree: `✅ Қосылды! +2 тегін эссе тексеруі берілді. Еске салулар мен нәтижелеріңді жіберіп тұрамын. Толық кешкі AI-талдау — толық қолжетімділікте: ${SITE}/subscription`,
     linkPrompt: `Аккаунтты байлау үшін ${SITE}/dashboard/settings ашып, «Telegram қосу» батырмасын бас та, маған кодты жібер.`,
     badCode: 'Код сәйкес келмеді немесе мерзімі өтті. Сайттағы баптаулардан жаңасын ал.',
+    tryAgain: 'Бізде ақау шықты. Бір минуттан кейін қайта жібер.',
     freeText: `Мен әзірге тек талдау жіберемін 🙂 Сөйлесу үшін сайт ыңғайлы — толық AI-жаттықтырушы сонда: ${SITE}/dashboard`,
     replyAck: 'Қабылдадым, командаға жеткіздім — рақмет! 🙌',
     snoozeAck: 'Жарайды, бүгін демаламыз 👌 Ертең ораламын.',
@@ -81,6 +85,7 @@ export const TG_TEXTS: Record<TgLocale, TgTexts> = {
     linkedFree: `✅ Кошулду! +2 акысыз эссе текшерүү берилди. Эскертүүлөр менен жыйынтыктарыңды жөнөтүп турам. Толук кечки AI-талдоо — толук мүмкүнчүлүктө: ${SITE}/subscription`,
     linkPrompt: `Аккаунтту байлоо үчүн ${SITE}/dashboard/settings ачып, «Telegram кошуу» баскычын басып, мага кодду жөнөт.`,
     badCode: 'Код туура келген жок же мөөнөтү өттү. Сайттагы жөндөөлөрдөн жаңысын ал.',
+    tryAgain: 'Бизде ката кетти. Бир мүнөттөн кийин кайра жибер.',
     freeText: `Мен азырынча талдоо гана жөнөтөм 🙂 Сүйлөшүү үчүн сайт ыңгайлуу — толук AI-машыктыруучу ошол жерде: ${SITE}/dashboard`,
     replyAck: 'Кабыл алдым, командага жеткирдим — рахмат! 🙌',
     snoozeAck: 'Макул, бүгүн эс алабыз 👌 Эртең кайтам.',
@@ -97,6 +102,7 @@ export const TG_TEXTS: Record<TgLocale, TgTexts> = {
     linkedFree: `✅ Ulandi! +2 bepul esse tekshiruvi qo'shildi. Eslatmalar va natijalaringni yuborib turaman. To'liq kechki AI-tahlil — to'liq imkoniyatda: ${SITE}/subscription`,
     linkPrompt: `Hisobni bog'lash uchun ${SITE}/dashboard/settings sahifasini ochib, «Telegram ulash» tugmasini bos va menga kodni yubor.`,
     badCode: 'Kod mos kelmadi yoki muddati o\'tgan. Saytdagi sozlamalardan yangisini ol.',
+    tryAgain: 'Bizda nosozlik yuz berdi. Bir daqiqadan keyin yana yuboring.',
     freeText: `Men hozircha faqat tahlil yuboraman 🙂 Suhbat uchun sayt qulayroq — to'liq AI-murabbiy o'sha yerda: ${SITE}/dashboard`,
     replyAck: 'Qabul qildim, jamoaga yetkazdim — rahmat! 🙌',
     snoozeAck: 'Xo\'p, bugun dam olamiz 👌 Ertaga qaytaman.',

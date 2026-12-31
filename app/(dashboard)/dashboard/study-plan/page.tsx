@@ -80,6 +80,7 @@ export default function StudyPlanPage() {
   const [userId, setUserId]     = useState<string | null>(null)
   const [loading, setLoading]   = useState(true)
   const [failed, setFailed] = useState(false)
+  const [dailyFailed, setDailyFailed] = useState(false)
   const [tries, setTries] = useState(0)
   const [generating, setGenerating] = useState(false)
   const [error, setError]       = useState('')
@@ -147,7 +148,8 @@ export default function StudyPlanPage() {
           try { done = JSON.parse(localStorage.getItem(dp.doneKey) ?? '[]') } catch { /* ignore */ }
           setDailyDone(done)
           setDailyRaw(dp.tasks)
-        } catch { /* daily plan optional */ }
+          setDailyFailed(false)
+        } catch { setDailyFailed(true) }
 
         const data = await getStudyPlan(user.id)
         if (data) {
@@ -390,6 +392,7 @@ export default function StudyPlanPage() {
       )}
 
       {/* Today */}
+      {dailyFailed && <div className="card" style={{ marginBottom: 16 }}><LoadError onRetry={() => { setLoading(true); setTries(n => n + 1) }} /></div>}
       {dailyTasks && dailyTasks.length > 0 && (
         <div className="card" style={{ padding: 22, marginBottom: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>

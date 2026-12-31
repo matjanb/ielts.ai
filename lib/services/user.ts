@@ -7,11 +7,12 @@ function db() {
 }
 
 export async function getProfile(userId: string): Promise<Profile | null> {
-  const { data } = await db()
+  const { data, error } = await db()
     .from('profiles')
     .select('*')
     .eq('id', userId)
     .maybeSingle()
+  if (error) throw error // "no profile" would look like a free account with empty settings
   return data as Profile | null
 }
 

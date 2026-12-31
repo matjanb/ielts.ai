@@ -1,5 +1,6 @@
 'use client'
 
+import { LoadError } from '@/components/ui/LoadError'
 import { useEffect, useState } from 'react'
 import { Save, CreditCard, ExternalLink, Lock, Trash2 } from 'lucide-react'
 import Link from 'next/link'
@@ -64,6 +65,8 @@ export default function SettingsPage() {
   const [deleting, setDeleting]       = useState(false)
   const [deleteError, setDeleteError] = useState('')
 
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
   useEffect(() => {
     async function load() {
       const { user } = await getUser()
@@ -77,8 +80,9 @@ export default function SettingsPage() {
       }
       setLoading(false)
     }
-    load()
-  }, [])
+    // Without the saved values the form would offer to save blanks over them.
+    load().catch(() => setFailed(true))
+  }, [tries])
 
   async function manageBilling() {
     setPortalLoading(true)
@@ -100,6 +104,8 @@ export default function SettingsPage() {
       })
       if (updateError) setError(updateError.message)
       else { setSaved(true); setTimeout(() => setSaved(false), 3000) }
+    } catch {
+      setError(t('wtest.networkError'))
     } finally {
       setSaving(false)
     }
@@ -140,6 +146,9 @@ export default function SettingsPage() {
     }
   }
 
+  if (failed) {
+    return <div className="hub-page"><div className="card"><LoadError onRetry={() => { setFailed(false); setTries(n => n + 1) }} /></div></div>
+  }
   if (loading) {
     return <SkPage />
   }

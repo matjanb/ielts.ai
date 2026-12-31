@@ -29,7 +29,7 @@ interface SkillDetail {
   attempts: number; sparkline: number[]; spots: Spot[]
 }
 interface PageData {
-  overallBand: number; targetBand: number; streak: number; thisWeekMins: number; vsLastPct: number
+  overallBand: number; targetBand: number; streak: number | null; thisWeekMins: number; vsLastPct: number
   skillRows: SkillRow[]
   trajectory: number[]
   perSkill: SkillDetail[]
@@ -44,7 +44,7 @@ interface RawProgress {
   attempts: any[]; studySessions: any[]; profile: any
   readingAcc: { label: string; accuracy: number; total: number }[]
   listeningAcc: { label: string; accuracy: number; total: number }[]
-  streakCurrent: number
+  streakCurrent: number | null // null: could not be read
 }
 
 const SKILL_META = [
@@ -304,7 +304,7 @@ function KeyStats({ data }: { data: PageData }) {
   const bestBand = Math.max(0, ...data.skillRows.map(s => s.band))
   const essaysGraded = data.writingHistory.length
   const rows = [
-    { icon: 'flame',     color: 'var(--warn)',   label: t('progress.currentStreak'),  value: data.streak > 0 ? `${data.streak} ${data.streak === 1 ? t('progress.day') : t('progress.days')}` : '—', sub: data.streak > 0 ? t('progress.keepItUp') : t('progress.startToday') },
+    { icon: 'flame',     color: 'var(--warn)',   label: t('progress.currentStreak'),  value: data.streak ? `${data.streak} ${data.streak === 1 ? t('progress.day') : t('progress.days')}` : '—', sub: data.streak == null ? '' : data.streak > 0 ? t('progress.keepItUp') : t('progress.startToday') },
     { icon: 'clock',     color: 'var(--info)',   label: t('progress.studyTime'), value: formatMinutes(data.thisWeekMins, t),      sub: data.vsLastPct !== 0 ? `${data.vsLastPct > 0 ? '+' : ''}${data.vsLastPct}% ${t('progress.vsLastWk')}` : t('progress.thisWeek') },
     { icon: 'clipboard', color: 'var(--accent)', label: t('progress.mockTests'),      value: `${data.mockAttempts.length}`, sub: t('progress.completed') },
     { icon: 'pencil',    color: 'var(--violet)',       label: t('progress.essaysGraded'),   value: `${essaysGraded}`,       sub: essaysGraded > 0 ? t('progress.aiFeedback') : t('progress.noneYet') },
@@ -595,11 +595,11 @@ export default function ProgressPage() {
       const { getSubskillAccuracy } = await import('@/lib/services/tests')
       const [progress, readingAcc, listeningAcc, streak] = await Promise.all([
         getProgressData(user.id),
-        getSubskillAccuracy(user.id, 'reading').catch(() => []),
-        getSubskillAccuracy(user.id, 'listening').catch(() => []),
+        getSubskillAccuracy(user.id, 'reading'),
+        getSubskillAccuracy(user.id, 'listening'),
         getStreakInfo().catch(() => null),
       ])
-      setRaw({ ...progress, readingAcc, listeningAcc, streakCurrent: streak?.current ?? 0 })
+      setRaw({ ...progress, readingAcc, listeningAcc, streakCurrent: streak?.current ?? null })
       setLoading(false)
     }
     load().catch(() => { setFailed(true); setLoading(false) })
@@ -632,7 +632,7 @@ export default function ProgressPage() {
         <div>
           <h1 style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.025em', margin: 0, color: 'var(--text)' }}>{t('progress.title')}</h1>
           <p style={{ fontSize: 15, margin: '6px 0 0', color: 'var(--text-2)' }}>
-            {d.mockAttempts.length} {t('progress.subMocks')} · {formatMinutes(d.thisWeekMins, t)} {t('progress.subPracticed')} · {d.streak} {t('dash.dayStreak')}
+            {d.mockAttempts.length} {t('progress.subMocks')} · {formatMinutes(d.thisWeekMins, t)} {t('progress.subPracticed')}{d.streak != null && ` · ${d.streak} ${t('dash.dayStreak')}`}
           </p>
         </div>
         <div style={{ display: 'flex', gap: 4, padding: 4, background: 'var(--bg-soft)', borderRadius: 'var(--radius-btn)', border: '1px solid var(--border)' }}>

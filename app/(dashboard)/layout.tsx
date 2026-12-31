@@ -176,7 +176,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
       try {
         setNotifications(await getNotifications(user.id))
       } catch { /* notifications are best-effort */ }
-    })
+    }).catch(() => { /* the menu goes without a name; pages report the failure themselves */ })
     getEntitlement().then(e => {
       setHasActiveMock(loadCurrentMock() != null)
       setEnt(e)
@@ -507,7 +507,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
       </aside>}
 
       {/* Main content */}
-      <main className="cab-main" style={{
+      <main className="cab-main" tabIndex={-1} style={{ outline: 'none',
         marginLeft: isMobile || isMock ? 0 : (pinned ? EXPANDED_W : RAIL_W),
         minHeight: 'var(--full-h)', height: 'var(--full-h)', display: 'flex', flexDirection: 'column', overflow: 'hidden',
       }}>

@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { type NextRequest, NextResponse } from 'next/server'
-import { isAuthRetryableFetchError } from '@supabase/supabase-js'
 import { hedged } from '@/lib/supabase/hedgedFetch'
+import { signInDown } from '@/lib/supabase/signInDown'
 import type { Database } from '@/lib/types/database'
 import { isSubscriptionActive } from '@/lib/subscription'
 
@@ -52,9 +52,16 @@ export async function updateSession(request: NextRequest) {
     }
   )
 
-  const { data: { user }, error: authError } = await supabase.auth.getUser()
-  // The sign-in service did not answer: that is not the same as being signed out.
-  const authDown = !!authError && isAuthRetryableFetchError(authError)
+  // Renewing an expired sign-in may take several tries inside getUser, so the
+  // whole step has its own limit. No answer is not the same as signed out.
+  let limit: ReturnType<typeof setTimeout> | undefined
+  const answer = await Promise.race([
+    supabase.auth.getUser(),
+    new Promise<null>(resolve => { limit = setTimeout(() => resolve(null), 10_000) }),
+  ])
+  clearTimeout(limit)
+  const user = answer?.data.user ?? null
+  const authDown = !answer || signInDown(answer.error)
 
   const { pathname } = request.nextUrl
 
@@ -97,6 +104,7 @@ export async function updateSession(request: NextRequest) {
       .select('subscription_status, subscription_expires_at, lifetime_access, free_mock_used')
       .eq('id', user.id)
       .maybeSingle()
+      .retry(false)
     // A failed read says nothing about the plan. Let the page open: the database
     // and the API check access themselves, and the page can offer to try again.
     if (error) console.error('[middleware] profile', error.message)

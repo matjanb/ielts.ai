@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { LoadError } from '@/components/ui/LoadError'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { getUser } from '@/lib/services/auth'
@@ -191,6 +192,8 @@ export default function VocabularyPage() {
   const { t } = useLanguage()
   const [userId, setUserId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
   const [decks, setDecks] = useState<DeckWithStats[]>([])
   const [stats, setStats] = useState<VocabStats | null>(null)
   const [recent, setRecent] = useState<(VocabWord & { repetitions: number })[]>([])
@@ -204,7 +207,7 @@ export default function VocabularyPage() {
       getStats(uid),
       getRecentlyLearned(uid),
     ])
-    setDecks(d); setStats(s); setRecent(r); setLoading(false)
+    setDecks(d); setStats(s); setRecent(r); setFailed(false); setLoading(false)
   }, [])
 
   useEffect(() => {
@@ -213,34 +216,39 @@ export default function VocabularyPage() {
       if (!active) return
       const uid = user?.id ?? null
       setUserId(uid)
-      load(uid)
-    })
+      return load(uid)
+    }).catch(() => { if (active) { setFailed(true); setLoading(false) } })
     return () => { active = false }
-  }, [load])
+  }, [load, tries])
 
   async function studyDeck(deck: DeckWithStats) {
     setStarting(true); setNoDue(false)
-    const words = await getStudyQueue(userId, deck.id)
+    const words = await getStudyQueue(userId, deck.id).catch(() => null)
     setStarting(false)
+    if (!words) { setFailed(true); return }
     if (words.length) setSession({ words, title: deck.title })
     else setNoDue(true)
   }
 
   async function startReview() {
     setStarting(true); setNoDue(false)
-    const words = await getDueQueue(userId)
+    const words = await getDueQueue(userId).catch(() => null)
     setStarting(false)
+    if (!words) { setFailed(true); return }
     if (words.length) setSession({ words, title: t('vocab.startReview') })
     else setNoDue(true)
   }
 
   function endSession() {
     setSession(null)
-    load(userId) // the page stays; only its numbers and lists change
+    load(userId).catch(() => setFailed(true)) // the page stays; only its numbers and lists change
   }
 
   if (session) return <FlashcardSession words={session.words} title={session.title} userId={userId} onClose={endSession} />
 
+  if (failed) {
+    return <div className="hub-page"><div className="card"><LoadError onRetry={() => { setFailed(false); setLoading(true); setTries(n => n + 1) }} /></div></div>
+  }
   if (loading) {
     return <SkPage />
   }

@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const stub = src => `data:text/javascript,${encodeURIComponent(src)}`
 const STUBS = {
   'server-only': '',
-  '@/lib/supabase/server': 'export const createClient = async () => ({ auth: { getUser: async () => ({ data: { user: globalThis.fake.user }, error: null }) } })',
+  '@/lib/supabase/server': 'export const createClient = async () => ({ auth: { getUser: async () => ({ data: { user: globalThis.fake.user }, error: globalThis.fake.authError ?? null }) } })',
   '@/lib/supabase/admin': 'export const createAdminClient = () => globalThis.fake.db',
   '@/lib/openai/client': 'export default { chat: { completions: { create: async p => globalThis.fake.ai(p) } } }',
   '@/lib/analytics/track.server': 'export const logEvent = async (e, o) => { globalThis.fake.events.push([e, o]) }; export const logEventForUser = async () => {}; export const attributeUtm = async () => {}',
@@ -659,4 +659,12 @@ test('accuracy by question type counts only the student\'s own finished tests, e
   }
   fake.dbDown = null; fake.user = null
   assert.equal((await accuracy()).status, 401)
+})
+
+test('a sign-in service that does not answer is not "signed out"', async () => {
+  fake.user = null; fake.authError = { message: 'down', status: 500 }
+  await assert.rejects(accuracy(), { name: 'DatabaseDownError' })
+  fake.authError = { message: 'no session', status: 400 }
+  assert.equal((await accuracy()).status, 401)
+  fake.authError = null
 })

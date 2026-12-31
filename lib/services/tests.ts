@@ -8,12 +8,23 @@ function db() {
   return createClient()
 }
 
+/**
+ * When an expired sign-in cannot be renewed, the client quietly asks as a guest,
+ * and a guest sees no tests at all. That is a failure, not an empty list.
+ */
+async function signedInDb() {
+  const client = db()
+  const { error } = await client.auth.getSession()
+  if (error) throw error
+  return client
+}
+
 // Every read here throws when the database fails: an empty list must mean "there
 // are none", never "could not ask".
 
 /** `null` means that there is no such test. */
 export async function getTestById(testId: string): Promise<IeltsTest | null> {
-  const { data, error } = await db()
+  const { data, error } = await (await signedInDb())
     .from('tests')
     .select('*')
     .eq('id', testId)
@@ -23,7 +34,7 @@ export async function getTestById(testId: string): Promise<IeltsTest | null> {
 }
 
 export async function getSectionsByTestId(testId: string): Promise<TestSection[]> {
-  const { data, error } = await db()
+  const { data, error } = await (await signedInDb())
     .from('test_sections')
     .select('*')
     .eq('test_id', testId)
@@ -65,7 +76,7 @@ export async function getTestQuestions(sectionIds: string[]): Promise<Question[]
 }
 
 export async function getListeningTests(): Promise<IeltsTest[]> {
-  const { data, error } = await db()
+  const { data, error } = await (await signedInDb())
     .from('tests')
     .select('id, title, book_number, test_number, difficulty, type, created_at, is_free')
     .eq('type', 'listening')
@@ -75,7 +86,7 @@ export async function getListeningTests(): Promise<IeltsTest[]> {
 }
 
 export async function getReadingTests(): Promise<IeltsTest[]> {
-  const { data, error } = await db()
+  const { data, error } = await (await signedInDb())
     .from('tests')
     .select('id, title, book_number, test_number, difficulty, type, created_at, is_free')
     .eq('type', 'reading')
@@ -85,7 +96,7 @@ export async function getReadingTests(): Promise<IeltsTest[]> {
 }
 
 export async function getWritingTests(): Promise<IeltsTest[]> {
-  const { data, error } = await db()
+  const { data, error } = await (await signedInDb())
     .from('tests')
     .select('id, title, book_number, test_number, difficulty, type, created_at, is_free')
     .eq('type', 'writing')

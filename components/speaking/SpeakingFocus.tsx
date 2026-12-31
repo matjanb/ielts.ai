@@ -5,6 +5,7 @@ import { Target, AlertTriangle } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { createClient } from '@/lib/supabase/client'
 import { getUser } from '@/lib/services/auth'
+import { LoadError } from '@/components/ui/LoadError'
 import { SkRows } from '@/components/ui/Skeleton'
 
 const CRITERIA = [
@@ -25,18 +26,21 @@ export function SpeakingFocus({ fullHeight }: { fullHeight?: boolean }) {
   const [avgs, setAvgs] = useState<Record<string, number>>({})
   const [count, setCount] = useState(0)
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
 
   useEffect(() => {
     let alive = true
     async function load() {
       const { user } = await getUser()
       if (!user) { if (alive) setLoading(false); return }
-      const { data } = await createClient()
+      const { data, error } = await createClient()
         .from('speaking_submissions')
         .select('fluency_score, lexical_score, grammar_score, pronunciation_score')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(30)
+      if (error) throw error
       if (!alive) return
       const rows = data ?? []
       setCount(rows.length)
@@ -50,9 +54,9 @@ export function SpeakingFocus({ fullHeight }: { fullHeight?: boolean }) {
       setAvgs(a)
       setLoading(false)
     }
-    load()
+    load().catch(() => { if (alive) { setFailed(true); setLoading(false) } })
     return () => { alive = false }
-  }, [])
+  }, [tries])
 
   const measured = CRITERIA
     .filter(c => avgs[c.key] != null)
@@ -73,6 +77,8 @@ export function SpeakingFocus({ fullHeight }: { fullHeight?: boolean }) {
 
       {loading ? (
         <div style={{ marginTop: 16 }}><SkRows n={3} h={48} /></div>
+      ) : failed ? (
+        <LoadError onRetry={() => { setFailed(false); setLoading(true); setTries(n => n + 1) }} />
       ) : count === 0 ? (
         <div style={{ marginTop: 16, padding: 16, background: 'var(--bg-soft)', borderRadius: 12 }}>
           <p style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.5, margin: 0 }}>{t('speakingFocus.empty')}</p>

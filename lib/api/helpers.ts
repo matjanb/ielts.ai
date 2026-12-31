@@ -2,11 +2,14 @@ import 'server-only'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { signInDown } from '@/lib/supabase/signInDown'
 import { isSubscriptionActive } from '@/lib/subscription'
 
+/** `null` means signed out. Throws DatabaseDownError when the sign-in service does not answer. */
 export async function getApiUser() {
   const supabase = await createClient()
   const { data: { user }, error } = await supabase.auth.getUser()
+  if (signInDown(error)) throw new DatabaseDownError('the signed-in user', error)
   if (error || !user) return null
   return user
 }
