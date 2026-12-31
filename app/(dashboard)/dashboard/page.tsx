@@ -515,7 +515,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Skill tiles */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: 14, marginBottom: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))', gap: 14, marginBottom: 16 }}>
         {['listening', 'reading', 'writing', 'speaking'].map(skill => (
           <SkillTile key={skill} skill={skill} score={scores[skill]} delta={deltas[skill] ?? 0} locked={lockedSkills.has(skill)} />
         ))}
