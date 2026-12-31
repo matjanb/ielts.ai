@@ -80,6 +80,9 @@ export async function POST(request: NextRequest) {
   if (claim.status === 'limit') return NextResponse.json({ error: 'limit' }, { status: 429 })
   if (claim.status === 'unavailable') return err('Capy is busy. Please try again in a moment.', 503)
 
+  // An answer from the model is paid for even when it is unusable. Giving the use
+  // back then would let someone provoke bad answers without end at our expense.
+  let answered = false
   try {
     const completion = await openai.chat.completions.create({
       // Room for four sentences in Kazakh or Kyrgyz, which take about twice the tokens
@@ -91,6 +94,7 @@ export async function POST(request: NextRequest) {
         ...history,
       ],
     }, { timeout: 30_000, maxRetries: 1 })
+    answered = true
 
     const answer = JSON.parse(completion.choices[0]?.message?.content ?? '') as { reply?: unknown; pages?: unknown } | null
     const reply = typeof answer?.reply === 'string' ? answer.reply.trim() : ''
@@ -102,7 +106,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ reply: cut(reply, MAX_REPLY), pages })
   } catch (e) {
-    await claim.release()
+    if (!answered) await claim.release()
     await reportError('capy failed', e)
     return err('Capy could not answer. Please try again.', 500)
   }

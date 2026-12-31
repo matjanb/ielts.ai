@@ -122,11 +122,12 @@ async function handleMessage(db: Db, message: any): Promise<void> {
     return
   }
 
-  const { data: profile } = await db
+  const { data: profile, error: profileError } = await db
     .from('profiles')
     .select('is_admin, preferred_language, full_name, lifetime_access, subscription_expires_at')
     .eq('id', existing.user_id)
     .maybeSingle()
+  if (profileError) throw profileError
 
   // Admins get a broadcast console instead of the canned replies.
   if (profile?.is_admin && raw.startsWith('/')) {
@@ -217,6 +218,8 @@ async function handleBroadcastCallback(db: Db, cb: any, chatId: number, userId: 
 
   // Claim draft → sending atomically: Telegram re-delivers unanswered
   // callbacks, and a double-tap must not send the broadcast twice.
+  // Read before the draft is taken: after a failure it can be sent again.
+  const recipients = filterAudience(await linkedRecipients(db), action as BroadcastAudience)
   const { data: claimed } = await db
     .from('telegram_broadcasts')
     .update({ status: 'sending', audience: action })
@@ -232,7 +235,6 @@ async function handleBroadcastCallback(db: Db, cb: any, chatId: number, userId: 
   // Answer before the long send loop so Telegram stops retrying the callback.
   await answerCallbackQuery(cb.id, TG_ADMIN.sending)
 
-  const recipients = filterAudience(await linkedRecipients(db), action as BroadcastAudience)
   if (!recipients.length) {
     await db.from('telegram_broadcasts')
       .update({ status: 'sent', sent_at: new Date().toISOString(), sent_count: 0, failed_count: 0 })

@@ -12,17 +12,20 @@ type Recipient = { userId: string; chatId: number; pro: boolean }
 
 /** Every linked chat with its plan, so drafts can show audience counts. */
 export async function linkedRecipients(db: Db): Promise<Recipient[]> {
-  const { data: links } = await db
+  const { data: links, error } = await db
     .from('telegram_links')
     .select('user_id, telegram_chat_id')
     .not('telegram_chat_id', 'is', null)
-  if (!links?.length) return []
+  if (error) throw error
+  if (!links.length) return []
 
-  const { data: profiles } = await db
+  const { data: profiles, error: plansError } = await db
     .from('profiles')
     .select('id, lifetime_access, subscription_expires_at')
     .in('id', links.map(l => l.user_id))
-  const proById = new Map((profiles ?? []).map(p => [p.id, isSubscriptionActive(p)]))
+  // Without the plans a message for free students would also reach those who pay.
+  if (plansError) throw plansError
+  const proById = new Map(profiles.map(p => [p.id, isSubscriptionActive(p)]))
 
   return links.map(l => ({
     userId: l.user_id,

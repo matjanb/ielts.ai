@@ -521,7 +521,7 @@ test('Capy asks to try again when the counter or the plan cannot be read', async
   assert.equal(model.calls, 0)
 })
 
-test('a failed answer from Capy costs the student nothing and raises an alert', async () => {
+test('when OpenAI is down Capy costs the student nothing; a paid but unusable answer counts', async () => {
   fake.user = { id: 'u-capy-fail' }
   const content = text => async () => ({ choices: [{ message: { content: text } }] })
   const broken = [
@@ -537,11 +537,12 @@ test('a failed answer from Capy costs the student nothing and raises an alert', 
     assert.deepEqual(await res.json(), { error: 'Capy could not answer. Please try again.' })
   }
   assert.deepEqual(fake.alerts, Array(broken.length).fill('capy failed'))
-  // Every use came back: the whole day's allowance is still there.
+  // Only the first use came back: nobody can make us pay for bad answers without end.
+  const left = 15 - (broken.length - 1)
   const model = capyModel()
-  for (let i = 0; i < 15; i++) assert.equal((await askCapy()).status, 200)
+  for (let i = 0; i < left; i++) assert.equal((await askCapy()).status, 200)
   assert.equal((await askCapy()).status, 429)
-  assert.equal(model.calls, 15)
+  assert.equal(model.calls, left)
 })
 
 // ── A database failure is not a free plan ──
