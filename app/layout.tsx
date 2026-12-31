@@ -19,7 +19,11 @@ export const viewport: Viewport = {
   themeColor: '#faf9f5',
 }
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ielts.camp'
+
 export const metadata: Metadata = {
+  // relative addresses in the tags below (the preview picture) are built from this
+  metadataBase: new URL(SITE_URL),
   title: 'ielts.camp',
   description: 'Mock tests, daily drills and a personal AI coach across Listening, Reading, Writing, Speaking. Built around the real computer-based IELTS Academic format.',
   keywords: ['IELTS', 'AI', 'preparation', 'band score', 'mock test', 'writing', 'speaking'],
@@ -27,7 +31,9 @@ export const metadata: Metadata = {
     title: 'ielts.camp — AI-powered IELTS prep',
     description: 'Your shortest path to Band 8+',
     type: 'website',
+    siteName: 'ielts.camp',
   },
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

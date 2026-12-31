@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { Suspense, useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Eye, EyeOff } from 'lucide-react'
@@ -8,10 +8,20 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { signIn, signInWithGoogle, resendConfirmation } from '@/lib/services/auth'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
 
+// Reads ?error= from the address. It sits in its own Suspense so that the form
+// itself is part of the page the server sends.
+function UrlError({ onError }: { onError: (text: string) => void }) {
+  const searchParams = useSearchParams()
+  useEffect(() => {
+    const urlError = searchParams.get('error')
+    if (urlError) onError(decodeURIComponent(urlError))
+  }, [searchParams, onError])
+  return null
+}
+
 export default function LoginClient() {
   const { t } = useLanguage()
   const router = useRouter()
-  const searchParams = useSearchParams()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -20,11 +30,6 @@ export default function LoginClient() {
   const [emailNotConfirmed, setEmailNotConfirmed] = useState(false)
   const [resendLoading, setResendLoading] = useState(false)
   const [resendSuccess, setResendSuccess] = useState(false)
-
-  useEffect(() => {
-    const urlError = searchParams.get('error')
-    if (urlError) setError(decodeURIComponent(urlError))
-  }, [searchParams])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -71,6 +76,7 @@ export default function LoginClient() {
 
   return (
     <div style={{ width: '100%', maxWidth: 440 }}>
+      <Suspense fallback={null}><UrlError onError={setError} /></Suspense>
       {/* Logo */}
       <div style={{ textAlign: 'center', marginBottom: 28 }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, letterSpacing: '-0.02em', fontSize: 18, marginBottom: 20 }}>

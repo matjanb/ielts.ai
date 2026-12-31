@@ -362,6 +362,8 @@
   .hm .fix { padding: 12px; min-height: 142px }
   .hm .hm-cap { font-size: 12px }
   .hm h2 { font-size: clamp(32px, 8.6vw, 41px) }
+  /* long first lines (Kyrgyz, Kazakh) reach the screen edge: the boy sits closer in, never past it */
+  .hm .reader { right: -.2em }
   .hm .story > div:first-child { display: block }
   .hm .camp { margin-top: 22px }
   .hm .rows > div { padding-left: 44px }

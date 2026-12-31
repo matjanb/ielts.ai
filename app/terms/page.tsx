@@ -1,6 +1,10 @@
 import { LegalPage } from '@/components/sections/LegalPage'
 
-export const metadata = { title: 'Terms of Service · ielts.camp' }
+export const metadata = {
+  title: 'Terms of Service · ielts.camp',
+  description: 'The terms that govern the use of ielts.camp: accounts, subscriptions, acceptable use and liability.',
+  alternates: { canonical: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ielts.camp'}/terms` },
+}
 
 export default function TermsPage() {
   return (

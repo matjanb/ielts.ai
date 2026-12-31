@@ -36,7 +36,7 @@ export default function EssayCheckerPage() {
         <EssayCheckerForm />
 
         {/* Keyword-rich FAQ — helps ranking for "ielts essay checker / band score" */}
-        <section style={{ marginTop: 56 }}>
+        <section lang="en" style={{ marginTop: 56 }}>
           <h2 style={{ fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 18px' }}>
             About the IELTS essay band checker
           </h2>

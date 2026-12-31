@@ -2,7 +2,11 @@ import { LegalPage } from '@/components/sections/LegalPage'
 import Link from 'next/link'
 
 
-export const metadata = { title: 'Privacy Policy · ielts.camp' }
+export const metadata = {
+  title: 'Privacy Policy · ielts.camp',
+  description: 'What data ielts.camp collects, why, who processes it and how to have it deleted.',
+  alternates: { canonical: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ielts.camp'}/privacy` },
+}
 
 export default function PrivacyPage() {
   return (
