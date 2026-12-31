@@ -434,8 +434,8 @@ a:hover > .nav-tile { transform: scale(1.1) }
 /* On the long garland every second lamp glows, then the ones between them */
 .garland::after { position: fixed; width: auto; right: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='17'%3E%3Cellipse cx='24' cy='11' rx='4.6' ry='5.6' fill='%23fff1c4'/%3E%3C/svg%3E") 24px 0 repeat-x; animation-name: garlandTwinkleRow }
 @keyframes garlandTwinkleRow {
-  0% { opacity: 0; background-position-x: 24px } 25% { opacity: .85 } 49.9% { opacity: 0; background-position-x: 24px }
-  50% { opacity: 0; background-position-x: 72px } 75% { opacity: .85 } 100% { opacity: 0; background-position-x: 72px }
+  0% { opacity: 0; background-position-x: 24px } 25% { opacity: .6 } 49.9% { opacity: 0; background-position-x: 24px }
+  50% { opacity: 0; background-position-x: 72px } 75% { opacity: .6 } 100% { opacity: 0; background-position-x: 72px }
 }
 @keyframes garlandTwinkle {
   0% { opacity: 0; background-position-x: 0 } 25% { opacity: .95 } 49.9% { opacity: 0; background-position-x: 0 }
