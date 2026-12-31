@@ -199,9 +199,9 @@ function ReadyScreen({ mode, onModeChange, onStart, lang }: {
   const TITLE: Record<Lang, string> = { en: 'Strategy', ru: 'Стратегия', kz: 'Стратегия', ky: 'Стратегия', uz: 'Strategiya' }
   const DESC: Record<Lang, string> = {
     en: 'Your personal IELTS strategist. It reads your real scores, finds your weak spots, and builds your study plan — live, by voice.',
-    ru: 'Твой личный IELTS-стратег. Смотрит твои реальные баллы, находит слабые места и строит план обучения — вживую, голосом.',
-    kz: 'Сенің жеке IELTS-стратегің. Нақты баллдарыңды қарап, әлсіз тұстарыңды тауып, оқу жоспарыңды құрады — тікелей, дауыспен.',
-    ky: 'Сенин жеке IELTS-стратегиң. Чыныгы баллдарыңды карап, алсыз жактарыңды таап, окуу планыңды түзөт — түз эфирде, үн менен.',
+    ru: 'Ваш личный IELTS-стратег. Смотрит ваши реальные баллы, находит слабые места и строит план обучения — вживую, голосом.',
+    kz: 'Сіздің жеке IELTS-стратегіңіз. Нақты баллдарыңызды қарап, әлсіз тұстарыңызды тауып, оқу жоспарыңызды құрады — тікелей, дауыспен.',
+    ky: 'Сиздин жеке IELTS-стратегиңиз. Чыныгы баллдарыңызды карап, алсыз жактарыңызды таап, окуу планыңызды түзөт — түз эфирде, үн менен.',
     uz: "Shaxsiy IELTS strategingiz. Real ballaringizni ko‘rib, zaif tomonlaringizni topadi va o‘quv rejangizni tuzadi — jonli, ovoz orqali.",
   }
   const START: Record<Lang, string> = { en: 'Start session', ru: 'Начать сессию', kz: 'Сессияны бастау', ky: 'Сессияны баштоо', uz: 'Sessiyani boshlash' }
