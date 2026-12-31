@@ -9,6 +9,7 @@ import { AiScoreNote } from '@/components/ui/AiScoreNote'
 import { getUser } from '@/lib/services/auth'
 import { getEntitlement } from '@/lib/services/entitlement'
 import { countWords } from '@/lib/ielts/wordCount'
+import { markKeptEssay } from '@/lib/utils/keptEssay'
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
 const MIN_WORDS_ESSAY = 50
@@ -29,6 +30,8 @@ interface CheckerResult {
   criteria: { task: number; coherence: number; lexical: number; grammar: number }
   teaserIssues: { quote: string; issue: string }[]
   totalIssues: number
+  /** For a visitor without an account: the breakdown waits on the server to be opened after sign-up. */
+  kept?: boolean
 }
 
 const card: React.CSSProperties = { background: 'var(--bg-elev)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }
@@ -87,6 +90,7 @@ export function EssayCheckerForm() {
   // Captcha never blocks the button — it's verified server-side only if a token
   // is present (soft). The button lights as soon as there are enough words.
   const canSubmit = words >= minWords && !loading
+  const lost = visitor === 'guest' && result?.kept === false
 
   async function submit() {
     if (!canSubmit) return
@@ -108,6 +112,8 @@ export function EssayCheckerForm() {
       const data = await res.json()
       if (!res.ok) { setError(data.error ?? t('checker.errGeneric')); return }
       setResult(data as CheckerResult)
+      // The cabinet offers this essay after sign-up only if it really waits there.
+      if (data.kept === true) markKeptEssay()
       track('checker_result_viewed', { band: data.band })
     } catch {
       setError(t('checker.errNetwork'))
@@ -238,9 +244,10 @@ export function EssayCheckerForm() {
               </p>
             </div>
             <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, textAlign: 'center', padding: 20, background: 'color-mix(in srgb, var(--bg-elev) 55%, transparent)' }}>
-              <div style={{ fontSize: 16, fontWeight: 700 }}>{t('checker.gateT')}</div>
-              <div style={{ fontSize: 13, color: 'var(--text-2)' }}>{t('checker.gateS', { n: String(result.totalIssues) })}</div>
-              <SignupCta visitor={visitor} />
+              {/* A visitor whose breakdown could not be kept is not promised it. */}
+              <div style={{ fontSize: 16, fontWeight: 700 }}>{t(lost ? 'checker.gateLostT' : 'checker.gateT')}</div>
+              <div style={{ fontSize: 13, color: 'var(--text-2)' }}>{lost ? t('checker.gateLostS') : t('checker.gateS', { n: String(result.totalIssues) })}</div>
+              <SignupCta visitor={visitor} checked />
             </div>
           </div>
 
@@ -258,15 +265,20 @@ export function EssayCheckerForm() {
 
 type Visitor = 'guest' | 'free' | 'pro'
 
-/** Sign-up for visitors. People with an account go to the page they can use: Writing is closed on the free plan. */
-function SignupCta({ visitor }: { visitor: Visitor }) {
+/**
+ * Sign-up for visitors. People with an account go to the page they can use: Writing is closed
+ * on the free plan, so after a check they open the essay page, which every account can read.
+ */
+function SignupCta({ visitor, checked }: { visitor: Visitor; checked?: boolean }) {
   const { t } = useLanguage()
+  const href = visitor === 'guest' ? '/signup' : checked ? '/dashboard/essay/latest' : visitor === 'pro' ? '/dashboard/writing' : '/dashboard'
+  const label = visitor === 'guest' ? 'checker.signup' : checked ? 'checker.openFull' : visitor === 'pro' ? 'checker.signedIn' : 'checker.signedInFree'
   return (
-    <Link href={visitor === 'guest' ? '/signup' : visitor === 'pro' ? '/dashboard/writing' : '/dashboard'} onClick={() => { if (visitor === 'guest') track('checker_signup_cta_clicked') }} style={{
+    <Link href={href} onClick={() => { if (visitor === 'guest') track('checker_signup_cta_clicked') }} style={{
       display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 22px', borderRadius: 'var(--radius-btn)',
       fontSize: 14, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', textDecoration: 'none',
     }}>
-      {t(visitor === 'guest' ? 'checker.signup' : visitor === 'pro' ? 'checker.signedIn' : 'checker.signedInFree')}
+      {t(label)}
     </Link>
   )
 }

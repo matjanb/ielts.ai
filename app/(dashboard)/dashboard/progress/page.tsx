@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
 import { formatDate, formatMinutes, formatWeekday } from '@/lib/i18n/format'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { LoadError } from '@/components/ui/LoadError'
@@ -20,7 +21,7 @@ interface WritingSubmission {
   task_achievement: number | null; coherence_cohesion: number | null
   lexical_resource: number | null; grammatical_accuracy: number | null; created_at: string
 }
-interface MockAttempt { id: string; completed_at: string; band_score: number | null; total_score: number | null; skill?: string }
+interface MockAttempt { id: string; completed_at: string; band_score: number | null; total_score: number | null; test_id?: string | null; skill?: string }
 /** A weak spot within a skill — a question type (accuracy) or a criterion (band). */
 interface Spot { label: string; value: number; kind: 'accuracy' | 'band' }
 /** Per-skill detail: current band, improvement since start, trend, and weak spots. */
@@ -465,6 +466,8 @@ function ActivityLog({ data }: { data: PageData }) {
       icon: 'pencil', color: 'var(--warn)',
       title: t('progress.submittedWriting', { n: sub.task_type === '1' ? '1' : '2' }),
       meta: sub.band_score != null ? `${sub.band_score.toFixed(1)} ${t('progress.bandFeedbackReady')}` : t('progress.pendingReview'),
+      // A checked essay opens with its whole breakdown.
+      href: sub.band_score != null ? `/dashboard/essay/${sub.id}` : undefined,
     })),
     ...data.mockAttempts.map(att => ({
       ts: new Date(att.completed_at).getTime(),
@@ -473,6 +476,8 @@ function ActivityLog({ data }: { data: PageData }) {
       meta: att.band_score == null ? t('progress.submitted')
         // One attempt is one skill, so its band is not the overall one.
         : att.skill ? `${t('dashboard.' + att.skill)}: ${att.band_score.toFixed(1)}` : att.band_score.toFixed(1),
+      // A Reading or Listening attempt opens its result with the mistakes; the page reads everything from the attempt.
+      href: (att.skill === 'reading' || att.skill === 'listening') && att.test_id ? `/${att.skill}/${att.test_id}/results?attempt=${att.id}` : undefined,
     })),
   ]
     .filter(e => !Number.isNaN(e.ts))
@@ -492,8 +497,8 @@ function ActivityLog({ data }: { data: PageData }) {
         <Empty art="spy" title={t('progress.noActivity')} text={t('progress.noActivitySub')} />
       ) : (
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 4 }}>
-        {events.map((e, i) => (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px' }}>
+        {events.map((e, i) => {
+          const row = (<>
             <div style={{ fontSize: 11, width: 'clamp(62px, 18vw, 130px)', flexShrink: 0, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{e.date}</div>
             <div style={{ width: 32, height: 32, borderRadius: 8, background: `color-mix(in srgb, ${e.color} 14%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Icon name={e.icon} size={14} color={e.color} />
@@ -502,8 +507,13 @@ function ActivityLog({ data }: { data: PageData }) {
               <div style={{ fontSize: 13.5, fontWeight: 500, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{e.title}</div>
               <div style={{ fontSize: 12, color: 'var(--text-3)' }}>{e.meta}</div>
             </div>
-          </div>
-        ))}
+            {e.href && <Icon name="chevronRight" size={14} color="var(--text-3)" />}
+          </>)
+          const style = { display: 'flex', alignItems: 'center', gap: 14, padding: '12px' } as const
+          return e.href
+            ? <Link key={i} href={e.href} className="log-row" style={{ ...style, textDecoration: 'none', borderRadius: 10 }}>{row}</Link>
+            : <div key={i} style={style}>{row}</div>
+        })}
       </div>
       )}
     </div>

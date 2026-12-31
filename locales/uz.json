@@ -707,7 +707,11 @@
     "skillDesc_speaking": "SI imtihonchi bilan uch qism: ravonlik, lugʻat, grammatika va talaffuz baholanadi.",
     "proLocked": "Pro bilan ochiladi",
     "proCta": "Proga oʻtish",
-    "heroPartial": "Toʻrtta qismning hammasi hali baholanmagan. Qolganlarini topshiring, shunda umumiy ball aniqroq boʻladi."
+    "heroPartial": "Toʻrtta qismning hammasi hali baholanmagan. Qolganlarini topshiring, shunda umumiy ball aniqroq boʻladi.",
+    "keptEssayT": "Tekshirilgan inshongiz kutmoqda",
+    "keptEssayS": "Uni hisobingizga kirishdan oldin tekshirgansiz. Tuzatishlar va har bir mezon boʻyicha tahlil tayyor.",
+    "keptEssayBtn": "Toʻliq tahlilni ochish",
+    "keptEssayLimit": "Bu hisobdagi bepul tekshiruvlar tugadi, shuning uchun inshoni koʻchirib boʻlmadi."
   },
   "speak": {
     "readyTitle": "Toʻliq Speaking testi",
@@ -1068,7 +1072,7 @@
     "telegramOpen": "Botni ochish",
     "telegramCodeHint": "Botni ochib, Start bosing — yoki unga shu kodni yuboring:",
     "examDate": "Imtihon sanasi",
-    "examDateHint": "Kunlik topshiriqlar va oʻquv rejasi kunlarni shu sanadan hisoblaydi. Sana hali aniq boʻlmasa, boʻsh qoldiring.",
+    "examDateHint": "Kunlik topshiriqlar va oʻquv rejasi imtihongacha qolgan kunlarni shu sana boʻyicha hisoblaydi. Sana hali aniq boʻlmasa, boʻsh qoldiring.",
     "examDateClear": "Sanani olib tashlash"
   },
   "wtest": {
@@ -1116,7 +1120,15 @@
     "ct_vocabulary": "Leksika",
     "ct_spelling": "Imlo",
     "ct_cohesion": "Bogʻlanish",
-    "ct_task": "Topshiriq"
+    "ct_task": "Topshiriq",
+    "essayTitle": "Insho tahlili",
+    "essayText": "Sizning matningiz",
+    "essayNotFound": "Hisobingizda bunday insho yoʻq.",
+    "essayToOverview": "«Asosiy» boʻlimiga",
+    "nextBandTip": "KEYINGI YARIM BALL UCHUN",
+    "answerField": "Sizning javobingiz",
+    "paneWidth": "Topshiriq va javob maydoni kengligi. Chap va oʻng strelkalar bilan oʻzgaradi.",
+    "minReached": "Minimumga yetdingiz: {{n}} ta soʻz."
   },
   "daily": {
     "vocabulary0": "Soʻzlarni takrorlash (kartalar)",
@@ -1536,7 +1548,10 @@
     "errGeneric": "Nimadir xato ketdi. Qaytadan urinib koʻring.",
     "errNetwork": "Aloqa yoʻq. Qaytadan urinib koʻring.",
     "signedIn": "Shaxsiy kabinetimda tekshirish →",
-    "signedInFree": "Shaxsiy kabinetimga oʻtish →"
+    "signedInFree": "Shaxsiy kabinetimga oʻtish →",
+    "gateLostT": "Toʻliq tahlil saqlanmadi",
+    "gateLostS": "Bepul roʻyxatdan oʻting va bu inshoni qayta tekshiring: kabinetda toʻliq tahlil darhol ochiladi.",
+    "openFull": "Toʻliq tahlilni ochish →"
   },
   "oops": {
     "errTitle": "Nimadir xato ketdi",

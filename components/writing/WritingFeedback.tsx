@@ -18,6 +18,9 @@ export interface FeedbackResult {
     corrections?: { quote: string; issue: string; fix: string; type: string }[]
     task_checks?: { label: string; passed: boolean; note: string }[]
     off_topic?: { flag: boolean; note: string }
+    /** Why each criterion got its band, and the one change worth the next half band. */
+    criteria?: Partial<Record<'task' | 'coherence' | 'lexical' | 'grammar', { band?: number; evidence?: string }>>
+    next_band_tip?: string
   }
 }
 
@@ -45,10 +48,10 @@ export function WritingFeedback({ result, taskType, style }: { result: FeedbackR
 
       <div style={{ marginTop: 20, display: 'grid', gap: 10 }}>
         {[
-          { k: t('wtest.critTask'),      v: result.task_achievement },
-          { k: t('wtest.critCoherence'), v: result.coherence_cohesion },
-          { k: t('wtest.critLexical'),   v: result.lexical_resource },
-          { k: t('wtest.critGrammar'),   v: result.grammatical_accuracy },
+          { k: t('wtest.critTask'),      v: result.task_achievement,     why: fb.criteria?.task?.evidence },
+          { k: t('wtest.critCoherence'), v: result.coherence_cohesion,   why: fb.criteria?.coherence?.evidence },
+          { k: t('wtest.critLexical'),   v: result.lexical_resource,     why: fb.criteria?.lexical?.evidence },
+          { k: t('wtest.critGrammar'),   v: result.grammatical_accuracy, why: fb.criteria?.grammar?.evidence },
         ].map(row => (
           <div key={row.k} style={{ background: 'var(--bg-soft)', padding: 14, borderRadius: 10 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
@@ -58,6 +61,7 @@ export function WritingFeedback({ result, taskType, style }: { result: FeedbackR
             <div style={{ height: 4, background: 'var(--border-strong)', borderRadius: 2 }}>
               <div style={{ width: `${(row.v / 9) * 100}%`, height: '100%', background: 'var(--accent)', borderRadius: 2 }}/>
             </div>
+            {row.why && <p style={{ fontSize: 12, lineHeight: 1.55, margin: '10px 0 0', opacity: 0.8 }}>{row.why}</p>}
           </div>
         ))}
       </div>
@@ -115,6 +119,13 @@ export function WritingFeedback({ result, taskType, style }: { result: FeedbackR
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {fb.next_band_tip && (
+        <div style={{ marginTop: 10, padding: 14, background: 'var(--bg-soft)', borderRadius: 10 }}>
+          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--accent)', marginBottom: 6 }}>{t('wtest.nextBandTip')}</div>
+          <p style={{ fontSize: 12.5, lineHeight: 1.55, margin: 0 }}>{fb.next_band_tip}</p>
         </div>
       )}
 

@@ -11,6 +11,7 @@ import { toResult, type Submission } from '@/components/writing/WritingHistory'
 import { SampleComparison } from '@/components/writing/SampleComparison'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { countWords } from '@/lib/ielts/wordCount'
+import { paneKeys } from '@/lib/utils/paneKeys'
 import { cleanHtml, draftKey, loadDraft, saveDraft, type TaskNo } from '@/lib/writingDraft'
 import { getSessionUserId } from '@/lib/services/auth'
 import { createClient } from '@/lib/supabase/client'
@@ -382,7 +383,10 @@ function WritingExam({ testId }: { testId: string }) {
 
         {/* Drag divider — desktop only */}
         {!isMobile && (
-          <div onMouseDown={startResize} style={{ width: 6, background: 'var(--border)', cursor: 'col-resize', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div onMouseDown={startResize} role="separator" aria-orientation="vertical" tabIndex={0}
+            aria-label={t('wtest.paneWidth')} aria-valuenow={Math.round(leftWidth)} aria-valuemin={25} aria-valuemax={70}
+            onKeyDown={paneKeys(leftWidth, setLeftWidth, 25, 70)}
+            style={{ width: 6, background: 'var(--border)', cursor: 'col-resize', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div style={{ width: 3, height: 40, borderRadius: 999, background: 'var(--border-strong)' }}/>
           </div>
         )}
@@ -401,10 +405,12 @@ function WritingExam({ testId }: { testId: string }) {
                 <button onClick={handlePaste} style={{ padding: '3px 9px', fontSize: 11, background: 'var(--bg-elev)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer', color: 'var(--text)' }}>{t('wtest.paste')}</button>
               </>}
             </div>
-            <div style={{ fontSize: 12, color: wordCount >= minWords ? 'var(--accent)' : 'var(--text-3)' }}>
+            <div id="wt-count" style={{ fontSize: 12, color: wordCount >= minWords ? 'var(--accent)' : 'var(--text-3)' }}>
               <strong style={{ color: wordCount >= minWords ? 'var(--accent)' : 'var(--danger)' }}>{wordCount}</strong>
               {' / '}{minWords} {t('wtest.wordsMin')}
             </div>
+            {/* Said once, when the minimum is reached: a count read out after every word would drown the typing. */}
+            <span role="status" className="sr-only">{wordCount >= minWords ? t('wtest.minReached', { n: String(minWords) }) : ''}</span>
           </div>
 
           <div
@@ -412,6 +418,7 @@ function WritingExam({ testId }: { testId: string }) {
             className="writing-editor"
             contentEditable={draftsReady}
             suppressContentEditableWarning
+            role="textbox" aria-multiline="true" aria-label={t('wtest.answerField')} aria-describedby="wt-count" lang="en"
             onInput={handleEditorInput}
             data-placeholder={t('wtest.placeholder')}
             style={{

@@ -13,6 +13,7 @@ import { getUser } from '@/lib/services/auth'
 import type { Profile } from '@/lib/types/database'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { FreeTierBanner } from '@/components/billing/FreeTierBanner'
+import { KeptEssayCard } from '@/components/dashboard/KeptEssayCard'
 import { ScoreHero, Board } from '@/components/dashboard/ScoreHero'
 import { Reader, Plane, Buddy } from '@/components/landing/Doodles'
 import { formatWeekday } from '@/lib/i18n/format'
@@ -513,6 +514,9 @@ export default function DashboardPage() {
 
       {/* Free-tier nudge (hidden for subscribers) */}
       <FreeTierBanner />
+
+      {/* The essay checked before sign-up, if one waits for this browser */}
+      <KeptEssayCard />
 
       {/* Live score boards and the one next step */}
       {(() => {

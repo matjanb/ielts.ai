@@ -746,7 +746,11 @@
     "skillDesc_speaking": "Three parts with an AI examiner, scored on fluency, vocabulary, grammar and pronunciation.",
     "proLocked": "Opens with Pro",
     "proCta": "Go Pro",
-    "heroPartial": "Not all four parts have a score yet. Take the rest and your overall band will be more accurate."
+    "heroPartial": "Not all four parts have a score yet. Take the rest and your overall band will be more accurate.",
+    "keptEssayT": "Your checked essay is waiting",
+    "keptEssayS": "You checked it before signing in. The corrections and the feedback on each criterion are ready.",
+    "keptEssayBtn": "Open the full breakdown",
+    "keptEssayLimit": "This account has no free checks left, so the essay could not be moved here."
   },
   "speak": {
     "readyTitle": "Full speaking test",
@@ -1107,7 +1111,7 @@
     "telegramOpen": "Open the bot",
     "telegramCodeHint": "Open the bot and press Start — or send it this code:",
     "examDate": "Exam date",
-    "examDateHint": "Daily tasks and the study plan count the days from it. Leave it empty if you have no date yet.",
+    "examDateHint": "Daily tasks and the study plan use it to count the days you have left. Leave it empty if you have no date yet.",
     "examDateClear": "Clear the date"
   },
   "wtest": {
@@ -1155,7 +1159,15 @@
     "ct_vocabulary": "Vocabulary",
     "ct_spelling": "Spelling",
     "ct_cohesion": "Cohesion",
-    "ct_task": "Task"
+    "ct_task": "Task",
+    "essayTitle": "Essay breakdown",
+    "essayText": "Your text",
+    "essayNotFound": "This essay was not found in your account.",
+    "essayToOverview": "To the overview",
+    "nextBandTip": "WHAT GIVES THE NEXT HALF BAND",
+    "answerField": "Your answer",
+    "paneWidth": "Width of the task and the answer field. Left and right arrows change it.",
+    "minReached": "Minimum reached: {{n}} words."
   },
   "daily": {
     "vocabulary0": "Vocabulary review (flashcards)",
@@ -1536,7 +1548,10 @@
     "errGeneric": "Something went wrong. Please try again.",
     "errNetwork": "No connection. Please try again.",
     "signedIn": "Check it in my account →",
-    "signedInFree": "Go to my account →"
+    "signedInFree": "Go to my account →",
+    "gateLostT": "The full breakdown was not saved",
+    "gateLostS": "Sign up free and check this essay again: in your account the full breakdown opens straight away.",
+    "openFull": "Open the full breakdown →"
   },
   "oops": {
     "errTitle": "Something went wrong",

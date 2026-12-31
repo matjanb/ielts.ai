@@ -141,6 +141,12 @@ export default function PrivacyPage() {
               personal information will be removed or anonymized within a
               reasonable period unless retention is required by law or necessary
               for legitimate business purposes.
+              <br />
+              <br />
+              If you check an essay on the free essay checker without an
+              account, the essay and its feedback are kept for up to 7 days so
+              that you can open the full feedback after signing up. If you do
+              not sign up and open it within that time, they are deleted.
             </>
           ),
         },

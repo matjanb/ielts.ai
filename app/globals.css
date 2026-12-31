@@ -524,6 +524,10 @@ input[aria-label^="Question"]:focus-visible, select[aria-label^="Question"]:focu
   outline: 2px solid var(--accent) !important; outline-offset: 2px !important; border-radius: 3px;
 }
 
+/* A row of the activity log that opens a result */
+.log-row:hover { background: var(--bg-soft); }
+.log-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
 /* A test that is done: a tick and the best band beside its card, a link to that result */
 .test-done { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 54px; padding: 0 10px; border-radius: 12px; text-decoration: none; background: var(--accent-soft); color: var(--accent); border: 1px solid transparent; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .test-done:hover { border-color: var(--accent); }
