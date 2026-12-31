@@ -25,7 +25,7 @@ export default function ListeningIndexPage() {
   useEffect(load, [load])
 
   const firstTest = tests[0]
-  const startHref = firstTest ? `/listening/${firstTest.id}` : '#'
+  const startHref = firstTest ? `/listening/${firstTest.id}` : null
 
   return (
     <div className="hub-page">

@@ -25,7 +25,7 @@ export default function ReadingIndexPage() {
   useEffect(load, [load])
 
   const firstTest = tests[0]
-  const startHref = firstTest ? `/reading/${firstTest.id}` : '#'
+  const startHref = firstTest ? `/reading/${firstTest.id}` : null
 
   return (
     <div className="hub-page">

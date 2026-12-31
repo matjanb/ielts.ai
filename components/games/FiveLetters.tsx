@@ -69,7 +69,7 @@ export function FiveLetters({ answer, onFirstAnswer, onDone }: { answer: string;
         })}
       </div>
 
-      <div role="status">{unknown && <div className="gm-result near">{t('games.unknownWord', { word: unknown.toUpperCase() })}</div>}</div>
+      <div role="status" className="gm-over">{unknown && <div className="gm-result near">{t('games.unknownWord', { word: unknown.toUpperCase() })}</div>}</div>
 
       <div role="status" className="sr-only">
         {guesses.length > 0 && !over && markGuess(guesses[guesses.length - 1], answer).map((m, i) => `${guesses[guesses.length - 1][i]} ${t('games.mark_' + m)}`).join(', ')}

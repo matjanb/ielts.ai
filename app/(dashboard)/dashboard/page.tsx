@@ -516,7 +516,8 @@ export default function DashboardPage() {
 
       {/* Live score boards and the one next step */}
       {(() => {
-        const next = todaySessions.find(x => !x.done)
+        // Without the plan, offer what every account can open.
+        const next = planState === 'error' ? { label: t('dash.listeningPractice'), href: '/listening', meta: undefined } : todaySessions.find(x => !x.done)
         return <ScoreHero current={typeof overall === 'number' && overall > 0 ? overall : null} target={typeof target === 'number' ? target : 7.5}
           startHref={planState === 'wait' ? null : next?.href ?? '/mock-tests'} startLabel={next ? next.label + (next.meta ? ' · ' + next.meta : '') : t('dash.startMock')} />
       })()}

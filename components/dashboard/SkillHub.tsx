@@ -35,7 +35,7 @@ interface SkillHubHeaderProps {
   delta?: string
   hours?: number
   nextTest?: string
-  startHref: string
+  startHref: string | null // null: there is no test to open yet
 }
 
 export function SkillHubHeader({ name, icon, band, delta, hours, nextTest, startHref }: SkillHubHeaderProps) {
@@ -64,7 +64,7 @@ export function SkillHubHeader({ name, icon, band, delta, hours, nextTest, start
           </div>
         </div>
       </div>
-      <Link href={startHref} style={{
+      {startHref && <Link href={startHref} style={{
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
         padding: '12px 20px', borderRadius: 'var(--radius-btn)',
         fontWeight: 600, fontSize: 14,
@@ -78,7 +78,7 @@ export function SkillHubHeader({ name, icon, band, delta, hours, nextTest, start
         <NavIcon name="play" size={14} color="var(--accent-fg)" />
         {t('hub.nextTest')}
         {nextTest && <span style={{ opacity: 0.7, fontWeight: 400, fontSize: 12, marginLeft: 4 }}>· {nextTest}</span>}
-      </Link>
+      </Link>}
     </div>
   )
 }
