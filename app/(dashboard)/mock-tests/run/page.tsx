@@ -9,13 +9,15 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { AiScoreNote } from '@/components/ui/AiScoreNote'
 import { AttemptMistakes } from '@/components/test/MistakeReview'
-import { loadCurrentMock, saveCurrentMock, clearCurrentMock, getMockAttempts, type CurrentMock, type MockAttempts, type MockSkill } from '@/lib/services/mock'
+import { openMock, getMockAttempts, type MockAttempts } from '@/lib/services/mock'
+import { saveCurrentMock, clearCurrentMock, type CurrentMock, type MockEssays, type MockSkill } from '@/lib/mock/current'
 import { ListeningExam } from '@/app/(dashboard)/listening/[testId]/page'
 import { ReadingExam } from '@/app/(dashboard)/reading/[testId]/page'
 import { MockWriting } from '@/components/mock/MockWriting'
 import { MockSpeaking } from '@/components/mock/MockSpeaking'
 import { clearSections } from '@/lib/mock/section'
 import { Grad } from '@/components/landing/Doodles'
+import { LoadError } from '@/components/ui/LoadError'
 
 // IELTS order. A mock always includes Speaking (AI flow); the other three are
 // included only when the composer picked a test for them.
@@ -36,7 +38,8 @@ export default function MockRunPage() {
   const isMobile = useIsMobile()
   const [mock, setMock] = useState<CurrentMock | null>(null)
   const [userId, setUserId] = useState<string | null>(null)
-  const [loaded, setLoaded] = useState(false)
+  const [state, setState] = useState<'wait' | 'ok' | 'error'>('wait')
+  const [saveFailed, setSaveFailed] = useState(false)
   const [stepIdx, setStepIdx] = useState(0)
   const [bands, setBands] = useState<Partial<Record<MockSkill, number>>>({})
   const [leaving, setLeaving] = useState(false)
@@ -44,46 +47,42 @@ export default function MockRunPage() {
   const savedRef = useRef(false)
   const startedTracked = useRef(false)
 
-  useEffect(() => {
-    let active = true
-    getUser().catch(() => ({ user: null })).then(async ({ user }) => {
-      const m = loadCurrentMock()
+  // Without the account the mock would run to the end and its result be lost.
+  const load = useCallback(async () => {
+    const { user } = await getUser()
+    if (!user) { router.replace('/login'); return }
+    const m = await openMock(user.id)
+    if (m) {
       // Resume after a refresh: sections completed in THIS mock come from the
       // stored mock record (authoritative for writing/speaking, whose
       // submissions have no test id); listening/reading are additionally
       // recoverable from completed attempts on the chosen tests.
-      if (m && user) {
-        try {
-          const done = await getMockAttempts({
-            userId: user.id,
-            listeningTestId: m.listeningTestId,
-            readingTestId: m.readingTestId,
-            since: m.startedAt,
-          })
-          const fromDb = Object.fromEntries(Object.entries(done).map(([skill, a]) => [skill, a.band]))
-          const p: Partial<Record<MockSkill, number>> = { ...fromDb, ...(m.progress ?? {}) }
-          if (active && Object.keys(p).length) {
-            setBands(p)
-            const order = stepsOf(m)
-            const firstOpen = order.findIndex(s => p[s] == null)
-            setStepIdx(firstOpen === -1 ? order.length : firstOpen)
-          }
-        } catch { /* start fresh */ }
-      }
-      if (!active) return
-      setMock(m)
-      setUserId(user?.id ?? null)
+      const done = await getMockAttempts({
+        userId: user.id,
+        listeningTestId: m.listeningTestId,
+        readingTestId: m.readingTestId,
+        since: m.startedAt,
+      })
+      const fromDb = Object.fromEntries(Object.entries(done).map(([skill, a]) => [skill, a.band]))
+      const p: Partial<Record<MockSkill, number>> = { ...fromDb, ...(m.progress ?? {}) }
+      const order = stepsOf(m)
+      const firstOpen = order.findIndex(s => p[s] == null)
+      setBands(p)
+      setStepIdx(firstOpen === -1 ? order.length : firstOpen)
       // Once per mock, not once per page load: resumes and refreshes used to
       // re-fire this and inflate "started" against "completed".
-      if (m && !m.startTracked && !startedTracked.current) {
+      if (!m.startTracked && !startedTracked.current) {
         startedTracked.current = true
-        track('mock_test_started', { skills: stepsOf(m) })
-        saveCurrentMock({ ...(loadCurrentMock() ?? m), startTracked: true })
+        track('mock_test_started', { skills: order })
+        m.startTracked = true
+        saveCurrentMock(user.id, m)
       }
-      setLoaded(true)
-    })
-    return () => { active = false }
-  }, [])
+    }
+    setMock(m)
+    setUserId(user.id)
+    setState('ok')
+  }, [router])
+  useEffect(() => { load().catch(() => setState('error')) }, [load])
 
   const steps: MockSkill[] = mock ? stepsOf(mock) : []
 
@@ -94,20 +93,34 @@ export default function MockRunPage() {
     ? Math.round((steps.reduce((a, s) => a + (bands[s] ?? 0), 0) / steps.length) * 2) / 2
     : null
 
-  // Persist the overall band once the whole mock is finished. The server route
-  // dedupes on the mock id (so an F5 of this screen can't append a duplicate
-  // history row) and skips partial mocks, whose 1-2 section average isn't a
-  // real IELTS overall.
-  useEffect(() => {
-    if (!allDone || !userId || overall == null || savedRef.current || !mock) return
-    savedRef.current = true
-    fetch('/api/mock/overall', {
+  // The server dedupes on the mock id (so an F5 of this screen can't append a
+  // duplicate history row) and keeps no overall for partial mocks, whose 1-2
+  // section average isn't a real IELTS overall.
+  const record = useCallback(async (m: CurrentMock, overallBand?: number) => {
+    // Another tab may have signed in as somebody else since the page opened.
+    const { user } = await getUser()
+    if (!user || user.id !== userId) throw new Error('another account')
+    const res = await fetch('/api/mock/overall', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mockId: mock.id, overall, skills: steps }),
-    }).catch(() => {})
+      body: JSON.stringify({ mockId: m.id, overall: overallBand, skills: stepsOf(m), essays: m.essays }),
+    })
+    if (!res.ok) throw new Error(`mock result ${res.status}`)
+  }, [userId])
+
+  // Persist the bands once the whole mock is finished.
+  const saveResult = useCallback(() => {
+    if (!mock || overall == null) return
+    setSaveFailed(false)
+    record(mock, overall).catch(() => setSaveFailed(true))
+  }, [mock, overall, record])
+  useEffect(() => {
+    if (!allDone || overall == null || savedRef.current) return
+    savedRef.current = true
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- clears the message of a previous try
+    saveResult()
     track('mock_test_completed', { overall })
-  }, [allDone, userId, overall]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [allDone, overall, saveResult])
 
   // Mistakes can be opened only here, when the whole mock is behind.
   useEffect(() => {
@@ -119,15 +132,19 @@ export default function MockRunPage() {
     return () => { alive = false }
   }, [allDone, userId, mock])
 
-  function complete(skill: MockSkill, band: number) {
-    setBands(prev => {
-      const next = { ...prev, [skill]: band }
-      // Persist into the mock record so a refresh resumes with the right bands.
-      if (mock) saveCurrentMock({ ...mock, startTracked: true, progress: next })
-      return next
-    })
+  function complete(skill: MockSkill, band: number, essays?: MockEssays) {
+    const progress = { ...bands, [skill]: band }
+    setBands(progress)
     track('mock_section_completed', { skill, band, step: stepIdx + 1, of: steps.length })
     setStepIdx(i => i + 1)
+    if (mock && userId) {
+      // Persist into the mock record so a refresh resumes with the right bands.
+      const next = { ...mock, progress, essays: essays ?? mock.essays }
+      setMock(next)
+      saveCurrentMock(userId, next)
+      // Counted now, in case the mock is never finished. A failure is made up for at the end.
+      if (essays) record(next).catch(() => {})
+    }
   }
 
   // Kept stable: the interview asks for its grade from an effect.
@@ -137,11 +154,12 @@ export default function MockRunPage() {
 
   function finish() {
     if (mock) clearSections(mock.id)
-    clearCurrentMock()
+    if (userId) clearCurrentMock(userId)
     router.push('/dashboard')
   }
 
-  if (!loaded) return null
+  if (state === 'error') return <div style={{ margin: 'auto', padding: 24 }}><LoadError onRetry={() => { setState('wait'); load().catch(() => setState('error')) }} /></div>
+  if (state === 'wait') return null
 
   if (!mock) {
     return (
@@ -192,12 +210,17 @@ export default function MockRunPage() {
           ))}
         </div>
 
-        <button onClick={finish} style={{
+        {saveFailed ? (
+          <div role="alert" className="card" style={{ padding: 18, textAlign: 'center' }}>
+            <p style={{ margin: '0 0 12px', fontSize: 14.5, lineHeight: 1.6, color: 'var(--text)' }}>{t('mock.notSaved')}</p>
+            <button type="button" className="btn btn-primary" onClick={saveResult}>{t('common.reload')}</button>
+          </div>
+        ) : <button onClick={finish} style={{
           marginTop: 4, width: '100%', padding: '14px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700,
           background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer',
         }}>
           {t('mock.finishClear')}
-        </button>
+        </button>}
       </div>
     )
   }
@@ -237,7 +260,7 @@ export default function MockRunPage() {
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
         {current === 'listening' && <ListeningExam testId={mock.listeningTestId!} mockId={mock.id} onComplete={b => complete('listening', b)} />}
         {current === 'reading'   && <ReadingExam   testId={mock.readingTestId!}   mockId={mock.id} onComplete={b => complete('reading', b)} />}
-        {current === 'writing'   && <MockWriting   testId={mock.writingTestId!}   mockId={mock.id} onComplete={b => complete('writing', b)} />}
+        {current === 'writing'   && <MockWriting   testId={mock.writingTestId!}   mockId={mock.id} onComplete={(b, essays) => complete('writing', b, essays)} />}
         {current === 'speaking'  && <MockSpeaking mockId={mock.id} onComplete={completeSpeaking} />}
       </div>
     </div>

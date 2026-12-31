@@ -229,6 +229,14 @@ export async function POST(request: NextRequest) {
       (typeof data.next_billed_at === 'string' && data.next_billed_at) ||
       undefined
 
+    // A price that is not ours must not open Pro: anyone can put another price of
+    // the Paddle account into the checkout. Throwing alerts us and makes Paddle
+    // repeat the event for two days, so a real price missing from the settings
+    // (PADDLE_LEGACY_PRICE_IDS) can be added and the buyer still gets access.
+    const requireKnownPrice = () => {
+      if (!plan) throw new Error(`unknown price in ${event.event_type} ${data.id ?? ''}: no access given`)
+    }
+
     // A GRANT always needs a future paid-through date. Prefer Paddle's; if it's
     // missing (e.g. a one-time charge), fall back to the plan's nominal length so
     // access is bounded instead of permanent.
@@ -254,6 +262,7 @@ export async function POST(request: NextRequest) {
         case 'subscription.created':
         case 'subscription.activated':
         case 'transaction.completed':
+          requireKnownPrice()
           await setStatus(userId, 'pro', { customerId, expiresAt: grantExpiry(), plan, source: 'paddle', paid: true })
           await recordPromo()
           await logEventForUser('purchase_completed', userId, { plan, event_type: event.event_type })
@@ -264,13 +273,16 @@ export async function POST(request: NextRequest) {
           // but keep Paddle's period end so access lasts until it actually ends.
           const active = data.status === 'active'
           if (active) {
+            requireKnownPrice()
             await setStatus(userId, 'pro', { customerId, expiresAt: grantExpiry(), plan, source: 'paddle', paid: true })
           } else {
-            await setStatus(userId, 'cancelled', { customerId, expiresAt: paddlePeriodEnd, plan, source: 'paddle' })
+            await setStatus(userId, 'cancelled', { customerId, expiresAt: plan ? paddlePeriodEnd : undefined, plan, source: 'paddle' })
           }
           break
         }
         case 'subscription.canceled':
+          // It never gave access, so its end takes none away and gives none.
+          if (!plan) { console.error(`[paddle/webhook] ${data.id ?? ''} ended with an unknown price: access unchanged`); break }
           // Fires when the subscription truly ends. Use Paddle's period end (now
           // in the past); if absent, end access now. Either way it lapses.
           await setStatus(userId, 'free', {

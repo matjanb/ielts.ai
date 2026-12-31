@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/client'
 import { getSubskillAccuracy } from '@/lib/services/tests'
-import { buildDailyPlan, dailyPlanSummary, dayOfYear, type DailyTask, type DailySummary } from '@/lib/dailyPlan'
+import { getEntitlement } from '@/lib/services/entitlement'
+import { buildDailyPlan, buildFreePlan, dailyPlanSummary, freeSkills, dayOfYear, type DailyTask, type DailySummary } from '@/lib/dailyPlan'
 
 // Reads diagnostic_data (placement test) when present, falling back to
 // onboarding_data + band history. Requires migrations 002 + 003 to be applied
@@ -100,7 +101,15 @@ export interface DailyPlanResult {
  * day-seed, same localStorage key, so the Overview and Study Plan always agree.
  */
 export async function getDailyPlan(userId: string): Promise<DailyPlanResult> {
-  const ctx = await getDailyPlanContext(userId)
+  const [ctx, ent] = await Promise.all([getDailyPlanContext(userId), getEntitlement()])
+  if (!ent.subscribed) {
+    return {
+      tasks: buildFreePlan({ ...ctx, freeMockUsed: ent.freeMockUsed }),
+      summary: { ...dailyPlanSummary(ctx), weakest: freeSkills(ctx.bands, ctx.weakHints) },
+      // Marks are kept by position, so the two plans must not share them.
+      doneKey: `${dailyDoneKey(userId)}:free`,
+    }
+  }
   const tasks = buildDailyPlan({
     bands: ctx.bands,
     weakHints: ctx.weakHints,

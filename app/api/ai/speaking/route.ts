@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { MODELS, carefulText } from '@/lib/openai/models'
-import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
+import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
 import { downloadSpeakingAudioBase64, ownRecordingPath } from '@/lib/services/speakingAudio.server'
 import { SPEAKING_RUBRIC, EXAMINER_PERSONA } from '@/lib/ielts/rubrics'
@@ -126,7 +126,7 @@ function parseAssessment(raw: string): SpeakingResult {
   }
 }
 
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -344,4 +344,4 @@ export async function POST(request: NextRequest) {
     await reportError('speaking: grading failed', e)
     return err('Failed to generate feedback. Please try again.', 500)
   }
-}
+})

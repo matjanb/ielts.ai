@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
 import { fastText } from '@/lib/openai/models'
-import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
+import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
 
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -72,4 +72,4 @@ Return JSON:
     await reportError('answer explanation failed', e)
     return err('Failed to generate explanation. Please try again.', 500)
   }
-}
+})

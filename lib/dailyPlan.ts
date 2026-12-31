@@ -15,8 +15,8 @@
  * ========================================================================== */
 
 export type DailySkill = 'listening' | 'reading' | 'writing' | 'speaking' | 'vocabulary'
-/** Task skills include 'mock' (a full/timed practice test) which has no template. */
-export type TaskSkill = DailySkill | 'mock'
+/** 'mock' is a full timed practice test; 'games' and 'words' are only in the plan of a free student. */
+export type TaskSkill = DailySkill | 'mock' | 'games' | 'words'
 
 /** Why a task is on today's list — the UI turns this into a localized sentence. */
 export type TaskReason = 'weakest' | 'weak' | 'maintain' | 'habit' | 'mock'
@@ -159,6 +159,31 @@ export function buildDailyPlan(opts: {
 
   return tasks
 }
+
+/** Today for a student without a subscription: only what opens for them, never the payment page. */
+export function buildFreePlan(opts: {
+  bands: Record<string, number | undefined>
+  weakHints: string[]
+  dailyMinutes: number
+  freeMockUsed: boolean
+}): DailyTask[] {
+  const [weaker, other] = freeSkills(opts.bands, opts.weakHints)
+  const drill = (skill: DailySkill, reason: TaskReason): DailyTask =>
+    ({ skill, variant: 0, minutes: TEMPLATES[skill].minutes, route: TEMPLATES[skill].route, reason })
+  const wanted: DailyTask[] = [
+    { skill: 'games', variant: 0, minutes: 10, route: '/games', reason: 'habit' },
+    ...(opts.freeMockUsed || opts.dailyMinutes < 60 ? [] : [{ skill: 'mock' as const, variant: 0, minutes: MOCK.minutes, route: MOCK.route, reason: 'mock' as const }]),
+    drill(weaker, 'weak'),
+    { skill: 'words', variant: 0, minutes: 10, route: '/words', reason: 'habit' },
+    drill(other, 'maintain'),
+  ]
+  let left = opts.dailyMinutes
+  return wanted.filter(task => task.minutes <= left + 8 && ((left -= task.minutes), true))
+}
+
+/** Reading and Listening, the skills with free tests, weaker first. */
+export const freeSkills = (bands: Record<string, number | undefined>, weakHints: string[]) =>
+  rankSkills(bands, weakHints).filter(s => s === 'reading' || s === 'listening')
 
 /** Compact rationale for the UI — the "why" behind today's focus and the week. */
 export function dailyPlanSummary(opts: {

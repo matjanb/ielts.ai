@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getApiUser } from '@/lib/api/helpers'
+import { getApiUser, guarded } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { AGENT_EVENTS, AGENT_MODULES, type AgentEvent, type AgentModule } from '@/lib/agent/events'
 
@@ -8,7 +8,7 @@ export const runtime = 'nodejs'
 // Records one behavioral event for the coach agent. user_id comes from the
 // session (never the client); only whitelisted events/modules land. Anonymous
 // visitors have no coach, so unauthenticated calls are dropped.
-export async function POST(req: NextRequest) {
+export const POST = guarded(async (req: NextRequest) => {
   let body: { event?: string; module?: string; payload?: Record<string, unknown> }
   try {
     body = await req.json()
@@ -38,4 +38,4 @@ export async function POST(req: NextRequest) {
   })
   if (error) console.error('[agent] event insert failed', error)
   return NextResponse.json({ ok: true })
-}
+})

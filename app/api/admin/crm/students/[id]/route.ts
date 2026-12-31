@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getAdminUser } from '@/lib/api/admin'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { err } from '@/lib/api/helpers'
+import { err, guarded } from '@/lib/api/helpers'
 
 export const runtime = 'nodejs'
 
@@ -17,7 +17,7 @@ export type TimelineItem = {
 
 // One student's card: their CRM row, notes, and a history timeline built from
 // tests, essays, speaking, coach messages and payment events.
-export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export const GET = guarded(async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
   const admin = await getAdminUser()
   if (!admin) return err('Forbidden', 403)
 
@@ -82,4 +82,4 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   timeline.sort((x, y) => (x.at < y.at ? 1 : -1))
 
   return NextResponse.json({ student, notes: notes.data ?? [], timeline: timeline.slice(0, 120) })
-}
+})

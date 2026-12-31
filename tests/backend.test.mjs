@@ -1,6 +1,7 @@
 // Runs the real backend code against a fake database, Paddle and OpenAI.
 import test, { beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
+import { createHmac } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { registerHooks } from 'node:module'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -51,36 +52,48 @@ const { GET: entitlement } = await import('../app/api/entitlement/route.ts')
 const { GET: accuracy } = await import('../app/api/accuracy/route.ts')
 const { POST: startMock } = await import('../app/api/mock/start/route.ts')
 const { POST: gradeAttempt } = await import('../app/api/attempts/grade/route.ts')
+const { PATCH: togglePromo, DELETE: deletePromo } = await import('../app/api/admin/promo-codes/route.ts')
+const { POST: paddleWebhook } = await import('../app/api/paddle/webhook/route.ts')
+const { POST: recordMock } = await import('../app/api/mock/overall/route.ts')
+const { POST: streakRoute } = await import('../app/api/streak/route.ts')
+const { tgTexts, TG_TEXTS, TG_ADMIN } = await import('../lib/telegram/texts.ts')
+const { adminChatIds } = await import('../lib/telegram/broadcast.server.ts')
 
 // A tiny in-memory stand-in for the Supabase query builder.
 function fakeDb(tables, files) {
   let nextId = 1
   const from = name => {
     const rows = (tables[name] ??= [])
-    const filters = []
-    let action = () => rows.filter(match), head = false, one = null
+    const filters = [], orders = []
+    let action = () => rows.filter(match), head = false, one = null, kind = 'select', span = [0, 999]
+    const byOrders = (a, b) => { for (const [k, dir] of orders) if (a[k] !== b[k]) return (a[k] < b[k] ? -1 : 1) * dir; return 0 }
     const match = r => filters.every(f => f(r))
     const q = {
       select: (_, o) => { head = !!o?.head; return q },
+      neq: (k, v) => { filters.push(r => r[k] !== v); return q },
       eq: (k, v) => { filters.push(r => r[k] === v); return q },
       gte: (k, v) => { filters.push(r => r[k] >= v); return q },
       is: (k, v) => { filters.push(r => (r[k] ?? null) === v); return q },
       not: (k, _, v) => { filters.push(r => (r[k] ?? null) !== v); return q },
       in: (k, v) => { filters.push(r => v.includes(r[k])); return q },
-      order: (k, o) => { const all = action; action = () => all().sort((a, b) => (a[k] < b[k] ? -1 : 1) * (o?.ascending === false ? -1 : 1)); return q },
+      order: (k, o) => { orders.push([k, o?.ascending === false ? -1 : 1]); return q },
       limit: () => q,
+      range: (a, b) => { span = [a, Math.min(b, a + 999)]; return q },
       single: () => { one = 'single'; return q },
       maybeSingle: () => { one = 'maybe'; return q },
-      insert: row => { action = () => {
+      insert: row => { kind = 'insert'; action = () => {
         if (name === 'anon_checker_usage' && rows.some(r => r.ip_hash === row.ip_hash && r.day === row.day)) return { code: '23505' }
         const added = { id: `row${nextId++}`, created_at: new Date().toISOString(), ...row }; rows.push(added); return [added] }; return q },
-      update: patch => { action = () => rows.filter(match).map(r => Object.assign(r, patch)); return q },
-      delete: () => { action = () => { const gone = rows.filter(match); tables[name] = null; rows.splice(0, rows.length, ...rows.filter(r => !gone.includes(r))); tables[name] = rows; return gone }; return q },
+      update: patch => { kind = 'update'; action = () => rows.filter(match).map(r => Object.assign(r, patch)); return q },
+      delete: () => { kind = 'delete'; action = () => { const gone = rows.filter(match); tables[name] = null; rows.splice(0, rows.length, ...rows.filter(r => !gone.includes(r))); tables[name] = rows; return gone }; return q },
       then: (ok, bad) => new Promise(r => setImmediate(r)).then(() => {
-        if (globalThis.fake.dbDown === name) return { data: null, count: null, error: { message: 'down' } }
+        // `fails(table, kind)` breaks single calls, e.g. a write but not the read before it.
+        if (globalThis.fake.dbDown === name || globalThis.fake.fails?.(name, kind)) return { data: null, count: null, error: { message: 'down' } }
         const res = action()
         if (!Array.isArray(res)) return { data: null, count: null, error: res }
-        return { data: head ? null : one ? (res[0] ?? null) : res, count: res.length, error: null }
+        // Like Supabase, a read returns 1000 rows at most.
+        const page = kind === 'select' ? res.sort(byOrders).slice(span[0], span[1] + 1) : res
+        return { data: head ? null : one ? (page[0] ?? null) : page, count: res.length, error: null }
       }).then(ok, bad),
     }
     return q
@@ -101,7 +114,7 @@ let fake
 beforeEach(() => {
   const tables = { profiles: [{ id: 'u1', subscription_status: 'free', subscription_expires_at: null, lifetime_access: false, stripe_customer_id: null }], ai_usage: [], anon_checker_usage: [] }
   const files = ['u1/s1/full.wav', 'u1/s2/full.wav', 'u2/s1/full.wav']
-  fake = globalThis.fake = { user: { id: 'u1' }, tables, files, deleted: [], alerts: [], events: [], downloads: [], posts: [], subs: [], paddleDown: false, dbDown: null, ai: async () => { throw new Error('no AI') } }
+  fake = globalThis.fake = { user: { id: 'u1' }, tables, files, deleted: [], alerts: [], events: [], downloads: [], posts: [], patches: [], subs: [], paddleDown: false, dbDown: null, fails: null, telegram: [], ai: async () => { throw new Error('no AI') } }
   fake.db = fakeDb(tables, files)
   process.env.PADDLE_API_KEY = 'test'
   process.env.NEXT_PUBLIC_PADDLE_ENV = 'sandbox'
@@ -110,6 +123,7 @@ globalThis.fetch = async (url, init = {}) => {
   const u = new URL(url)
   assert.equal(u.origin, 'https://sandbox-api.paddle.com')
   if (fake.paddleDown) return Response.json({ error: { code: 'internal_error' } }, { status: 500 })
+  if (init.method === 'PATCH') { fake.patches.push([u.pathname, JSON.parse(init.body).status]); return Response.json({ data: {} }) }
   if (init.method === 'POST') { fake.posts.push([u.pathname, JSON.parse(init.body)]); return Response.json({ data: {} }) }
   return Response.json({ data: fake.subs })
 }
@@ -475,8 +489,321 @@ test('accuracy by question type counts only the student\'s own finished tests, e
 
 test('a sign-in service that does not answer is not "signed out"', async () => {
   fake.user = null; fake.authError = { message: 'down', status: 500 }
-  await assert.rejects(accuracy(), { name: 'DatabaseDownError' })
+  assert.equal((await accuracy()).status, 503)
+  // The answer of the sign-in service could not be read, e.g. an error page of a proxy.
+  fake.authError = { name: 'AuthUnknownError', message: 'Unexpected token <', status: 0 }
+  assert.equal((await accuracy()).status, 503)
   fake.authError = { message: 'no session', status: 400 }
   assert.equal((await accuracy()).status, 401)
   fake.authError = null
+})
+
+// ── Streak ──
+const DAY = 86400000
+const errorsOf = async run => { const log = console.error, seen = []; console.error = (...a) => { seen.push(a) }; try { await run() } finally { console.error = log } return seen }
+const lastDays = n => Array.from({ length: n }, (_, i) => n - 1 - i)   // oldest first, today (0) last
+// Sessions on the given days back from today.
+const study = (days, perDay = 1, minutes = 10) => {
+  const rows = fake.tables.study_sessions ??= []
+  for (const d of days) for (let i = 0; i < perDay; i++) rows.push({ id: `s${String(rows.length).padStart(5, '0')}`, user_id: 'u1', created_at: new Date(Date.now() - d * DAY).toISOString(), duration_minutes: minutes })
+}
+const streak = () => streakRoute(json({ tzOffset: 0 }))
+const saved = () => { const { streak_freezes, streak_frozen_days, streak_last_award, updated_at } = fake.tables.profiles[0]; return { streak_freezes, streak_frozen_days, streak_last_award, updated_at } }
+
+test('the streak counts days in a row, spends a freeze on one missed day and saves it once', async () => {
+  Object.assign(fake.tables.profiles[0], { streak_freezes: 1, streak_frozen_days: [], streak_last_award: 0 })
+  study([14, 13, 12, 11, 10, 9, 4, 3, 2, 0])   // yesterday is missed
+  study([6], 1, 4)                              // too short to count
+  const expected = { current: 5, best: 6, todayDone: true, freezes: 0, dailyMinutes: 10, dailyGoal: 15, week: [0, 0, 1, 1, 1, 2, 1] }
+  assert.deepEqual(await (await streak()).json(), expected)
+  const first = saved()
+  assert.deepEqual([first.streak_freezes, first.streak_frozen_days, first.streak_last_award], [0, [new Date(Date.now() - DAY).toISOString().slice(0, 10)], 0])
+  assert.deepEqual(await (await streak()).json(), expected)
+  assert.deepEqual(saved(), first)   // nothing changed, nothing written
+})
+
+test('a signed-out visitor gets 401 from the streak, not a streak of zero', async () => {
+  fake.user = null
+  assert.equal((await streak()).status, 401)
+})
+
+test('when the study sessions cannot be read the streak is unavailable and nothing is saved', async () => {
+  Object.assign(fake.tables.profiles[0], { streak_freezes: 1, streak_frozen_days: ['2026-12-01'], streak_last_award: 7 })
+  study(lastDays(8))
+  const before = saved()
+  fake.dbDown = 'study_sessions'
+  assert.equal((await quiet(streak)).status, 503)
+  assert.deepEqual(saved(), before)
+})
+
+test('when the profile cannot be read the saved frozen days stay untouched', async () => {
+  Object.assign(fake.tables.profiles[0], { streak_freezes: 2, streak_frozen_days: ['2026-12-20'], streak_last_award: 7 })
+  study(lastDays(8))
+  const before = saved()
+  fake.fails = (table, kind) => table === 'profiles' && kind === 'select'
+  assert.equal((await quiet(streak)).status, 503)
+  assert.deepEqual(saved(), before)
+})
+
+test('a student with more than 1000 sessions keeps the whole streak', async () => {
+  for (const perDay of [150, 100]) {   // two pages, then exactly one full page
+    fake.tables.study_sessions = []
+    study(lastDays(10), perDay, 1)
+    const body = await (await streak()).json()
+    assert.deepEqual([body.current, body.best, body.todayDone, body.dailyMinutes], [10, 10, true, perDay], `${perDay} a day`)
+  }
+})
+
+test('a freeze that cannot be saved is logged, and the streak is still shown', async () => {
+  study(lastDays(7))
+  fake.fails = (table, kind) => table === 'profiles' && kind === 'update'
+  let res
+  const errors = await errorsOf(async () => { res = await streak() })
+  const body = await res.json()
+  assert.deepEqual([res.status, body.current, body.freezes], [200, 7, 1])
+  assert.equal(errors.length, 1)
+  assert.equal(saved().streak_freezes, undefined)
+})
+
+// ── Telegram bot: a database failure is said, not hidden ──
+const paddleFetch = globalThis.fetch
+globalThis.fetch = async (url, init) => {
+  if (!String(url).startsWith('https://api.telegram.org/')) return paddleFetch(url, init)
+  const { chat_id, callback_query_id, text } = JSON.parse(init.body)
+  fake.telegram.push([chat_id ?? callback_query_id, text])
+  return Response.json({ ok: true, result: { message_id: fake.telegram.length } })
+}
+const ru = tgTexts('ru')
+// Chat 42 is linked to u1. Returns what was logged with console.error.
+const bot = update => {
+  process.env.TELEGRAM_WEBHOOK_SECRET = 's'; process.env.TELEGRAM_BOT_TOKEN = 't'
+  fake.telegram.length = 0
+  return errorsOf(() => telegramWebhook({ headers: new Headers({ 'x-telegram-bot-api-secret-token': 's' }), json: async () => update }))
+}
+const say = text => bot({ message: { chat: { id: 42 }, from: { language_code: 'ru' }, text } })
+const press = data => bot({ callback_query: { id: 'cb1', data, from: { language_code: 'ru' }, message: { chat: { id: 42 }, message_id: 7 } } })
+const linked = (profile = {}) => {
+  Object.assign(fake.tables.profiles[0], { preferred_language: 'ru', ...profile })
+  fake.tables.telegram_links = [{ user_id: 'u1', telegram_chat_id: 42 }]
+}
+const draft = () => {
+  linked({ is_admin: true })
+  fake.tables.telegram_broadcasts = [{ id: 'b1', created_by: 'u1', status: 'draft', content: 'Hi' }]
+  return fake.tables.telegram_broadcasts[0]
+}
+
+test('"try again" fits a pressed button as well as a sent message', () => {
+  for (const [locale, t] of Object.entries(TG_TEXTS)) assert.doesNotMatch(t.tryAgain, /send|отправ|жібер|жибер|yubor/i, locale)
+})
+
+test('a button press that fails is answered and logged', async () => {
+  linked()
+  fake.dbDown = 'telegram_links'
+  const errors = await press('progress')
+  assert.deepEqual(fake.telegram, [['cb1', ru.tryAgain]])
+  assert.equal(errors.at(-1)[0], '[telegram/webhook]')
+})
+
+test('a broadcast button that hits a database failure says "try again", not "already handled" or "cancelled"', async () => {
+  const b = draft()
+  for (const [button, fails] of [
+    ['bc:all:b1', table => table === 'profiles'],
+    ['bc:all:b1', (table, kind) => table === 'telegram_broadcasts' && kind === 'update'],
+    ['bc:cancel:b1', (table, kind) => table === 'telegram_broadcasts' && kind === 'update'],
+  ]) {
+    fake.fails = fails
+    await press(button)
+    assert.deepEqual(fake.telegram, [['cb1', ru.tryAgain]], button)
+    assert.equal(b.status, 'draft')
+  }
+})
+
+test('a broadcast is cancelled once, and sent once', async () => {
+  const b = draft()
+  await press('bc:cancel:b1')
+  assert.deepEqual([fake.telegram, b.status], [[['cb1', TG_ADMIN.cancelled]], 'cancelled'])
+  await press('bc:cancel:b1')
+  assert.deepEqual(fake.telegram, [['cb1', TG_ADMIN.alreadyHandled]])
+
+  b.status = 'draft'
+  fake.tables.profiles.push({ id: 'u2' })
+  fake.tables.telegram_links.push({ user_id: 'u2', telegram_chat_id: 77 })
+  await press('bc:all:b1')
+  assert.deepEqual([fake.telegram, b.status], [[['cb1', TG_ADMIN.sending], [77, 'Hi'], [42, TG_ADMIN.done(1, 0)]], 'sent'])
+  await press('bc:all:b1')
+  assert.deepEqual(fake.telegram, [['cb1', TG_ADMIN.alreadyHandled]])
+  await press('bc:cancel:b1')
+  assert.deepEqual([fake.telegram, b.status], [[['cb1', TG_ADMIN.alreadyHandled]], 'sent'])
+})
+
+test('an admin hears it when a broadcast draft cannot be saved', async () => {
+  linked({ is_admin: true })
+  fake.fails = (table, kind) => table === 'telegram_broadcasts' && kind === 'insert'
+  await say('/broadcast Hello')
+  assert.deepEqual(fake.telegram, [[42, ru.tryAgain]])
+})
+
+test('a link code survives a failed plan read, and a paying student is not welcomed as a free one', async () => {
+  subscribe()
+  fake.tables.profiles[0].preferred_language = 'ru'
+  fake.tables.telegram_links = [{ user_id: 'u1', link_code: 'ABCDEFGH', link_code_expires_at: '2099-01-01T00:00:00Z', telegram_chat_id: null }]
+  const link = fake.tables.telegram_links[0]
+  fake.dbDown = 'profiles'
+  await say('/start ABCDEFGH')
+  assert.deepEqual(fake.telegram, [[42, ru.tryAgain]])
+  assert.deepEqual([link.telegram_chat_id, link.link_code], [null, 'ABCDEFGH'])
+  fake.dbDown = null
+  await say('/start ABCDEFGH')
+  assert.deepEqual(fake.telegram, [[42, ru.linked]])
+  assert.deepEqual([link.telegram_chat_id, link.link_code], [42, null])
+})
+
+test('results that cannot be read are not reported as "no finished tests yet"', async () => {
+  linked()
+  for (const table of ['user_attempts', 'tests', 'writing_submissions', 'speaking_submissions']) {
+    fake.dbDown = table
+    await press('progress')
+    assert.deepEqual(fake.telegram, [['cb1', ru.tryAgain]], table)
+  }
+  fake.dbDown = null
+  await press('progress')
+  assert.deepEqual(fake.telegram, [['cb1', undefined], [42, ru.noData]])
+  fake.tables.writing_submissions = [{ user_id: 'u1', band_score: 6.5, created_at: '2026-12-01T00:00:00Z' }]
+  await press('progress')
+  assert.deepEqual(fake.telegram, [['cb1', undefined], [42, `${ru.progressTitle}\nWriting 6.5`]])
+})
+
+test('a snooze or a reaction that cannot be saved is not confirmed', async () => {
+  linked()
+  fake.tables.agent_messages = [{ user_id: 'u1', telegram_message_id: 7, user_reaction: null }]
+  const reaction = { message_reaction: { chat: { id: 42 }, message_id: 7, new_reaction: [{ type: 'emoji', emoji: '🔥' }] } }
+  fake.fails = (table, kind) => table === 'agent_messages' && kind === 'update'
+  await press('snooze')
+  assert.deepEqual(fake.telegram, [['cb1', ru.tryAgain]])
+  assert.equal((await bot(reaction)).at(-1)?.[0], '[telegram/webhook]')
+  fake.fails = null
+  assert.deepEqual(await bot(reaction), [])
+  assert.equal(fake.tables.agent_messages[0].user_reaction, '🔥')
+  await press('snooze')
+  assert.deepEqual([fake.telegram, fake.tables.agent_messages[0].user_reaction], [[['cb1', ru.snoozeAck]], 'snooze'])
+})
+
+test('a student\'s message is not called "passed on" when the admins cannot be found', async () => {
+  linked()
+  fake.tables.profiles.push({ id: 'a1', is_admin: true })
+  fake.tables.telegram_links.push({ user_id: 'a1', telegram_chat_id: 99 })
+  for (const table of ['profiles', 'telegram_links']) {
+    fake.dbDown = table
+    await assert.rejects(adminChatIds(fake.db), table)
+  }
+  fake.dbDown = null
+  assert.deepEqual(await adminChatIds(fake.db), [99])
+
+  let reads = 0
+  fake.fails = table => table === 'profiles' && ++reads === 2   // the student's own profile is read first
+  await say('My answer')
+  assert.deepEqual(fake.telegram, [[42, ru.tryAgain]])
+  fake.fails = null
+  await say('My answer')
+  assert.deepEqual(fake.telegram, [[99, TG_ADMIN.reply('—', 'free', 'My answer')], [42, ru.freeText]])
+})
+
+// ── Promo codes and Paddle prices ──
+const promoAdmin = () => {
+  fake.tables.profiles[0].is_admin = true
+  fake.tables.promo_codes = [{ code: 'SALE', paddle_discount_id: 'dsc_1', is_active: true }]
+  fake.tables.admin_audit_log = []
+}
+const promoRow = code => fake.tables.promo_codes.find(p => p.code === code)
+
+test('a promo code is switched off and on in Paddle too', async () => {
+  promoAdmin()
+  assert.deepEqual(await (await togglePromo(json({ code: 'sale', isActive: false }))).json(), { ok: true })
+  assert.equal(promoRow('SALE').is_active, false)
+  assert.equal((await togglePromo(json({ code: 'SALE', isActive: true }))).status, 200)
+  assert.equal((await deletePromo(json({ code: 'SALE' }))).status, 200)
+  assert.deepEqual(fake.patches, [['/discounts/dsc_1', 'archived'], ['/discounts/dsc_1', 'active'], ['/discounts/dsc_1', 'archived']])
+  assert.equal(fake.tables.promo_codes.length, 0)
+})
+test('a discount shared with another working code stays on', async () => {
+  promoAdmin()
+  fake.tables.promo_codes.push({ code: 'BLOG', paddle_discount_id: 'dsc_1', is_active: true })
+  await togglePromo(json({ code: 'SALE', isActive: false }))
+  assert.deepEqual(fake.patches, [])
+  await togglePromo(json({ code: 'BLOG', isActive: false }))
+  assert.deepEqual(fake.patches, [['/discounts/dsc_1', 'archived']])
+})
+test('when Paddle refuses, the admin hears it and no code is lost', async () => {
+  promoAdmin(); fake.paddleDown = true
+  assert.equal((await deletePromo(json({ code: 'SALE' }))).status, 502)
+  assert.ok(promoRow('SALE'))
+  assert.match((await (await togglePromo(json({ code: 'SALE', isActive: false }))).json()).warning, /could not be switched off in Paddle/)
+  assert.equal(promoRow('SALE').is_active, false)
+  assert.equal((await togglePromo(json({ code: 'SALE', isActive: true }))).status, 502)
+  assert.equal(promoRow('SALE').is_active, false)
+})
+test('only an admin changes promo codes', async () => {
+  promoAdmin(); fake.tables.profiles[0].is_admin = false
+  assert.equal((await togglePromo(json({ code: 'SALE', isActive: false }))).status, 403)
+  assert.equal((await deletePromo(json({ code: 'SALE' }))).status, 403)
+  assert.deepEqual([fake.patches, promoRow('SALE').is_active], [[], true])
+})
+test('a refused promo code says why', async () => {
+  promoAdmin()
+  fake.tables.promo_codes.push({ code: 'OLD', is_active: true, expires_at: '2020-01-01T00:00:00Z' }, { code: 'FULL', is_active: true, max_redemptions: 1, redemption_count: 1 })
+  const reason = async code => { const r = await validatePromo(json({ code })); return [r.status, (await r.json()).reason] }
+  assert.deepEqual(await reason('nope'), [404, 'invalid'])
+  assert.deepEqual(await reason('old'), [410, 'expired'])
+  assert.deepEqual(await reason('full'), [410, 'usedUp'])
+  fake.fails = table => table === 'promo_codes'
+  assert.equal((await reason('sale'))[0], 503)
+})
+
+const paddleEvent = async (event_type, priceId, data = {}) => {
+  process.env.PADDLE_WEBHOOK_SECRET = 'whsec'
+  process.env.NEXT_PUBLIC_PADDLE_PRICE_1MO = 'pri_new'
+  process.env.PADDLE_LEGACY_PRICE_IDS = '1mo:pri_old, 3mo:pri_old3'
+  const raw = JSON.stringify({ event_id: `evt_${Math.random()}`, event_type, data: { id: 'sub_9', custom_data: { user_id: 'u1' }, items: [{ price: { id: priceId } }], current_billing_period: { ends_at: '2099-01-01T00:00:00Z' }, ...data } })
+  const h1 = createHmac('sha256', 'whsec').update(`1:${raw}`).digest('hex')
+  return (await paddleWebhook({ text: async () => raw, headers: new Headers({ 'paddle-signature': `ts=1;h1=${h1}` }) })).status
+}
+test('today\'s price and the price of an older subscriber open Pro', async () => {
+  for (const price of ['pri_new', 'pri_old']) {
+    Object.assign(fake.tables.profiles[0], { subscription_status: 'free', subscription_expires_at: null })
+    assert.equal(await paddleEvent('subscription.updated', price, { status: 'active' }), 200)
+    assert.equal(fake.tables.profiles[0].subscription_expires_at, '2099-01-01T00:00:00Z')
+  }
+})
+test('a price that is not ours gives no access in any event, and we hear about it', async () => {
+  for (const [type, status] of [['transaction.completed', 'completed'], ['subscription.created', 'active'], ['subscription.updated', 'active']]) {
+    assert.equal(await paddleEvent(type, 'pri_cheap', { status }), 500)   // Paddle repeats it
+  }
+  assert.equal(fake.alerts.length, 3)
+  assert.deepEqual(fake.tables.processed_webhooks, [])                     // so the repeat is not taken for a duplicate
+  assert.equal(await paddleEvent('subscription.updated', 'pri_cheap', { status: 'past_due' }), 200)
+  assert.equal(await paddleEvent('subscription.canceled', 'pri_cheap', { status: 'canceled' }), 200)
+  assert.equal(fake.tables.profiles[0].subscription_expires_at, null)
+})
+
+// ── Bands of a mock ──
+const MOCK_ID = '11111111-1111-4111-8111-111111111111', E1 = '22222222-2222-4222-8222-222222222222', E2 = '33333333-3333-4333-8333-333333333333'
+const essays = (b1, b2, owner = 'u1') => { fake.tables.writing_submissions = [{ id: E1, user_id: owner, task_type: '1', band_score: b1 }, { id: E2, user_id: owner, task_type: '2', band_score: b2 }] }
+const bandRows = () => (fake.tables.band_score_history ?? []).map(r => [r.skill, r.score])
+
+test('a mock gives one Writing band, Task 2 counting double, also when it is sent twice', async () => {
+  essays(5, 6.5)
+  await recordMock(json({ mockId: MOCK_ID, essays: { 1: E1, 2: E2 } }))
+  await recordMock(json({ mockId: MOCK_ID, essays: { 1: E1, 2: E2 } }))
+  assert.deepEqual(bandRows(), [['writing', 6]])
+  await recordMock(json({ mockId: MOCK_ID, overall: 6.5, skills: ['listening', 'reading', 'writing', 'speaking'], essays: { 1: E1, 2: E2 } }))
+  assert.deepEqual(bandRows(), [['writing', 6], ['overall', 6.5]])
+})
+test('someone else\'s essays or invented grades give no Writing band', async () => {
+  essays(9, 9, 'u2')
+  for (const e of [{ 1: E1, 2: E2 }, { 1: 9, 2: 9 }, { 1: E1 }, null]) await recordMock(json({ mockId: MOCK_ID, essays: e }))
+  assert.deepEqual(bandRows(), [])
+})
+test('Telegram\'s own language codes find the Kazakh and Kyrgyz texts', () => {
+  assert.equal(tgTexts('kk'), TG_TEXTS.kz)
+  assert.equal(tgTexts('ky'), TG_TEXTS.kg)
 })

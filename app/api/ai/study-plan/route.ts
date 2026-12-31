@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { carefulText } from '@/lib/openai/models'
-import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
+import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
 
 export const maxDuration = 300
@@ -60,7 +60,7 @@ const WRITING_CRITERIA = [
   { key: 'grammatical_accuracy', label: 'Grammatical Range & Accuracy' },
 ] as const
 
-export async function POST() {
+export const POST = guarded(async () => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -244,4 +244,4 @@ Produce exactly ${weekCount} weeks. Each week has 6 day entries: Monday–Friday
     await reportError('study plan failed', e)
     return err('Failed to generate study plan. Please try again.', 500)
   }
-}
+})

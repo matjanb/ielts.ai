@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
-import { getApiUser, err } from '@/lib/api/helpers'
+import { getApiUser, err, guarded } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
 import { MODELS } from '@/lib/openai/models'
 import { takeBroRound } from '@/lib/bro/access.server'
@@ -11,7 +11,7 @@ import type { BroLang } from '@/lib/bro/words'
 const MODEL = 'gpt-realtime-2.1'
 
 /** Opens Bro's voice call: the browser's WebRTC offer in, OpenAI's answer out. */
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -66,4 +66,4 @@ export async function POST(request: NextRequest) {
     await reportError('bro: live voice did not start', e)
     return err('Could not connect. Please try again.', 500)
   }
-}
+})

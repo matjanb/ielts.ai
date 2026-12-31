@@ -58,6 +58,16 @@ export const judge = (given: string, q: Question): 'right' | 'near' | 'wrong' =>
 const sameMeaning = (word: string, synonyms: string[]) =>
   [...synonyms, ...WORDS.filter(o => o.synonyms.includes(word)).map(o => o.word)]
 
+/**
+ * Pairs from different topics that the bank does not list as synonyms, but a
+ * student could defend: such a word must not be offered as a wrong answer.
+ */
+const TOO_CLOSE: Record<string, string[]> = {
+  breakthrough: ['advancement'], surge: ['advance', 'advancement'], promotion: ['advance', 'rise'],
+  prosperity: ['well-being'], welfare: ['wealth'], obsolete: ['antique', 'unnecessary'],
+  ancient: ['outdated', 'aged'], elderly: ['antique'], diagnose: ['evaluate'], assess: ['identify'],
+}
+
 export function buildRound(game: Exclude<GameId, 'five'>, random: () => number = Math.random): Question[] {
   const mix = <T,>(l: readonly T[]) => shuffle(l, random)
   const pick = <T,>(l: readonly T[]) => mix(l).slice(0, ROUND_SIZE)
@@ -70,7 +80,7 @@ export function buildRound(game: Exclude<GameId, 'five'>, random: () => number =
       return pick(WORDS.filter(w => w.synonyms.length)).map(w => {
         const own = new Set([w.word, ...w.synonyms])
         const others = WORDS.filter(o => o.pos === w.pos && o.topic !== w.topic && o.synonyms.length > 0 && o.synonyms.every(s => !own.has(s)))
-        const wrong = [...new Set(mix(others).map(o => o.synonyms[0]))].slice(0, 3)
+        const wrong = [...new Set(mix(others).map(o => o.synonyms[0]))].filter(s => !TOO_CLOSE[w.word]?.includes(s)).slice(0, 3)
         return { prompt: w.word, answer: w.synonyms[0], options: mix([w.synonyms[0], ...wrong]), note: w.definition }
       })
     case 'error':

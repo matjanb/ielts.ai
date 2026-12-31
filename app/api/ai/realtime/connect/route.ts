@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
 import { MODELS } from '@/lib/openai/models'
-import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
+import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
 import { CUE_CARDS } from '@/lib/ielts/cueCards'
 import { PRACTICE_EXAMINER, mockExaminer } from '@/lib/ielts/examiner.server'
@@ -13,7 +13,7 @@ import { PRACTICE_EXAMINER, mockExaminer } from '@/lib/ielts/examiner.server'
 // key off the client AND avoids the browser ever calling api.openai.com
 // directly (no cross-origin/preflight failures).
 
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -83,4 +83,4 @@ export async function POST(request: NextRequest) {
     await reportError('speaking: live examiner did not start', e)
     return err('Could not start the live examiner. Please try again.', 500)
   }
-}
+})

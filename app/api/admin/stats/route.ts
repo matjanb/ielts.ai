@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server'
 import { getAdminUser } from '@/lib/api/admin'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { err } from '@/lib/api/helpers'
+import { err, guarded } from '@/lib/api/helpers'
 
 export const runtime = 'nodejs'
 
-export async function GET() {
+export const GET = guarded(async () => {
   const admin = await getAdminUser()
   if (!admin) return err('Forbidden', 403)
 
@@ -16,4 +16,4 @@ export async function GET() {
     return err('Failed to load stats', 500)
   }
   return NextResponse.json({ stats: data?.[0] ?? null })
-}
+})

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
 import { MODELS } from '@/lib/openai/models'
-import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
+import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
 import type { RoastMode } from '@/lib/ai/roastMode'
 
@@ -72,7 +72,7 @@ Example energy (Russian): "Слушай сюда, блять. Listening 5.5 — 
 Short, punchy, relentless. Never soften over the conversation.`,
 }
 
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -149,4 +149,4 @@ export async function POST(request: NextRequest) {
     await reportError('coach: live voice did not start', e)
     return err('Could not start conversation. Please try again.', 500)
   }
-}
+})

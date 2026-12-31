@@ -3,27 +3,8 @@ import 'server-only'
 // Stops all Paddle charges of a user whose account is being deleted. Separate
 // from "cancel renewal" in the settings: here access ends with the account, so
 // the subscription ends immediately.
-//
-// PADDLE_API_KEY needs: subscription read and write.
 
-async function paddle<T>(path: string, body?: unknown): Promise<T> {
-  const base = process.env.NEXT_PUBLIC_PADDLE_ENV === 'sandbox'
-    ? 'https://sandbox-api.paddle.com'
-    : 'https://api.paddle.com'
-  const res = await fetch(base + path, {
-    method: body === undefined ? 'GET' : 'POST',
-    headers: {
-      Authorization: `Bearer ${process.env.PADDLE_API_KEY}`,
-      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
-    },
-    body: body === undefined ? undefined : JSON.stringify(body),
-    cache: 'no-store',
-    signal: AbortSignal.timeout(15_000),
-  })
-  const json = await res.json().catch(() => null)
-  if (!res.ok) throw new Error(`Paddle API ${res.status}: ${json?.error?.code ?? 'unknown'}`)
-  return json.data as T
-}
+import { paddle } from './api.server'
 
 interface BillingProfile {
   id: string

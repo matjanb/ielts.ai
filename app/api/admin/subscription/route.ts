@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getAdminUser, logAdminAction } from '@/lib/api/admin'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { err } from '@/lib/api/helpers'
+import { err, guarded } from '@/lib/api/helpers'
 import type { Database } from '@/lib/types/database'
 
 export const runtime = 'nodejs'
@@ -11,7 +11,7 @@ const PERIOD_DAYS: Record<string, number> = { month: 30, '3months': 90, year: 36
 
 type ProfileUpdate = Database['public']['Tables']['profiles']['Update']
 
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   const admin = await getAdminUser()
   if (!admin) return err('Forbidden', 403)
 
@@ -60,4 +60,4 @@ export async function POST(request: NextRequest) {
   }
   await logAdminAction(admin.id, 'subscription.set', userId, { period })
   return NextResponse.json({ ok: true, expires_at: patch.subscription_expires_at ?? null })
-}
+})

@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getAdminUser, logAdminAction } from '@/lib/api/admin'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { err } from '@/lib/api/helpers'
+import { err, guarded } from '@/lib/api/helpers'
 
 export const runtime = 'nodejs'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 // Add a private admin note to a student's card.
-export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export const POST = guarded(async (request: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
   const admin = await getAdminUser()
   if (!admin) return err('Forbidden', 403)
 
@@ -30,10 +30,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   }
   await logAdminAction(admin.id, 'crm.note_add', id, { note_id: data.id })
   return NextResponse.json({ note: data })
-}
+})
 
 // Delete one note: /api/admin/crm/students/<id>/notes?note=<noteId>
-export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export const DELETE = guarded(async (request: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
   const admin = await getAdminUser()
   if (!admin) return err('Forbidden', 403)
 
@@ -49,4 +49,4 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
   }
   await logAdminAction(admin.id, 'crm.note_delete', id, { note_id: noteId })
   return NextResponse.json({ ok: true })
-}
+})

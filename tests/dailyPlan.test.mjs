@@ -1,0 +1,26 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { buildDailyPlan, buildFreePlan } from '../lib/dailyPlan.ts'
+
+const base = { bands: {}, weakHints: ['writing', 'speaking'], dailyMinutes: 60, daySeed: 1 }
+const OPEN = ['/games', '/words', '/reading', '/listening', '/mock-tests']
+
+test('a free student gets only tasks that open without a subscription', () => {
+  for (const dailyMinutes of [15, 30, 60, 120, 180]) for (const freeMockUsed of [true, false]) {
+    const plan = buildFreePlan({ ...base, dailyMinutes, freeMockUsed })
+    assert.ok(plan.length > 0)
+    for (const task of plan) assert.ok(OPEN.includes(task.route), task.route)
+    assert.equal(new Set(plan.map(x => x.route)).size, plan.length)
+    assert.equal(plan.some(x => x.route === '/mock-tests'), !freeMockUsed && dailyMinutes >= 60)
+  }
+})
+
+test('the weaker of Reading and Listening comes first', () => {
+  const skills = bands => buildFreePlan({ ...base, bands, freeMockUsed: true }).map(x => x.skill).filter(s => s === 'reading' || s === 'listening')
+  assert.deepEqual(skills({ reading: 7, listening: 5 }), ['listening', 'reading'])
+  assert.deepEqual(skills({ reading: 5, listening: 7 }), ['reading', 'listening'])
+})
+
+test('the plan of a subscriber still covers the weak paid skills', () => {
+  assert.ok(buildDailyPlan(base).some(x => x.skill === 'writing'))
+})

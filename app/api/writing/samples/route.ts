@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getApiUser, err } from '@/lib/api/helpers'
+import { getApiUser, err, guarded } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 
@@ -12,7 +12,7 @@ const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
  * already handed in: the request names the essay, not the task, so there is no
  * way to read them first. The test itself must also be open to this student.
  */
-export async function GET(request: NextRequest) {
+export const GET = guarded(async (request: NextRequest) => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -42,4 +42,4 @@ export async function GET(request: NextRequest) {
     if (sample) return NextResponse.json({ sample })
   }
   return NextResponse.json({ sample: null })
-}
+})

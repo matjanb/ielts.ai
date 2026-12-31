@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { fastText } from '@/lib/openai/models'
-import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
+import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
 
 export const runtime = 'nodejs'
@@ -19,7 +19,7 @@ const SCHEMA = {
   },
 } as const
 
-export async function POST() {
+export const POST = guarded(async () => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
   const gate = await reserveAiUsage(user.id, 'writing_coach')
@@ -86,4 +86,4 @@ ${improvements.map(s => '- ' + s).join('\n') || '- none'}`
     await reportError('writing coach failed', e)
     return err('Failed to generate advice. Please try again.', 500)
   }
-}
+})

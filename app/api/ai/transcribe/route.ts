@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
 import { MODELS } from '@/lib/openai/models'
-import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
+import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
 import { fluencyFromRecording } from '@/lib/ielts/fluency'
 import { measureSpeech } from '@/lib/audio/wavSpeech'
 import { reportError } from '@/lib/monitoring/report.server'
@@ -14,7 +14,7 @@ export const maxDuration = 150
 // The language is pinned to English: IELTS Speaking is taken in English, and
 // without the hint short answers were transcribed in Cyrillic. Someone genuinely
 // speaking another language is caught at grading, where an audio model listens.
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -57,4 +57,4 @@ export async function POST(request: NextRequest) {
     await reportError('speaking: transcription failed', e)
     return err('Transcription failed. Please try again.', 500)
   }
-}
+})

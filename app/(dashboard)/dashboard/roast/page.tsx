@@ -2,6 +2,7 @@
 
 import { Compass, Skull, Target, type LucideIcon } from 'lucide-react'
 import { useState, useRef, useEffect, useCallback } from 'react'
+import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import type { RoastMode } from '@/lib/ai/roastMode'
@@ -11,6 +12,7 @@ import { getDashboardData } from '@/lib/services/progress'
 import { getStreakInfo } from '@/lib/services/streak'
 import { currentBands, type BandRow } from '@/lib/utils/currentBands'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
+import { LoadError } from '@/components/ui/LoadError'
 
 // All-skill snapshot the strategist reasons over (sent to the realtime route).
 type StrategyContext = {
@@ -27,66 +29,63 @@ type StrategyContext = {
   hasData: boolean
 }
 
-async function fetchStrategyContext(): Promise<StrategyContext> {
-  const empty: StrategyContext = {
-    name: null, targetBand: null, overall: null, perSkill: {}, weakestSkill: null,
-    trend: null, streakDays: null, dailyMinutes: null, timeline: null, themes: [], hasData: false,
+/** Null when signed out. Throws when anything cannot be read: the coach must not tell a student with results that there are none. */
+async function fetchStrategyContext(): Promise<StrategyContext | null> {
+  const { user } = await getUser()
+  if (!user) return null
+  const supabase = createClient()
+  const [dash, streak, onb, fb] = await Promise.all([
+    getDashboardData(user.id),
+    getStreakInfo().catch(() => null),
+    supabase.from('onboarding_data').select('timeline').eq('user_id', user.id).maybeSingle(),
+    supabase.from('speaking_submissions').select('ai_feedback').eq('user_id', user.id).order('created_at', { ascending: false }).limit(5),
+  ])
+
+  if (onb.error || fb.error) throw onb.error ?? fb.error
+
+  const profile = dash.profile as { full_name?: string | null; target_band_score?: number | null } | null
+  const history = (dash.bandHistory ?? []) as BandRow[]
+
+  // History is newest-first → first occurrence per skill is the latest band.
+  const perSkill: StrategyContext['perSkill'] = {}
+  const overall = currentBands(history).overall || null
+  const overallSeq: number[] = []
+  for (const row of history) {
+    if (row.skill === 'overall') { overallSeq.push(row.score); continue }
+    if (['listening', 'reading', 'writing', 'speaking'].includes(row.skill)) {
+      const s = row.skill as keyof StrategyContext['perSkill']
+      if (perSkill[s] == null) perSkill[s] = row.score
+    }
   }
-  try {
-    const { user } = await getUser()
-    if (!user) return empty
-    const supabase = createClient()
-    const [dash, streak, onb, fb] = await Promise.all([
-      getDashboardData(user.id),
-      getStreakInfo().catch(() => null),
-      supabase.from('onboarding_data').select('timeline').eq('user_id', user.id).maybeSingle(),
-      supabase.from('speaking_submissions').select('ai_feedback').eq('user_id', user.id).order('created_at', { ascending: false }).limit(5),
-    ])
 
-    const profile = dash.profile as { full_name?: string | null; target_band_score?: number | null } | null
-    const history = (dash.bandHistory ?? []) as BandRow[]
+  const skillEntries = Object.entries(perSkill) as [string, number][]
+  const weakest = [...skillEntries].sort((a, b) => a[1] - b[1])[0]
+  const trend: StrategyContext['trend'] = overallSeq.length >= 2
+    ? (overallSeq[0] > overallSeq[1] ? 'up' : overallSeq[0] < overallSeq[1] ? 'down' : 'flat')
+    : null
 
-    // History is newest-first → first occurrence per skill is the latest band.
-    const perSkill: StrategyContext['perSkill'] = {}
-    const overall = currentBands(history).overall || null
-    const overallSeq: number[] = []
-    for (const row of history) {
-      if (row.skill === 'overall') { overallSeq.push(row.score); continue }
-      if (['listening', 'reading', 'writing', 'speaking'].includes(row.skill)) {
-        const s = row.skill as keyof StrategyContext['perSkill']
-        if (perSkill[s] == null) perSkill[s] = row.score
-      }
-    }
+  const themes: string[] = []
+  for (const row of (fb.data ?? []) as { ai_feedback: string | null }[]) {
+    if (!row.ai_feedback) continue
+    try {
+      const parsed = JSON.parse(row.ai_feedback) as { improvements?: string[] }
+      if (Array.isArray(parsed.improvements)) themes.push(...parsed.improvements.slice(0, 2))
+    } catch { /* skip */ }
+  }
 
-    const skillEntries = Object.entries(perSkill) as [string, number][]
-    const weakest = [...skillEntries].sort((a, b) => a[1] - b[1])[0]
-    const trend: StrategyContext['trend'] = overallSeq.length >= 2
-      ? (overallSeq[0] > overallSeq[1] ? 'up' : overallSeq[0] < overallSeq[1] ? 'down' : 'flat')
-      : null
-
-    const themes: string[] = []
-    for (const row of (fb.data ?? []) as { ai_feedback: string | null }[]) {
-      if (!row.ai_feedback) continue
-      try {
-        const parsed = JSON.parse(row.ai_feedback) as { improvements?: string[] }
-        if (Array.isArray(parsed.improvements)) themes.push(...parsed.improvements.slice(0, 2))
-      } catch { /* skip */ }
-    }
-
-    return {
-      name: profile?.full_name ?? null,
-      targetBand: profile?.target_band_score ?? null,
-      overall,
-      perSkill,
-      weakestSkill: weakest?.[0] ?? null,
-      trend,
-      streakDays: streak?.current ?? null,
-      dailyMinutes: streak?.dailyMinutes ?? null,
-      timeline: (onb.data as { timeline?: string | null } | null)?.timeline ?? null,
-      themes: [...new Set(themes)].slice(0, 4),
-      hasData: overall != null || skillEntries.length > 0,
-    }
-  } catch { return empty }
+  return {
+    name: profile?.full_name ?? null,
+    targetBand: profile?.target_band_score ?? null,
+    overall,
+    perSkill,
+    weakestSkill: weakest?.[0] ?? null,
+    trend,
+    streakDays: streak?.current ?? null,
+    dailyMinutes: streak?.dailyMinutes ?? null,
+    timeline: (onb.data as { timeline?: string | null } | null)?.timeline ?? null,
+    themes: [...new Set(themes)].slice(0, 4),
+    hasData: overall != null || skillEntries.length > 0,
+  }
 }
 
 type Lang = 'en' | 'ru' | 'kz' | 'ky' | 'uz'
@@ -256,6 +255,7 @@ function LiveScreen({ mode, onExit, lang, context }: { mode: RoastMode; onExit: 
   const [userSpeaking, setUserSpeaking] = useState(false)
   const [lastAi, setLastAi] = useState('')
   const [lastUser, setLastUser] = useState('')
+  const { t } = useLanguage()
   const [connError, setConnError] = useState('')
   const [elapsed, setElapsed] = useState(0)
 
@@ -328,7 +328,7 @@ function LiveScreen({ mode, onExit, lang, context }: { mode: RoastMode; onExit: 
     ;(async () => {
       try {
         const mic = await navigator.mediaDevices.getUserMedia({ audio: true }).catch(() => null)
-        if (!mic) { if (!cancelled) setConnError(lang === 'ru' ? 'Нет доступа к микрофону.' : 'Microphone access denied.'); return }
+        if (!mic) { if (!cancelled) setConnError(t('mockExam.micDenied')); return }
         if (cancelled) { mic.getTracks().forEach(tr => tr.stop()); return }
         micStreamRef.current = mic
 
@@ -381,15 +381,13 @@ function LiveScreen({ mode, onExit, lang, context }: { mode: RoastMode; onExit: 
         })
         if (redirectToPaywallOn403(resp)) { cleanup(); return }
         if (!resp.ok) {
-          let m = 'Could not connect. Please try again.'
-          try { const j = await resp.clone().json(); if (j?.error) m = j.error } catch {}
-          if (!cancelled) setConnError(m)
+          if (!cancelled) setConnError(t(resp.status === 429 ? 'common.dailyLimit' : 'subscription.errNetwork'))
           cleanup(); return
         }
         const answer = await resp.text()
         await pc.setRemoteDescription({ type: 'answer', sdp: answer })
         if (!cancelled) setStatus('live')
-      } catch { if (!cancelled) setConnError('Connection failed. Please try again.') }
+      } catch { if (!cancelled) setConnError(t('subscription.errNetwork')) }
     })()
 
     return () => { cancelled = true; cleanup() }
@@ -520,6 +518,7 @@ function LiveScreen({ mode, onExit, lang, context }: { mode: RoastMode; onExit: 
 
 /* ── Main page ── */
 export default function RoastPage() {
+  const router = useRouter()
   const { language } = useLanguage()
   // App uses 'kg' for Kyrgyz; this page/route key it as 'ky'.
   const lang = (language === 'kg' ? 'ky' : (language ?? 'en')) as Lang
@@ -528,11 +527,22 @@ export default function RoastPage() {
   const [key, setKey] = useState(0)
   const [context, setContext] = useState<StrategyContext | null>(null)
 
+  const [load, setLoad] = useState<'ok' | 'wait' | 'error'>('ok')
+
+  // The paid session starts only when the coach has the student's real results.
   async function handleStart() {
-    const ctx = await fetchStrategyContext()
-    setContext(ctx)
-    setStarted(true)
+    if (load === 'wait') return
+    setLoad('wait')
+    try {
+      const ctx = await fetchStrategyContext()
+      if (!ctx) { router.replace('/login'); return }
+      setContext(ctx)
+      setStarted(true)
+      setLoad('ok')
+    } catch { setLoad('error') }
   }
+
+  if (load === 'error') return <div style={{ margin: 'auto', padding: 24 }}><LoadError onRetry={handleStart} /></div>
 
   if (!started) {
     return (

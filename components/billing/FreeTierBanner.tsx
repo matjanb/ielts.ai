@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getEntitlement, type Entitlement } from '@/lib/services/entitlement'
-import { loadCurrentMock } from '@/lib/services/mock'
+import { openMock } from '@/lib/services/mock'
+import { getSessionUserId } from '@/lib/services/auth'
 
 // Shown at the top of the dashboard for non-subscribers. Before they've spent
 // their free AI mock it invites them to take it; afterwards it nudges to a plan.
@@ -17,10 +18,11 @@ export function FreeTierBanner() {
   const [inProgress, setInProgress] = useState(false)
 
   useEffect(() => {
-    getEntitlement().then(e => {
-      setInProgress(loadCurrentMock() != null)
+    getEntitlement().then(async e => {
+      const id = await getSessionUserId()
+      setInProgress(!!id && await openMock(id) != null)
       setEnt(e)
-    }).catch(() => { /* plan unknown: no banner */ })
+    }).catch(() => { /* plan or mock unknown: no banner */ })
   }, [])
 
   if (!ent || ent.subscribed) return null

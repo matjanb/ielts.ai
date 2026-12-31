@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from 'next/server'
-import { getApiUser } from '@/lib/api/helpers'
+import { getApiUser, guarded, unavailable, err } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 export const runtime = 'nodejs'
@@ -10,8 +10,25 @@ const DAILY_MIN = 5      // minutes for a day to count toward the streak
 const DAILY_GOAL = 15    // the daily target shown to the user
 const FREEZE_CAP = 3     // max freezes a user can bank
 const AWARD_EVERY = 7    // earn one freeze per 7-day streak
+const PAGE = 1000        // the database returns at most this many rows per query
 
-const EMPTY = { current: 0, best: 0, todayDone: false, freezes: 0, dailyMinutes: 0, dailyGoal: DAILY_GOAL, week: [0, 0, 0, 0, 0, 0, 0] }
+/** Every session since `since`, read page by page. `null` when a page cannot be read. */
+async function sessionsSince(db: ReturnType<typeof createAdminClient>, userId: string, since: string) {
+  const all: { created_at: string; duration_minutes: number }[] = []
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await db.from('study_sessions').select('created_at, duration_minutes')
+      .eq('user_id', userId).gte('created_at', since)
+      // A fixed order, so that the pages do not overlap.
+      .order('created_at', { ascending: false }).order('id')
+      .range(from, from + PAGE - 1)
+    if (error) {
+      console.error('[streak] sessions', error.message)
+      return null
+    }
+    all.push(...data)
+    if (data.length < PAGE) return all
+  }
+}
 
 // Computes the streak AND maintains freezes (auto-spend on a missed day, award on
 // each new 7-day mark), persisting the result so it recomputes consistently.
@@ -20,9 +37,9 @@ const EMPTY = { current: 0, best: 0, todayDone: false, freezes: 0, dailyMinutes:
 // getTimezoneOffset()), not the server's UTC — otherwise a user in Almaty
 // (UTC+5) saw their day flip at 05:00 and could "lose" an evening session to
 // the wrong date. A day is represented as an integer day number.
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   const user = await getApiUser()
-  if (!user) return NextResponse.json(EMPTY)
+  if (!user) return err('Unauthorized', 401)
 
   // getTimezoneOffset(): UTC = local + offset, so local ms = ms - offset*60000.
   let tzOffset = 0
@@ -41,14 +58,17 @@ export async function POST(request: NextRequest) {
 
   const admin = createAdminClient()
   const since = new Date(Date.now() - 200 * DAY).toISOString()
-  const [{ data: sessions }, { data: profile }] = await Promise.all([
-    admin.from('study_sessions').select('created_at, duration_minutes').eq('user_id', user.id).gte('created_at', since),
+  const [sessions, { data: profile, error: profileError }] = await Promise.all([
+    sessionsSince(admin, user.id, since),
     admin.from('profiles').select('streak_freezes, streak_frozen_days, streak_last_award').eq('id', user.id).maybeSingle(),
   ])
+  // Going on would count the freezes from zero and save that over the real ones.
+  if (profileError) console.error('[streak] profile', profileError.message)
+  if (!sessions || profileError) return unavailable()
 
   // day → total minutes studied
   const mins = new Map<number, number>()
-  for (const s of (sessions ?? [])) {
+  for (const s of sessions) {
     const k = dayNum(new Date(s.created_at).getTime())
     mins.set(k, (mins.get(k) ?? 0) + (s.duration_minutes ?? 0))
   }
@@ -106,12 +126,14 @@ export async function POST(request: NextRequest) {
     lastAward !== (profile?.streak_last_award ?? 0) ||
     JSON.stringify(newFrozen) !== JSON.stringify(oldFrozen)
   if (changed) {
-    await admin.from('profiles').update({
+    const { error: saveError } = await admin.from('profiles').update({
       streak_freezes: freezes,
       streak_frozen_days: newFrozen,
       streak_last_award: lastAward,
       updated_at: new Date().toISOString(),
     }).eq('id', user.id)
+    // Not fatal: the next request computes the same and saves it again.
+    if (saveError) console.error('[streak] save', saveError.message)
   }
 
   // The last seven days, today last, by the same rule as the streak itself:
@@ -122,4 +144,4 @@ export async function POST(request: NextRequest) {
   })
 
   return NextResponse.json({ current, best, todayDone, freezes, dailyMinutes, dailyGoal: DAILY_GOAL, week })
-}
+})

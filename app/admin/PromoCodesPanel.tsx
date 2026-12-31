@@ -71,6 +71,7 @@ export function PromoCodesPanel() {
       })
       const data = await res.json()
       if (!res.ok) { setError(data.error ?? 'Failed to update'); return }
+      if (data.warning) setError(data.warning)
       setRows(prev => prev.map(x => x.code === r.code ? { ...x, is_active: !x.is_active } : x))
     } catch { setError('Network error') }
     finally { setActing(null) }

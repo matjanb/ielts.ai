@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { err, getApiUser } from '@/lib/api/helpers'
+import { err, getApiUser, guarded } from '@/lib/api/helpers'
 import { gradeWriting } from '@/lib/ielts/writingGrader.server'
 import { sendUpsell } from '@/lib/agent/upsell.server'
 import { claimCheck, clientIp, hashKey, type Claim } from '@/lib/services/checkerQuota.server'
@@ -49,7 +49,7 @@ async function verifyCaptcha(token: string | undefined, ip: string): Promise<boo
   }
 }
 
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   let body: { content?: string; taskType?: string; turnstileToken?: string; mode?: string; prompt?: string }
   try {
     body = await request.json()
@@ -169,4 +169,4 @@ export async function POST(request: NextRequest) {
     await reportError('checker: grading failed', e)
     return err('Could not analyse the essay. Please try again.', 500)
   }
-}
+})

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getApiUser, hasActiveSubscription, recordUsage, unavailable, err } from '@/lib/api/helpers'
+import { getApiUser, hasActiveSubscription, recordUsage, unavailable, err, guarded } from '@/lib/api/helpers'
 import { gradeAttempt, type GradeResult, type GradeSkill } from '@/lib/services/grading.server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { buildInstantReaction, type ReactionContext } from '@/lib/agent/reactions'
@@ -18,7 +18,7 @@ function publicResult({ attemptId, score, band, sections, replay }: GradeResult)
   return { attemptId, score, band, sections, ...(replay ? { replay } : {}) }
 }
 
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -145,4 +145,4 @@ export async function POST(request: NextRequest) {
     console.error('[attempts/grade]', e)
     return err('Failed to grade attempt. Please try again.', 500)
   }
-}
+})

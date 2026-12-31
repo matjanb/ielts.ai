@@ -6,8 +6,9 @@ import { useRouter } from 'next/navigation'
 import { getListeningTests, getReadingTests, getWritingTests } from '@/lib/services/tests'
 import { getEntitlement } from '@/lib/services/entitlement'
 import { getDashboardData, withSkill } from '@/lib/services/progress'
-import { getUser } from '@/lib/services/auth'
-import { saveCurrentMock, loadCurrentMock, type CurrentMock } from '@/lib/services/mock'
+import { getUser, getSessionUserId } from '@/lib/services/auth'
+import { openMock } from '@/lib/services/mock'
+import { saveCurrentMock, type CurrentMock } from '@/lib/mock/current'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { formatDate } from '@/lib/i18n/format'
@@ -40,7 +41,8 @@ export default function MockTestsPage() {
 
   useEffect(() => {
     async function loadTests() {
-      setResumable(loadCurrentMock())
+      const id = await getSessionUserId()
+      if (id) setResumable(await openMock(id))
       const [allL, allR, w, ent] = await Promise.all([getListeningTests(), getReadingTests(), getWritingTests(), getEntitlement()])
       // A free account's mock can only use the free Reading and Listening tests.
       const open = (list: IeltsTest[]) => ent.subscribed ? list : list.filter(x => x.is_free)
@@ -91,6 +93,8 @@ export default function MockTestsPage() {
     if (starting) return
     setStarting(true); setStartFailed(false)
     try {
+      const { user } = await getUser()
+      if (!user) { router.push('/login'); return }
       // Server claims the single free mock (atomic). Subscribers always pass;
       // a free user who already used theirs is sent to the paywall.
       const res = await fetch('/api/mock/start', { method: 'POST' })
@@ -106,7 +110,7 @@ export default function MockTestsPage() {
         readingTitle: reading.find(t => t.id === rid)?.title,
         writingTitle: writing.find(t => t.id === wid)?.title,
       }
-      saveCurrentMock(mock)
+      saveCurrentMock(user.id, mock)
       router.push('/mock-tests/run')
     } catch {
       setStartFailed(true); setStarting(false)

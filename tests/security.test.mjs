@@ -75,7 +75,7 @@ const walk = dir => readdirSync(dir).flatMap(f => {
 test('every admin API handler checks for an admin first', () => {
   for (const file of walk(join(root, 'app/api/admin')).filter(f => f.endsWith('route.ts'))) {
     const src = readFileSync(file, 'utf8')
-    const handlers = src.split(/export async function (?=GET|POST|PUT|PATCH|DELETE)/).slice(1)
+    const handlers = src.split(/export (?:async function|const) (?=GET|POST|PUT|PATCH|DELETE)/).slice(1)
     assert.ok(handlers.length > 0, file)
     for (const h of handlers) {
       const firstLines = h.split('\n').slice(0, 4).join('\n')

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getApiUser, err } from '@/lib/api/helpers'
+import { getApiUser, err, guarded } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { TELEGRAM_BOT_USERNAME } from '@/lib/telegram/api'
 
@@ -17,7 +17,7 @@ function generateCode(): string {
 }
 
 /** Link status for the settings card. */
-export async function GET() {
+export const GET = guarded(async () => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
   const { data } = await createAdminClient()
@@ -30,14 +30,14 @@ export async function GET() {
     linkedAt: data?.linked_at ?? null,
     bot: TELEGRAM_BOT_USERNAME,
   })
-}
+})
 
 /**
  * Issue a fresh link code. Linking is open to every account — the bot is the
  * retention channel (reminders, results, upsells for free users). What gets
  * DELIVERED is gated per message in send.server.ts, not at link time.
  */
-export async function POST() {
+export const POST = guarded(async () => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -59,12 +59,12 @@ export async function POST() {
     deepLink: `https://t.me/${TELEGRAM_BOT_USERNAME}?start=${code}`,
     expiresInMin: CODE_TTL_MIN,
   })
-}
+})
 
 /** Unlink: stop Telegram delivery entirely (in-app messages continue). */
-export async function DELETE() {
+export const DELETE = guarded(async () => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
   await createAdminClient().from('telegram_links').delete().eq('user_id', user.id)
   return NextResponse.json({ ok: true })
-}
+})

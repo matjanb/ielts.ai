@@ -92,6 +92,14 @@ test('two accounts in one browser have separate limits', () => {
   assert.ok(canPlayFree(store.berik, 'guess', '2026-12-30'))
 })
 
+test('a word that a student could defend is never a wrong option', () => {
+  const near = { breakthrough: 'advancement', ancient: 'aged', obsolete: 'antique', surge: 'advance' }
+  for (let n = 0; n < 1500; n++) for (const q of buildRound('synonyms')) {
+    assert.equal(q.options.length, 4)
+    if (near[q.prompt]) assert.ok(!q.options.includes(near[q.prompt]), q.prompt)
+  }
+})
+
 import { makeCode, cleanCode, resultFor, outcome } from '../lib/games/challenge.ts'
 
 test('a challenge code is eight clear characters and typing is forgiving', () => {

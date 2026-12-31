@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getApiUser } from '@/lib/api/helpers'
+import { getApiUser, guarded } from '@/lib/api/helpers'
 import { logEvent } from '@/lib/analytics/track.server'
 import { FUNNEL_EVENTS, type FunnelEvent } from '@/lib/analytics/events'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -16,7 +16,7 @@ const SERVER_ONLY: readonly FunnelEvent[] = ['signup_completed', 'purchase_compl
 const DAILY_LIMIT_PER_IP = 2000
 const MAX_METADATA_CHARS = 1000
 
-export async function POST(req: NextRequest) {
+export const POST = guarded(async (req: NextRequest) => {
   let body: { event?: string; path?: string; metadata?: Record<string, unknown> }
   try {
     body = await req.json()
@@ -45,4 +45,4 @@ export async function POST(req: NextRequest) {
     metadata,
   })
   return NextResponse.json({ ok: true })
-}
+})

@@ -38,7 +38,7 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(true)
   const [done, setDone] = useState(false)
-  const [userId, setUserId] = useState<string | null>(null)
+  const [timeLost, setTimeLost] = useState(false)
 
   const allQuestions = useMemo(() => groups.flatMap(g => g.questions), [groups])
   const score = useMemo(
@@ -57,7 +57,6 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
     if (!wanted) { router.replace(`/${skill}`); return }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time drill init
     setType(wanted)
-    getUser().then(({ user }) => setUserId(user?.id ?? null)).catch(() => { /* only the study time is not recorded */ })
 
     ;(async () => {
       let set: PracticeGroup[] = []
@@ -80,11 +79,17 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
 
   function finish() {
     setDone(true)
-    if (userId) {
-      const minutes = Math.max(1, Math.round(allQuestions.length * 0.75))
-      logStudySession(userId, skill, minutes, 'drill').catch(() => {})
-    }
+    logTime()
     window.scrollTo({ top: 0 })
+  }
+
+  async function logTime() {
+    setTimeLost(false)
+    try {
+      const { user } = await getUser()
+      if (!user) throw new Error('signed out')
+      await logStudySession(user.id, skill, Math.max(1, Math.round(allQuestions.length * 0.75)), 'drill')
+    } catch { setTimeLost(true) }
   }
 
   const skillLabel = t(skill === 'reading' ? 'dashboard.reading' : 'dashboard.listening')
@@ -120,6 +125,13 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
           ? <Link href={`/${skill}`} style={{ padding: '9px 18px', borderRadius: 'var(--radius-btn)', fontSize: 13, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', textDecoration: 'none' }}>{t('practice.newDrill')}</Link>
           : <button onClick={finish} style={{ padding: '9px 18px', borderRadius: 'var(--radius-btn)', fontSize: 13, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer' }}>{t('practice.checkAnswers')}</button>}
       </div>
+
+      {timeLost && (
+        <div role="alert" className="card" style={{ padding: 16, marginBottom: 20, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <span style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--text)' }}>{t('practice.timeNotSaved')}</span>
+          <button type="button" className="btn btn-primary" onClick={logTime}>{t('common.reload')}</button>
+        </div>
+      )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         {groups.map(g => (

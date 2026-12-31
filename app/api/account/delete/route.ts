@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getApiUser, err } from '@/lib/api/helpers'
+import { getApiUser, err, guarded } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { stopCharges } from '@/lib/paddle/closeAccount.server'
 import { deleteAllRecordings } from '@/lib/services/speakingAudio.server'
@@ -11,7 +11,7 @@ export const runtime = 'nodejs'
 // charges, remove the voice recordings, and only then the account itself (the
 // profiles row and everything referencing it go via ON DELETE CASCADE). If a step
 // fails, the account stays and the user can simply try again.
-export async function POST() {
+export const POST = guarded(async () => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -41,4 +41,4 @@ export async function POST() {
     return err('Could not delete the account. Please try again.', 500)
   }
   return NextResponse.json({ ok: true })
-}
+})

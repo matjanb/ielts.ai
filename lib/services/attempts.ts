@@ -13,7 +13,7 @@ export async function logStudySession(
   durationMinutes: number,
   activityType = 'practice'
 ) {
-  await db()
+  const { error } = await db()
     .from('study_sessions')
     .insert({
       user_id: userId,
@@ -21,6 +21,7 @@ export async function logStudySession(
       activity_type: activityType,
       duration_minutes: Math.max(1, Math.round(durationMinutes)),
     })
+  if (error) throw error
 }
 
 export async function createAttempt(userId: string, testId: string): Promise<string | null> {

@@ -18,6 +18,11 @@ import { PlanCards, PlanTable } from '@/components/pricing/Plans'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
 import { Sk } from '@/components/ui/Skeleton'
 
+const PROMO_ERRORS: Record<string, string> = {
+  invalid: 'subscription.promoInvalid', expired: 'subscription.promoExpired',
+  usedUp: 'subscription.promoUsedUp', tooMany: 'subscription.promoTooMany',
+}
+
 interface AppliedPromo {
   code: string
   discountId: string
@@ -53,7 +58,7 @@ function SubscriptionContent() {
         body: JSON.stringify({ code }),
       })
       const data = await res.json()
-      if (!res.ok) { setPromo(null); setPromoError(data.error ?? t('subscription.promoInvalid')); return }
+      if (!res.ok) { setPromo(null); setPromoError(t(PROMO_ERRORS[data.reason] ?? 'subscription.errNetwork')); return }
       setPromo({ code: data.code, discountId: data.discountId, percentOff: data.percentOff ?? null })
     } catch {
       setPromoError(t('subscription.errNetwork'))

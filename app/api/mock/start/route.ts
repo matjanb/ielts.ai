@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getApiUser, hasActiveSubscription, unavailable, err } from '@/lib/api/helpers'
+import { getApiUser, hasActiveSubscription, unavailable, err, guarded } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 export const runtime = 'nodejs'
@@ -8,7 +8,7 @@ export const runtime = 'nodejs'
 // user this flips profiles.free_mock_used with a CONDITIONAL update
 // (… WHERE free_mock_used = false) so it's atomic — two tabs racing can't both
 // be granted: exactly one UPDATE affects a row, the other affects none.
-export async function POST() {
+export const POST = guarded(async () => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -36,4 +36,4 @@ export async function POST() {
   if (!data || data.length === 0) return err('Free mock already used', 403)
 
   return NextResponse.json({ ok: true })
-}
+})

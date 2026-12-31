@@ -1,12 +1,12 @@
 import 'server-only'
 import { cache } from 'react'
 import type { User } from '@supabase/supabase-js'
-import { getApiUser } from '@/lib/api/helpers'
+import { DatabaseDownError, getApiUser } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 /**
  * Returns the signed-in user ONLY if their profile has is_admin = true,
- * otherwise null. The single gate for every admin page and admin API route —
+ * otherwise null. Throws when that cannot be read. The single gate for every admin page and admin API route —
  * checked server-side with the service-role key so it can't be bypassed.
  * Wrapped in React cache(): the layout and the page of one request share a
  * single lookup instead of asking Supabase twice.
@@ -15,11 +15,12 @@ export const getAdminUser = cache(async (): Promise<User | null> => {
   const user = await getApiUser()
   if (!user) return null
   const admin = createAdminClient()
-  const { data } = await admin
+  const { data, error } = await admin
     .from('profiles')
     .select('is_admin')
     .eq('id', user.id)
-    .single()
+    .maybeSingle()
+  if (error) throw new DatabaseDownError('the admin flag', error)
   return data?.is_admin ? user : null
 })
 

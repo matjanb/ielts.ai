@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getAdminUser, logAdminAction } from '@/lib/api/admin'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { err } from '@/lib/api/helpers'
+import { err, guarded } from '@/lib/api/helpers'
 
 export const runtime = 'nodejs'
 
 // Without ?code → every referral code with its funnel (signups + paid).
 // With ?code=<code> → the actual people that code brought in (email + paid).
-export async function GET(request: NextRequest) {
+export const GET = guarded(async (request: NextRequest) => {
   const admin = await getAdminUser()
   if (!admin) return err('Forbidden', 403)
 
@@ -29,10 +29,10 @@ export async function GET(request: NextRequest) {
     return err('Failed to load referrals', 500)
   }
   return NextResponse.json({ referrers: data ?? [] })
-}
+})
 
 // Create a new referral code (creator handle).
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   const admin = await getAdminUser()
   if (!admin) return err('Forbidden', 403)
 
@@ -58,13 +58,13 @@ export async function POST(request: NextRequest) {
   }
   await logAdminAction(admin.id, 'referral.create', code)
   return NextResponse.json({ ok: true, code })
-}
+})
 
 // Deactivate a referral code (soft-delete). We never hard-delete: the funnel
 // stats join `referrers` by code, so removing the row would silently drop every
 // past signup from the panel even though their `referred_by` citation survives.
 // Setting is_active=false stops new attributions while keeping the history visible.
-export async function DELETE(request: NextRequest) {
+export const DELETE = guarded(async (request: NextRequest) => {
   const admin = await getAdminUser()
   if (!admin) return err('Forbidden', 403)
 
@@ -88,11 +88,11 @@ export async function DELETE(request: NextRequest) {
   if (!data || data.length === 0) return err('Referral code not found', 404)
   await logAdminAction(admin.id, 'referral.deactivate', code)
   return NextResponse.json({ ok: true, code })
-}
+})
 
 // Toggle a referral code's active state (reactivate a soft-deleted code, or
 // pause one). Only attributions to is_active codes are credited at signup.
-export async function PATCH(request: NextRequest) {
+export const PATCH = guarded(async (request: NextRequest) => {
   const admin = await getAdminUser()
   if (!admin) return err('Forbidden', 403)
 
@@ -117,4 +117,4 @@ export async function PATCH(request: NextRequest) {
   if (!data || data.length === 0) return err('Referral code not found', 404)
   await logAdminAction(admin.id, 'referral.toggle', code, { is_active: body.is_active })
   return NextResponse.json({ ok: true, code, is_active: body.is_active })
-}
+})

@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server'
 import { getAdminUser } from '@/lib/api/admin'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { err } from '@/lib/api/helpers'
+import { err, guarded } from '@/lib/api/helpers'
 
 export const runtime = 'nodejs'
 
 // Funnel for the admin panel: last 30 days, grouped by utm_source. Counts
 // distinct actors (anon_id, or user_id) per step + the headline conversions.
-export async function GET() {
+export const GET = guarded(async () => {
   const admin = await getAdminUser()
   if (!admin) return err('Forbidden', 403)
 
@@ -52,4 +52,4 @@ export async function GET() {
   }).sort((a, b) => b.signups - a.signups || b.landing - a.landing)
 
   return NextResponse.json({ rows })
-}
+})

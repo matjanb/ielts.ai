@@ -13,10 +13,11 @@ import { SessionTracker } from '@/components/analytics/SessionTracker'
 import { CoachToaster } from '@/components/agent/CoachToaster'
 import { NotificationsPanel } from '@/components/ui/NotificationsPanel'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
-import { signOut, getUser } from '@/lib/services/auth'
+import { signOut, getUser, getSessionUserId } from '@/lib/services/auth'
 import { getNotifications, type NotifItem } from '@/lib/services/notifications'
 import { getEntitlement, type Entitlement } from '@/lib/services/entitlement'
-import { loadCurrentMock } from '@/lib/services/mock'
+import { openMock } from '@/lib/services/mock'
+import { loadCurrentMock } from '@/lib/mock/current'
 import type { ReactNode } from 'react'
 
 const noopSubscribe = () => () => {}
@@ -156,7 +157,8 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   const lockedSet = new Set(ent?.locked ?? [])
   // A mock in progress on this device (localStorage). For a free user whose
   // one mock is claimed, "Mock tests" must lead back into it, not to the paywall.
-  const [hasActiveMock, setHasActiveMock] = useState(false)
+  // Holds the id of its owner.
+  const [mockOwner, setMockOwner] = useState<string | null>(null)
 
   // Notifications
   const [notifications, setNotifications] = useState<NotifItem[]>([])
@@ -176,8 +178,11 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
         setNotifications(await getNotifications(user.id))
       } catch { /* notifications are best-effort */ }
     }).catch(() => { /* the menu goes without a name; pages report the failure themselves */ })
-    getEntitlement().then(e => {
-      setHasActiveMock(loadCurrentMock() != null)
+    getEntitlement().then(async e => {
+      const id = await getSessionUserId().catch(() => null)
+      // Unknown for a moment: then the link leads to the mock page, which asks again.
+      const active = id ? await openMock(id).then(m => m != null, () => true) : false
+      setMockOwner(active ? id : null)
       setEnt(e)
     }).catch(() => { /* plan unknown: no locks and no redirects; the server still checks access */ })
   }, [])
@@ -246,8 +251,12 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   }, [userMenuOpen])
 
 
+  const [signOutFailed, setSignOutFailed] = useState(false)
   const handleSignOut = async () => {
-    await signOut()
+    // On a shared computer the student must not believe they have left when they have not.
+    setSignOutFailed(false)
+    const failed = await signOut().then(r => !!r.error, () => true)
+    if (failed) { setSignOutFailed(true); return }
     // Hard navigation so the server re-evaluates with the cleared session.
     window.location.href = '/'
   }
@@ -375,7 +384,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
             // A section starts where the group changes: its title when the menu is
             // open, a short line of the same height when it is folded to icons.
             const starts = idx > 0 && group !== NAV_ITEMS[idx - 1].group
-            const resumeMock = key === 'mockTests' && lockedSet.has(key) && hasActiveMock
+            const resumeMock = key === 'mockTests' && lockedSet.has(key) && !!mockOwner
             const locked = lockedSet.has(key) && !resumeMock
             return (
               <Fragment key={href}>
@@ -390,7 +399,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
                 onClick={e => {
                   if (isMobile) setMobileNavOpen(false)
                   // The mock may have been finished (and cleared) since load.
-                  if (resumeMock && !loadCurrentMock()) { e.preventDefault(); setHasActiveMock(false); router.push('/subscription') }
+                  if (resumeMock && mockOwner && !loadCurrentMock(mockOwner)) { e.preventDefault(); setMockOwner(null); router.push('/subscription') }
                 }}
                 title={locked ? t('freeTier.navLock') : undefined}
                 style={{
@@ -500,6 +509,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
                   </button>
                 )
               })}
+              {signOutFailed && <div role="alert" style={{ padding: '6px 10px', fontSize: 12.5, lineHeight: 1.5, color: 'var(--danger)' }}>{t('subscription.errNetwork')}</div>}
             </div>
           )}
         </div>

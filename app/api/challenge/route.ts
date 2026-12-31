@@ -1,7 +1,7 @@
 import { randomInt } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { getApiUser, hasActiveSubscription, unavailable, err } from '@/lib/api/helpers'
+import { getApiUser, hasActiveSubscription, unavailable, err, guarded } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
 import { makeCode, cleanCode, resultFor, outcome, CODE_LENGTH, CODE_DAYS, MAX_OPEN, type Attempt } from '@/lib/games/challenge'
 
@@ -14,7 +14,7 @@ const db = () => createAdminClient() as unknown as import('@supabase/supabase-js
 interface Row { id: string; code: string; test_id: string; creator_id: string; opponent_id: string | null; created_at: string }
 
 /** My last challenges with both scores. */
-export async function GET() {
+export const GET = guarded(async () => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
   const admin = db()
@@ -52,7 +52,7 @@ export async function GET() {
     }
   })
   return NextResponse.json({ challenges })
-}
+})
 
 /** The database failed: the student must hear "try again", never "no such code" or "Pro only". */
 async function down(what: string, error: unknown) {
@@ -66,7 +66,7 @@ async function down(what: string, error: unknown) {
  * creator has taken every such test, no code is made until they agree to take
  * one of them again (`again`).
  */
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
   // `?? {}`: the body `null` is valid JSON.
@@ -113,10 +113,10 @@ export async function POST(request: NextRequest) {
     if (error?.code !== '23505') { await reportError('challenge: create failed', error); break }
   }
   return err('Could not create a code.', 500)
-}
+})
 
 /** Enter a friend's code. One friend per code. */
-export async function PUT(request: NextRequest) {
+export const PUT = guarded(async (request: NextRequest) => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
   const body = ((await request.json().catch(() => null)) ?? {}) as { code?: string }
@@ -147,4 +147,4 @@ export async function PUT(request: NextRequest) {
   if (error) { await reportError('challenge: join failed', error); return err('Could not join.', 500) }
   if (!taken?.length) return err('taken', 409)
   return NextResponse.json({ ok: true })
-}
+})

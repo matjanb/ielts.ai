@@ -476,7 +476,7 @@ export default function DashboardPage() {
       ? t('daily.typedDrill', { type: qtLabel(t, tk.qtype), skill: t('dashboard.' + tk.skill) })
       : t(`daily.${tk.skill}${tk.variant}`),
     href: tk.route,
-    skill: tk.skill === 'vocabulary' || tk.skill === 'mock' ? 'overall' : tk.skill,
+    skill: ['vocabulary', 'mock', 'games', 'words'].includes(tk.skill) ? 'overall' : tk.skill,
     meta: `${tk.minutes} ${t('plan.min')}`,
     reason: reasonText(t, tk.reason),
     done,
@@ -516,8 +516,9 @@ export default function DashboardPage() {
 
       {/* Live score boards and the one next step */}
       {(() => {
-        // Without the plan, offer what every account can open.
-        const next = planState === 'error' ? { label: t('dash.listeningPractice'), href: '/listening', meta: undefined } : todaySessions.find(x => !x.done)
+        // Without the plan, or with all of it done and the free mock spent, offer what every account can open.
+        const open = { label: t('dash.listeningPractice'), href: '/listening', meta: undefined }
+        const next = planState === 'error' ? open : todaySessions.find(x => !x.done) ?? (lockedSkills.has('mockTests') ? open : undefined)
         return <ScoreHero current={typeof overall === 'number' && overall > 0 ? overall : null} target={typeof target === 'number' ? target : 7.5}
           startHref={planState === 'wait' ? null : next?.href ?? '/mock-tests'} startLabel={next ? next.label + (next.meta ? ' · ' + next.meta : '') : t('dash.startMock')} />
       })()}

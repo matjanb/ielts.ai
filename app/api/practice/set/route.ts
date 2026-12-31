@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getApiUser, hasActiveSubscription, unavailable, err } from '@/lib/api/helpers'
+import { getApiUser, hasActiveSubscription, unavailable, err, guarded } from '@/lib/api/helpers'
 import { getPracticeSetServer } from '@/lib/services/practice.server'
 import type { Difficulty } from '@/lib/services/tests'
 
 export const runtime = 'nodejs'
 
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -48,4 +48,4 @@ export async function POST(request: NextRequest) {
     console.error('[practice/set]', e)
     return err('Failed to build practice set. Please try again.', 500)
   }
-}
+})

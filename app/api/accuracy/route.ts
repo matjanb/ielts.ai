@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getApiUser, unavailable, err } from '@/lib/api/helpers'
+import { getApiUser, unavailable, err, guarded } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { accuracyByType, type AnswerRow } from '@/lib/utils/subskills'
 
@@ -29,7 +29,7 @@ async function answersOf(db: Db, attemptIds: string[]): Promise<AnswerRow[]> {
   return answers.map(a => ({ is_correct: a.is_correct, questions: types.get(a.question_id) ?? null }))
 }
 
-export async function GET() {
+export const GET = guarded(async () => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
   const db = createAdminClient()
@@ -49,4 +49,4 @@ export async function GET() {
     console.error('[accuracy]', e)
     return unavailable()
   }
-}
+})

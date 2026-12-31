@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getApiUser, err } from '@/lib/api/helpers'
+import { getApiUser, err, guarded } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 export const runtime = 'nodejs'
@@ -10,10 +10,10 @@ export const runtime = 'nodejs'
  * browser ever receives correct_answer for a scored test — strictly after the
  * attempt is submitted.
  */
-export async function GET(
+export const GET = guarded(async (
   _request: NextRequest,
   { params }: { params: Promise<{ attemptId: string }> },
-) {
+) => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
@@ -52,4 +52,4 @@ export async function GET(
   const explanations = Object.fromEntries((rows ?? []).map(r => [r.question_id, { quotes: r.quotes, note: r.note }]))
 
   return NextResponse.json({ correctAnswers, explanations })
-}
+})

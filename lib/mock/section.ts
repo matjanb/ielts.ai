@@ -1,4 +1,4 @@
-import type { MockSkill } from '@/lib/services/mock'
+import type { MockSkill } from './current'
 
 // Progress inside one mock section, kept in the browser so a refresh in the
 // middle loses nothing. One record per section: writing an essay must not race

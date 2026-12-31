@@ -9,29 +9,32 @@ import { createClient } from '@/lib/supabase/client'
 import { loadSection, saveSection } from '@/lib/mock/section'
 import { WRITING_SECONDS, shortAnswerBand, writingSectionBand } from '@/lib/mock/timing'
 import { countWords } from '@/lib/ielts/wordCount'
+import type { MockEssays } from '@/lib/mock/current'
 import { useDeadline } from '@/lib/mock/useDeadline'
 import { ExamClock } from './ExamClock'
 import { SkQuestions } from '@/components/ui/Skeleton'
 import { TestImage } from '@/components/ui/TestImage'
 
 type Task = '1' | '2'
-interface WritingState { startedAt: number; task: Task; texts: Record<Task, string>; submittedAt: number; bands: Partial<Record<Task, number>> }
+/** `id` of the saved essay; none for a text too short to grade, or when the server could not save it. */
+interface Graded { band: number; id?: string }
+interface WritingState { startedAt: number; task: Task; texts: Record<Task, string>; submittedAt: number; bands: Partial<Record<Task, number>>; ids: Partial<Record<Task, string>> }
 
 const MIN_WORDS: Record<Task, number> = { '1': 150, '2': 250 }
 const MAX_CHARS = 8000 // the limit of the grading route
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
-/** The band of an essay this section already sent, if the server has finished it. */
-async function findGraded(task: Task, content: string, since: number): Promise<number | null> {
+/** The grade of an essay this section already sent, if the server has finished it. */
+async function findGraded(task: Task, content: string, since: number): Promise<Graded | null> {
   const { data } = await createClient()
     .from('writing_submissions')
-    .select('content, band_score')
+    .select('id, content, band_score')
     .eq('task_type', task)
     .gte('created_at', new Date(since).toISOString())
     .order('created_at', { ascending: false })
     .limit(5)
   const row = data?.find(r => r.content === content)
-  return row?.band_score == null ? null : Number(row.band_score)
+  return row?.band_score == null ? null : { band: Number(row.band_score), id: row.id }
 }
 
 /**
@@ -39,7 +42,7 @@ async function findGraded(task: Task, content: string, since: number): Promise<n
  * one submission. No paste button, no spelling check. An empty or very short
  * answer gets the band IELTS gives it and never blocks the mock.
  */
-export function MockWriting({ testId, mockId, onComplete }: { testId: string; mockId: string; onComplete: (band: number) => void }) {
+export function MockWriting({ testId, mockId, onComplete }: { testId: string; mockId: string; onComplete: (band: number, essays?: MockEssays) => void }) {
   const { t } = useLanguage()
   const isMobile = useIsMobile()
   const [saved] = useState(() => loadSection<WritingState>(mockId, 'writing'))
@@ -66,12 +69,12 @@ export function MockWriting({ testId, mockId, onComplete }: { testId: string; mo
     if (startedAt != null) saveSection<WritingState>(mockId, 'writing', { startedAt, task, texts })
   }, [mockId, startedAt, task, texts])
 
-  async function gradeTask(which: Task, state: Partial<WritingState>, resumed: boolean): Promise<number> {
+  async function gradeTask(which: Task, state: Partial<WritingState>, resumed: boolean): Promise<Graded> {
     const done = state.bands?.[which]
-    if (done != null) return done
+    if (done != null) return { band: done, id: state.ids?.[which] }
     const content = texts[which].trim().slice(0, MAX_CHARS)
     const short = shortAnswerBand(countWords(content))
-    if (short != null) return short
+    if (short != null) return { band: short }
     const prompt = prompts?.find(p => p.taskType === which)
     if (!prompt) throw new Error(t('mockExam.writingLoadFailed'))
     // The page was reloaded while the essay was being marked: the server goes on
@@ -79,20 +82,20 @@ export function MockWriting({ testId, mockId, onComplete }: { testId: string; mo
     if (resumed) {
       const giveUpAt = Math.min((state.submittedAt ?? 0) + 120_000, Date.now() + 120_000)
       do {
-        const band = await findGraded(which, content, state.startedAt ?? 0)
-        if (band != null) return band
+        const found = await findGraded(which, content, state.startedAt ?? 0)
+        if (found) return found
         if (Date.now() < giveUpAt) await wait(5000)
       } while (Date.now() < giveUpAt)
     }
     const res = await fetch('/api/ai/writing', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ content, task_type: which, prompt: prompt.text, mock: true }),
+      body: JSON.stringify({ content, task_type: which, prompt: prompt.text, mock: true, mockId }),
     })
     if (redirectToPaywallOn403(res)) throw new Error(t('wtest.failed'))
     const data = await res.json().catch(() => ({}))
     if (!res.ok || typeof data.band_score !== 'number') throw new Error(data.error ?? t('wtest.failed'))
-    return data.band_score
+    return { band: data.band_score, id: data.submission_id }
   }
 
   async function submit() {
@@ -101,16 +104,22 @@ export function MockWriting({ testId, mockId, onComplete }: { testId: string; mo
     const state = loadSection<WritingState>(mockId, 'writing')
     const resumed = state.submittedAt != null
     if (!resumed) saveSection<WritingState>(mockId, 'writing', { submittedAt: Date.now() })
-    const keep = (which: Task) => (band: number) => {
-      const bands = { ...loadSection<WritingState>(mockId, 'writing').bands, [which]: band }
-      saveSection<WritingState>(mockId, 'writing', { bands })
-      return band
+    const keep = (which: Task) => (graded: Graded) => {
+      const kept = loadSection<WritingState>(mockId, 'writing')
+      saveSection<WritingState>(mockId, 'writing', { bands: { ...kept.bands, [which]: graded.band }, ids: { ...kept.ids, [which]: graded.id } })
+      return graded
     }
+    // What the server needs to count the Writing band itself.
+    const ref = (which: Task, { band, id }: Graded) => id ?? (shortAnswerBand(countWords(texts[which].trim().slice(0, MAX_CHARS))) != null ? band : null)
     const [one, two] = await Promise.allSettled([
       gradeTask('1', state, resumed).then(keep('1')),
       gradeTask('2', state, resumed).then(keep('2')),
     ])
-    if (one.status === 'fulfilled' && two.status === 'fulfilled') { onComplete(writingSectionBand(one.value, two.value)); return }
+    if (one.status === 'fulfilled' && two.status === 'fulfilled') {
+      const refs = { '1': ref('1', one.value), '2': ref('2', two.value) }
+      onComplete(writingSectionBand(one.value.band, two.value.band), refs['1'] != null && refs['2'] != null ? refs as MockEssays : undefined)
+      return
+    }
     const failed = one.status === 'rejected' ? one : two as PromiseRejectedResult
     setError(failed.reason instanceof TypeError ? t('wtest.networkError') : failed.reason?.message || t('wtest.failed'))
     setSubmitting(false)

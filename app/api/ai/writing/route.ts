@@ -1,17 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { getApiUser, reserveAiUsage, err } from '@/lib/api/helpers'
+import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
 import { gradeWriting } from '@/lib/ielts/writingGrader.server'
 import { reportError } from '@/lib/monitoring/report.server'
 import { countWords } from '@/lib/ielts/wordCount'
 
 export const maxDuration = 300
 
-export async function POST(request: NextRequest) {
+export const POST = guarded(async (request: NextRequest) => {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
 
-  let body: { content: string; task_type: '1' | '2'; prompt: string; mock?: boolean }
+  let body: { content: string; task_type: '1' | '2'; prompt: string; mock?: boolean; mockId?: string }
   try {
     body = await request.json()
   } catch {
@@ -68,7 +68,8 @@ export async function POST(request: NextRequest) {
     if (saveErr) await reportError('writing: essay not saved', saveErr)
 
     const [history, session] = await Promise.all([
-      admin.from('band_score_history').insert({
+      // The two tasks of a mock make one Writing band: /api/mock/overall records it.
+      body.mock === true && typeof body.mockId === 'string' ? { error: null } : admin.from('band_score_history').insert({
         user_id:   user.id,
         skill:     'writing',
         score:     scored.band_score,
@@ -96,4 +97,4 @@ export async function POST(request: NextRequest) {
     await reportError('writing: grading failed', e)
     return err('Failed to generate feedback. Please try again.', 500)
   }
-}
+})

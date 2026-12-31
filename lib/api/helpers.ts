@@ -25,6 +25,22 @@ export class DatabaseDownError extends Error {
 /** The answer for a request that could not check the user's plan. */
 export const unavailable = () => err('Temporarily unavailable. Please try again in a moment.', 503)
 
+/**
+ * Wraps a route that asks who is signed in or what they paid for. When that
+ * cannot be read, the student gets "try again in a moment", not a bare 500.
+ */
+export function guarded<A extends unknown[]>(handler: (...args: A) => Promise<Response>) {
+  return async (...args: A): Promise<Response> => {
+    try {
+      return await handler(...args)
+    } catch (e) {
+      if (!(e instanceof DatabaseDownError)) throw e
+      console.error('[api]', e.message, e.cause)
+      return unavailable()
+    }
+  }
+}
+
 /** Throws DatabaseDownError when the profile cannot be read. */
 export async function hasActiveSubscription(userId: string): Promise<boolean> {
   const admin = createAdminClient()

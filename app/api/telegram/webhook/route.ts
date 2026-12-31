@@ -47,7 +47,11 @@ export async function POST(req: NextRequest) {
       if (u.message.chat?.id) await sendTelegramMessage(u.message.chat.id, tgTexts(u.message.from?.language_code).tryAgain)
       throw e
     })
-    else if (u.callback_query) await handleCallback(db, u.callback_query)
+    else if (u.callback_query) await handleCallback(db, u.callback_query).catch(async e => {
+      // An unanswered press leaves the button spinning.
+      await answerCallbackQuery(u.callback_query.id, tgTexts(u.callback_query.from?.language_code).tryAgain)
+      throw e
+    })
     else if (u.message_reaction) await handleReaction(db, u.message_reaction)
     /* eslint-enable @typescript-eslint/no-explicit-any */
   } catch (e) {
@@ -100,6 +104,8 @@ async function handleMessage(db: Db, message: any): Promise<void> {
         .maybeSingle()
       if (matchError) throw matchError
       if (match && match.link_code_expires_at && new Date(match.link_code_expires_at) > new Date()) {
+        // Read before the code is used up: if it fails, the student can send the code again.
+        const subscribed = await hasActiveSubscription(match.user_id)
         const { error: linkError } = await db.from('telegram_links').update({
           telegram_chat_id: chatId,
           linked_at: new Date().toISOString(),
@@ -111,7 +117,6 @@ async function handleMessage(db: Db, message: any): Promise<void> {
         const t = await textsFor(db, match.user_id)
         // Free accounts get the bonus/expectations welcome; the "evening
         // reviews at 20:00" promise is only true for subscribers.
-        const subscribed = await hasActiveSubscription(match.user_id).catch(e => { console.error('[telegram/webhook] plan', e); return false })
         await sendTelegramMessage(chatId, subscribed ? t.linked : t.linkedFree)
         return
       }
@@ -176,10 +181,7 @@ async function handleAdminCommand(db: Db, chatId: number, userId: string, raw: s
     .insert({ created_by: userId, content })
     .select('id')
     .single()
-  if (error || !draft) {
-    console.error('[telegram/broadcast] draft insert failed:', error?.message)
-    return
-  }
+  if (error) throw error
 
   const recipients = await linkedRecipients(db)
   const free = recipients.filter(r => !r.pro).length
@@ -196,18 +198,22 @@ async function handleAdminCommand(db: Db, chatId: number, userId: string, raw: s
 async function handleBroadcastCallback(db: Db, cb: any, chatId: number, userId: string): Promise<void> {
   const [, action, broadcastId] = (cb.data as string).split(':')
 
-  const { data: profile } = await db.from('profiles').select('is_admin').eq('id', userId).maybeSingle()
+  const { data: profile, error: profileError } = await db.from('profiles').select('is_admin').eq('id', userId).maybeSingle()
+  if (profileError) throw profileError
   if (!profile?.is_admin || !broadcastId) {
     await answerCallbackQuery(cb.id)
     return
   }
 
   if (action === 'cancel') {
-    await db.from('telegram_broadcasts')
+    const { data: cancelled, error: cancelError } = await db.from('telegram_broadcasts')
       .update({ status: 'cancelled' })
       .eq('id', broadcastId)
       .eq('status', 'draft')
-    await answerCallbackQuery(cb.id, TG_ADMIN.cancelled)
+      .select('id')
+      .maybeSingle()
+    if (cancelError) throw cancelError
+    await answerCallbackQuery(cb.id, cancelled ? TG_ADMIN.cancelled : TG_ADMIN.alreadyHandled)
     return
   }
 
@@ -220,13 +226,14 @@ async function handleBroadcastCallback(db: Db, cb: any, chatId: number, userId: 
   // callbacks, and a double-tap must not send the broadcast twice.
   // Read before the draft is taken: after a failure it can be sent again.
   const recipients = filterAudience(await linkedRecipients(db), action as BroadcastAudience)
-  const { data: claimed } = await db
+  const { data: claimed, error: claimError } = await db
     .from('telegram_broadcasts')
     .update({ status: 'sending', audience: action })
     .eq('id', broadcastId)
     .eq('status', 'draft')
     .select('id, content')
     .maybeSingle()
+  if (claimError) throw claimError
   if (!claimed) {
     await answerCallbackQuery(cb.id, TG_ADMIN.alreadyHandled)
     return
@@ -270,18 +277,20 @@ async function handleCallback(db: Db, cb: any): Promise<void> {
   if (data === 'snooze') {
     // Remember the snooze on the message it was pressed under.
     if (cb.message?.message_id) {
-      await db.from('agent_messages')
+      const { error } = await db.from('agent_messages')
         .update({ user_reaction: 'snooze' })
         .eq('user_id', link.user_id)
         .eq('telegram_message_id', cb.message.message_id)
+      if (error) throw error
     }
     await answerCallbackQuery(cb.id, t.snoozeAck)
     return
   }
 
   if (data === 'progress') {
-    await answerCallbackQuery(cb.id)
+    // Read first: a press can be answered once, and a failure must still reach the student.
     const summary = await progressSummary(db, link.user_id)
+    await answerCallbackQuery(cb.id)
     await sendTelegramMessage(chatId, summary ? `${t.progressTitle}\n${summary}` : t.noData)
     return
   }
@@ -299,14 +308,15 @@ async function handleReaction(db: Db, reaction: any): Promise<void> {
   const newest = Array.isArray(reaction.new_reaction) ? reaction.new_reaction[0] : null
   const emoji: string | null = newest?.type === 'emoji' ? newest.emoji : null
   // Reaction removed (empty new_reaction) → clear; otherwise store the emoji.
-  await db.from('agent_messages')
+  const { error } = await db.from('agent_messages')
     .update({ user_reaction: emoji })
     .eq('user_id', link.user_id)
     .eq('telegram_message_id', messageId)
+  if (error) throw error
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
-/** Latest band per module — pure DB math, no tokens. */
+/** Latest band per module — pure DB math, no tokens. Throws when a read fails: that is not "no results". */
 async function progressSummary(db: Db, userId: string): Promise<string | null> {
   const [attemptsRes, testsRes, writingRes, speakingRes] = await Promise.all([
     db.from('user_attempts')
@@ -330,6 +340,7 @@ async function progressSummary(db: Db, userId: string): Promise<string | null> {
       .order('created_at', { ascending: false })
       .limit(1),
   ])
+  for (const { error } of [attemptsRes, testsRes, writingRes, speakingRes]) if (error) throw error
 
   const typeByTest = new Map((testsRes.data ?? []).map(t => [t.id, t.type as SkillType]))
   const latest: Partial<Record<SkillType, number>> = {}

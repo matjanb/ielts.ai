@@ -107,14 +107,17 @@ export async function hasRecentBroadcast(db: Db, userId: string): Promise<boolea
   return !error && (count ?? 0) > 0
 }
 
-/** Linked chats of every is_admin profile — where user replies get relayed. */
+/** Linked chats of every is_admin profile — where user replies get relayed.
+ *  Throws when they cannot be read: "no admins" would drop the reply silently. */
 export async function adminChatIds(db: Db): Promise<number[]> {
-  const { data: admins } = await db.from('profiles').select('id').eq('is_admin', true)
-  if (!admins?.length) return []
-  const { data: links } = await db
+  const { data: admins, error } = await db.from('profiles').select('id').eq('is_admin', true)
+  if (error) throw error
+  if (!admins.length) return []
+  const { data: links, error: linksError } = await db
     .from('telegram_links')
     .select('telegram_chat_id')
     .in('user_id', admins.map(a => a.id))
     .not('telegram_chat_id', 'is', null)
-  return (links ?? []).map(l => l.telegram_chat_id!)
+  if (linksError) throw linksError
+  return links.map(l => l.telegram_chat_id!)
 }

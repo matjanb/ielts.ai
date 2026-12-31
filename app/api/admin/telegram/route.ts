@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server'
 import { getAdminUser } from '@/lib/api/admin'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { err } from '@/lib/api/helpers'
+import { err, guarded } from '@/lib/api/helpers'
 
 export const runtime = 'nodejs'
 
 // Telegram bot analytics for the admin panel: link totals, onboarding-step
 // conversion (last 30 days) and upsell delivery volume.
-export async function GET() {
+export const GET = guarded(async () => {
   const admin = await getAdminUser()
   if (!admin) return err('Forbidden', 403)
 
@@ -90,4 +90,4 @@ export async function GET() {
       }
     }),
   })
-}
+})
