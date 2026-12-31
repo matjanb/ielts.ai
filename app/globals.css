@@ -413,11 +413,13 @@ a:hover > .nav-tile { transform: scale(1.1) }
 .snow-btn:hover { background: var(--bg-soft); color: var(--text) }
 .snow-btn[aria-pressed=true] { color: #3b82f6 }
 .dark .snow-btn[aria-pressed=true] { color: #9cc3ff }
-:root { --garland: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='264' height='17'%3E%3Cpath d='M0 1.5q22 7 44 0t44 0 44 0 44 0 44 0 44 0' fill='none' stroke='%236b7280' stroke-width='1.3'/%3E%3Cg stroke='%236b7280' stroke-width='1.2'%3E%3Cpath d='M22 5v2M66 5v2M110 5v2M154 5v2M198 5v2M242 5v2'/%3E%3C/g%3E%3Cellipse cx='22' cy='11' rx='3.5' ry='4.6' fill='%23f6a83a'/%3E%3Cellipse cx='66' cy='11' rx='3.5' ry='4.6' fill='%233b9df8'/%3E%3Cellipse cx='110' cy='11' rx='3.5' ry='4.6' fill='%2353c46c'/%3E%3Cellipse cx='154' cy='11' rx='3.5' ry='4.6' fill='%23a880f0'/%3E%3Cellipse cx='198' cy='11' rx='3.5' ry='4.6' fill='%23ef5d6b'/%3E%3Cellipse cx='242' cy='11' rx='3.5' ry='4.6' fill='%23f3cf3d'/%3E%3C/svg%3E") repeat-x left top }
-.garland, .garland::after { position: fixed; top: 0; left: 0; right: 0; height: 17px; z-index: 49; pointer-events: none; background: var(--garland) }
+/* One short string of four lamps over the logo, hung evenly: it comes in at the
+   left edge, dips at each lamp and leaves at the width of the cabinet's menu. */
+:root { --garland: url("%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='17' viewBox='0 0 240 17'%3E%3Cpath d='M-24 1.5q24 7 48 0t48 0 48 0 48 0 48 0 48 0' fill='none' stroke='%236b7280' stroke-width='1.3'/%3E%3Cpath d='M48 5v2M96 5v2M144 5v2M192 5v2' stroke='%236b7280' stroke-width='1.2'/%3E%3Cellipse cx='48' cy='11' rx='3.5' ry='4.6' fill='%23f6a83a'/%3E%3Cellipse cx='96' cy='11' rx='3.5' ry='4.6' fill='%233b9df8'/%3E%3Cellipse cx='144' cy='11' rx='3.5' ry='4.6' fill='%2353c46c'/%3E%3Cellipse cx='192' cy='11' rx='3.5' ry='4.6' fill='%23a779f0'/%3E%3C/svg%3E") }
+.garland, .garland::after { position: fixed; top: 0; left: 0; width: 240px; height: 17px; z-index: 49; pointer-events: none; background: var(--garland) no-repeat }
 /* The cabinet's side menu lies over the garland, so it carries its own piece of
    it, drawn from the same left edge; the logo and its hat stay in front. */
-.festive .cab-side::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 17px; pointer-events: none; background: var(--garland) }
+.festive .cab-side::before { content: ""; position: absolute; top: 0; left: 0; width: 240px; height: 17px; pointer-events: none; background: var(--garland) no-repeat }
 .festive .cab-side a:has(.dm) { position: relative; z-index: 1 }
 /* Both sit under the cabinet's side menu (z-index 50 and up), so the hat on its
    logo is never behind a bulb. A soft glow over every bulb breathes slowly. */
@@ -542,8 +544,3 @@ a:hover > .nav-tile { transform: scale(1.1) }
 
 /* Empty page: drawing beside the hint, and both centred once they stack on a phone */
 @media (max-width: 600px) { .empty-hint { flex-direction: column; text-align: center } }
-
-/* The garland moves half a step where the logo sits in the corner (the cabinet,
-   and the home page on a phone), so that no lamp hangs on the Santa hat. */
-:root:has(.cab-side) .garland, :root:has(.cab-side) .garland::after, .festive .cab-side::before { background-position-x: 22px }
-@media (max-width: 768px) { .garland, .garland::after { background-position-x: 22px } }
