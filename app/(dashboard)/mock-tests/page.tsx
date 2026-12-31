@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { getListeningTests, getReadingTests, getWritingTests } from '@/lib/services/tests'
 import { getEntitlement } from '@/lib/services/entitlement'
-import { getDashboardData } from '@/lib/services/progress'
+import { getDashboardData, withSkill } from '@/lib/services/progress'
 import { getUser } from '@/lib/services/auth'
 import { saveCurrentMock, loadCurrentMock, type CurrentMock } from '@/lib/services/mock'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
@@ -24,7 +24,7 @@ const selectStyle: React.CSSProperties = {
 export default function MockTestsPage() {
   const { t, language } = useLanguage()
   const router = useRouter()
-  const [previousMocks, setPreviousMocks] = useState<Array<{ date: string; band: number }>>([])
+  const [previousMocks, setPreviousMocks] = useState<Array<{ date: string; band: number; skill?: string }>>([])
   const [readiness, setReadiness] = useState<number | null>(null)
   const [weakSkills, setWeakSkills] = useState<Array<{ skill: string; band: number }>>([])
 
@@ -56,12 +56,12 @@ export default function MockTestsPage() {
       if (!user) return
       const d = await getDashboardData(user.id)
 
-      const mocks = (d.attempts ?? [])
-        .filter((a) => a.band_score != null && a.completed_at)
-        .slice(0, 5)
+      const last = (d.attempts ?? []).filter((a) => a.band_score != null && a.completed_at).slice(0, 5)
+      const mocks = (await withSkill(last).catch(() => last))
         .map((a) => ({
           date: a.completed_at,
           band: a.band_score as number,
+          skill: a.skill as string | undefined,
         }))
       setPreviousMocks(mocks)
 
@@ -215,7 +215,7 @@ export default function MockTestsPage() {
                 {previousMocks.map((m, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border)' }}>
                     <div style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)', width: 64, flexShrink: 0 }}>{formatDate(m.date, language)}</div>
-                    <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', flex: 1 }}>{t('mock.testAttempt')}</div>
+                    <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', flex: 1 }}>{m.skill ? t('dashboard.' + m.skill) : t('mock.testAttempt')}</div>
                     <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--accent-soft)', color: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 16, fontWeight: 700 }}>
                       {m.band.toFixed(1)}
                     </div>

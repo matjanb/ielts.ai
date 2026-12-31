@@ -20,7 +20,7 @@ interface WritingSubmission {
   task_achievement: number | null; coherence_cohesion: number | null
   lexical_resource: number | null; grammatical_accuracy: number | null; created_at: string
 }
-interface MockAttempt { id: string; completed_at: string; band_score: number | null; total_score: number | null }
+interface MockAttempt { id: string; completed_at: string; band_score: number | null; total_score: number | null; skill?: string }
 /** A weak spot within a skill — a question type (accuracy) or a criterion (band). */
 interface Spot { label: string; value: number; kind: 'accuracy' | 'band' }
 /** Per-skill detail: current band, improvement since start, trend, and weak spots. */
@@ -31,7 +31,7 @@ interface SkillDetail {
 interface PageData {
   overallBand: number; targetBand: number; streak: number | null; thisWeekMins: number; vsLastPct: number
   skillRows: SkillRow[]
-  trajectory: BandPoint[]
+  trajectory: BandPoint[]; morePoints: boolean; best: { skill: string; band: number } | null
   perSkill: SkillDetail[]
   weeklyBars: { ts: number; w: number; s: number; r: number; l: number }[]
   heatmap: number[]
@@ -112,6 +112,9 @@ function buildPageData(raw: RawProgress, period: number): PageData {
   // The chart and the big number above it are one calculation.
   const { overall: overallBand, points } = currentBands(raw.bandHistory ?? [])
   const trajectory = points.filter(p => inPeriod(p.at)).slice(-12)
+  // The highest band ever, with the skill it was for.
+  const best = SKILL_META.flatMap(m => (bySkillFull[m.key] ?? []).map(v => ({ skill: m.key, band: roundToHalf(v) })))
+    .reduce<PageData['best']>((a, b) => (b.band > (a?.band ?? 0) ? b : a), null)
 
   // Activity heatmap (12 weeks) + streak — from all sessions.
   const today = new Date(); today.setHours(0, 0, 0, 0)
@@ -175,7 +178,7 @@ function buildPageData(raw: RawProgress, period: number): PageData {
   })
 
   return {
-    overallBand, targetBand, streak, thisWeekMins, vsLastPct, skillRows, trajectory, perSkill,
+    overallBand, targetBand, streak, thisWeekMins, vsLastPct, skillRows, trajectory, morePoints: points.length >= 2, best, perSkill,
     weeklyBars, heatmap, writingCriteria,
     writingHistory: raw.writingSubmissions ?? [], mockAttempts: attempts,
   }
@@ -226,7 +229,7 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
           </div>
         </div>
         <p style={{ fontSize: 13, color: 'var(--text-3)', marginTop: 20, lineHeight: 1.55 }}>
-          {t('progress.trajectoryEmpty')}
+          {t(data.morePoints ? 'progress.periodEmpty' : 'progress.trajectoryEmpty')}
         </p>
       </div>
     )
@@ -308,14 +311,14 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
 /* ── KeyStats ─────────────────────────────────────────────────────────────── */
 function KeyStats({ data }: { data: PageData }) {
   const { t } = useLanguage()
-  const bestBand = Math.max(0, ...data.skillRows.map(s => s.band))
+  const best = data.best
   const essaysGraded = data.writingHistory.length
   const rows = [
     { icon: 'flame',     color: 'var(--warn)',   label: t('progress.currentStreak'),  value: data.streak ? `${data.streak} ${data.streak === 1 ? t('progress.day') : t('progress.days')}` : '—', sub: data.streak == null ? '' : data.streak > 0 ? t('progress.keepItUp') : t('progress.startToday') },
     { icon: 'clock',     color: 'var(--info)',   label: t('progress.studyTime'), value: formatMinutes(data.thisWeekMins, t),      sub: data.vsLastPct !== 0 ? `${data.vsLastPct > 0 ? '+' : ''}${data.vsLastPct}% ${t('progress.vsLastWk')}` : t('progress.thisWeek') },
     { icon: 'clipboard', color: 'var(--accent)', label: t('progress.mockTests'),      value: `${data.mockAttempts.length}`, sub: t('progress.completed') },
     { icon: 'pencil',    color: 'var(--violet)',       label: t('progress.essaysGraded'),   value: `${essaysGraded}`,       sub: essaysGraded > 0 ? t('progress.aiFeedback') : t('progress.noneYet') },
-    { icon: 'trophy',    color: '#c47a1a',       label: t('progress.bestBand'),       value: bestBand > 0 ? bestBand.toFixed(1) : '—', sub: bestBand > 0 ? t('progress.acrossSkills') : '' },
+    { icon: 'trophy',    color: '#c47a1a',       label: t('progress.bestBand'),       value: best ? best.band.toFixed(1) : '—', sub: best ? t('dashboard.' + best.skill) : '' },
   ]
 
   return (
@@ -466,7 +469,9 @@ function ActivityLog({ data }: { data: PageData }) {
       ts: new Date(att.completed_at).getTime(),
       icon: 'clipboard', color: 'var(--info)',
       title: t('progress.mockCompleted'),
-      meta: att.band_score != null ? t('progress.overallMeta', { band: att.band_score.toFixed(1) }) : t('progress.submitted'),
+      meta: att.band_score == null ? t('progress.submitted')
+        // One attempt is one skill, so its band is not the overall one.
+        : att.skill ? `${t('dashboard.' + att.skill)}: ${att.band_score.toFixed(1)}` : att.band_score.toFixed(1),
     })),
   ]
     .filter(e => !Number.isNaN(e.ts))
