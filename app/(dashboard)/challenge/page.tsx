@@ -103,7 +103,7 @@ export default function ChallengePage() {
           {allTaken && (
             <div role="status" className="gm-result near">
               {t(pro && !friendPro ? 'challenge.allTakenPro' : 'challenge.allTaken')}
-              <button type="button" className="btn" onClick={() => create(true)} disabled={busy} style={{ marginTop: 10 }}>{t('challenge.takeAgain')}</button>
+              <button type="button" className="btn" onClick={() => create(true)} disabled={busy} style={{ display: 'flex', marginTop: 10, whiteSpace: 'normal' }}>{t('challenge.takeAgain')}</button>
             </div>
           )}
           {made && (

@@ -1846,9 +1846,9 @@
     "err_other": "Xatolik. Yana urinib ko'ring.",
     "friendPro": "Do'stimda ham Pro bor",
     "friendProNote": "Unda faqat bepul testlardan emas, barcha testlardan tanlaymiz.",
-    "allTaken": "Bu bo'limdagi barcha testlarni topshirib bo'lgansiz. Birini qayta topshirish mumkin: faqat yangi natija hisobga olinadi.",
+    "allTaken": "Bu bo'limda bellashuv uchun mavjud barcha testlarni topshirib bo'lgansiz. Birini qayta topshirish mumkin: faqat yangi natija hisobga olinadi.",
     "allTakenPro": "Bu bo'limdagi barcha bepul testlarni topshirib bo'lgansiz. Do'stingizda Pro bo'lsa, yuqoridagi belgini qo'ying. Yoki testni qayta topshiring: faqat yangi natija hisobga olinadi.",
-    "takeAgain": "Topshirilgan test uchun kod olish"
+    "takeAgain": "Qayta topshirish kodi"
   },
   "capy": {
     "open": "Sayt bo'yicha yordamchi Capy’dan so'rash",

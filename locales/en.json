@@ -1846,9 +1846,9 @@
     "err_other": "Something went wrong. Try again.",
     "friendPro": "My friend has Pro too",
     "friendProNote": "Then we choose from all tests, not only the free ones.",
-    "allTaken": "You have already taken every test in this section. You can take one of them again: only the new attempt will count.",
+    "allTaken": "You have already taken every test available for this challenge. You can take one of them again: only the new attempt will count.",
     "allTakenPro": "You have already taken every free test in this section. If your friend has Pro, tick the box above. Or take a test again: only the new attempt will count.",
-    "takeAgain": "Get a code for a test I have taken"
+    "takeAgain": "Use a test I have taken"
   },
   "capy": {
     "open": "Ask Capy, the site guide",
