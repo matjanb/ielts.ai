@@ -950,7 +950,7 @@
   },
   "progress": {
     "title": "Taraqqiyot",
-    "subMocks": "ta test yakunlandi",
+    "subMocks": "Yakunlangan testlar",
     "subPracticed": "mashq",
     "week": "Hafta",
     "month": "Oy",
@@ -1661,7 +1661,7 @@
     "pro5": "Savol turlari boʻyicha mashq, soʻzlar, shaxsiy reja va strategiya",
     "proBtn": "Pro olish",
     "note": "Narxlar AQSH dollarida. Birinchi toʻlovdan keyin 7 kun ichida toʻliq summani qaytaramiz.",
-    "lead": "Bepul: toʻliq test hamda dastlabki 3 ta Reading va 3 ta Listening testi. Pro barcha testlarni ochadi va har bir javobni tekshiradi.",
+    "lead": "Bepul: bitta toʻliq test hamda dastlabki 3 ta Reading va 3 ta Listening testi. Pro barcha testlarni ochadi va har bir javobni tekshiradi.",
     "compare": "Tariflarni solishtirish",
     "what": "Nimalar kiradi",
     "v": {
@@ -1717,10 +1717,11 @@
     "a7": "schools@ielts.camp manziliga nechta oʻquvchingiz borligini yozing. Sinf uchun foydalanish haqida javob beramiz.",
     "sumTitle": "Qisqacha: toʻlov va pulni qaytarish",
     "sum1": "Toʻlov Paddle orqali oʻtadi. Obunani bekor qilmaguningizcha, u har bir toʻlangan muddat oxirida oʻzi uzaytiriladi.",
-    "sum2": "Obunani istalgan vaqtda sozlamalarda bekor qilish mumkin. Kirish huquqi toʻlangan muddat oxirigacha saqlanadi.",
-    "sum3": "Xariddan keyin 7 kun ichida soʻrasangiz, birinchi toʻlovni sababini soʻramay toʻliq qaytaramiz. {{email}} manziliga yozing.",
-    "sum4": "Uzaytirish uchun olingan toʻlov qaytarilmaydi, shuning uchun obunani uzaytirish sanasidan oldin bekor qiling. Ikki marta yoki xato yechilgan toʻlovni, shuningdek qonun talab qilgan har qanday toʻlovni qaytaramiz.",
-    "sumNote": "Bu qisqacha mazmun. Quyidagi ingliz tilidagi toʻliq matn amal qiladi."
+    "sum2": "Obunani istalgan vaqtda bekor qilish mumkin: sozlamalardagi «Boshqarish» tugmasi Paddle portalini ochadi. Kirish huquqi toʻlangan muddat oxirigacha saqlanadi.",
+    "sum3": "Xariddan keyin 7 kun ichida soʻrasangiz, birinchi toʻlovni toʻliq qaytaramiz, sababini tushuntirish shart emas. {{email}} manziliga yozing.",
+    "sum4": "Uzaytirish uchun olingan toʻlov qaytarilmaydi, shuning uchun obunani uzaytirish sanasidan oldin bekor qiling. Ikki marta yechilgan yoki texnik xato tufayli yechilgan toʻlovni, shuningdek qonun talab qilgan har qanday toʻlovni qaytaramiz.",
+    "sumNote": "Bu qisqacha mazmun. Ingliz tilidagi toʻliq matnlar amal qiladi:",
+    "sumRefund": "Qaytarish siyosati"
   },
   "home": {
     "sub": "IELTSni uyda topshirib koʻring. Sunʼiy intellekt inshoingiz va ogʻzaki javobingizni tahlil qilib, imtihongacha mashgʻulot rejasini taklif qiladi.",
@@ -1961,6 +1962,7 @@
     "hint": "Savolga qaytish uchun raqamini bosing. Notoʻgʻri javob uchun ball olib tashlanmaydi: boʻsh qoldirgandan koʻra taxmin qilgan yaxshi.",
     "back": "Testga qaytish",
     "submit": "Testni topshirish",
-    "submitAnyway": "Boʻsh javoblar bilan topshirish"
+    "submitAnyway": "Boʻsh javoblar bilan topshirish",
+    "submitting": "Topshirilmoqda…"
   }
 }

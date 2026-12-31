@@ -77,7 +77,7 @@ export function SubmitReview({ open, questions, answers, flags = [], partLabel, 
         <div className="submit-review-actions">
           <button type="button" className="btn btn-ghost" onClick={onClose}>{t('submitReview.back')}</button>
           <button type="button" className="btn btn-primary" disabled={submitting} onClick={onSubmit}>
-            {submitting ? t('reading.submitting') : empty.length > 0 ? t('submitReview.submitAnyway') : t('submitReview.submit')}
+            {submitting ? t('submitReview.submitting') : empty.length > 0 ? t('submitReview.submitAnyway') : t('submitReview.submit')}
           </button>
         </div>
       </div>
