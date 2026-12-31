@@ -9,6 +9,20 @@ const db = JSON.parse(readFileSync(dbFile, 'utf8'))
 
 // [test, a question of the passage, old phrase, new phrase]
 const PASSAGES = [
+  [1, 2, 'Unable to make flame for themselves, the earliest', 'Unable to make flame for themselves, and with no idea that this was within their power, the earliest'],
+  [1, 14, 'causing the phosphorus to self-combust.', 'causing the phosphorus to self-combust. A rival device, the Instantaneous Lightbox, had splints that caught fire when they were dipped in a small bottle of acid.'],
+  [1, 16, 'It went on to extol the myth that without zoos these animals will', 'It listed a number of endangered animals and went on to extol the myth that without zoos they will'],
+  [1, 23, 'The World Zoo Conservation Strategy (WZCS, September 1993).', 'The World Zoo Conservation Strategy (WZCS, September 1993), a document that sets out which zoos are fit for the task.'],
+  [1, 24, 'Robin Hill Adventure Park on the Isle of Wight was', 'The federation in Britain has been no more careful: one of its members, Robin Hill Adventure Park on the Isle of Wight, was'],
+  [1, 22, 'the international conference at London Zoo was held 30 years ago', 'the first international conference on breeding endangered species was held at London Zoo 30 years ago'],
+  [1, 32, 'The ability to prefabricate building sections led', 'In the 1960s, the ability to prefabricate building sections led'],
+  [1, 13, 'the Diamond Match Company pioneered book matches.', 'the Diamond Match Company pioneered book matches. A brewery soon had its name printed on ten million of them, and other firms copied the idea.'],
+  [1, 15, 'tipped with potassium chlorate.', 'tipped with potassium chlorate. Walker had the recipe from William Congreve, a maker of army rockets.'],
+  [1, 36, 'Such rapid and uncontrolled growth helped', 'Meanwhile, the new industries drew people from the countryside into the towns in great numbers, and this rapid and uncontrolled growth helped'],
+  [1, 36, 'helped to turn parts of cities into slums.', 'left whole districts overcrowded, dirty and poor.'],
+  [1, 37, 'A new style known as Modernism emerged.', 'A new style known as Modernism emerged. Its followers wanted a building to be plain and to do its job, so ornament of every kind was stripped away.'],
+  [1, 38, 'were among the most influential architects.', 'were among the most influential architects. However, the slump of the 1930s and then the war left little money for building, and it was only after 1950 that their ideas were widely put into practice.'],
+  [1, 40, 'made possible by light steel frames and safe passenger lifts.', 'made possible by light steel frames and safe passenger lifts. Both were developed because space in the cities was running out and more people had to be housed on a smaller area of ground.'],
   [2, 25, 'led to angry voices in the Senate.', 'led to angry voices in the Senate, which demanded punishment for the men behind them.'],
   [2, 20, 'the local coastline and sailing routes.', 'the local coastline and sailing routes, so they could easily slip away from any fleet sent after them.'],
   [2, 20, 'Caught in a trap, a slow merchant ship laden with goods had', 'Pirates waited for their victims there, and a slow merchant ship laden with goods had'],
@@ -36,6 +50,19 @@ const PASSAGES = [
   [7, 36, 'regulated by clocks and basins', 'regulated by locks and basins'],
   [7, 25, "we'd be depriving some humans of the control they presently enjoy.", "we'd be depriving some humans, such as the senior doctors who take these decisions today, of the control they presently enjoy."],
   [10, 22, 'embedded in the various shops and residences surrounding', 'embedded in the various shops and homes surrounding'],
+  [18, 1, 'Dance might hold some of the answers.', 'Dance might hold some of the answers. Nobody is suggesting that commuters should waltz to the office, pleasant as that sounds.'],
+  [18, 6, 'has a major impact on whether they are sustainable.', 'has a major impact on whether they are sustainable and on how well the people in them live.'],
+  [18, 29, "people's guesses were correct approximately 60% of the time.", "people's guesses were correct approximately 60% of the time, and the figure was much the same from one society to the next."],
+  [18, 39, 'based on provided profiles.', 'based on provided profiles. They were free to stop whenever they wanted.'],
+  [18, 40, 'We suggest that humour is not only enjoyable but more importantly, energising.', "'We suggest that humour is not only enjoyable but more importantly, energising.'"],
+  [18, 8, 'an engineering solution to pedestrian safety that makes crossings feel longer, introduces psychological barriers, and encourages', 'an engineering solution to pedestrian safety that also kept the traffic flowing. They steer people towards fixed access points, where the usual way over is to cross one carriageway, wait in the middle and then cross the other. This makes crossings feel longer, introduces psychological barriers, above all for those who are the least mobile, and encourages'],
+  [18, 18, 'the main way mammoths and Asian elephants differ.', 'the main way mammoths and Asian elephants differ. His team is working out which genetic traits made it possible for mammoths to survive so far north.'],
+  [18, 19, 'and extra insulating fat.', 'and extra insulating fat, all of them ways of cutting down heat loss.'],
+  [18, 26, 'than to bring back an extinct one.', 'than to bring back an extinct one, and in her view we are not doing nearly enough of that.'],
+  [18, 28, 'so started recording his own laugh tracks.', 'so started recording his own laugh tracks. He wanted people on their sofas to feel that they were sitting in a full theatre and sharing the joke with everyone around them.'],
+  [18, 30, 'and two high-status members.', 'and two high-status members. Each student was teased by the others in the group and then took a turn at teasing them.'],
+  [18, 31, 'based on their position of power.', 'based on their position of power, whereas high-status individuals laughed in the same dominant way whichever part they were playing.'],
+  [18, 38, 'Analysis revealed that high-status', 'Analysis revealed that, just as the team had expected, high-status'],
   [17, 1, 'The tree produces small, yellow,', 'Its dark green leaves are oval and end in a point. The tree produces small, yellow,'],
   [17, 5, 'the Arabs were the exclusive importers of the spice to Europe.', 'the Arabs were the exclusive importers of the spice to Europe. They sold it to Venetian merchants at a high price and kept its origin to themselves, so hardly anyone in Europe could say where it came from.'],
   [17, 7, 'took over the Banda Islands.', 'took over almost all of the Banda Islands.'],
@@ -50,6 +77,10 @@ const PASSAGES = [
 ]
 // [test, question, old phrase, new phrase]
 const QUESTIONS = [
+  [1, 2, 'that they could not create fire', 'that they could create fire'],
+  [1, 16, "London Zoo''s", "London Zoo's"],
+  [1, 25, "the writer''s response to Colin Tudge''s prediction", "the writer's response to Colin Tudge's prediction"],
+  [18, 31, 'In the fifth paragraph, what did', 'What did'],
   [2, 24, 'to Rome resulted in calls for punishment.', 'to Rome resulted in calls for ___ (25) for the pirates responsible.'],
   [2, 25, 'Attacks on vessels transporting grain to Rome', 'Attacks on vessels transporting ___ (24) to Rome'],
   [3, 27, 'in the field of mathematics.', 'in the field of mathematics because no other woman won the Fields Medal in her lifetime.'],
@@ -81,8 +112,10 @@ for (const [t, first, last, end, word] of LETTERS) for (let n = first; n <= last
   const all = 'ABCDEFGH'.slice(0, 'ABCDEFGH'.indexOf(end) + 1).split('')
   QUESTIONS.push([t, n, text.match(/^\[[^\]]*\]/)[0], `[Which ${word} contains the following information? Write the correct letter, A-${end}. NB You may use any letter more than once. ${all.map(l => `${l}=${word === 'section' ? 'Section' : 'Paragraph'} ${l}`).join(' ')}]`])
 }
-// [test, question, old key, new key]: more spellings accepted, nothing taken away.
-const KEYS = [[3, 6, 'railway', 'railway(s)']]
+// [test, question, old key, new key]: Mostly more ways to write the right answer. In 18 Q32 the videos were
+// chosen for humour, contentment or neutral feelings: that is "emotion", not "enjoyment".
+const KEYS = [[3, 6, 'railway', 'railway(s)'], [18, 32, 'G', 'F'],
+  [1, 29, 'timber and stone', 'timber and stone // stone and timber // timber, stone'], [1, 35, 'co-existence of styles', 'Post Modern // Postmodern // co-existence of styles'], [18, 21, 'insulating fat', 'insulating fat // fat']]
 
 const sql = v => `'${v.replaceAll("'", "''")}'`
 const at = (t, n) => { for (const s of db.filter(s => s.title === `Reading Test ${t}`)) { const q = s.questions.find(q => q.n === n); if (q) return { s, q } } throw new Error(`no ${t} Q${n}`) }
@@ -100,8 +133,8 @@ for (const [t, n, from, to] of KEYS) {
   const { q } = at(t, n); if (q.answer !== from) throw new Error(`key of ${t} Q${n} is ${q.answer}`); q.answer = to
   rows.key.push(`(${sql(q.id)}, ${sql(from)}, ${sql(to)})`)
 }
-writeFileSync(new URL('../supabase/content_fixes/reading_2027_01.sql', import.meta.url), `-- Built by content/reading-fixes.mjs. Texts of Reading passages and questions, one key that now
--- takes the plural too. Students' answers are not touched. Everything or nothing: a phrase that is not there
+writeFileSync(new URL('../supabase/content_fixes/reading_2027_01.sql', import.meta.url), `-- Built by content/reading-fixes.mjs. Texts of Reading passages and questions, five keys
+-- (four take more ways to write the answer, one was wrong). Students' answers are not touched. Everything or nothing: a phrase that is not there
 -- exactly once stops the whole script, so running it twice changes nothing.
 do $fix$
 declare r record; n int;
