@@ -130,10 +130,12 @@ export const POST = guarded(async (request: NextRequest) => {
       ai_feedback:          JSON.stringify(feedback),
     }
     let kept = false
+    let id: string | null = null
     if (user) {
       // Seed the user's history so the aha check shows up in Writing later.
-      const { error: saveErr } = await admin.from('writing_submissions').insert({ user_id: user.id, ...essay })
+      const { data: saved, error: saveErr } = await admin.from('writing_submissions').insert({ user_id: user.id, ...essay }).select('id').single()
       if (saveErr) await reportError('checker: essay not saved', saveErr)
+      id = saved?.id ?? null
     } else {
       // The full feedback is promised after sign-up: it waits to be opened there.
       kept = await keepGuestEssay(essay)
@@ -153,7 +155,7 @@ export const POST = guarded(async (request: NextRequest) => {
       teaserIssues: feedback.corrections.slice(0, 3).map(c =>
         user ? { quote: c.quote, issue: c.issue, fix: c.fix } : { quote: c.quote, issue: c.issue }),
       totalIssues: feedback.corrections.length,
-      ...(user ? { nextBandTip: feedback.next_band_tip } : { kept }),
+      ...(user ? { nextBandTip: feedback.next_band_tip, id } : { kept }),
       wordCount,
     })
   } catch (e) {

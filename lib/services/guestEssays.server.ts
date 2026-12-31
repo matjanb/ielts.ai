@@ -51,15 +51,16 @@ export async function waitingGuestEssays(): Promise<number> {
 /**
  * Move them into the student's account, newest first. Costs one quick check of the
  * student's own few: checking signed out must not be a way around that limit.
+ * A subscriber (`limit` null) pays nothing: their full checks have no such limit.
  */
-export async function claimGuestEssays(userId: string, limit: number): Promise<{ status: 'ok' | 'limit' | 'unavailable'; ids: string[] }> {
+export async function claimGuestEssays(userId: string, limit: number | null): Promise<{ status: 'ok' | 'limit' | 'unavailable'; ids: string[] }> {
   const token = await browserToken()
   if (!token || await waitingGuestEssays() === 0) return { status: 'ok', ids: [] }
   const db = createAdminClient()
-  const check = await claimCheck(db, hashKey(`user:${userId}`), LIFETIME_DAY, limit)
-  if (check.status !== 'ok') return { status: check.status, ids: [] }
+  const check = limit === null ? null : await claimCheck(db, hashKey(`user:${userId}`), LIFETIME_DAY, limit)
+  if (check && check.status !== 'ok') return { status: check.status, ids: [] }
   const { data, error } = await db.rpc('claim_guest_essays', { p_token_hash: tokenHash(token), p_user: userId })
-  if (error || !data?.length) await check.release()
+  if (error || !data?.length) await check?.release()
   if (error) throw error
   ;(await cookies()).delete({ name: COOKIE, path: '/', secure: process.env.NODE_ENV === 'production' })
   return { status: 'ok', ids: data ?? [] }

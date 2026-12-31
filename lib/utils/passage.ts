@@ -2,16 +2,21 @@
 // paragraph letter kept apart from the text. Highlights and quotes are addressed
 // by line number and character position in that text.
 
-export interface PassageLine { kind: 'title' | 'paragraph'; letter?: string; text: string }
+export interface PassageLine { kind: 'title' | 'subtitle' | 'paragraph'; letter?: string; text: string }
 
 export function passageLines(text: string): PassageLine[] {
   const normalized = text.replace(/\\n/g, '\n')
   const lettered = /\n[A-H]\s{1,3}[A-Z]/.test(normalized) || /^[A-H]\s{1,3}[A-Z]/m.test(normalized)
-  return normalized.split('\n').filter(Boolean).map((line, i) => {
+  const lines = normalized.split('\n').filter(Boolean)
+  // "PASSAGE 2: …", "You should spend about 20 minutes…", then a short line: the subtitle,
+  // not a paragraph. Questions about "the first paragraph" start counting after it.
+  const subtitled = /^You should spend/.test(lines[1]?.trim() ?? '') && (lines[2]?.trim().length ?? 0) < 180
+  return lines.map((line, i) => {
     const trimmed = line.trim()
     // The title, and a one-line subtitle when there is one. A long second line is
     // already the first paragraph: it must keep its letter and normal weight.
     if (i === 0 || (i === 1 && trimmed.length < 160)) return { kind: 'title', text: trimmed }
+    if (i === 2 && subtitled) return { kind: 'subtitle', text: trimmed }
     const match = lettered ? trimmed.match(/^([A-H])\s{1,3}(.+)/) : null
     return match ? { kind: 'paragraph', letter: match[1], text: match[2].trim() } : { kind: 'paragraph', text: trimmed }
   })

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getApiUser, guarded } from '@/lib/api/helpers'
+import { getApiUser, guarded, hasActiveSubscription } from '@/lib/api/helpers'
 import { claimGuestEssays, waitingGuestEssays } from '@/lib/services/guestEssays.server'
 import { checksFor } from '@/lib/services/checkerQuota.server'
 
@@ -19,7 +19,8 @@ export const GET = guarded(async () => {
 export const POST = guarded(async () => {
   const user = await getApiUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  const { status, ids } = await claimGuestEssays(user.id, await checksFor(user.id))
+  const { status, ids } = await claimGuestEssays(user.id,
+    await hasActiveSubscription(user.id) ? null : await checksFor(user.id))
   if (status === 'limit') return NextResponse.json({ error: 'limit' }, { status: 429 })
   if (status === 'unavailable') return NextResponse.json({ error: 'Please try again in a moment.' }, { status: 503 })
   return NextResponse.json({ ids })

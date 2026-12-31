@@ -125,11 +125,11 @@ kz: Тізім "extra insulating fat" деп аяқталады; "extra" сөз�
 uz: Ro'yxat "extra insulating fat" bilan tugaydi; "extra" so'zi "more" so'ziga mos.
 kg: Тизме "extra insulating fat" менен бүтөт; "extra" сөзү "more" дегенге туура келет.
 22 16
-en: Large mammals in the tundra "could also reduce carbon emissions"; "reduce" matches "decrease".
-ru: Крупные животные в тундре "could also reduce carbon emissions"; "reduce" соответствует "decrease".
-kz: Тундрадағы ірі жануарлар "could also reduce carbon emissions"; "reduce" сөзі "decrease" дегенге сәйкес.
-uz: Tundradagi yirik hayvonlar "could also reduce carbon emissions"; "reduce" so'zi "decrease" so'ziga mos.
-kg: Тундрадагы ири жаныбарлар "could also reduce carbon emissions"; "reduce" сөзү "decrease" дегенге туура келет.
+en: Large mammals in the tundra "could also reduce carbon emissions"; "reduce" matches "decreasing".
+ru: Крупные животные в тундре "could also reduce carbon emissions"; "reduce" соответствует "decreasing".
+kz: Тундрадағы ірі жануарлар "could also reduce carbon emissions"; "reduce" сөзі "decreasing" дегенге сәйкес.
+uz: Tundradagi yirik hayvonlar "could also reduce carbon emissions"; "reduce" so'zi "decreasing" so'ziga mos.
+kg: Тундрадагы ири жаныбарлар "could also reduce carbon emissions"; "reduce" сөзү "decreasing" дегенге туура келет.
 23 5,6
 en: In the part on Archer's work we read that "thylacines would have prevented this spread" of a tumour among Tasmanian devils.
 ru: В части об Арчере сказано, что "thylacines would have prevented this spread", то есть опухоли у тасманийских дьяволов.
@@ -143,11 +143,11 @@ kz: Шапиро бұл технология "help understand why species went e
 uz: Shapiro bu texnologiya "help understand why species went extinct" uchun kerak deydi, ya'ni sabablarini topishga.
 kg: Шапиро бул технология "help understand why species went extinct" үчүн керек дейт, башкача айтканда, себептерин табууга.
 25 9,11
-en: The new pigeon could "re-establish forest disturbance, creating habitat necessary for many other native species".
-ru: Новый голубь мог бы "re-establish forest disturbance, creating habitat necessary for many other native species", то есть обновить лес.
-kz: Жаңа кептер "re-establish forest disturbance, creating habitat necessary for many other native species", яғни орманды жаңартар еді.
-uz: Yangi kaptar "re-establish forest disturbance, creating habitat necessary for many other native species", ya'ni o'rmonni yangilar edi.
-kg: Жаңы көгүчкөн "re-establish forest disturbance, creating habitat necessary for many other native species", башкача айтканда, токойду жаңыртмак.
+en: The new pigeon could "re-establish the forest disturbance that allows new plants to grow".
+ru: Новый голубь мог бы "re-establish the forest disturbance that allows new plants to grow", то есть обновить лес.
+kz: Жаңа кептер "re-establish the forest disturbance that allows new plants to grow", яғни орманды жаңартар еді.
+uz: Yangi kaptar "re-establish the forest disturbance that allows new plants to grow", ya'ni o'rmonni yangilar edi.
+kg: Жаңы көгүчкөн "re-establish the forest disturbance that allows new plants to grow", башкача айтканда, токойду жаңыртмак.
 26 18
 en: Shapiro says that we must save threatened species and that "we are not doing nearly enough of that".
 ru: Шапиро говорит, что надо спасать виды под угрозой, а "we are not doing nearly enough of that".

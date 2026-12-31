@@ -119,11 +119,11 @@ kz: Қарақшыларда "unsurpassed knowledge of the local coastline and s
 uz: Qaroqchilarda "unsurpassed knowledge of the local coastline and sailing routes" bo'lgan, shuning uchun ular "could then easily slip away from any fleet".
 kg: Каракчыларда "unsurpassed knowledge of the local coastline and sailing routes" болгон, ошондуктан алар "could then easily slip away from any fleet".
 21 11,12
-en: Some areas were hilly and hard to farm, so people there "relied heavily on marine resources".
-ru: Местами земля была гористой, и жители "relied heavily on marine resources", то есть жили за счёт моря.
-kz: Кей жерлер таулы болған, тұрғындар "relied heavily on marine resources", яғни теңізге сүйеніп күн көрген.
-uz: Ba'zi joylar tog'li bo'lgan, aholi "relied heavily on marine resources", ya'ni dengiz hisobiga yashagan.
-kg: Кээ бир жерлер тоолуу болгон, тургундар "relied heavily on marine resources", башкача айтканда, деңиздин эсебинен жашашкан.
+en: Some areas were hilly and hard to farm, so people there "relied far more on marine resources than on farming".
+ru: Местами земля была гористой, и жители "relied far more on marine resources than on farming", то есть жили за счёт моря.
+kz: Кей жерлер таулы болған, тұрғындар "relied far more on marine resources than on farming", яғни теңізге сүйеніп күн көрген.
+uz: Ba'zi joylar tog'li bo'lgan, aholi "relied far more on marine resources than on farming", ya'ni dengiz hisobiga yashagan.
+kg: Кээ бир жерлер тоолуу болгон, тургундар "relied far more on marine resources than on farming", башкача айтканда, деңиздин эсебинен жашашкан.
 22 31,32
 en: "Even high-ranking members of the state were not beyond engaging in such activities", for example ambassadors.
 ru: "Even high-ranking members of the state were not beyond engaging in such activities", например послы.

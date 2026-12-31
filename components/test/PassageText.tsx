@@ -20,6 +20,9 @@ export function PassageText({ text, marks = [], onMarkClick }: {
         if (line.kind === 'title') {
           return <p key={i} data-line={i} style={{ fontWeight: 700, color: 'var(--text)', fontSize: 17, margin: 0 }}>{content}</p>
         }
+        if (line.kind === 'subtitle') {
+          return <p key={i} data-line={i} style={{ fontStyle: 'italic', fontWeight: 600, color: 'var(--text)', margin: 0 }}>{content}</p>
+        }
         if (line.letter) {
           return (
             <div key={i} style={{ display: 'flex', gap: 10 }}>

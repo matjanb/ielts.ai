@@ -1,10 +1,24 @@
--- Built by content/reading-fixes.mjs. Texts of Reading passages and questions, six keys
--- (five take more ways to write the answer, one was wrong). Students' answers are not touched. Everything or nothing: a phrase that is not there
+-- Built by content/reading-fixes.mjs. Texts of Reading passages and questions, ten keys
+-- (nine take more ways to write the answer, one was wrong). Students' answers are not touched. Everything or nothing: a phrase that is not there
 -- exactly once stops the whole script, so running it twice changes nothing.
 do $fix$
 declare r record; n int;
 begin
   for r in select * from (values
+('c1000000-0000-0000-0000-000000000002', 'a life-enhancing technology.\n\nTo early man', 'a life-enhancing technology. To early man'),
+('c1900000-0000-0000-0000-000000000001', 'This all changed in the early 1990s with', 'This changed with'),
+('c1900000-0000-0000-0000-000000000021', 'In the ancient times, the inhabitants of these areas relied heavily on marine resources.', 'In ancient times, the inhabitants of these areas relied far more on marine resources than on farming.'),
+('c1900000-0000-0000-0000-000000000041', 'A group of British workers who became known as Luddites were British weavers', 'The Luddites were British weavers'),
+('c1900000-0000-0000-0000-000000000054', 'But should the person feel there are too many demands placed on them, the more likely', 'But the more demands a person feels are placed on them, the more likely'),
+('c1900000-0000-0000-0000-000000000067', 'That trail took her', 'That hike took her'),
+('c1900000-0000-0000-0000-000000000067', 'Zurich Polytechnic - though they let him in because of high physics and maths scores.', 'Zurich Polytechnic, despite high physics and maths scores, and was only admitted a year later.'),
+('c1800000-0000-0000-0000-000000000027', 'hundreds to thousands of large constellations of satellites to space', 'large constellations of hundreds to thousands of satellites'),
+('c1800000-0000-0000-0000-000000000041', 'corresponding to astrological phenomena', 'corresponding to astronomical phenomena'),
+('c1800000-0000-0000-0000-000000000041', 'As early as the 1970s, geologists', 'Since the 1970s, geologists'),
+('c1800000-0000-0000-0000-000000000054', 'to smoke in restaurants are signs of progress', 'to smoke in restaurants, is a sign of progress'),
+('c1800000-0000-0000-0000-000000001014', '80 percent of the surrounding area when', '80 percent of the surrounding area''s energy needs when'),
+('c1500000-0000-0000-0000-000000001825', 'could re-establish forest disturbance, creating', 'could re-establish the forest disturbance that allows new plants to grow, creating'),
+('c1500000-0000-0000-0000-000000001827', 'the BBC comedy Mr. Bean', 'the British comedy Mr. Bean'),
 ('c1000000-0000-0000-0000-000000000002', 'Unable to make flame for themselves, the earliest', 'Unable to make flame for themselves, and with no idea that this was within their power, the earliest'),
 ('c1000000-0000-0000-0000-000000000014', 'causing the phosphorus to self-combust.', 'causing the phosphorus to self-combust. A rival device, the Instantaneous Lightbox, had splints that caught fire when they were dipped in a small bottle of acid.'),
 ('c1000000-0000-0000-0000-000000000016', 'It went on to extol the myth that without zoos these animals will', 'It listed a number of endangered animals and went on to extol the myth that without zoos they will'),
@@ -82,6 +96,15 @@ begin
     if n <> 1 then raise exception 'passage of %: "%" is not there once', r.q, r.a; end if;
   end loop;
   for r in select * from (values
+('c1900000-0000-0000-0000-000000000022', 'shortly after the Iliad and the Odyssey were written', 'shortly after Thucydides'' death'),
+('c1900000-0000-0000-0000-000000000022', 'in certain ancient Greek texts', 'in the work of an ancient Greek historian'),
+('c1900000-0000-0000-0000-000000000023', 'shortly after the Iliad and the Odyssey were written', 'shortly after Thucydides'' death'),
+('c1900000-0000-0000-0000-000000000023', 'in certain ancient Greek texts', 'in the work of an ancient Greek historian'),
+('c1900000-0000-0000-0000-000000000033', 'Spinoza believed that a distinct ___ (33) is involved in these stages.', 'Spinoza believed that people accept information first, and that a distinct ___ (33) is involved in verifying or rejecting it.'),
+('c1900000-0000-0000-0000-000000000053', 'who were arrested near Huddersfield', 'who were shot near Huddersfield'),
+('c1800000-0000-0000-0000-000000000010', 'Urban farming relies more on electricity than some other types of farming.', 'Aeroponic farming relies more on electricity than other types of farming.'),
+('c1500000-0000-0000-0000-000000001819', 'introducing Asian elephants to the tundra', 'returning mammoth-like animals to the tundra'),
+('c1500000-0000-0000-0000-000000001822', 'Repopulating the tundra would also have an impact on the environment, which could help to reduce temperatures and decrease ___ (22).', 'Repopulating the tundra could also help the environment by decreasing ___ (22).'),
 ('c1000000-0000-0000-0000-000000000002', 'that they could not create fire', 'that they could create fire'),
 ('c1000000-0000-0000-0000-000000000016', 'London Zoo''''s', 'London Zoo''s'),
 ('c1000000-0000-0000-0000-000000000025', 'the writer''''s response to Colin Tudge''''s prediction', 'the writer''s response to Colin Tudge''s prediction'),
@@ -153,7 +176,11 @@ begin
 ('c1500000-0000-0000-0000-000000001832', 'G', 'F'),
 ('c1000000-0000-0000-0000-000000000029', 'timber and stone', 'timber and stone // stone and timber // timber, stone'),
 ('c1000000-0000-0000-0000-000000000035', 'co-existence of styles', 'Post Modern // Postmodern // co-existence of styles'),
+('c1800000-0000-0000-0000-000000000002', '1,000 kg', '1,000 kg // 1,000kg // 1,000 kilograms'),
+('c1800000-0000-0000-0000-000000000041', 'deer antlers', '(deer) antlers'),
+('c1800000-0000-0000-0000-000000000042', 'timber posts', '(timber) posts'),
 ('c1500000-0000-0000-0000-000000001818', 'genetic traits', '(genetic) traits'),
+('c1500000-0000-0000-0000-000000001822', 'carbon emissions', '(carbon) emissions'),
 ('c1500000-0000-0000-0000-000000001821', 'insulating fat', 'insulating fat // fat')
   ) v(q, a, b) loop
     update public.questions x set correct_answer = r.b where x.id = r.q::uuid and x.correct_answer = r.a;

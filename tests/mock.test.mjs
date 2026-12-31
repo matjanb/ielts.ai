@@ -109,6 +109,13 @@ test('highlights cut the text without losing a character', () => {
   assert.deepEqual(passageLines('Title\nA short subtitle\nA  First paragraph here.\nB  Second one.').map(l => l.letter), [undefined, undefined, 'A', 'B'])
 })
 
+test('a subtitle is not the first paragraph', () => {
+  const head = 'PASSAGE 2: Title\n\nYou should spend about 20 minutes on Questions 14-26.\n\n'
+  const kinds = text => passageLines(text).map(l => l.kind)
+  assert.deepEqual(kinds(head + 'A line about the text.\n\nThe first paragraph.'), ['title', 'title', 'subtitle', 'paragraph'])
+  assert.deepEqual(kinds(head + 'A long first paragraph. '.repeat(12) + '\n\nSecond.'), ['title', 'title', 'paragraph', 'paragraph'])
+})
+
 test('only real words count in an essay, not punctuation or rows of digits', async () => {
   const { countWords } = await import('../lib/ielts/wordCount.ts')
   assert.equal(countWords(''), 0)

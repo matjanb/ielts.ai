@@ -9,6 +9,20 @@ const db = JSON.parse(readFileSync(dbFile, 'utf8'))
 
 // [test, a question of the passage, old phrase, new phrase]
 const PASSAGES = [
+  [1, 2, 'a life-enhancing technology.\\n\\nTo early man', 'a life-enhancing technology. To early man'],
+  [2, 1, 'This all changed in the early 1990s with', 'This changed with'],
+  [2, 21, 'In the ancient times, the inhabitants of these areas relied heavily on marine resources.', 'In ancient times, the inhabitants of these areas relied far more on marine resources than on farming.'],
+  [3, 1, 'A group of British workers who became known as Luddites were British weavers', 'The Luddites were British weavers'],
+  [3, 14, 'But should the person feel there are too many demands placed on them, the more likely', 'But the more demands a person feels are placed on them, the more likely'],
+  [3, 27, 'That trail took her', 'That hike took her'],
+  [3, 27, 'Zurich Polytechnic - though they let him in because of high physics and maths scores.', 'Zurich Polytechnic, despite high physics and maths scores, and was only admitted a year later.'],
+  [6, 27, 'hundreds to thousands of large constellations of satellites to space', 'large constellations of hundreds to thousands of satellites'],
+  [7, 1, 'corresponding to astrological phenomena', 'corresponding to astronomical phenomena'],
+  [7, 1, 'As early as the 1970s, geologists', 'Since the 1970s, geologists'],
+  [7, 14, 'to smoke in restaurants are signs of progress', 'to smoke in restaurants, is a sign of progress'],
+  [10, 14, '80 percent of the surrounding area when', "80 percent of the surrounding area's energy needs when"],
+  [18, 25, 'could re-establish forest disturbance, creating', 'could re-establish the forest disturbance that allows new plants to grow, creating'],
+  [18, 27, 'the BBC comedy Mr. Bean', 'the British comedy Mr. Bean'],
   [1, 2, 'Unable to make flame for themselves, the earliest', 'Unable to make flame for themselves, and with no idea that this was within their power, the earliest'],
   [1, 14, 'causing the phosphorus to self-combust.', 'causing the phosphorus to self-combust. A rival device, the Instantaneous Lightbox, had splints that caught fire when they were dipped in a small bottle of acid.'],
   [1, 16, 'It went on to extol the myth that without zoos these animals will', 'It listed a number of endangered animals and went on to extol the myth that without zoos they will'],
@@ -81,6 +95,15 @@ const PASSAGES = [
 ]
 // [test, question, old phrase, new phrase]
 const QUESTIONS = [
+  [2, 22, 'shortly after the Iliad and the Odyssey were written', "shortly after Thucydides' death"],
+  [2, 22, 'in certain ancient Greek texts', 'in the work of an ancient Greek historian'],
+  [2, 23, 'shortly after the Iliad and the Odyssey were written', "shortly after Thucydides' death"],
+  [2, 23, 'in certain ancient Greek texts', 'in the work of an ancient Greek historian'],
+  [2, 33, 'Spinoza believed that a distinct ___ (33) is involved in these stages.', 'Spinoza believed that people accept information first, and that a distinct ___ (33) is involved in verifying or rejecting it.'],
+  [3, 13, 'who were arrested near Huddersfield', 'who were shot near Huddersfield'],
+  [6, 10, 'Urban farming relies more on electricity than some other types of farming.', 'Aeroponic farming relies more on electricity than other types of farming.'],
+  [18, 19, 'introducing Asian elephants to the tundra', 'returning mammoth-like animals to the tundra'],
+  [18, 22, 'Repopulating the tundra would also have an impact on the environment, which could help to reduce temperatures and decrease ___ (22).', 'Repopulating the tundra could also help the environment by decreasing ___ (22).'],
   [1, 2, 'that they could not create fire', 'that they could create fire'],
   [1, 16, "London Zoo''s", "London Zoo's"],
   [1, 25, "the writer''s response to Colin Tudge''s prediction", "the writer's response to Colin Tudge's prediction"],
@@ -118,7 +141,7 @@ for (const [t, first, last, end, word] of LETTERS) for (let n = first; n <= last
 // [test, question, old key, new key]: Mostly more ways to write the right answer. In 18 Q32 the videos were
 // chosen for humour, contentment or neutral feelings: that is "emotion", not "enjoyment".
 const KEYS = [[3, 6, 'railway', 'railway(s)'], [18, 32, 'G', 'F'],
-  [1, 29, 'timber and stone', 'timber and stone // stone and timber // timber, stone'], [1, 35, 'co-existence of styles', 'Post Modern // Postmodern // co-existence of styles'], [18, 18, 'genetic traits', '(genetic) traits'], [18, 21, 'insulating fat', 'insulating fat // fat']]
+  [1, 29, 'timber and stone', 'timber and stone // stone and timber // timber, stone'], [1, 35, 'co-existence of styles', 'Post Modern // Postmodern // co-existence of styles'], [6, 2, '1,000 kg', '1,000 kg // 1,000kg // 1,000 kilograms'], [7, 1, 'deer antlers', '(deer) antlers'], [7, 2, 'timber posts', '(timber) posts'], [18, 18, 'genetic traits', '(genetic) traits'], [18, 22, 'carbon emissions', '(carbon) emissions'], [18, 21, 'insulating fat', 'insulating fat // fat']]
 
 const sql = v => `'${v.replaceAll("'", "''")}'`
 const at = (t, n) => { for (const s of db.filter(s => s.title === `Reading Test ${t}`)) { const q = s.questions.find(q => q.n === n); if (q) return { s, q } } throw new Error(`no ${t} Q${n}`) }
@@ -136,8 +159,8 @@ for (const [t, n, from, to] of KEYS) {
   const { q } = at(t, n); if (q.answer !== from) throw new Error(`key of ${t} Q${n} is ${q.answer}`); q.answer = to
   rows.key.push(`(${sql(q.id)}, ${sql(from)}, ${sql(to)})`)
 }
-writeFileSync(new URL('../supabase/content_fixes/reading_2027_01.sql', import.meta.url), `-- Built by content/reading-fixes.mjs. Texts of Reading passages and questions, six keys
--- (five take more ways to write the answer, one was wrong). Students' answers are not touched. Everything or nothing: a phrase that is not there
+writeFileSync(new URL('../supabase/content_fixes/reading_2027_01.sql', import.meta.url), `-- Built by content/reading-fixes.mjs. Texts of Reading passages and questions, ten keys
+-- (nine take more ways to write the answer, one was wrong). Students' answers are not touched. Everything or nothing: a phrase that is not there
 -- exactly once stops the whole script, so running it twice changes nothing.
 do $fix$
 declare r record; n int;
