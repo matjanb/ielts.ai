@@ -15,7 +15,7 @@ export type AddressLang = (typeof ADDRESS_LANGS)[number]
  * address for all. Each page here needs its file in app/ru, app/kz, app/kg and
  * app/uz: a test checks that none is missing.
  */
-export const LOCALIZED_PATHS = ['/', '/pricing']
+export const LOCALIZED_PATHS = ['/', '/pricing', '/essay-checker']
 const LOCALIZED = new Set(LOCALIZED_PATHS)
 
 /** The code a browser, a screen reader and a search engine know: ours for Kazakh and Kyrgyz are the countries'. */

@@ -46,3 +46,15 @@ export async function pricingMetadata(lang: Language): Promise<Metadata> {
     openGraph: preview(lang, '/pricing', title, description),
   }
 }
+
+export async function checkerMetadata(lang: Language): Promise<Metadata> {
+  const t = await serverT(lang)
+  const title = t('checker.metaTitle'), short = t('checker.ogDesc')
+  return {
+    title,
+    description: t('checker.metaDesc'),
+    alternates: addresses(lang, '/essay-checker'),
+    openGraph: preview(lang, '/essay-checker', title, short),
+    twitter: { card: 'summary_large_image', title, description: short },
+  }
+}

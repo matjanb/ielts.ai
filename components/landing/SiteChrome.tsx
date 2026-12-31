@@ -67,7 +67,7 @@ export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pric
           <Link href={to('/#how')}>{t('home.navPlan')}</Link>
           <Link href={to('/#bro')}>{t('home.navBro')}</Link>
           <Link href={to('/pricing')} aria-current={page === 'pricing' ? 'page' : undefined}>{t('nav.pricing')}</Link>
-          <Link className="only-menu" href="/essay-checker">{t('nav.essayChecker')}</Link>
+          <Link className="only-menu" href={to('/essay-checker')}>{t('nav.essayChecker')}</Link>
           <a className="only-menu" href={SCHOOLS_MAIL}>{t('footer.navSchools')}</a>
           <Link className={signedIn ? 'only-menu' : undefined} href={account[0]}>{t(account[1])}</Link>
           {!signedIn && <Link className="only-menu" href="/signup" onClick={() => savePendingPlan(null)}>{t('plans.freeBtn')}</Link>}
@@ -87,7 +87,7 @@ export function SiteFooter() {
   return (
     <footer className="hm-foot"><div className="hm-w">
       <ul>
-        <li><Link href="/essay-checker">{t('nav.essayChecker')}</Link></li>
+        <li><Link href={to('/essay-checker')}>{t('nav.essayChecker')}</Link></li>
         <li><Link href={to('/pricing')}>{t('nav.pricing')}</Link></li>
         <li><a href={SCHOOLS_MAIL}>{t('footer.navSchools')}</a></li>
         <li><a href={SUPPORT_MAIL}>{t('footer.navContact')}</a></li>

@@ -18,7 +18,7 @@ const inEveryLanguage = (path: string, rest: Omit<Entry, 'url'>): Entry[] =>
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...inEveryLanguage('/', { changeFrequency: 'weekly', priority: 1 }),
-    { url: `${base}/essay-checker`, changeFrequency: 'weekly', priority: 0.9 },
+    ...inEveryLanguage('/essay-checker', { changeFrequency: 'weekly', priority: 0.9 }),
     ...inEveryLanguage('/pricing', { changeFrequency: 'monthly', priority: 0.8 }),
     { url: `${base}/signup`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${base}/login`, changeFrequency: 'monthly', priority: 0.3 },

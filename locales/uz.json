@@ -1552,7 +1552,20 @@
     "signedInFree": "Shaxsiy kabinetimga oʻtish →",
     "gateLostT": "Toʻliq tahlil saqlanmadi",
     "gateLostS": "Bepul roʻyxatdan oʻting va bu inshoni qayta tekshiring: kabinetda toʻliq tahlil darhol ochiladi.",
-    "openFull": "Toʻliq tahlilni ochish →"
+    "openFull": "Toʻliq tahlilni ochish →",
+    "metaTitle": "IELTS inshosini onlayn bepul tekshirish: SI ball qoʻyadi",
+    "metaDesc": "IELTS Writing Task 1 yoki Task 2 inshongizni joylang va SI qoʻygan ball hamda toʻrtta mezon boʻyicha tahlilni darhol oling. Bepul, roʻyxatdan oʻtmasdan.",
+    "ogDesc": "IELTS inshongizga SI bir necha soniyada ball qoʻyadi. Bepul, roʻyxatdan oʻtmasdan.",
+    "appName": "SI yordamida IELTS inshosi va ballini tekshirish",
+    "faqTitle": "IELTS inshosini tekshirish haqida",
+    "faq1q": "IELTS inshosini bepul tekshirish qanday ishlaydi?",
+    "faq1a": "IELTS Writing Task 1 yoki Task 2 inshongizni joylang, SI imtihonchi uni toʻrtta rasmiy mezon boʻyicha darhol baholaydi: Task Achievement/Response, Coherence & Cohesion, Lexical Resource va Grammatical Range & Accuracy.",
+    "faq2q": "IELTS ballini tekshirish bepulmi?",
+    "faq2a": "Ha. Umumiy ball va xatolarning bir nechta namunasini bepul va roʻyxatdan oʻtmasdan olasiz. Har bir mezon boʻyicha toʻliq tahlil va tuzatishlarni ochish uchun bepul roʻyxatdan oʻting.",
+    "faq3q": "SI qoʻygan IELTS Writing balli qanchalik aniq?",
+    "faq3a": "SI inshoni IELTS Writing boʻyicha toʻrtta rasmiy mezon asosida baholaydi. Ballni rasmiy natija emas, taxminiy moʻljal deb qabul qiling: imtihondagi natijangiz farq qilishi mumkin. Bepul hisobda har bir mezon boʻyicha tahlil va tuzatishlar qoʻshiladi.",
+    "faq4q": "Writing Task 1 va Task 2 ikkalasini ham tekshirsa boʻladimi?",
+    "faq4a": "Ha. Task 1 (hisobot yoki xat) yoki Task 2 (fikr yoki muhokama inshosi)ni tanlang, javobingiz tegishli mezonlar boʻyicha baholanadi."
   },
   "oops": {
     "errTitle": "Nimadir xato ketdi",

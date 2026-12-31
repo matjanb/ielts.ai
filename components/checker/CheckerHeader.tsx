@@ -2,8 +2,8 @@
 
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 
-// Title of the free essay checker, in the visitor's language. The FAQ below it
-// stays in English on purpose: it is written for search engines.
+// Title of the free essay checker, in the visitor's language. The questions
+// below it come from the server, in the language of the address.
 export function CheckerHeader() {
   const { t } = useLanguage()
   return (

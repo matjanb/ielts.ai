@@ -1552,7 +1552,20 @@
     "signedInFree": "Go to my account →",
     "gateLostT": "The full breakdown was not saved",
     "gateLostS": "Sign up free and check this essay again: in your account the full breakdown opens straight away.",
-    "openFull": "Open the full breakdown →"
+    "openFull": "Open the full breakdown →",
+    "metaTitle": "Free AI IELTS Essay Checker — Instant Band Score",
+    "metaDesc": "Paste your IELTS Writing Task 1 or Task 2 essay and get an instant AI band score with a breakdown across Task, Coherence, Lexical Resource and Grammar. Free, no login.",
+    "ogDesc": "Instant AI band score for your IELTS essay. Free, no login.",
+    "appName": "AI IELTS Essay & Band Score Checker",
+    "faqTitle": "About the IELTS essay band checker",
+    "faq1q": "How does the free IELTS essay checker work?",
+    "faq1a": "Paste your IELTS Writing Task 1 or Task 2 essay and our AI examiner instantly estimates your band score across the four official criteria — Task Achievement/Response, Coherence & Cohesion, Lexical Resource and Grammatical Range & Accuracy.",
+    "faq2q": "Is the IELTS band score checker free?",
+    "faq2a": "Yes. You get an instant overall band score and a sample of issues for free, no login required. Sign up free to unlock the full per-criterion feedback and corrections.",
+    "faq3q": "How accurate is the AI IELTS writing score?",
+    "faq3a": "The AI marks your essay against the four official IELTS Writing criteria. Treat the score as a guide, not an official band: your result in the exam may differ. A free account adds feedback on each criterion and corrections.",
+    "faq4q": "Can I check both Writing Task 1 and Task 2?",
+    "faq4a": "Yes — choose Task 1 (report/letter) or Task 2 (opinion/discussion essay) and the checker grades it against the right criteria."
   },
   "oops": {
     "errTitle": "Something went wrong",

@@ -32,11 +32,12 @@ test('pages that exist in every language get the language in front', () => {
   assert.equal(localePath('kz', '/pricing'), '/kz/pricing')
   assert.equal(localePath('en', '/'), '/')
   assert.equal(localePath('en', '/pricing'), '/pricing')
+  assert.equal(localePath('uz', '/essay-checker'), '/uz/essay-checker')
 })
 
 test('pages with one address for all languages stay as they are', () => {
   assert.equal(localePath('ru', '/login'), '/login')
-  assert.equal(localePath('uz', '/essay-checker'), '/essay-checker')
+  assert.equal(localePath('uz', '/terms'), '/terms')
   assert.equal(localePath('kg', '/dashboard'), '/dashboard')
 })
 
@@ -47,7 +48,7 @@ test('an anchor or a query stays at the end of the address', () => {
 })
 
 test('there and back gives the same page', () => {
-  for (const lang of ['ru', 'kz', 'kg', 'uz']) for (const path of ['/', '/pricing']) {
+  for (const lang of ['ru', 'kz', 'kg', 'uz']) for (const path of LOCALIZED_PATHS) {
     assert.deepEqual(splitLocale(localePath(lang, path)), { lang, path })
   }
 })
