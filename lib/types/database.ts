@@ -492,6 +492,12 @@ export type Database = {
           },
         ]
       }
+      guest_essays: {
+        Row: { id: string; token_hash: string; essay: Json; created_at: string }
+        Insert: { id?: string; token_hash: string; essay: Json; created_at?: string }
+        Update: { id?: string; token_hash?: string; essay?: Json; created_at?: string }
+        Relationships: []
+      }
       paddle_customers: {
         Row: { user_id: string; customer_id: string; created_at: string }
         Insert: { user_id: string; customer_id: string; created_at?: string }
@@ -1325,6 +1331,7 @@ export type Database = {
     }
     Functions: {
       can_open_test: { Args: { p_test_id: string }; Returns: boolean }
+      claim_guest_essays: { Args: { p_token_hash: string; p_user: string }; Returns: number }
       admin_crm_students: {
         Args: { p_user?: string | null }
         Returns: {

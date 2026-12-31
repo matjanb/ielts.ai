@@ -4,6 +4,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { safeNextPath } from '@/lib/security'
 import { attributeReferral } from '@/lib/services/referral.server'
 import { attributeUtm } from '@/lib/analytics/track.server'
+import { claimGuestEssays } from '@/lib/services/guestEssays.server'
 
 function getOrigin(request: NextRequest): string {
   // On Vercel (and any reverse-proxy), the public-facing host is in x-forwarded-host.
@@ -68,7 +69,7 @@ export async function GET(request: NextRequest) {
     // email-without-confirmation path attributes via /api/referral/claim instead.
     {
       const { data: { user } } = await supabase.auth.getUser()
-      if (user) { await attributeReferral(user.id); await attributeUtm(user.id) }
+      if (user) { await attributeReferral(user.id); await attributeUtm(user.id); await claimGuestEssays(user.id) }
     }
 
     return NextResponse.redirect(`${origin}${next}`)
