@@ -3,8 +3,8 @@
 // before the student submits it.
 
 export type TaskNo = '1' | '2'
-/** `graded`: this very text already has a result, so it is not sent for a paid check twice. */
-export interface Draft { html: string; text: string; graded?: boolean }
+/** `graded`: this very text already has a result, so it is not sent for a paid check twice. `resultId`: that result. */
+export interface Draft { html: string; text: string; graded?: boolean; resultId?: string }
 
 export const draftKey = (userId: string, testId: string, task: TaskNo) => `writing-draft:${userId}:${testId}:${task}`
 

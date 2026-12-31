@@ -29,5 +29,18 @@ test('the change counts from the first score of the period', () => {
 })
 
 test('no scores: no overall band', () => {
-  assert.deepEqual(currentBands([], 30, NOW), { latest: {}, delta: {}, overall: 0 })
+  assert.deepEqual(currentBands([], 30, NOW), { latest: {}, delta: {}, overall: 0, points: [] })
+})
+
+test('the chart has the overall band after every graded work and ends at the overall band', () => {
+  const rows = [row('reading', 5, 9), row('writing', 6, 7), row('overall', 6.5, 5), row('reading', 7, 3), row('speaking', 4, 1)]
+  const { points, overall } = currentBands([...rows].reverse(), 30, NOW)
+  assert.deepEqual(points.map(p => p.band), [5, 5.5, 6.5, 6.5, 5.5])
+  assert.equal(points.at(-1).band, overall)
+  assert.equal(points.at(-1).at, rows.at(-1).recorded_at)
+})
+
+test('scores saved at the same moment give one answer in any order', () => {
+  const rows = [row('writing', 7, 1), row('writing', 4, 1)]
+  assert.deepEqual(currentBands(rows, 30, NOW), currentBands([...rows].reverse(), 30, NOW))
 })

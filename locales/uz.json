@@ -1053,6 +1053,7 @@
     "placeholder": "Javobingizni shu yerda yoza boshlang…",
     "autoSaved": "Qoralama shu qurilmada saqlandi",
     "notSaved": "Qoralama saqlanmayapti: chiqishdan oldin matnni nusxalab oling.",
+    "otherChecking": "Task {{n}} tekshirilmoqda. Bu topshiriqni undan keyin yuborish mumkin.",
     "analysingEssay": "Insho tahlil qilinmoqda…",
     "failed": "Fikr-mulohaza olib bo‘lmadi.",
     "networkError": "Tarmoq xatosi. Qayta urinib ko‘ring.",

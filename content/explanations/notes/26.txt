@@ -94,12 +94,12 @@ ru: Художники и красильщики лучше различают �
 kz: Суретшілер мен бояушылар реңктерді жақсырақ ажыратады, ал сөздік пен тәжірибе "are acquired together".
 uz: Rassomlar va bo'yoqchilar tuslarni yaxshiroq ajratadi, so'z boyligi va amaliyot esa "are acquired together".
 kg: Сүрөтчүлөр менен боёкчулар өңдөрдү жакшыраак айырмалашат, ал эми сөздөр менен тажрыйба "are acquired together".
-17 6,10
-en: Gladstone thought that the Greeks could not see colours as we do, but the idea of "defective eyes did not survive for long".
-ru: Гладстон думал, что греки видели цвета не так, как мы, но идея о "defective eyes did not survive for long".
-kz: Гладстон гректер түстерді бізше көрмеген деп ойлаған, бірақ "defective eyes did not survive for long" туралы пікір қате болып шықты.
-uz: Gladston yunonlar ranglarni bizdek ko'rmagan deb o'ylagan, lekin "defective eyes did not survive for long" haqidagi fikr xato bo'lib chiqdi.
-kg: Гладстон гректер түстөрдү биздей көргөн эмес деп ойлогон, бирок "defective eyes did not survive for long" тууралуу пикир ката болуп чыкты.
+17 6
+en: Gladstone studied Homer's poems and concluded that "the Greeks had not yet developed the ability to see colours as we do".
+ru: Гладстон изучил поэмы Гомера и сделал вывод: "the Greeks had not yet developed the ability to see colours as we do".
+kz: Гладстон Гомердің поэмаларын зерттеп, мынадай қорытынды жасаған: "the Greeks had not yet developed the ability to see colours as we do".
+uz: Gladston Gomer dostonlarini o'rganib, shunday xulosaga kelgan: "the Greeks had not yet developed the ability to see colours as we do".
+kg: Гладстон Гомердин поэмаларын изилдеп, мындай тыянак чыгарган: "the Greeks had not yet developed the ability to see colours as we do".
 18 33
 en: "Babies cannot speak, but they look longer at things that seem new to them", and researchers use this.
 ru: "Babies cannot speak, but they look longer at things that seem new to them", и этим пользуются исследователи.

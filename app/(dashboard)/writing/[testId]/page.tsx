@@ -7,11 +7,13 @@ import type { IeltsTest } from '@/lib/types/database'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
 import { WritingFeedback, type FeedbackResult } from '@/components/writing/WritingFeedback'
+import { toResult, type Submission } from '@/components/writing/WritingHistory'
 import { SampleComparison } from '@/components/writing/SampleComparison'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { countWords } from '@/lib/ielts/wordCount'
 import { cleanHtml, draftKey, loadDraft, saveDraft, type TaskNo } from '@/lib/writingDraft'
 import { getSessionUserId } from '@/lib/services/auth'
+import { createClient } from '@/lib/supabase/client'
 import { Sk, SkLines } from '@/components/ui/Skeleton'
 import { TestImage } from '@/components/ui/TestImage'
 
@@ -39,6 +41,9 @@ function WritingExam({ testId }: { testId: string }) {
   // The text of each task that was last graded, so the same essay can't be
   // re-submitted (and re-billed) without any change.
   const [gradedTexts, setGradedTexts] = useState<Partial<Record<TaskNo, string>>>({})
+  // Saved results of those texts: after a refresh the result is read again by its id.
+  const [resultIds, setResultIds] = useState<Partial<Record<TaskNo, string>>>({})
+  const [opening, setOpening] = useState(false)
   const alreadyGraded = gradedTexts[taskType] === content.trim()
 
   // Results and errors belong to the task that was sent: the student may be on
@@ -54,7 +59,7 @@ function WritingExam({ testId }: { testId: string }) {
   const [showResult, setShowResult] = useState(false)
   // A result that came while the other task was open waits for the student.
   const [unseen, setUnseen] = useState<Partial<Record<TaskNo, boolean>>>({})
-  const canView = !!result && (alreadyGraded || !!unseen[taskType])
+  const canView = result ? alreadyGraded || !!unseen[taskType] : alreadyGraded && !!resultIds[taskType]
   const openTask = useRef(taskType)
   useEffect(() => { openTask.current = taskType }, [taskType])
 
@@ -71,7 +76,7 @@ function WritingExam({ testId }: { testId: string }) {
       const rect = containerRef.current.getBoundingClientRect()
       setLeftWidth(Math.min(70, Math.max(25, ((e.clientX - rect.left) / rect.width) * 100)))
     }
-    const onUp = () => { isResizing.current = false }
+    const onUp = () => { isResizing.current = false; window.removeEventListener('mousemove', onMove) }
     window.addEventListener('mousemove', onMove)
     window.addEventListener('mouseup', onUp, { once: true })
   }, [])
@@ -106,6 +111,7 @@ function WritingExam({ testId }: { testId: string }) {
       setHtmlContents(prev => ({ ...prev, [task]: html }))
       setPlainTexts(prev => ({ ...prev, [task]: d?.text ?? '' }))
       setGradedTexts(prev => ({ ...prev, [task]: d?.graded ? d.text.trim() : undefined }))
+      setResultIds(prev => ({ ...prev, [task]: d?.graded ? d.resultId : undefined }))
       setSaved(prev => ({ ...prev, [task]: !!d }))
       return html
     }
@@ -158,7 +164,7 @@ function WritingExam({ testId }: { testId: string }) {
     const html = el.innerHTML, text = el.innerText
     setHtmlContents(prev => ({ ...prev, [taskType]: html }))
     setPlainTexts(prev   => ({ ...prev, [taskType]: text }))
-    const done = !!userId.current && saveDraft(userId.current, testId, taskType, { html, text, graded: gradedTexts[taskType] === text.trim() })
+    const done = !!userId.current && saveDraft(userId.current, testId, taskType, { html, text, ...(gradedTexts[taskType] === text.trim() ? { graded: true, resultId: resultIds[taskType] } : {}) })
     setSaved(prev => ({ ...prev, [taskType]: done }))
   }
 
@@ -188,6 +194,26 @@ function WritingExam({ testId }: { testId: string }) {
     } catch { /* clipboard access denied */ }
   }
 
+  async function openResult() {
+    const task = taskType, id = resultIds[task]
+    // Another tab may have had a newer text graded since this result was read.
+    if (!result || (id && result.submission_id !== id)) {
+      if (!id || opening) return
+      setOpening(true); setErrors(prev => ({ ...prev, [task]: undefined }))
+      try {
+        const { data, error: readError } = await createClient().from('writing_submissions')
+          .select('id, task_type, prompt, content, band_score, task_achievement, coherence_cohesion, lexical_resource, grammatical_accuracy, ai_feedback, created_at')
+          .eq('id', id).single()
+        const saved = data && toResult(data as Submission)
+        if (readError || !saved) throw readError ?? new Error('no result')
+        setResults(prev => ({ ...prev, [task]: { ...saved, submission_id: id, essay: data.content } }))
+      } catch { setErrors(prev => ({ ...prev, [task]: t('wtest.networkError') })); return }
+      finally { setOpening(false) }
+      if (openTask.current !== task) return
+    }
+    setShowResult(true); setUnseen(prev => ({ ...prev, [task]: false })); window.scrollTo({ top: 0 })
+  }
+
   async function handleSubmit() {
     if (wordCount < 50 || !currentPrompt || loadingTask) return
     const task = taskType, essay = content
@@ -204,9 +230,10 @@ function WritingExam({ testId }: { testId: string }) {
       if (!res.ok) { fail(data.error ?? t('wtest.failed')); return }
       setResults(prev => ({ ...prev, [task]: { ...data, essay } }))
       setGradedTexts(prev => ({ ...prev, [task]: essay.trim() }))
+      setResultIds(prev => ({ ...prev, [task]: data.submission_id }))
       // Typing may have gone on meanwhile: only the text that was sent is marked.
       const draft = userId.current ? loadDraft(userId.current, testId, task) : null
-      if (draft && draft.text.trim() === essay.trim()) saveDraft(userId.current!, testId, task, { ...draft, graded: true })
+      if (draft && draft.text.trim() === essay.trim()) saveDraft(userId.current!, testId, task, { ...draft, graded: true, resultId: data.submission_id })
       if (openTask.current === task) { setShowResult(true); window.scrollTo({ top: 0 }) }
       else setUnseen(prev => ({ ...prev, [task]: true }))
     } catch { fail(t('wtest.networkError')) }
@@ -254,7 +281,7 @@ function WritingExam({ testId }: { testId: string }) {
                 {wordCount} / {minWords} {t('wtest.words')}
               </span>}
               {canView && (
-                <button onClick={() => { setShowResult(true); setUnseen(prev => ({ ...prev, [taskType]: false })); window.scrollTo({ top: 0 }) }} style={{ padding: '5px 14px', background: '#2f6b4f', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer' }}>
+                <button onClick={openResult} disabled={opening} style={{ padding: '5px 14px', background: '#2f6b4f', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer' }}>
                   {t('wtest.viewResult')}
                 </button>
               )}
@@ -399,6 +426,7 @@ function WritingExam({ testId }: { testId: string }) {
             {saved[taskType] ? <span style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{t('wtest.autoSaved')}</span>
               : <span role="status" style={{ fontSize: 12, color: 'var(--danger)' }}>{draftsReady && content.trim() ? t('wtest.notSaved') : ''}</span>}
             {error && <span style={{ fontSize: 12, color: 'var(--danger)' }}>{error}</span>}
+            {loadingTask && !loading && !alreadyGraded && <span role="status" style={{ fontSize: 12, color: 'var(--text-2)' }}>{t('wtest.otherChecking', { n: loadingTask })}</span>}
             {loading && <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-2)' }}><span className="is-wait">{t('wtest.analysingEssay')}</span></div>}
           </div>
         </div>

@@ -10,7 +10,7 @@ import { LoadError } from '@/components/ui/LoadError'
 import { SampleComparison } from './SampleComparison'
 import { WritingFeedback, type FeedbackResult } from './WritingFeedback'
 
-interface Submission {
+export interface Submission {
   id: string
   task_type: string
   prompt: string
@@ -24,7 +24,7 @@ interface Submission {
   created_at: string
 }
 
-function toResult(s: Submission): FeedbackResult | null {
+export function toResult(s: Submission): FeedbackResult | null {
   if (s.band_score == null) return null
   let feedback: FeedbackResult['feedback']
   try {

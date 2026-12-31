@@ -1092,6 +1092,7 @@
     "placeholder": "Start writing your response here…",
     "autoSaved": "Draft saved on this device",
     "notSaved": "Draft not saved. Copy your text before you leave.",
+    "otherChecking": "Task {{n}} is being checked. You can send this one after it.",
     "analysingEssay": "Analysing essay…",
     "failed": "Failed to get feedback.",
     "networkError": "Network error. Please try again.",

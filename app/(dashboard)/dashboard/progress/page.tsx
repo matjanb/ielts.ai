@@ -8,7 +8,7 @@ import { LoadError } from '@/components/ui/LoadError'
 import { getProgressData } from '@/lib/services/progress'
 import { getStreakInfo } from '@/lib/services/streak'
 import { getUser } from '@/lib/services/auth'
-import { currentBands } from '@/lib/utils/currentBands'
+import { currentBands, type BandPoint } from '@/lib/utils/currentBands'
 import { SkPage } from '@/components/ui/Skeleton'
 import { Empty } from '@/components/ui/Empty'
 
@@ -31,7 +31,7 @@ interface SkillDetail {
 interface PageData {
   overallBand: number; targetBand: number; streak: number | null; thisWeekMins: number; vsLastPct: number
   skillRows: SkillRow[]
-  trajectory: number[]
+  trajectory: BandPoint[]
   perSkill: SkillDetail[]
   weeklyBars: { ts: number; w: number; s: number; r: number; l: number }[]
   heatmap: number[]
@@ -109,12 +109,9 @@ function buildPageData(raw: RawProgress, period: number): PageData {
     }
   })
 
-  const { overall: overallBand } = currentBands(raw.bandHistory ?? [])
-
-  // Overall mock-band trajectory (all skills) — built from completed attempts, so
-  // it's clean even after individual tests are removed.
-  const mocks = attempts.filter((a: any) => a.band_score != null)
-  const trajectory = mocks.map((a: any) => roundToHalf(a.band_score)).slice(-12)
+  // The chart and the big number above it are one calculation.
+  const { overall: overallBand, points } = currentBands(raw.bandHistory ?? [])
+  const trajectory = points.filter(p => inPeriod(p.at)).slice(-12)
 
   // Activity heatmap (12 weeks) + streak — from all sessions.
   const today = new Date(); today.setHours(0, 0, 0, 0)
@@ -207,8 +204,8 @@ function Icon({ name, size = 16, color = 'currentColor' }: { name: string; size?
 
 /* ── BandTrajectory ───────────────────────────────────────────────────────── */
 function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; overallBand: number; targetBand: number }) {
-  const { t } = useLanguage()
-  // Overall mock-band trajectory across all skills (not listening-only).
+  const { t, language } = useLanguage()
+  // The overall band after each graded work.
   const history = data.trajectory
   const hasRealData = history.length >= 2
   const displayBand = overallBand > 0 ? overallBand.toFixed(1) : '—'
@@ -235,14 +232,24 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
     )
   }
 
-  const points = history
-  const labels = points.map((_, i) => i === points.length - 1 ? t('progress.today') : String(i + 1))
+  const points = history.map(p => p.band)
+  const dates = history.map(p => formatDate(p.at, language))
   const target = targetBand || 7.5
   const W = 600, H = 220
   const padL = 36, padR = 16, padT = 24, padB = 32
   const w = W - padL - padR, h = H - padT - padB
   const min = Math.min(4, Math.floor(Math.min(...points))), max = 9
   const xs = points.map((_, i) => padL + (i / (points.length - 1)) * w)
+  // Works of one day share one date, under the last of them. From the right end a
+  // date is shown where it has room; a phone, with larger letters, shows fewer.
+  const labels: ('all' | 'wide' | null)[] = points.map(() => null)
+  let wideX = Infinity, phoneX = Infinity
+  for (let i = points.length - 1; i >= 0; i--) {
+    if (dates[i] === dates[i + 1] || wideX - xs[i] < 65) continue
+    labels[i] = phoneX - xs[i] < 130 ? 'wide' : 'all'
+    wideX = xs[i]
+    if (labels[i] === 'all') phoneX = xs[i]
+  }
   const ys = points.map(v => padT + (1 - (v - min) / (max - min)) * h)
   const path = xs.map((x, i) => `${i === 0 ? 'M' : 'L'}${x},${ys[i]}`).join(' ')
   const area = `${path} L${xs[xs.length - 1]},${padT + h} L${xs[0]},${padT + h} Z`
@@ -290,7 +297,7 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
         {xs.map((x, i) => (
           <g key={i}>
             <circle cx={x} cy={ys[i]} r={i === xs.length - 1 ? 5 : 3} fill="var(--accent)" stroke="var(--bg)" strokeWidth="2"/>
-            <text x={x} y={H - 10} textAnchor={i === xs.length - 1 ? 'end' : 'middle'} className={(xs.length - 1 - i) % 3 ? 'chart-t skip' : 'chart-t'} fill="var(--text-3)">{labels[i]}</text>
+            <text x={x} y={H - 10} textAnchor={i === xs.length - 1 ? 'end' : 'middle'} className={labels[i] === 'wide' ? 'chart-t skip' : 'chart-t'} fill="var(--text-3)">{labels[i] && dates[i]}</text>
           </g>
         ))}
       </svg>

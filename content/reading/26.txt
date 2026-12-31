@@ -36,7 +36,7 @@ G The most convincing evidence that words matter may come not from the laborator
 a suggestion about why one colour was named later than others => B ~ Blue is rare in nature
 an experiment in which a skill was temporarily removed => D ~ their advantage disappeared
 the mention of an ability that improves together with a set of terms => G ~ the two are acquired together
-an incorrect belief about the eyes of people in the past => A ~ had not yet developed the ability to see colours as we do
+a conclusion about people's eyesight that was drawn from their literature => A ~ had not yet developed the ability to see colours as we do
 a method used to investigate people who are unable to talk => E ~ they look longer at things that seem new to them
 a reference to information that was not reported honestly => F ~ the results were presented in a misleading way
 @GAP ONE WORD ONLY | summary | Colour in early life
