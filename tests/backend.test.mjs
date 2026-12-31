@@ -774,6 +774,12 @@ test('today\'s price and the price of an older subscriber open Pro', async () =>
     assert.equal(fake.tables.profiles[0].subscription_expires_at, '2099-01-01T00:00:00Z')
   }
 })
+test('a paying subscriber keeps access when their old price is missing from the settings, and we hear about it', async () => {
+  Object.assign(fake.tables.profiles[0], { subscription_source: 'paddle', subscription_plan: '1mo', subscription_expires_at: '2026-01-01T00:00:00Z' })
+  assert.equal(await paddleEvent('subscription.updated', 'pri_forgotten', { status: 'active' }), 200)
+  assert.equal(fake.tables.profiles[0].subscription_expires_at, '2099-01-01T00:00:00Z')
+  assert.equal(fake.alerts.length, 1)
+})
 test('a price that is not ours gives no access in any event, and we hear about it', async () => {
   for (const [type, status] of [['transaction.completed', 'completed'], ['subscription.created', 'active'], ['subscription.updated', 'active']]) {
     assert.equal(await paddleEvent(type, 'pri_cheap', { status }), 500)   // Paddle repeats it

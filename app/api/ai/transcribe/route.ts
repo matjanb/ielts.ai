@@ -38,9 +38,10 @@ export const POST = guarded(async (request: NextRequest) => {
 
   try {
     const timing = measureSpeech(Buffer.from(await audio.arrayBuffer()))
-    // Nobody spoke: don't ask the model, it invents words for silent clips.
+    // Nobody spoke: don't ask the model, it invents words for silent clips. The
+    // empty metrics (null timing) let the grader use the per-turn ones instead.
     if (timing && timing.span_ms < 400) {
-      return NextResponse.json({ transcript: '', ...fluencyFromRecording(timing, 0) })
+      return NextResponse.json({ transcript: '', ...fluencyFromRecording(null, 0) })
     }
 
     const { text } = await openai.audio.transcriptions.create({
@@ -51,7 +52,7 @@ export const POST = guarded(async (request: NextRequest) => {
     const transcript = text.trim()
     const words = transcript ? transcript.split(/\s+/).length : 0
 
-    return NextResponse.json({ transcript, ...fluencyFromRecording(timing, words) })
+    return NextResponse.json({ transcript, ...fluencyFromRecording(words ? timing : null, words) })
   } catch (e) {
     await gate.release()
     await reportError('speaking: transcription failed', e)

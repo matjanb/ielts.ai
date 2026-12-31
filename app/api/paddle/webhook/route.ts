@@ -203,7 +203,7 @@ export async function POST(request: NextRequest) {
     // user_id is attached as custom data at checkout time.
     const userId: string | undefined = data.custom_data?.user_id
     const customerId = typeof data.customer_id === 'string' ? data.customer_id : undefined
-    const plan = planFromEvent(data)
+    let plan = planFromEvent(data)
     // The Paddle discount applied to this purchase, if any. Transactions carry
     // `discount_id`; subscriptions carry a `discount` object. We use it to credit
     // the matching promo code (record_promo_redemption dedupes per user).
@@ -233,8 +233,16 @@ export async function POST(request: NextRequest) {
     // the Paddle account into the checkout. Throwing alerts us and makes Paddle
     // repeat the event for two days, so a real price missing from the settings
     // (PADDLE_LEGACY_PRICE_IDS) can be added and the buyer still gets access.
-    const requireKnownPrice = () => {
-      if (!plan) throw new Error(`unknown price in ${event.event_type} ${data.id ?? ''}: no access given`)
+    // Someone who already pays us keeps the plan they have: an old price missing
+    // from the settings is our mistake, and we still get the alert.
+    const requireKnownPrice = async (userId: string) => {
+      if (plan) return
+      const { data: payer, error } = await admin.from('profiles').select('subscription_source, subscription_plan').eq('id', userId).maybeSingle()
+      if (error) throw new Error(`profile read failed: ${error.message}`)
+      const current = payer?.subscription_source === 'paddle' ? payer.subscription_plan : null
+      if (!current || !(current in PLAN_DAYS)) throw new Error(`unknown price in ${event.event_type} ${data.id ?? ''}: no access given`)
+      plan = current
+      await reportError(`paddle webhook: add this price to PADDLE_LEGACY_PRICE_IDS (${data.id ?? event.event_type})`, new Error('unknown price of a paying subscriber'))
     }
 
     // A GRANT always needs a future paid-through date. Prefer Paddle's; if it's
@@ -262,7 +270,7 @@ export async function POST(request: NextRequest) {
         case 'subscription.created':
         case 'subscription.activated':
         case 'transaction.completed':
-          requireKnownPrice()
+          await requireKnownPrice(userId)
           await setStatus(userId, 'pro', { customerId, expiresAt: grantExpiry(), plan, source: 'paddle', paid: true })
           await recordPromo()
           await logEventForUser('purchase_completed', userId, { plan, event_type: event.event_type })
@@ -273,7 +281,7 @@ export async function POST(request: NextRequest) {
           // but keep Paddle's period end so access lasts until it actually ends.
           const active = data.status === 'active'
           if (active) {
-            requireKnownPrice()
+            await requireKnownPrice(userId)
             await setStatus(userId, 'pro', { customerId, expiresAt: grantExpiry(), plan, source: 'paddle', paid: true })
           } else {
             await setStatus(userId, 'cancelled', { customerId, expiresAt: plan ? paddlePeriodEnd : undefined, plan, source: 'paddle' })
