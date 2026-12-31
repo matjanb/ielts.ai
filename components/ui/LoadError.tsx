@@ -11,7 +11,7 @@ export function LoadError({ onRetry, children }: { onRetry: () => void; children
   return (
     <div role="alert">
       <Empty art="questions" title={t('common.loadFailed')} text={t('common.loadFailedNote')}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+        <div style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 10 }}>
           <button type="button" className="btn btn-primary" onClick={retry}>{t('common.reload')}</button>
           {children}
         </div>
