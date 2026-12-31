@@ -82,7 +82,7 @@ export function Capy({ raised = false, hidden = false }: { raised?: boolean; hid
     <>
       {!open && (
         <button ref={button} type="button" className="capy-btn" data-raised={raised} onClick={() => setOpen(true)} aria-label={t('capy.open')} aria-haspopup="dialog">
-          <span className="capy-ring"><CapyFace size={54} /></span>
+          <span className="capy-ring"><CapyFace /></span>
           <span className="capy-name">Capy</span>
         </button>
       )}
@@ -90,7 +90,7 @@ export function Capy({ raised = false, hidden = false }: { raised?: boolean; hid
       {open && (
         <div className="capy-panel" role="dialog" aria-label="Capy" onKeyDown={e => { if (e.key === 'Escape') close() }}>
           <header>
-            <span className="capy-ring sm"><CapyFace size={38} /></span>
+            <span className="capy-ring sm"><CapyFace /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>Capy</div>
               <div style={{ fontSize: 12.5, color: 'var(--text-2)' }}>{t('capy.role')}</div>
