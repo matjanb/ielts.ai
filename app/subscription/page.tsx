@@ -161,7 +161,8 @@ function SubscriptionContent() {
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         background: 'var(--bg-elev)',
       }}>
-        {subscribed ? (
+        {/* Anyone signed in has a cabinet to go back to, with a plan or without */}
+        {profile ? (
           <Link href="/dashboard" style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-2)', fontSize: 14, textDecoration: 'none' }}>
             <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M11 19l-7-7 7-7"/>
@@ -176,7 +177,12 @@ function SubscriptionContent() {
         )}
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <button
-            onClick={async () => { await signOut(); window.location.href = '/login' }}
+            onClick={async () => {
+              // A sign-out that did not happen must not look like one
+              const out = await signOut().catch(() => ({ error: true }))
+              if (out.error) { alert(t('subscription.errNetwork')); return }
+              window.location.href = '/login'
+            }}
             style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-2)', fontSize: 14 }}
           >
             {t('subscription.signOut')}

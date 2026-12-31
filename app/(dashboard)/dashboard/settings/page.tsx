@@ -11,6 +11,8 @@ import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { getProfile, updateProfile } from '@/lib/services/user'
 import { getUser, updatePassword, passwordErrorKey, signOut } from '@/lib/services/auth'
 import { openBillingPortal } from '@/lib/paddle/client'
+import { getEntitlement } from '@/lib/services/entitlement'
+import { createClient } from '@/lib/supabase/client'
 import { TelegramConnect } from '@/components/agent/TelegramConnect'
 import { SkPage } from '@/components/ui/Skeleton'
 
@@ -45,6 +47,9 @@ export default function SettingsPage() {
   const [targetBand, setTargetBand] = useState<number>(7.5)
   const [email, setEmail]           = useState('')
   const [subscription, setSubscription] = useState('free')
+  // What the student can open now, the same answer the menu shows. The stored
+  // status alone is wrong for access given by an admin and for a plan that ran out.
+  const [hasPro, setHasPro] = useState(false)
   const [loading, setLoading]       = useState(true)
   const [saving, setSaving]         = useState(false)
   const [saved, setSaved]           = useState(false)
@@ -75,7 +80,9 @@ export default function SettingsPage() {
       const profile = await getProfile(user.id)
       if (profile) {
         setFullName(profile.full_name ?? '')
-        setSubscription(profile.subscription_status ?? 'free')
+        const status = profile.subscription_status ?? 'free'
+        setSubscription(status)
+        setHasPro(await getEntitlement().then(e => e.subscribed, () => status !== 'free'))
         if (typeof profile.target_band_score === 'number') setTargetBand(profile.target_band_score)
       }
       setLoading(false)
@@ -138,7 +145,10 @@ export default function SettingsPage() {
         setDeleting(false)
         return
       }
-      await signOut()
+      // The account is gone on the server. If the sign-in service does not answer
+      // now, the browser still drops its own copy of the session.
+      const out = await signOut().catch(() => ({ error: true }))
+      if (out.error) await createClient().auth.signOut({ scope: 'local' }).catch(() => {})
       window.location.href = '/'
     } catch {
       setDeleteError(t('wtest.networkError'))
@@ -233,15 +243,15 @@ export default function SettingsPage() {
                 <CreditCard size={15} style={{ color: 'var(--text-3)' }} />
                 <span style={{ fontSize: 13, color: 'var(--text-2)' }}>{t('settings.currentPlan')}</span>
               </div>
-              <span className="capitalize" style={{
+              <span style={{
                 display: 'inline-block', padding: '3px 12px', borderRadius: 999, fontSize: 12, fontWeight: 600,
-                background: subscription === 'free' ? 'var(--bg-soft)' : 'var(--accent-soft)',
-                color: subscription === 'free' ? 'var(--text-2)' : 'var(--accent)',
+                background: hasPro ? 'var(--accent-soft)' : 'var(--bg-soft)',
+                color: hasPro ? 'var(--accent)' : 'var(--text-2)',
               }}>
-                {subscription}
+                {hasPro ? t('freeTier.planPro') : t('freeTier.planFree')}
               </span>
             </div>
-            {subscription === 'free' ? (
+            {!hasPro ? (
               <Link href="/subscription" style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 'var(--radius-btn)',
                 fontSize: 14, fontWeight: 600, textDecoration: 'none',
@@ -250,9 +260,10 @@ export default function SettingsPage() {
                 {t('settings.upgrade')}
                 <ExternalLink size={13} />
               </Link>
-            ) : (
+            ) : subscription !== 'free' && (
               // Paid users go to Paddle's customer portal (cancel, card, invoices),
-              // not back to the pricing page.
+              // not back to the pricing page. Access given without a payment has
+              // nothing to manage there.
               <button type="button" onClick={manageBilling} disabled={portalLoading} style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 'var(--radius-btn)',
                 fontSize: 14, fontWeight: 600, background: 'none', cursor: portalLoading ? 'wait' : 'pointer',

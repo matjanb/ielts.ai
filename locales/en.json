@@ -250,7 +250,8 @@
     "resendEmail": "Resend confirmation email",
     "resendEmailLoading": "Sending…",
     "resendEmailSent": "Email sent! Check your inbox.",
-    "errorEmailNotConfirmed": "Please confirm your email first. Check your inbox or spam folder."
+    "errorEmailNotConfirmed": "Please confirm your email first. Check your inbox or spam folder.",
+    "minChars": "Min. 8 characters"
   },
   "onboarding": {
     "tgTitle": "One last step — connect the bot",
@@ -503,7 +504,8 @@
     "loadFailed": "Could not load",
     "loadFailedNote": "The connection to our server failed. Your results and answers are safe.",
     "reload": "Try again",
-    "dailyLimit": "You have reached today's limit. Please come back tomorrow."
+    "dailyLimit": "You have reached today's limit. Please come back tomorrow.",
+    "networkError": "No connection. Please try again."
   },
   "listening": {
     "title": "Listening Tests",
@@ -1660,7 +1662,7 @@
     "q6": "Can I change the period later?",
     "a6": "Yes. Write to support@ielts.camp and we will change it without a second subscription.",
     "q7": "I am a teacher. What about my class?",
-    "a7": "Write to support@ielts.camp and tell us how many students you have. We will reply about access for a class."
+    "a7": "Write to schools@ielts.camp and tell us how many students you have. We will reply about access for a class."
   },
   "home": {
     "sub": "Try IELTS at home. The AI reviews your essay and your spoken answer, then suggests a study plan until exam day.",

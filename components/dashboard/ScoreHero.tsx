@@ -26,8 +26,12 @@ const pin = (left: string, color: string): React.CSSProperties => ({
   background: 'var(--bg-elev)', border: `5px solid ${color}`, boxSizing: 'border-box',
 })
 
-/** `startHref` is null while the plan for today is still on its way. */
-export function ScoreHero({ current, target, startHref, startLabel }: { current: number | null; target: number; startHref: string | null; startLabel: string }) {
+/**
+ * `startHref` is null while the plan for today is still on its way.
+ * `complete` is false while some of the four skills have no score yet: the
+ * number is then an average of a part, and the goal is not called reached.
+ */
+export function ScoreHero({ current, target, startHref, startLabel, complete = true }: { current: number | null; target: number; startHref: string | null; startLabel: string; complete?: boolean }) {
   const { t } = useLanguage()
   const has = current != null && current > 0
   // The scale starts at 4, or lower for someone who is below it
@@ -71,7 +75,7 @@ export function ScoreHero({ current, target, startHref, startLabel }: { current:
       </div>
 
       <p style={{ margin: '12px 0 0', fontSize: 14.5, lineHeight: 1.5, color: 'var(--text-2)' }}>
-        {!has ? t('dash.heroNone') : gap > 0 ? t('dash.heroLeft', { n: gap.toFixed(1) }) : t('dash.heroDone')}
+        {!has ? t('dash.heroNone') : gap > 0 ? t('dash.heroLeft', { n: gap.toFixed(1) }) : complete ? t('dash.heroDone') : t('dash.heroPartial')}
       </p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 14, marginTop: 22, paddingTop: 20, borderTop: '1px solid var(--border)' }}>

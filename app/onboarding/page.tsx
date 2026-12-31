@@ -90,7 +90,7 @@ function OnboardingContent() {
       })
       if (res.status === 429) { skipToSurvey(); return } // check pool exhausted — never trap
       const data = await res.json()
-      if (!res.ok) { setCheckError(data.error ?? 'Something went wrong.'); return }
+      if (!res.ok) { setCheckError(res.status === 503 ? t('common.unavailable') : data.error ?? t('onboarding.checkFailed')); return }
       setResult(data as CheckResult)
       setPhase('result')
       // Suggest a target the examiner result makes emotionally concrete.
@@ -98,7 +98,7 @@ function OnboardingContent() {
       setAnswers(a => ({ ...a, targetBand: suggested }))
       track('onboarding_aha_result_viewed', { band: data.band, mode })
     } catch {
-      setCheckError('Network error. Please try again.')
+      setCheckError(t('common.networkError'))
     } finally {
       setChecking(false)
     }

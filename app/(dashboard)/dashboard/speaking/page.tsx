@@ -439,6 +439,7 @@ function newSessionId(): string {
 // Speaking practice. The mock has its own, stricter screen
 // (components/mock/MockSpeaking.tsx).
 function SpeakingExam() {
+  const { t } = useLanguage()
   const [phase, setPhase] = useState<Phase>('ready')
   const [sessionId, setSessionId] = useState('')
   const [grading, setGrading] = useState(false)
@@ -455,9 +456,9 @@ function SpeakingExam() {
         body: JSON.stringify({ turns, sessionId: sid, durationMinutes, audioPath, fluencyMetrics, topic: 'Live speaking test' }),
       })
       const data = await res.json()
-      if (!res.ok) setError(data.error ?? 'Failed to score the test.')
+      if (!res.ok) setError(res.status === 503 ? t('common.unavailable') : data.error ?? t('speak.scoreFailed'))
       else { setResult(data); setPhase('feedback') }
-    } catch { setError('Network error. Please try again.') }
+    } catch { setError(t('common.networkError')) }
     finally { setGrading(false) }
   }
 

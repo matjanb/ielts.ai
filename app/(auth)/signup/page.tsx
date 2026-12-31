@@ -219,7 +219,7 @@ export default function SignupPage() {
                 required
                 minLength={8}
                 className="input" style={{ paddingRight: 44 }}
-                placeholder="Min. 8 characters"
+                placeholder={t('auth.minChars')}
               />
               <button
                 type="button"

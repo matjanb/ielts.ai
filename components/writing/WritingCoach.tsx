@@ -5,10 +5,14 @@ import { Sparkles, RefreshCw } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
 import { Sk, SkLines } from '@/components/ui/Skeleton'
+import { getUser } from '@/lib/services/auth'
 
 interface Coach { focus: string; tips: string[] }
 
-const CACHE_KEY = 'writing-coach-advice'
+// The advice is kept in the browser under the student's own id, so the next
+// person at a shared computer does not read it.
+const OLD_KEY = 'writing-coach-advice'
+const keyFor = (uid: string) => `writing-coach-advice:${uid}`
 
 export function WritingCoach() {
   const { t } = useLanguage()
@@ -16,14 +20,22 @@ export function WritingCoach() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [empty, setEmpty] = useState(false)
+  const [uid, setUid] = useState<string | null>(null)
 
   // Show the last generated advice (cached) so it persists without re-spending.
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(CACHE_KEY)
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time cache hydrate
-      if (raw) setData(JSON.parse(raw))
-    } catch { /* ignore */ }
+    let alive = true
+    // the old key had no owner: it goes, whoever it belonged to
+    try { localStorage.removeItem(OLD_KEY) } catch { /* ignore */ }
+    getUser().then(({ user }) => {
+      if (!alive || !user) return
+      setUid(user.id)
+      try {
+        const raw = localStorage.getItem(keyFor(user.id))
+        if (raw) setData(JSON.parse(raw))
+      } catch { /* ignore */ }
+    }).catch(() => { /* no saved advice shown; the button still works */ })
+    return () => { alive = false }
   }, [])
 
   async function run() {
@@ -32,10 +44,10 @@ export function WritingCoach() {
       const res = await fetch('/api/ai/writing-coach', { method: 'POST' })
       if (redirectToPaywallOn403(res)) return
       const d = await res.json()
-      if (!res.ok) { setError(d.error ?? t('writingCoach.error')); return }
+      if (!res.ok) { setError(res.status === 503 ? t('common.unavailable') : d.error ?? t('writingCoach.error')); return }
       if (d.empty) { setEmpty(true); setData(null); return }
       setData(d)
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)) } catch { /* ignore */ }
+      if (uid) try { localStorage.setItem(keyFor(uid), JSON.stringify(d)) } catch { /* ignore */ }
     } catch { setError(t('writingCoach.error')) }
     finally { setLoading(false) }
   }

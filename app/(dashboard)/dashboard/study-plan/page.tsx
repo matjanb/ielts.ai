@@ -178,7 +178,7 @@ export default function StudyPlanPage() {
       const res = await fetch('/api/ai/study-plan', { method: 'POST' })
       if (redirectToPaywallOn403(res)) return
       const data = await res.json()
-      if (!res.ok) setError(data.error ?? t('plan.failed'))
+      if (!res.ok) setError(res.status === 503 ? t('common.unavailable') : data.error ?? t('plan.failed'))
       else {
         const sp = data as StudyPlan
         setPlan(sp)
@@ -266,7 +266,7 @@ export default function StudyPlanPage() {
     const color = SKILL_COLOR[task.skill] ?? 'var(--text-3)'
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '11px 14px', background: 'var(--bg-soft)', borderRadius: 10 }}>
-        <button onClick={() => toggleTask(week, idx)} disabled={generating} aria-label="toggle" style={{
+        <button onClick={() => toggleTask(week, idx)} disabled={generating} aria-label={t('plan.toggleTask')} style={{
           width: 20, height: 20, borderRadius: 6, flexShrink: 0, cursor: 'pointer', padding: 0,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           background: done ? 'var(--accent)' : 'transparent',
@@ -299,7 +299,7 @@ export default function StudyPlanPage() {
     const color = SKILL_COLOR[task.skill] ?? 'var(--text-3)'
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '11px 14px', background: 'var(--bg-soft)', borderRadius: 10 }}>
-        <button onClick={() => toggleDailyTask(idx)} aria-label="toggle" style={{
+        <button onClick={() => toggleDailyTask(idx)} aria-label={t('plan.toggleTask')} style={{
           width: 20, height: 20, borderRadius: 6, flexShrink: 0, cursor: 'pointer', padding: 0,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           background: done ? 'var(--accent)' : 'transparent',

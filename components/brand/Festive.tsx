@@ -6,8 +6,9 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { isQuiet } from '@/lib/quiet'
 
 // The New Year look: a garland along the top of the window, a Santa hat on the
-// 9 of the logo, falling snow and a button that turns the snow off. It switches
-// itself on from 15 December to 14 January and needs no one to remove it.
+// 9 of the logo, falling snow and a button that turns the snow off and holds the
+// garland's lights still. It switches itself on from 15 December to 14 January
+// and needs no one to remove it.
 
 const KEY = 'ielts-snow'
 const EVENT = 'ielts-snow-change'
@@ -38,8 +39,10 @@ export function FestiveLayer() {
   useEffect(() => {
     const root = document.documentElement.classList
     root.toggle('festive', season && !quiet)
-    return () => root.remove('festive')
-  }, [season, quiet])
+    // the snowflake button stops every moving part of the look, the lights too
+    root.toggle('festive-calm', season && !quiet && !snow)
+    return () => root.remove('festive', 'festive-calm')
+  }, [season, quiet, snow])
 
   if (!season || quiet) return null
   return (

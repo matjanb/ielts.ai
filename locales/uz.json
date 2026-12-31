@@ -250,7 +250,8 @@
     "resendEmail": "Xatni qayta yuborish",
     "resendEmailLoading": "Yuborilmoqda…",
     "resendEmailSent": "Xat yuborildi! Kiruvchi xatlarni tekshiring.",
-    "errorEmailNotConfirmed": "Avval elektron pochtangizni tasdiqlang. Kiruvchi xatlar yoki spam papkasini tekshiring."
+    "errorEmailNotConfirmed": "Avval elektron pochtangizni tasdiqlang. Kiruvchi xatlar yoki spam papkasini tekshiring.",
+    "minChars": "Kamida 8 belgi"
   },
   "bro": {
     "title": "Bro, IELTS o'qituvchisi",
@@ -464,7 +465,8 @@
     "loadFailed": "Yuklab bo'lmadi",
     "loadFailedNote": "Server bilan aloqa yo'q. Natijalaringiz va javoblaringiz saqlangan.",
     "reload": "Qayta urinish",
-    "dailyLimit": "Bugungi limit tugadi. Ertaga qaytib keling."
+    "dailyLimit": "Bugungi limit tugadi. Ertaga qaytib keling.",
+    "networkError": "Aloqa yo‘q. Qaytadan urinib ko‘ring."
   },
   "listening": {
     "title": "Tinglash Testlari",
@@ -1660,7 +1662,7 @@
     "q6": "Muddatni keyin almashtirsa boʻladimi?",
     "a6": "Ha. support@ielts.camp manziliga yozing, ikkinchi obunasiz almashtiramiz.",
     "q7": "Men oʻqituvchiman. Sinfim uchun nima bor?",
-    "a7": "support@ielts.camp manziliga nechta oʻquvchingiz borligini yozing. Sinf uchun foydalanish haqida javob beramiz."
+    "a7": "schools@ielts.camp manziliga nechta oʻquvchingiz borligini yozing. Sinf uchun foydalanish haqida javob beramiz."
   },
   "home": {
     "sub": "IELTSni uyda topshirib koʻring. Sunʼiy intellekt inshoingiz va ogʻzaki javobingizni tahlil qilib, imtihongacha mashgʻulot rejasini taklif qiladi.",

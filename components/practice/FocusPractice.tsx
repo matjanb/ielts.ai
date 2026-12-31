@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Target, ArrowRight, AlertTriangle } from 'lucide-react'
+import { Target, ArrowRight, AlertTriangle, Lock } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getPracticeFilters, getSubskillAccuracy, type PracticeFilters, type SubskillStat } from '@/lib/services/tests'
 import { getUser } from '@/lib/services/auth'
+import { getEntitlement } from '@/lib/services/entitlement'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { SkRows } from '@/components/ui/Skeleton'
 import { LoadError } from '@/components/ui/LoadError'
@@ -37,6 +38,15 @@ export function FocusPractice({ skill }: { skill: 'reading' | 'listening' }) {
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
   const [tries, setTries] = useState(0)
+  // Drills by question type are part of Pro. While the plan is unknown the rows
+  // stay as they are: the page behind them decides.
+  const [locked, setLocked] = useState(false)
+
+  useEffect(() => {
+    let alive = true
+    getEntitlement().then(ent => { if (alive) setLocked(ent.locked.includes('practice')) }).catch(() => {})
+    return () => { alive = false }
+  }, [])
 
   useEffect(() => {
     let alive = true
@@ -98,7 +108,7 @@ export function FocusPractice({ skill }: { skill: 'reading' | 'listening' }) {
           const pct = r.accuracy != null ? Math.round(r.accuracy * 100) : null
           const color = r.measured && r.accuracy != null ? barColor(r.accuracy) : 'var(--text-3)'
           return (
-            <Link key={r.type} href={`/${skill}/practice?type=${r.type}`} style={{ textDecoration: 'none' }}>
+            <Link key={r.type} href={locked ? '/subscription' : `/${skill}/practice?type=${r.type}`} title={locked ? t('freeTier.navLock') : undefined} style={{ textDecoration: 'none' }}>
               <div className="focus-row" style={{
                 display: 'flex', alignItems: 'center', gap: 14, padding: '12px 14px', borderRadius: 12,
                 border: `1px solid ${isFocus ? 'var(--accent)' : 'var(--border)'}`,
@@ -126,9 +136,15 @@ export function FocusPractice({ skill }: { skill: 'reading' | 'listening' }) {
                   </div>
                 </div>
                 {/* CTA */}
-                <span style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12.5, fontWeight: 700, color: 'var(--accent)' }}>
-                  {t('practice.go')} <ArrowRight size={13} />
-                </span>
+                {locked ? (
+                  <span style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 10, fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', padding: '3px 8px', borderRadius: 999, background: 'var(--bg-elev)', color: 'var(--text-3)' }}>
+                    <Lock size={11} aria-hidden="true" /> Pro
+                  </span>
+                ) : (
+                  <span style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12.5, fontWeight: 700, color: 'var(--accent)' }}>
+                    {t('practice.go')} <ArrowRight size={13} />
+                  </span>
+                )}
               </div>
             </Link>
           )
