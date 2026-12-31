@@ -10,6 +10,7 @@ import { WritingFeedback } from '@/components/writing/WritingFeedback'
 import { toResult, type Submission } from '@/components/writing/WritingHistory'
 import { SkRows } from '@/components/ui/Skeleton'
 import { LoadError } from '@/components/ui/LoadError'
+import { UUID_RE } from '@/lib/utils/uuid'
 
 const FIELDS = 'id, task_type, prompt, content, band_score, task_achievement, coherence_cohesion, lexical_resource, grammatical_accuracy, ai_feedback, created_at'
 
@@ -24,24 +25,32 @@ export default function EssayPage() {
   const [state, setState] = useState<'wait' | 'ok' | 'none' | 'error'>('wait')
   const [essay, setEssay] = useState<Submission | null>(null)
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (alive: () => boolean = () => true) => {
+    // An address that is not an essay id has nothing to load, and nothing to retry.
+    if (id !== 'latest' && !UUID_RE.test(id)) { setState('none'); return }
     try {
       const userId = await getSessionUserId()
+      if (!alive()) return
       if (!userId) { setState('none'); return }
       // The database gives a student only their own rows; the user filter keeps "latest" to them as well.
       const rows = createClient().from('writing_submissions').select(FIELDS).eq('user_id', userId)
       const { data, error } = id === 'latest'
         ? await rows.order('created_at', { ascending: false }).limit(1).maybeSingle()
         : await rows.eq('id', id).maybeSingle()
+      if (!alive()) return
       if (error) { setState('error'); return }
       setEssay(data as Submission | null)
       setState(data ? 'ok' : 'none')
     } catch {
-      setState('error')
+      if (alive()) setState('error')
     }
   }, [id])
 
-  useEffect(() => { load() }, [load])
+  useEffect(() => {
+    let on = true
+    load(() => on)
+    return () => { on = false }
+  }, [load])
 
   const result = essay ? toResult(essay) : null
 

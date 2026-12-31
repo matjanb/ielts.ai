@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { clearKeptEssay, hasKeptEssay } from '@/lib/utils/keptEssay'
@@ -40,8 +39,9 @@ export function KeptEssayCard() {
       if (!res.ok) { setNote('fail'); return }
       const { ids } = await res.json() as { ids: string[] }
       clearKeptEssay()
-      if (ids.length > 0) router.push(`/dashboard/essay/${ids[0]}`)
-      else setWaiting(false)
+      // No ids: the essay was moved by an earlier press whose answer got lost, or in another tab.
+      // It is in the account already, so the newest one is opened.
+      router.push(`/dashboard/essay/${ids[0] ?? 'latest'}`)
     } catch {
       setNote('fail')
     } finally {
@@ -59,7 +59,6 @@ export function KeptEssayCard() {
         {note && (
           <p role="alert" style={{ margin: '8px 0 0', fontSize: 13, lineHeight: 1.5, color: 'var(--danger)' }}>
             {note === 'limit' ? t('dash.keptEssayLimit') : t('common.unavailable')}
-            {note === 'limit' && <>{' '}<Link href="/subscription" style={{ color: 'var(--accent)', fontWeight: 600 }}>{t('freeTier.usedCta')}</Link></>}
           </p>
         )}
       </div>

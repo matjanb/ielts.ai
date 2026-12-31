@@ -408,9 +408,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
 
     // Grading is server-side: the browser never holds the correct answers and
     // the score can't be forged. We send only the user's answers.
-    let score = 0
     let band = 0
-    let sections: Record<string, { correct: number; total: number }> = {}
     let finalAttempt = attemptId
 
     try {
@@ -421,9 +419,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
       })
       if (!res.ok) throw new Error(`grade failed: ${res.status}`)
       const data = await res.json()
-      score = data.score ?? 0
       band = data.band ?? 0
-      sections = data.sections ?? {}
       finalAttempt = data.attemptId ?? attemptId
       if (data.reaction && !mockId) {   // a mock has no results page to show it on
         try { sessionStorage.setItem(REACTION_STORAGE_KEY, JSON.stringify(data.reaction)) } catch { /* ignore */ }

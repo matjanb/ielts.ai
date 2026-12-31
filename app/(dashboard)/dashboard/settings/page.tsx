@@ -91,7 +91,9 @@ export default function SettingsPage() {
         setHasPro(isSubscriptionActive(profile))
         setHasBilling(!!profile.stripe_customer_id?.startsWith('ctm_'))
         if (typeof profile.target_band_score === 'number') setTargetBand(profile.target_band_score)
-        setExamDate(profile.exam_date ?? '')
+        // A date that has passed is shown as empty: the browser would refuse to save the form with it,
+        // and the plans already ignore it. The next save then clears it.
+        setExamDate(profile.exam_date && profile.exam_date >= today ? profile.exam_date : '')
       }
       setLoading(false)
     }
@@ -209,7 +211,7 @@ export default function SettingsPage() {
               <label htmlFor="set-exam" className={labelCls}>{t('settings.examDate')}</label>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                 <input id="set-exam" type="date" value={examDate} min={today} onChange={e => setExamDate(e.target.value)} aria-describedby="set-exam-hint" className={inputCls} style={{ maxWidth: 200 }} />
-                {examDate && <button type="button" onClick={() => setExamDate('')} style={{ fontSize: 13, fontWeight: 600, color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer', padding: '6px 4px' }}>{t('settings.examDateClear')}</button>}
+                {examDate && <button type="button" onClick={() => { setExamDate(''); document.getElementById('set-exam')?.focus() }} style={{ fontSize: 13, fontWeight: 600, color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer', padding: '6px 4px' }}>{t('settings.examDateClear')}</button>}
               </div>
               <p id="set-exam-hint" style={{ fontSize: 12, color: 'var(--text-2)', margin: '6px 0 0' }}>{t('settings.examDateHint')}</p>
             </div>

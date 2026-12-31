@@ -150,7 +150,7 @@ export function TestCard({ test, href, icon, questionsLabel = '40 questions', ti
           <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {test.title}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 4 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2px 12px', marginTop: 4 }}>
             <span style={{ fontSize: 11, color: 'var(--text-3)', display: 'flex', alignItems: 'center', gap: 4 }}>
               <NavIcon name="help" size={10} color="var(--text-3)" /> {questionsLabel}
             </span>
@@ -161,7 +161,8 @@ export function TestCard({ test, href, icon, questionsLabel = '40 questions', ti
             )}
           </div>
         </div>
-        {access && (
+        {/* A finished free test shows its result beside the card; the badge would leave no room for the title on a phone. */}
+        {access && !(done && !locked) && (
           <span style={{
             fontSize: 10, fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase',
             padding: '3px 8px', borderRadius: 999, flexShrink: 0,

@@ -20,17 +20,21 @@ export default function ListeningIndexPage() {
   const [subscribed, setSubscribed] = useState<boolean | null>(null)
   // The best handed-in attempt at each test; empty until read, and if the read fails the list simply has no ticks.
   const [best, setBest] = useState<Record<string, BestAttempt>>({})
+  // Until both answers are in, "Next test" names no test: it must not jump, or lead to a finished or closed one.
+  const [settled, setSettled] = useState({ plan: false, best: false })
 
   const load = useCallback(() => {
     getListeningTests().then(list => { setTests(list); setState('ok') }).catch(() => setState('error'))
     // Plan unknown: the list stays without "free" and "locked" marks.
-    getEntitlement().then(ent => setSubscribed(ent.subscribed)).catch(() => {})
-    getSessionUserId().then(id => id ? getBestAttempts(id) : {}).then(setBest).catch(() => {})
+    getEntitlement().then(ent => setSubscribed(ent.subscribed)).catch(() => {}).finally(() => setSettled(s => ({ ...s, plan: true })))
+    getSessionUserId().then(id => id ? getBestAttempts(id) : {}).then(setBest).catch(() => {}).finally(() => setSettled(s => ({ ...s, best: true })))
   }, [])
   useEffect(load, [load])
 
   // "Next test" is the first one not done yet that this student may open.
-  const firstTest = tests.find(test => !best[test.id] && (subscribed !== false || test.is_free)) ?? tests[0]
+  const firstTest = settled.plan && settled.best
+    ? tests.find(test => !best[test.id] && (subscribed === true || test.is_free)) ?? tests.find(test => subscribed === true || test.is_free) ?? tests[0]
+    : undefined
   const startHref = firstTest ? `/listening/${firstTest.id}` : null
 
   return (
