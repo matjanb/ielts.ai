@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { UUID_RE } from '@/lib/utils/uuid'
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyPaddleSignature } from '@/lib/paddle/server'
 import { paddle } from '@/lib/paddle/api.server'
@@ -54,6 +55,10 @@ type Subscription = {
   items?: unknown[]
   current_billing_period: { starts_at?: string; ends_at?: string } | null
 }
+
+/** The account that a purchase names. The text comes from the payer's browser. */
+const accountIn = (custom: { user_id?: unknown } | null | undefined): string | undefined =>
+  typeof custom?.user_id === 'string' && UUID_RE.test(custom.user_id) ? custom.user_id : undefined
 
 type OtherAccess = { plan: string; expiresAt: string; customerId?: string }
 
@@ -163,6 +168,19 @@ export async function POST(request: NextRequest) {
     if (!updated?.length) throw new Error(`profiles update matched no row for user ${userId}`)
   }
 
+  // Closes the access that one subscription gave, unless another one is still paid
+  // for. Time that an admin gave was not bought with it and stays.
+  async function close(userId: string, status: 'free' | 'cancelled', opts: { expiresAt?: string; plan?: string; source?: 'paddle' }, customerId: string | undefined, subscriptionId: unknown) {
+    const payer = await payerOf(userId)
+    if (payer?.subscription_source === 'admin') {
+      console.info(`[paddle/webhook] ${userId} has access from an admin: unchanged`)
+      return
+    }
+    const other = await otherAccess(userId, await customersOf(admin, userId, customerId, payer?.stripe_customer_id), subscriptionId)
+    if (other) await setStatus(userId, 'pro', { ...other, source: 'paddle' })
+    else await setStatus(userId, status, opts)
+  }
+
   // Revoke paid access after a full refund or a chargeback.
   //
   //  • refund     — only once Paddle reports status 'approved' (refunds start as
@@ -199,7 +217,7 @@ export async function POST(request: NextRequest) {
     const sub = typeof data?.subscription_id === 'string'
       ? await paddle<{ custom_data: { user_id?: string } | null }>(`/subscriptions/${encodeURIComponent(data.subscription_id)}`)
       : null
-    const boughtFor = sub?.custom_data?.user_id
+    const boughtFor = accountIn(sub?.custom_data)
     if (!boughtFor) {
       await reportError(`paddle webhook: ${action} ${data?.id} names no account, close its access by hand`, new Error(String(data?.customer_id)))
       await cancelSubscription(data?.subscription_id, `refund ${data?.id}`)
@@ -207,10 +225,8 @@ export async function POST(request: NextRequest) {
     }
 
     const nowIso = new Date().toISOString()
-    const other = await otherAccess(boughtFor, await customersOf(admin, boughtFor, data?.customer_id, (await payerOf(boughtFor))?.stripe_customer_id), data.subscription_id)
-    if (other) await setStatus(boughtFor, 'pro', { ...other, source: 'paddle' })
-    else await setStatus(boughtFor, 'free', { expiresAt: nowIso })
-    console.info(`[paddle/webhook] ${action} adjustment ${data?.id}: access ${other ? 'kept by another subscription' : 'revoked'}`)
+    await close(boughtFor, 'free', { expiresAt: nowIso }, data?.customer_id, data.subscription_id)
+    console.info(`[paddle/webhook] ${action} adjustment ${data?.id}: processed`)
 
     await cancelSubscription(data?.subscription_id, `refund ${data?.id}`)
   }
@@ -270,7 +286,7 @@ export async function POST(request: NextRequest) {
       }
     }
     // user_id is attached as custom data at checkout time.
-    const userId: string | undefined = data.custom_data?.user_id
+    const userId = accountIn(data.custom_data)
     const customerId = typeof data.customer_id === 'string' ? data.customer_id : undefined
     let plan = planFromEvent(data)
     // The Paddle discount applied to this purchase, if any. Transactions carry
@@ -334,13 +350,6 @@ export async function POST(request: NextRequest) {
       await handleAdjustment(data)
     }
 
-    // Closes this subscription's access, unless another one is still paid for.
-    const close = async (userId: string, status: 'free' | 'cancelled', expiresAt: string | undefined) => {
-      const other = await otherAccess(userId, await customersOf(admin, userId, customerId, (await payerOf(userId))?.stripe_customer_id), data.id)
-      if (other) await setStatus(userId, 'pro', { ...other, source: 'paddle' })
-      else await setStatus(userId, status, { expiresAt, plan, source: 'paddle' })
-    }
-
     // The account is named by the browser of whoever pays, so a payment only ever
     // adds: it never shortens access that is already paid for, and never puts its
     // own customer in the place of the one whose subscription is running.
@@ -362,8 +371,8 @@ export async function POST(request: NextRequest) {
       if (taken) await reportError(`paddle webhook: a second customer pays for ${userId}, ask whether they meant to pay twice`, new Error(customerId))
       await setStatus(userId, 'pro', {
         customerId: taken ? undefined : customerId,
-        ...(longer ? {} : { expiresAt, plan }),
-        source: 'paddle',
+        // Longer time is there already: whoever gave it stays its source.
+        ...(longer ? {} : { expiresAt, plan, source: 'paddle' as const }),
         paid: true,
       })
       if (unsaved) throw unsaved
@@ -413,7 +422,7 @@ export async function POST(request: NextRequest) {
           const paidUntil = subStatus === 'paused' ? undefined
             : subStatus !== 'past_due' ? paddlePeriodEnd
             : Number.isNaN(unpaidFrom) ? undefined : new Date(unpaidFrom + GRACE_DAYS * DAY_MS).toISOString()
-          await close(userId, 'cancelled', plan ? paidUntil : undefined)
+          await close(userId, 'cancelled', { expiresAt: plan ? paidUntil : undefined, plan, source: 'paddle' }, customerId, data.id)
           break
         }
         case 'subscription.canceled':
@@ -421,7 +430,7 @@ export async function POST(request: NextRequest) {
           if (!plan) { console.error(`[paddle/webhook] ${data.id ?? ''} ended with an unknown price: access unchanged`); break }
           // Fires when the subscription truly ends. Use Paddle's period end (now
           // in the past); if absent, end access now. Either way it lapses.
-          await close(userId, 'free', paddlePeriodEnd ?? new Date().toISOString())
+          await close(userId, 'free', { expiresAt: paddlePeriodEnd ?? new Date().toISOString(), plan, source: 'paddle' }, customerId, data.id)
           break
         default:
           break
