@@ -22,6 +22,7 @@ import type { ReactNode } from 'react'
 const noopSubscribe = () => () => {}
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
 import { SnowToggle } from '@/components/brand/Festive'
+import { Capy } from '@/components/capy/Capy'
 
 const RAIL_W = 56
 const EXPANDED_W = 240
@@ -647,6 +648,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
 
       {/* Global overlays */}
       <CommandPalette open={paletteOpen && !isMock} onClose={() => setPaletteOpen(false)} />
+      <Capy raised={isMobile && !isExam} hidden={isExam || mobileNavOpen} />
     </div>
   )
 }

@@ -3,6 +3,7 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { isQuiet } from '@/lib/quiet'
 
 // The New Year look: a garland along the top of the window, a Santa hat on the
 // 9 of the logo, falling snow and a button that turns the snow off. It switches
@@ -16,11 +17,6 @@ export function inSeason(now = new Date()): boolean {
   const m = now.getMonth(), d = now.getDate()
   return (m === 11 && d >= 15) || (m === 0 && d <= 14)
 }
-
-// While a test is running the page must look like the exam: no snow, no garland.
-const QUIET = /^\/(reading|listening|writing)\/[^/]+|^\/mock-tests\/run|^\/dashboard\/speaking|^\/admin/
-// ...but a results page is no longer the test
-const isQuiet = (path: string | null) => !!path && QUIET.test(path) && !/\/results$/.test(path)
 
 const subscribe = (cb: () => void) => {
   window.addEventListener(EVENT, cb)
