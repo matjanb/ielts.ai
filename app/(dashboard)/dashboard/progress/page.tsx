@@ -29,7 +29,7 @@ interface SkillDetail {
   attempts: number; sparkline: number[]; spots: Spot[]
 }
 interface PageData {
-  overallBand: number; targetBand: number; streak: number | null; thisWeekMins: number; vsLastPct: number
+  overallBand: number; targetBand: number; streak: number | null; thisWeekMins: number; periodMins: number; vsLastPct: number
   skillRows: SkillRow[]
   trajectory: BandPoint[]; morePoints: boolean; best: { skill: string; band: number } | null
   perSkill: SkillDetail[]
@@ -139,6 +139,7 @@ function buildPageData(raw: RawProgress, period: number): PageData {
   })
 
   const thisWeekMins = weeklyBars.reduce((s, d) => s + d.w + d.s + d.r + d.l, 0)
+  const periodMins = sessions.filter(s => inPeriod(s.created_at)).reduce((sum, s) => sum + (s.duration_minutes ?? 0), 0)
   const lastWeekMins = heatmap.slice(70, 77).reduce((s, v) => s + v, 0)
   const vsLastPct = lastWeekMins > 0 ? Math.round(((thisWeekMins - lastWeekMins) / lastWeekMins) * 100) : 0
 
@@ -178,7 +179,7 @@ function buildPageData(raw: RawProgress, period: number): PageData {
   })
 
   return {
-    overallBand, targetBand, streak, thisWeekMins, vsLastPct, skillRows, trajectory, morePoints: points.length >= 2, best, perSkill,
+    overallBand, targetBand, streak, thisWeekMins, periodMins, vsLastPct, skillRows, trajectory, morePoints: points.length >= 2, best, perSkill,
     weeklyBars, heatmap, writingCriteria,
     writingHistory: raw.writingSubmissions ?? [], mockAttempts: attempts,
   }
@@ -241,7 +242,7 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
   const W = 600, H = 220
   const padL = 36, padR = 16, padT = 24, padB = 32
   const w = W - padL - padR, h = H - padT - padB
-  const min = Math.min(4, Math.floor(Math.min(...points))), max = 9
+  const min = Math.min(4, Math.floor(Math.min(...points, target))), max = 9
   const xs = points.map((_, i) => padL + (i / (points.length - 1)) * w)
   // Works of one day share one date, under the last of them. From the right end a
   // date is shown where it has room; a phone, with larger letters, shows fewer.
@@ -284,7 +285,7 @@ function BandTrajectory({ data, overallBand, targetBand }: { data: PageData; ove
             <stop offset="100%" stopColor="var(--accent)" stopOpacity="0"/>
           </linearGradient>
         </defs>
-        {Array.from({ length: max - min }, (_, i) => min + 1 + i).map(v => {
+        {Array.from({ length: max - min + 1 }, (_, i) => min + i).map(v => {
           const y = padT + (1 - (v - min) / (max - min)) * h
           return (
             <g key={v}>
@@ -644,7 +645,7 @@ export default function ProgressPage() {
         <div>
           <h1 style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.025em', margin: 0, color: 'var(--text)' }}>{t('progress.title')}</h1>
           <p style={{ fontSize: 15, margin: '6px 0 0', color: 'var(--text-2)' }}>
-            {d.mockAttempts.length} {t('progress.subMocks')} · {formatMinutes(d.thisWeekMins, t)} {t('progress.subPracticed')}{d.streak != null && ` · ${d.streak} ${t('dash.dayStreak')}`}
+            {d.mockAttempts.length} {t('progress.subMocks')} · {formatMinutes(d.periodMins, t)} {t('progress.subPracticed')}{d.streak != null && ` · ${d.streak} ${t('dash.dayStreak')}`}
           </p>
         </div>
         <div style={{ display: 'flex', gap: 4, padding: 4, background: 'var(--bg-soft)', borderRadius: 'var(--radius-btn)', border: '1px solid var(--border)' }}>
