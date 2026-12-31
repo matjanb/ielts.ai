@@ -1853,7 +1853,7 @@
     "reset": "Start over",
     "limit": "That's all the questions for today. Come back tomorrow, or write to support@ielts.camp.",
     "error": "I couldn't answer. Please try again.",
-    "note": "Capy answers questions about the site only. It does not see your essays, scores or payments. The chat is not saved on the site.",
+    "note": "Answers about the site only. Can't see your essays, scores or payments. Chats aren't saved on the site.",
     "thinking": "Capy is typing"
   }
 }
