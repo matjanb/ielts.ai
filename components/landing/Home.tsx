@@ -230,8 +230,8 @@ export function Home() {
               <ul className="chat"><li>{t('home.broAsk')}</li><li lang="en">Teapot?</li><li>{t('home.broSay')}</li></ul>
             </div>
             <Link className="tile g" href="/essay-checker"><Sculpture k={1} /><h3>{t('home.t1')}</h3><p>{t('home.t1p')}</p></Link>
-            <Link className="tile r" href={start} onClick={forgetPlan}><Sculpture k={2} /><h3>{t('home.t2')}</h3><p>{t('home.t2p')}</p></Link>
-            <Link className="tile y" href={start} onClick={forgetPlan}><Sculpture k={3} /><h3>{t('home.t3')}</h3><p>{t('home.t3p')}</p></Link>
+            <Link className="tile r" href={signedIn ? '/dashboard/speaking' : '/signup'} onClick={forgetPlan}><Sculpture k={2} /><h3>{t('home.t2')}</h3><p>{t('home.t2p')}</p></Link>
+            <Link className="tile y" href={signedIn ? '/vocabulary' : '/signup'} onClick={forgetPlan}><Sculpture k={3} /><h3>{t('home.t3')}</h3><p>{t('home.t3p')}</p></Link>
             <a className="tile" href={SCHOOLS_MAIL}><Sculpture k={4} /><h3>{t('home.t4')}</h3><p>{t('home.t4p')}</p></a>
           </div>
         </div>
