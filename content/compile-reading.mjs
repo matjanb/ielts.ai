@@ -8,6 +8,7 @@ const here = dirname(fileURLToPath(import.meta.url))
 const words = s => s.trim().split(/\s+/).filter(Boolean).length
 const TF = '[Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.] '
 const YN = '[Do the following statements agree with the claims of the writer? Write YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.] '
+const NUMBERS = Object.fromEntries('zero one two three four five six seven eight nine ten eleven twelve'.split(' ').map((w, i) => [i, w]))
 const HOW = { notes: 'Complete the notes below.', summary: 'Complete the summary below.', sentences: 'Complete the sentences below.', table: 'Complete the table below.', 'flow-chart': 'Complete the flow-chart below.', questions: 'Answer the questions below.' }
 
 export function compile(file) {
@@ -65,7 +66,8 @@ export function compile(file) {
           for (const alt of a.split(' // ')) {
             const plain = alt.replace(/\([^)]*\)/g, '').trim()
             if (words(plain) > max && !(num_ && words(plain) <= max + 1)) E(`${at} answer over the limit: ${alt}`)
-            if (!new RegExp(`(^|[^A-Za-z])${plain.replace(/[.*+?^$()|[\]\\]/g, '\\$&')}([^A-Za-z]|$)`, 'i').test(body)) E(`${at} answer not in the text: ${alt}`)
+            const inText = NUMBERS[plain] ?? plain // "9" is allowed where the passage says "nine"
+            if (!new RegExp(`(^|[^A-Za-z])${inText.replace(/[.*+?^$()|[\]\\]/g, '\\$&')}([^A-Za-z]|$)`, 'i').test(body)) E(`${at} answer not in the text: ${alt}`)
             if (new RegExp(`\\b${plain.replace(/[.*+?^$()|[\]\\]/g, '\\$&')}\\b`, 'i').test(q)) E(`${at} the question gives the answer away: ${q}`)
           }
           if (!ev.split(' ^^ ').some(f => sentence(body, f).toLowerCase().includes(a.split(' // ')[0].replace(/\([^)]*\)/g, '').trim().toLowerCase()))) E(`${at} evidence sentence lacks the answer ${a}`)

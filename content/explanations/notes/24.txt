@@ -203,11 +203,11 @@ kz: Төменірек көрсеткішті, қырық төрт пайызд�
 uz: Pastroq ko'rsatkichni, qirq to'rt foizni, muallif "the most reassuring", ya'ni yaxshi belgi deb ataydi.
 kg: Төмөнүрөөк көрсөткүчтү, кырк төрт пайызды, автор "the most reassuring", башкача айтканда, жакшы белги деп атайт.
 35 -
-en: The writer says that teachers were told about willpower and that the idea has not fared well, but not what most teachers think now.
-ru: Сказано, что учителям рассказывали о силе воли и что идея не подтвердилась, но что большинство учителей думает теперь, неизвестно.
-kz: Мұғалімдерге ерік күші туралы айтылғаны және бұл идея расталмағаны жазылған, бірақ мұғалімдердің көбі қазір не ойлайтыны айтылмаған.
-uz: O'qituvchilarga iroda kuchi haqida aytilgani va bu g'oya tasdiqlanmagani yozilgan, lekin ko'pchilik o'qituvchilar hozir nima deb o'ylashi aytilmagan.
-kg: Мугалимдерге эрк күчү тууралуу айтылганы жана бул идея ырасталбаганы жазылган, бирок мугалимдердин көбү азыр эмне деп ойлошору айтылган эмес.
+en: The writer says what teachers and managers were told and that neither idea has fared well, but not which group was easier to convince.
+ru: Автор пишет, что рассказывали учителям и менеджерам, и добавляет, что обе идеи не подтвердились. Но кого из них было легче убедить, не сказано.
+kz: Мұғалімдер мен менеджерлерге не айтылғаны және екі идея да расталмағаны жазылған, бірақ қай топты сендіру оңайырақ болғаны айтылмаған.
+uz: O'qituvchilar va menejerlarga nima aytilgani va ikkala g'oya ham tasdiqlanmagani yozilgan, lekin qaysi guruhni ishontirish osonroq bo'lgani aytilmagan.
+kg: Мугалимдер менен менеджерлерге эмне айтылганы жана эки идея тең ырасталбаганы жазылган, бирок кайсы топту ишендирүү оңоюраак болгону айтылган эмес.
 36 41,42
 en: Before the study, "the researchers submit their question and their method" to the journal.
 ru: До начала исследования "the researchers submit their question and their method" в журнал.

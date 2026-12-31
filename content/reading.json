@@ -1015,7 +1015,7 @@
       "n": 10,
       "type": "fill_blank",
       "text": "[Complete the notes below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer. Producing cork] Harvest: there must be a gap of ___ (10) years between harvests",
-      "answer": "nine",
+      "answer": "nine // 9",
       "evidence": "By law, nine years must pass before it can be stripped again."
      },
      {
@@ -1335,7 +1335,7 @@
       "n": 11,
       "type": "fill_blank",
       "text": "[Answer the questions below. Choose NO MORE THAN TWO WORDS from the passage for each answer.] Which form of transport replaced the tubes in New York?",
-      "answer": "motor truck",
+      "answer": "motor truck // truck",
       "evidence": "When the motor truck appeared, able to carry far more mail for far less money, the argument for the tubes grew weaker every year."
      },
      {
@@ -1520,7 +1520,7 @@
      {
       "n": 35,
       "type": "true_false",
-      "text": "[Do the following statements agree with the claims of the writer? Write YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.] Most teachers now realise that the theory about willpower is unreliable.",
+      "text": "[Do the following statements agree with the claims of the writer? Write YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.] Managers were more easily convinced by the findings than teachers were.",
       "answer": "NOT GIVEN",
       "evidence": "Teachers were told that willpower is a kind of fuel that runs low with use, managers that standing with one's hands on one's hips produces confidence."
      },

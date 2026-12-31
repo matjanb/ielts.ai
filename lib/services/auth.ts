@@ -75,6 +75,12 @@ export async function getUser() {
   return { user, error }
 }
 
+/** The signed-in account as this browser knows it, without asking the server. For keys of local data only, never for access. */
+export async function getSessionUserId() {
+  const { data: { session } } = await createClient().auth.getSession()
+  return session?.user.id ?? null
+}
+
 export async function resendConfirmation(email: string) {
   const supabase = createClient()
   const { error } = await supabase.auth.resend({ type: 'signup', email })

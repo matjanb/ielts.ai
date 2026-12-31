@@ -19,7 +19,7 @@ What did workers fire in order to find out where a tube was blocked? => (a) pist
 What was used to remove ice from the pipes in Berlin? => alcohol ~ small quantities of alcohol were poured
 What structure carried the tubes from Manhattan to the neighbouring city? => Brooklyn Bridge ~ by way of the Brooklyn Bridge
 What did the owners of the New York tubes receive from the post office every year? => rent // annual rent ~ charged the post office a high annual rent
-Which form of transport replaced the tubes in New York? => motor truck ~ When the motor truck appeared
+Which form of transport replaced the tubes in New York? => motor truck // truck ~ When the motor truck appeared
 Which institutions, besides government offices, still used the Prague system in its last years? => banks ~ had continued to serve banks and government offices
 What are transported in the tubes of modern hospitals? => blood samples ~ which carry blood samples from the wards
 ### hard | The return of the repair
@@ -101,7 +101,7 @@ Dishonesty is the main reason why so many results could not be repeated. => NO ~
 Psychology has been more open about its problems than some other subjects. => YES ~ was the one that washed its linen in public
 Economists should adopt the new system used by psychology journals. => NOT GIVEN ~ in economics have also yielded uncomfortable figures
 It is a good sign that fewer predictions are now reported as correct. => YES ~ I find that second number the most reassuring
-Most teachers now realise that the theory about willpower is unreliable. => NOT GIVEN ~ Teachers were told that willpower is a kind of fuel
+Managers were more easily convinced by the findings than teachers were. => NOT GIVEN ~ Teachers were told that willpower is a kind of fuel
 @MATCH Complete the summary using the list of words A-I. Write the correct letter, A-I.
 A=outcome
 B=method

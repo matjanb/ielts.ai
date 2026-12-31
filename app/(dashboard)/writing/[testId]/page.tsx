@@ -10,8 +10,12 @@ import { WritingFeedback, type FeedbackResult } from '@/components/writing/Writi
 import { SampleComparison } from '@/components/writing/SampleComparison'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { countWords } from '@/lib/ielts/wordCount'
+import { cleanHtml, draftKey, loadDraft, saveDraft, type TaskNo } from '@/lib/writingDraft'
+import { getSessionUserId } from '@/lib/services/auth'
 import { Sk, SkLines } from '@/components/ui/Skeleton'
 import { TestImage } from '@/components/ui/TestImage'
+
+type GradedEssay = FeedbackResult & { submission_id?: string; essay: string }
 
 // Writing practice: each task is graded on its own, with feedback on the spot.
 // The mock has its own screen (components/mock/MockWriting.tsx).
@@ -26,19 +30,33 @@ function WritingExam({ testId }: { testId: string }) {
   const [plainTexts, setPlainTexts]     = useState<Record<'1' | '2', string>>({ '1': '', '2': '' })
   const content = plainTexts[taskType]
 
-  // Signature of the text that was last graded — so the same essay can't be
-  // re-submitted (and re-billed) without any change. Resets on edit/task switch.
-  const [gradedSig, setGradedSig] = useState<string | null>(null)
-  const sigOf = (c: string, tt: '1' | '2') => `${tt}:${c.trim()}`
-  const currentSig = sigOf(content, taskType)
-  const alreadyGraded = currentSig === gradedSig
+  // Drafts live in this browser. The editor opens once they have been read, so
+  // an old draft cannot replace something typed a moment earlier.
+  const userId = useRef<string | null>(null)
+  const [draftsReady, setDraftsReady] = useState(false)
+  const [saved, setSaved] = useState<Record<TaskNo, boolean>>({ '1': false, '2': false })
 
-  const [loading, setLoading]   = useState(false)
-  const [result, setResult]     = useState<(FeedbackResult & { submission_id?: string }) | null>(null)
+  // The text of each task that was last graded, so the same essay can't be
+  // re-submitted (and re-billed) without any change.
+  const [gradedTexts, setGradedTexts] = useState<Partial<Record<TaskNo, string>>>({})
+  const alreadyGraded = gradedTexts[taskType] === content.trim()
+
+  // Results and errors belong to the task that was sent: the student may be on
+  // the other one by the time the answer comes.
+  const [loadingTask, setLoadingTask] = useState<TaskNo | null>(null)
+  const [results, setResults] = useState<Partial<Record<TaskNo, GradedEssay>>>({})
+  const [errors, setErrors]   = useState<Partial<Record<TaskNo, string>>>({})
+  const loading = loadingTask === taskType
+  const result  = results[taskType] ?? null
+  const error   = errors[taskType]
   // After grading we switch the whole pane to a full results screen (not a cramped
   // sidebar). "Back to essay" returns to editing; the result stays saved in the DB.
   const [showResult, setShowResult] = useState(false)
-  const [error, setError]       = useState('')
+  // A result that came while the other task was open waits for the student.
+  const [unseen, setUnseen] = useState<Partial<Record<TaskNo, boolean>>>({})
+  const canView = !!result && (alreadyGraded || !!unseen[taskType])
+  const openTask = useRef(taskType)
+  useEffect(() => { openTask.current = taskType }, [taskType])
 
   const editorRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -58,36 +76,70 @@ function WritingExam({ testId }: { testId: string }) {
     window.addEventListener('mouseup', onUp, { once: true })
   }, [])
 
+  const promptRef = useRef<HTMLDivElement>(null)
   const [allPrompts, setAllPrompts]       = useState<WritingPrompt[]>([])
   const [promptsLoading, setPromptsLoading] = useState(true)
+  const [loadFailed, setLoadFailed] = useState(false)
 
   const isMobile = useIsMobile()
   // On phones the prompt can't sit beside the editor — it collapses to a tappable
   // bar so the essay area gets the full screen.
   const [promptOpen, setPromptOpen] = useState(true)
 
-  useEffect(() => {
-    async function load() {
-      const [testData, prompts] = await Promise.all([
-        getTestById(testId),
-        getWritingPromptsForTest(testId).catch(() => []),
-      ])
+  const load = useCallback(async () => {
+    try {
+      const [testData, prompts] = await Promise.all([getTestById(testId), getWritingPromptsForTest(testId)])
       setTest(testData)
       setAllPrompts(prompts)
-      setPromptsLoading(false)
+      setLoadFailed(false)
+    } catch { setLoadFailed(true) }
+    finally { setPromptsLoading(false) }
+  }, [testId])
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { load() }, [load])
+
+  useEffect(() => {
+    let left = false
+    const show = (task: TaskNo) => {
+      const d = userId.current ? loadDraft(userId.current, testId, task) : null
+      const html = d ? cleanHtml(d.html) : ''
+      setHtmlContents(prev => ({ ...prev, [task]: html }))
+      setPlainTexts(prev => ({ ...prev, [task]: d?.text ?? '' }))
+      setGradedTexts(prev => ({ ...prev, [task]: d?.graded ? d.text.trim() : undefined }))
+      setSaved(prev => ({ ...prev, [task]: !!d }))
+      return html
     }
-    load()
+    // Without an answer in five seconds the editor opens anyway and says that nothing is saved.
+    const late = new Promise<null>(done => setTimeout(done, 5000, null))
+    Promise.race([getSessionUserId().catch(() => null), late]).then(id => {
+      if (left) return
+      userId.current = id
+      show('1'); show('2')
+      setDraftsReady(true)
+    })
+    // The same test open in two tabs: this one repeats what is typed in the other instead of overwriting it.
+    const onStorage = (e: StorageEvent) => {
+      const task = (['1', '2'] as const).find(n => userId.current && e.key === draftKey(userId.current, testId, n))
+      if (!task) return
+      const html = show(task)
+      if (openTask.current === task && editorRef.current) editorRef.current.innerHTML = html
+    }
+    window.addEventListener('storage', onStorage)
+    return () => { left = true; window.removeEventListener('storage', onStorage) }
   }, [testId])
 
   // The editor is unmounted while the results are open, so its text is put back
-  // both after a task switch and after "Back to essay".
+  // after the drafts are read, after a task switch and after "Back to essay".
   const resultOpen = showResult && !!result
   useEffect(() => {
     if (editorRef.current) {
       editorRef.current.innerHTML = htmlContents[taskType]
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [taskType, resultOpen])
+  }, [taskType, resultOpen, draftsReady])
+
+  // A new task is read from its beginning.
+  useEffect(() => { promptRef.current?.scrollTo({ top: 0 }) }, [taskType])
 
   const prompts = useMemo(() => allPrompts.filter(p => p.taskType === taskType), [allPrompts, taskType])
   const currentPrompt = prompts[0] ?? null
@@ -97,15 +149,17 @@ function WritingExam({ testId }: { testId: string }) {
 
   function handleTaskTypeChange(type: '1' | '2') {
     setShowResult(false)
-    if (type === taskType) return
-    setTaskType(type); setResult(null); setError('')
+    setTaskType(type)
   }
 
   function handleEditorInput() {
     const el = editorRef.current
     if (!el) return
-    setHtmlContents(prev => ({ ...prev, [taskType]: el.innerHTML }))
-    setPlainTexts(prev   => ({ ...prev, [taskType]: el.innerText }))
+    const html = el.innerHTML, text = el.innerText
+    setHtmlContents(prev => ({ ...prev, [taskType]: html }))
+    setPlainTexts(prev   => ({ ...prev, [taskType]: text }))
+    const done = !!userId.current && saveDraft(userId.current, testId, taskType, { html, text, graded: gradedTexts[taskType] === text.trim() })
+    setSaved(prev => ({ ...prev, [taskType]: done }))
   }
 
   function applyFormat(command: 'bold' | 'italic' | 'underline') {
@@ -117,12 +171,14 @@ function WritingExam({ testId }: { testId: string }) {
   function handleCopy() { editorRef.current?.focus(); document.execCommand('copy') }
 
   async function handlePaste() {
+    const task = taskType
     editorRef.current?.focus()
     try {
       const text = await navigator.clipboard.readText()
       const selection = window.getSelection()
-      if (!selection?.rangeCount) return
+      if (!selection?.rangeCount || openTask.current !== task) return
       const range = selection.getRangeAt(0)
+      if (!draftsReady || !editorRef.current?.contains(range.commonAncestorContainer)) return
       range.deleteContents()
       range.insertNode(document.createTextNode(text))
       range.collapse(false)
@@ -133,21 +189,28 @@ function WritingExam({ testId }: { testId: string }) {
   }
 
   async function handleSubmit() {
-    if (wordCount < 50 || !currentPrompt) return
-    setError(''); setResult(null); setLoading(true)
+    if (wordCount < 50 || !currentPrompt || loadingTask) return
+    const task = taskType, essay = content
+    const fail = (text: string) => setErrors(prev => ({ ...prev, [task]: text }))
+    setErrors(prev => ({ ...prev, [task]: undefined })); setLoadingTask(task)
     try {
       const res = await fetch('/api/ai/writing', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content, task_type: taskType, prompt: currentPrompt.text }),
+        body: JSON.stringify({ content: essay, task_type: task, prompt: currentPrompt.text }),
       })
       if (redirectToPaywallOn403(res)) return
       const data = await res.json()
-      if (!res.ok) { setError(data.error ?? t('wtest.failed')); return }
-      setGradedSig(sigOf(content, taskType))
-      setResult(data); setShowResult(true); window.scrollTo({ top: 0 })
-    } catch { setError(t('wtest.networkError')) }
-    finally { setLoading(false) }
+      if (!res.ok) { fail(data.error ?? t('wtest.failed')); return }
+      setResults(prev => ({ ...prev, [task]: { ...data, essay } }))
+      setGradedTexts(prev => ({ ...prev, [task]: essay.trim() }))
+      // Typing may have gone on meanwhile: only the text that was sent is marked.
+      const draft = userId.current ? loadDraft(userId.current, testId, task) : null
+      if (draft && draft.text.trim() === essay.trim()) saveDraft(userId.current!, testId, task, { ...draft, graded: true })
+      if (openTask.current === task) { setShowResult(true); window.scrollTo({ top: 0 }) }
+      else setUnseen(prev => ({ ...prev, [task]: true }))
+    } catch { fail(t('wtest.networkError')) }
+    finally { setLoadingTask(null) }
   }
 
   return (
@@ -176,7 +239,7 @@ function WritingExam({ testId }: { testId: string }) {
                 background: taskType === n ? 'var(--exam-key)' : 'rgba(255,255,255,.18)',
                 color: taskType === n ? '#001a55' : '#fff',
                 borderRadius: 7, border: 'none', cursor: 'pointer',
-              }}>Task {n}</button>
+              }}>Task {n}{unseen[n] ? ' ✓' : ''}</button>
             ))}
           </div>
         </div>
@@ -190,15 +253,15 @@ function WritingExam({ testId }: { testId: string }) {
               {!isMobile && <span style={{ fontVariantNumeric: 'tabular-nums', color: wordCount >= minWords ? '#8fe3b5' : 'rgba(255,255,255,0.7)' }}>
                 {wordCount} / {minWords} {t('wtest.words')}
               </span>}
-              {result && alreadyGraded && (
-                <button onClick={() => { setShowResult(true); window.scrollTo({ top: 0 }) }} style={{ padding: '5px 14px', background: '#2f6b4f', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer' }}>
+              {canView && (
+                <button onClick={() => { setShowResult(true); setUnseen(prev => ({ ...prev, [taskType]: false })); window.scrollTo({ top: 0 }) }} style={{ padding: '5px 14px', background: '#2f6b4f', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer' }}>
                   {t('wtest.viewResult')}
                 </button>
               )}
-              {!(isMobile && result && alreadyGraded) && <button onClick={handleSubmit} disabled={loading || wordCount < 50 || !currentPrompt || alreadyGraded} style={{
+              {!(isMobile && canView) && <button onClick={handleSubmit} disabled={!!loadingTask || wordCount < 50 || !currentPrompt || alreadyGraded} style={{
                 padding: '5px 14px', background: 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700,
-                borderRadius: 7, border: 'none', cursor: (wordCount < 50 || !currentPrompt || alreadyGraded) ? 'not-allowed' : 'pointer',
-                opacity: (loading || wordCount < 50 || !currentPrompt || alreadyGraded) ? 0.6 : 1,
+                borderRadius: 7, border: 'none', cursor: (!!loadingTask || wordCount < 50 || !currentPrompt || alreadyGraded) ? 'not-allowed' : 'pointer',
+                opacity: (!!loadingTask || wordCount < 50 || !currentPrompt || alreadyGraded) ? 0.6 : 1,
               }}>
                 {loading ? t('wtest.analysing') : alreadyGraded ? `✓ ${t('wtest.graded')}` : t(isMobile ? 'wtest.submitShort' : 'wtest.submit')}
               </button>}
@@ -213,7 +276,7 @@ function WritingExam({ testId }: { testId: string }) {
           <WritingFeedback result={result} taskType={taskType} style={{ background: 'transparent', maxWidth: 760, margin: '0 auto', width: '100%' }} />
           <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 24px 32px' }}>
             <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-2)', margin: '4px 0 8px' }}>{t('wtest.yourEssay')}</div>
-            <div style={{ background: 'var(--bg-soft)', borderRadius: 10, padding: 16, color: 'var(--text-2)', fontSize: 13, lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{content}</div>
+            <div style={{ background: 'var(--bg-soft)', borderRadius: 10, padding: 16, color: 'var(--text-2)', fontSize: 13, lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{result.essay}</div>
           </div>
           {result.submission_id && (
             <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px 60px' }}>
@@ -226,7 +289,7 @@ function WritingExam({ testId }: { testId: string }) {
       <div ref={containerRef} style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', flex: 1, minHeight: 0 }}>
 
         {/* Pane 1: Prompt — collapses to a tappable bar on mobile */}
-        <div style={{
+        <div ref={promptRef} style={{
           width: isMobile ? '100%' : `${leftWidth}%`,
           borderRight: isMobile ? 'none' : 'none',
           borderBottom: isMobile ? '1px solid var(--border)' : undefined,
@@ -256,6 +319,11 @@ function WritingExam({ testId }: { testId: string }) {
 
           {promptsLoading ? (
             <div role="status" aria-label={t('wtest.loadingTask')} style={{ padding: '8px 0' }}><SkLines n={5} /><Sk h="auto" r={8} style={{ marginTop: 20, aspectRatio: '16 / 10' }} /></div>
+          ) : loadFailed ? (
+            <div role="alert" style={{ padding: '20px 0', fontSize: 13, lineHeight: 1.55, color: 'var(--text-2)' }}>
+              <p style={{ marginBottom: 12 }}>{t('reading.failedToLoad')}</p>
+              <button type="button" className="btn btn-ghost" onClick={() => { setPromptsLoading(true); load() }}>{t('common.retry')}</button>
+            </div>
           ) : !currentPrompt ? (
             <div style={{ padding: '20px 0', color: 'var(--text-3)', fontSize: 13, lineHeight: 1.55 }}>
               {t('wtest.noPrompt', { n: taskType })}
@@ -315,7 +383,7 @@ function WritingExam({ testId }: { testId: string }) {
           <div
             ref={editorRef}
             className="writing-editor"
-            contentEditable
+            contentEditable={draftsReady}
             suppressContentEditableWarning
             onInput={handleEditorInput}
             data-placeholder={t('wtest.placeholder')}
@@ -327,8 +395,9 @@ function WritingExam({ testId }: { testId: string }) {
             }}
           />
 
-          <div style={{ padding: '10px 16px', borderTop: '1px solid var(--border)', background: 'var(--bg-soft)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
-            <span style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{t('wtest.autoSaved')}</span>
+          <div style={{ padding: '10px 16px', borderTop: '1px solid var(--border)', background: 'var(--bg-soft)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexShrink: 0 }}>
+            {saved[taskType] ? <span style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{t('wtest.autoSaved')}</span>
+              : <span role="status" style={{ fontSize: 12, color: 'var(--danger)' }}>{draftsReady && content.trim() ? t('wtest.notSaved') : ''}</span>}
             {error && <span style={{ fontSize: 12, color: 'var(--danger)' }}>{error}</span>}
             {loading && <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-2)' }}><span className="is-wait">{t('wtest.analysingEssay')}</span></div>}
           </div>
