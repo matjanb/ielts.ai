@@ -13,7 +13,7 @@ export function LegalSummary({ kind = 'payment' }: { kind?: 'payment' | 'privacy
   const { t, language } = useLanguage()
   const privacy = kind === 'privacy'
   const points = privacy
-    ? [t('plans.priv1'), t('plans.priv2'), t('plans.priv3'), t('plans.priv4'), t('plans.priv5', { email: SUPPORT_EMAIL })]
+    ? [t('plans.priv1'), t('plans.priv2'), t('plans.priv3'), t('plans.priv6'), t('plans.priv4'), t('plans.priv5', { email: SUPPORT_EMAIL })]
     : [t('plans.sum1'), t('plans.sum2'), t('plans.sum3', { email: SUPPORT_EMAIL }), t('plans.sum4')]
   return (
     <aside lang={htmlLang(language)} aria-labelledby="legal-sum" className="card" style={{ margin: '0 0 36px', padding: '20px 22px' }}>

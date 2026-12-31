@@ -1724,12 +1724,13 @@
     "sumNote": "Bu qisqacha mazmun. Ingliz tilidagi toʻliq matnlar amal qiladi:",
     "sumRefund": "Qaytarish siyosati",
     "privTitle": "Maʼlumotlaringiz haqida qisqacha",
-    "priv1": "Biz hisob maʼlumotlarini (ismingiz va pochtangiz), javoblaringiz, ballaringiz va taraqqiyotingizni, shuningdek tekshirishga yuborgan insho va ovoz yozuvlaringizni saqlaymiz.",
-    "priv2": "SI Writing va Speaking javoblaringizni faqat tahlil va ball bahosini berish uchun oʻqiydi. Ishlaringizdan ommaviy SI modellarini oʻqitish uchun ataylab foydalanmaymiz.",
+    "priv1": "Biz hisob maʼlumotlarini (ismingiz va pochtangiz), javoblaringiz, ballaringiz va taraqqiyotingizni, shuningdek tekshirishga yuborgan insho va ovoz yozuvlaringizni saqlaymiz. Shuningdek, texnik maʼlumotlarni yigʻamiz, masalan IP manzil, qurilma va brauzer.",
+    "priv2": "SI Writing va Speaking javoblaringizni faqat tahlil, tavsiyalar va taxminiy ball berish uchun qayta ishlaydi. Ishlaringizdan ommaviy SI modellarini oʻqitish uchun ataylab foydalanmaymiz.",
     "priv3": "Toʻlov Paddle orqali oʻtadi. Kartaning toʻliq maʼlumotlarini saqlamaymiz.",
-    "priv4": "Hisobsiz tekshirilgan insho 7 kungacha saqlanadi, keyin oʻchiriladi.",
-    "priv5": "Sizni boshqa saytlarda kuzatadigan reklama tarmoqlaridan foydalanmaymiz. Maʼlumotlaringizni koʻrsatish, tuzatish yoki oʻchirishni soʻrashingiz mumkin: {{email}} manziliga yozing.",
-    "privNote": "Bu qisqacha mazmun. Quyidagi ingliz tilidagi toʻliq matn amal qiladi."
+    "priv4": "Roʻyxatdan oʻtmasdan tekshirilgan insho va uning tahlili 7 kungacha saqlanadi. Shu muddatda roʻyxatdan oʻtib, tahlilni ochmasangiz, ular oʻchiriladi.",
+    "priv5": "Sizni boshqa saytlarda kuzatish uchun reklama tarmoqlaridan foydalanmaymiz. Maʼlumotlaringizni koʻrsatish, tuzatish yoki oʻchirishni soʻrashingiz mumkin: {{email}} manziliga yozing.",
+    "privNote": "Bu qisqacha mazmun. Quyidagi ingliz tilidagi toʻliq matn amal qiladi.",
+    "priv6": "Xosting, tahlil, SI va toʻlov xizmatlari faqat ishi uchun zarur maʼlumotlarni oladi. Maʼlumotlaringiz boshqa mamlakatlarda saqlanishi va qayta ishlanishi mumkin."
   },
   "home": {
     "sub": "IELTSni uyda topshirib koʻring. Sunʼiy intellekt inshoingiz va ogʻzaki javobingizni tahlil qilib, imtihongacha mashgʻulot rejasini taklif qiladi.",

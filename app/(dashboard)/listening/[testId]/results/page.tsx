@@ -78,8 +78,8 @@ export default function ListeningResultsPage() {
               const sc = sectionScores[String(n)] ?? { correct: 0, total: 0 }
               const pct = sc.total > 0 ? Math.round((sc.correct / sc.total) * 100) : 0
               return (
-                <div key={n} style={{ padding: 'clamp(8px, 2.6vw, 14px)', minWidth: 0, background: 'var(--bg-soft)', borderRadius: 12, textAlign: 'center' }}>
-                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--text-3)', marginBottom: 6 }}>
+                <div key={n} style={{ padding: 'clamp(10px, 2.6vw, 14px) clamp(4px, 2.6vw, 14px)', minWidth: 0, background: 'var(--bg-soft)', borderRadius: 12, textAlign: 'center' }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.04em', whiteSpace: 'nowrap', color: 'var(--text-3)', marginBottom: 6 }}>
                     {t('listening.section')} {n}
                   </div>
                   <div style={{ fontSize: 22, fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--text)' }}>

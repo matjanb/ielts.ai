@@ -1724,12 +1724,13 @@
     "sumNote": "This is a summary. The full English texts are the ones that apply:",
     "sumRefund": "Refund Policy",
     "privTitle": "Privacy in short",
-    "priv1": "We keep your account details (name and email), your answers, scores and progress, and the essays and voice recordings you send for checking.",
-    "priv2": "AI reads your Writing and Speaking only to give you feedback and a band estimate. We do not intentionally use your work to train public AI models.",
+    "priv1": "We keep your account details (name and email), your answers, scores and progress, and the essays and voice recordings you send for checking. We also collect technical data such as your IP address, device and browser.",
+    "priv2": "AI processes your Writing and Speaking answers only to give you feedback, recommendations and a band estimate. We do not intentionally use your work to train public AI models.",
     "priv3": "Payments go through Paddle. We do not store full card details.",
-    "priv4": "An essay checked without an account is kept for up to 7 days, then deleted.",
-    "priv5": "We do not use advertising networks that follow you across other sites. You can ask to see, correct or delete your data: write to {{email}}.",
-    "privNote": "This is a summary. The full English text below is the one that applies."
+    "priv4": "An essay checked without an account is kept with its feedback for up to 7 days. If you do not sign up and open it in that time, both are deleted.",
+    "priv5": "We do not use advertising networks to track you across other sites. You can ask to see, correct or delete your data: write to {{email}}.",
+    "privNote": "This is a summary. The full English text below is the one that applies.",
+    "priv6": "Hosting, analytics, AI and payment providers get only the data they need for their work. Your data may be stored and processed in other countries."
   },
   "home": {
     "sub": "Try IELTS at home. The AI reviews your essay and your spoken answer, then suggests a study plan until exam day.",
