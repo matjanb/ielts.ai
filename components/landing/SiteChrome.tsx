@@ -4,8 +4,10 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useLanguage, useLocalePath } from '@/lib/i18n/LanguageContext'
-import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { htmlLang, isLocalized, localePath, splitLocale } from '@/lib/i18n/paths'
+import { LANGS, LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
 import { savePendingPlan } from '@/lib/pendingPlan'
@@ -79,8 +81,9 @@ export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pric
 }
 
 export function SiteFooter() {
-  const { t } = useLanguage()
+  const { t, language, setLanguage } = useLanguage()
   const to = useLocalePath()
+  const { path } = splitLocale(usePathname())
   return (
     <footer className="hm-foot"><div className="hm-w">
       <ul>
@@ -92,6 +95,19 @@ export function SiteFooter() {
         <li><Link href="/terms">{t('footer.navTerms')}</Link></li>
         <li><Link href="/refund">{t('footer.navRefund')}</Link></li>
       </ul>
+      {/* The same page in the other languages, as plain links: a search engine
+          follows links, not the buttons of the menu above. A press also keeps
+          the choice, or the English page would send the reader straight back. */}
+      {isLocalized(path) && (
+        <ul aria-label={t('nav.language')}>
+          {LANGS.map(l => (
+            <li key={l.code}>
+              <Link href={localePath(l.code, path)} lang={htmlLang(l.code)} hrefLang={htmlLang(l.code)} aria-current={l.code === language ? 'true' : undefined}
+                onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); setLanguage(l.code) }}>{l.label}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="hm-leg"><Logo /><p>{t('land.foot')}</p></div>
     </div></footer>
   )

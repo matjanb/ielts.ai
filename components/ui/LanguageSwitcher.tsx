@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect } from 'react'
 import { useLanguage, htmlLang, type Language } from '@/lib/i18n/LanguageContext'
 
-const LANGS: { code: Language; label: string; short: string }[] = [
+/** The languages by the names their speakers use. */
+export const LANGS: { code: Language; label: string; short: string }[] = [
   { code: 'en', label: 'English',  short: 'EN' },
   { code: 'ru', label: 'Русский',  short: 'RU' },
   { code: 'kz', label: 'Қазақша', short: 'KZ' },
