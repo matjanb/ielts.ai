@@ -151,7 +151,7 @@ export default function MockTestsPage() {
             <div key={s.name} style={{ padding: 24, background: 'var(--bg-elev)' }}>
               <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--text-2)', marginBottom: 12 }}>{t('dashboard.' + s.name.toLowerCase()).toUpperCase()}</div>
               <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums', color: 'var(--text)' }}>{s.time} {t('units.m')}</div>
-              <div style={{ fontSize: 12, color: 'var(--text-3)', marginTop: 4 }}>{s.q} {s.q === 2 ? t('mock.tasks') : t('mock.questions')}</div>
+              <div style={{ fontSize: 12, color: 'var(--text-3)', marginTop: 4 }}>{s.q} {t(s.q === 2 ? 'mock.tasks' : s.q === 3 ? 'mock.parts' : 'mock.questions')}</div>
             </div>
           ))}
         </div>

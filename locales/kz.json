@@ -894,7 +894,8 @@
     "fbReading": "Reading тесті",
     "fbWriting": "Writing тапсырмалары",
     "fbSpeaking": "AI Speaking сессиясы",
-    "loadError": "Тесттерді жүктеу мүмкін болмады. Бетті жаңарт."
+    "loadError": "Тесттерді жүктеу мүмкін болмады. Бетті жаңарт.",
+    "parts": "бөлім"
   },
   "vocab": {
     "title": "Сөздік",

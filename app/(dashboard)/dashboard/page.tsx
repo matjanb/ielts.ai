@@ -92,39 +92,35 @@ function SkillTile({ skill, score, delta, locked }: { skill: string; score?: num
   const { t } = useLanguage()
   const isPos = delta >= 0
   const skillLabel = t('dash.skill' + skill.charAt(0).toUpperCase() + skill.slice(1))
+  const note: React.CSSProperties = { fontSize: 12, fontWeight: 600, padding: '3px 9px', borderRadius: 999, background: 'var(--bg-elev)', whiteSpace: 'nowrap' }
   return (
-    <Link href={locked ? '/subscription' : SKILL_HREFS[skill] ?? '/dashboard'} className="skill-tile" style={{ textDecoration: 'none', display: 'block' }}>
-      <div className="card" style={{ padding: 22, position: 'relative', overflow: 'hidden', height: '100%', minHeight: 178, background: SKILL_TINT[skill] }}>
-        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', filter: locked ? 'blur(4px)' : undefined, opacity: locked ? 0.55 : 1, pointerEvents: locked ? 'none' : undefined }}>
-          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 12 }}>
-            <span className="ink nav-tile" style={{ width: 54, height: 54, borderRadius: '50%', background: 'var(--bg-elev)', display: 'grid', placeItems: 'center', transition: 'transform .3s cubic-bezier(.3,1.6,.5,1)' }}>
-              <svg width={34} height={34} viewBox="0 0 48 48" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                {SKILL_ART[skill]}
-              </svg>
+    <Link href={locked ? '/subscription' : SKILL_HREFS[skill] ?? '/dashboard'} className="skill-tile" style={{ textDecoration: 'none', display: 'block' }}
+      aria-label={locked ? `${skillLabel}: ${t('dash.proLocked')}` : undefined}>
+      <div className="card" style={{ padding: 22, position: 'relative', overflow: 'hidden', height: '100%', minHeight: 178, background: SKILL_TINT[skill], display: 'flex', flexDirection: 'column' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, marginBottom: 12 }}>
+          <span className="ink nav-tile" style={{ flex: 'none', width: 54, height: 54, borderRadius: '50%', background: 'var(--bg-elev)', display: 'grid', placeItems: 'center', transition: 'transform .3s cubic-bezier(.3,1.6,.5,1)' }}>
+            <svg width={34} height={34} viewBox="0 0 48 48" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {SKILL_ART[skill]}
+            </svg>
+          </span>
+          {/* A closed skill keeps its drawing and name in full view: a lock in the corner, the way in at the bottom */}
+          {locked ? (
+            <span style={{ ...note, display: 'inline-flex', alignItems: 'center', gap: 5, color: 'var(--text)' }}>
+              <svg width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              Pro
             </span>
-            {delta !== 0 ? (
-              <span style={{ fontSize: 12, fontWeight: 600, padding: '3px 9px', borderRadius: 999, background: 'var(--bg-elev)', color: isPos ? 'var(--accent)' : 'var(--text-2)' }}>
-                {isPos ? '+' : ''}{delta.toFixed(1)}
-              </span>
-            ) : (
-              <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-2)', whiteSpace: 'nowrap' }}>{SKILL_MINUTES[skill]} {t('units.m')}</span>
-            )}
-          </div>
-          <span style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)', marginBottom: 14 }}>{skillLabel}</span>
-          <div style={{ marginTop: 'auto' }}><Board text={score && score > 0 ? score.toFixed(1) : '–'} label="" dim={!score} /></div>
+          ) : delta !== 0 ? (
+            <span style={{ ...note, color: isPos ? 'var(--accent)' : 'var(--text-2)' }}>{isPos ? '+' : ''}{delta.toFixed(1)}</span>
+          ) : (
+            <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-2)', whiteSpace: 'nowrap' }}>{SKILL_MINUTES[skill]} {t('units.m')}</span>
+          )}
         </div>
-        {locked && (
-          <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center', padding: 16 }}>
-            <div style={{ display: 'grid', justifyItems: 'center', gap: 10 }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 10px', borderRadius: 999, background: 'var(--bg)', boxShadow: 'inset 0 0 0 1px var(--border-strong)', fontSize: 12, fontWeight: 600, color: 'var(--text)' }}>
-                <svg width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                {t('dash.proLocked')}
-              </span>
-              <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>{skillLabel}</span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', minHeight: 40, padding: '0 18px', borderRadius: 'var(--radius-btn)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 13 }}>{t('dash.proCta')}</span>
-            </div>
-          </div>
-        )}
+        <span style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)', marginBottom: 14 }}>{skillLabel}</span>
+        <div style={{ marginTop: 'auto' }}>
+          {locked
+            ? <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 40, padding: '6px 10px', borderRadius: 'var(--radius-btn)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 13, textAlign: 'center', lineHeight: 1.2 }}>{t('dash.proCta')}</span>
+            : <Board text={score && score > 0 ? score.toFixed(1) : '–'} label="" dim={!score} />}
+        </div>
       </div>
     </Link>
   )

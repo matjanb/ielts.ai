@@ -894,7 +894,8 @@
     "fbReading": "Тест Reading",
     "fbWriting": "Задания Writing",
     "fbSpeaking": "AI-сессия Speaking",
-    "loadError": "Не удалось загрузить тесты. Обнови страницу."
+    "loadError": "Не удалось загрузить тесты. Обнови страницу.",
+    "parts": "части"
   },
   "vocab": {
     "title": "Словарь",

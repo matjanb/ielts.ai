@@ -300,7 +300,9 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
     <div style={{ position: 'relative', minHeight: 'var(--full-h)', background: 'var(--bg)' }}>
 
       {/* Invisible left-edge hover zone (desktop only) */}
-      {!isMobile && !isMock && (
+      {/* Only while the menu floats over the page: a pinned menu has the page beside it,
+          and this strip would lie on the page's own buttons. */}
+      {!isMobile && !isMock && !pinned && (
         <div
           onMouseEnter={onEnter}
           onMouseLeave={onLeave}
@@ -588,7 +590,8 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
             {/* Language switcher */}
             <LanguageSwitcher />
 
-            <SnowToggle size={34} icon={15} />
+            {/* On a phone the bar has no room left for the page's name: the snow button is in Settings */}
+            {!isMobile && <SnowToggle size={34} icon={15} />}
 
             {/* Theme toggle */}
             <button
@@ -633,12 +636,12 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
               const active = href === '/dashboard' ? pathname === '/dashboard' : pathname.startsWith(href)
               return (
                 <Link key={href} href={href} style={{
-                  flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+                  flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                   gap: 3, padding: '8px 0 9px', textDecoration: 'none',
                   color: active ? 'var(--accent)' : 'var(--text-3)',
                 }}>
                   <NavIcon name={icon} size={21} color={active ? 'var(--accent)' : 'var(--text-3)'} strokeWidth={active ? 2.2 : 1.8} />
-                  <span style={{ fontSize: 10, fontWeight: active ? 700 : 500, letterSpacing: '0.01em' }}>{t(`dashboard.${key}`)}</span>
+                  <span style={{ fontSize: 10, fontWeight: active ? 700 : 500, letterSpacing: '0.01em', maxWidth: '100%', padding: '0 2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t(`dashboard.${key}`)}</span>
                 </Link>
               )
             })}

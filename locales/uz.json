@@ -855,7 +855,8 @@
     "fbReading": "Reading testi",
     "fbWriting": "Writing topshiriqlari",
     "fbSpeaking": "AI Speaking sessiyasi",
-    "loadError": "Testlarni yuklab bo‘lmadi. Sahifani yangilang."
+    "loadError": "Testlarni yuklab bo‘lmadi. Sahifani yangilang.",
+    "parts": "qism"
   },
   "vocab": {
     "title": "Lug‘at",

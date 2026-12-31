@@ -894,7 +894,8 @@
     "fbReading": "Reading test",
     "fbWriting": "Writing tasks",
     "fbSpeaking": "AI Speaking session",
-    "loadError": "Could not load the tests. Refresh the page."
+    "loadError": "Could not load the tests. Refresh the page.",
+    "parts": "parts"
   },
   "vocab": {
     "title": "Vocabulary",

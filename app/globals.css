@@ -80,7 +80,8 @@
 
 /* The ielts.camp mark: still, no hover effects */
 .dm { --dm: var(--text) }
-.dm circle { fill: var(--dm) }
+/* the dots only: the Santa hat's pompom is a circle too */
+.dm > circle { fill: var(--dm) }
 
 /* ── Base ────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -535,3 +536,6 @@ a:hover > .nav-tile { transform: scale(1.1) }
 }
 @media (prefers-reduced-motion: reduce) { .capy-dots i { animation: none; opacity: .7 } .capy-btn { transition: none } }
 @media print { .capy-btn, .capy-panel { display: none } }
+
+/* Empty page: drawing beside the hint, and both centred once they stack on a phone */
+@media (max-width: 600px) { .empty-hint { flex-direction: column; text-align: center } }
