@@ -345,7 +345,7 @@ function BroCard() {
       <span className="ink" style={{ width: 112 }}><Buddy /></span>
       <h2 style={{ fontSize: 21, margin: '12px 0 0', letterSpacing: '-0.02em', color: 'var(--text)' }}>{t('bro.title')}</h2>
       <p style={{ fontSize: 14.5, lineHeight: 1.55, margin: '6px 0 0', color: 'var(--text-2)' }}>{t('bro.intro')}</p>
-      <ul className="cab-chat" aria-hidden="true"><li lang="en">I am agree with this opinion.</li><li>{t('home.broSay')}</li></ul>
+      <ul className="cab-chat" aria-hidden="true"><li>{t('home.broAsk')}</li><li lang="en">Teapot?</li><li>{t('home.broSay')}</li></ul>
       <Link href="/dashboard/bro" style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', minHeight: 46, marginTop: 18, padding: '0 24px', borderRadius: 'var(--radius-btn)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 15 }}>
         {t('bro.start')} →
       </Link>

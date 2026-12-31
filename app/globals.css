@@ -495,7 +495,7 @@ a:hover > .nav-tile { transform: scale(1.1) }
 .dark .cab-bro { background: var(--tile-v) }
 .cab-chat { list-style: none; margin: auto 0 0; padding: 18px 0 0; display: grid; gap: 8px; font-size: 14.5px; color: var(--text) }
 .cab-chat li { justify-self: start; background: var(--bg); border-radius: 17px 17px 17px 3px; padding: 10px 15px; max-width: 88% }
-.cab-chat li:nth-child(odd) { justify-self: end; border-radius: 17px 17px 3px 17px; background: var(--accent); color: var(--accent-fg) }
+.cab-chat li:nth-child(even) { justify-self: end; border-radius: 17px 17px 3px 17px; background: var(--accent); color: var(--accent-fg) }
 .cab-streak { background: linear-gradient(140deg, #fff4d9, #ffe6d3) }
 .dark .cab-streak { background: var(--tile-y) }
 @media (max-width: 768px) { .cab-bro { padding: 20px } }
