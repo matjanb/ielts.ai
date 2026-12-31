@@ -39,7 +39,7 @@ export const GET = guarded(async (
   const { data: questions } = await admin
     .from('questions').select('id, correct_answer').in('section_id', sectionIds)
   const { data: rows, error } = await admin
-    .from('question_explanations').select('question_id, quotes, note')
+    .from('question_explanations').select('question_id, quotes, note, audio_from')
     .in('question_id', (questions ?? []).map(q => q.id))
   // The answers are useful without the explanations.
   if (error) console.error('[attempts/results] explanations', error.message)
@@ -49,7 +49,7 @@ export const GET = guarded(async (
     correctAnswers[q.id] = q.correct_answer ?? ''
   }
 
-  const explanations = Object.fromEntries((rows ?? []).map(r => [r.question_id, { quotes: r.quotes, note: r.note }]))
+  const explanations = Object.fromEntries((rows ?? []).map(r => [r.question_id, { quotes: r.quotes, note: r.note, audioFrom: r.audio_from }]))
 
   return NextResponse.json({ correctAnswers, explanations })
 })

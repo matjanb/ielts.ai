@@ -1650,7 +1650,11 @@
     "passage": "Passage",
     "failed": "Could not load your mistakes.",
     "question": "Question {{n}}",
-    "noNote": "There is no explanation for this question yet."
+    "noNote": "There is no explanation for this question yet.",
+    "recording": "From the recording",
+    "listen": "Listen from {{time}}",
+    "stop": "Stop",
+    "audioFailed": "The recording did not load. Try again."
   },
   "plans": {
     "period": "Billing period",

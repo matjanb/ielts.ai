@@ -120,7 +120,7 @@ function ReviewDialog({ mistakes, review, skill, onClose }: { mistakes: Mistake[
             </div>
           )}
           <div ref={questionBox} style={pane} aria-live="polite">
-            <Question mistake={mistake} review={review} place={`${t(skill === 'reading' ? 'reading.passage' : 'listening.section')} ${first.sectionNumber} · ${t('mistakes.question', { n: numbers.join(', ') })}`} />
+            <Question key={at} mistake={mistake} review={review} skill={skill} place={`${t(skill === 'reading' ? 'reading.passage' : 'listening.section')} ${first.sectionNumber} · ${t('mistakes.question', { n: numbers.join(', ') })}`} />
           </div>
         </div>
 
@@ -134,11 +134,11 @@ function ReviewDialog({ mistakes, review, skill, onClose }: { mistakes: Mistake[
   )
 }
 
-function Question({ mistake, review, place }: { mistake: Mistake; review: AttemptReview; place: string }) {
+function Question({ mistake, review, skill, place }: { mistake: Mistake; review: AttemptReview; skill: Skill; place: string }) {
   const { t, language } = useLanguage()
   const notes = mistake.questions.flatMap(q => {
-    const note = review.explanations[q.id]?.note
-    return note ? [{ id: q.id, key: review.correctAnswers[q.id], text: note[language] ?? note.en }] : []
+    const own = review.explanations[q.id]
+    return own ? [{ id: q.id, key: review.correctAnswers[q.id], text: own.note[language] ?? own.note.en, quotes: own.quotes, from: own.audioFrom, audio: q.audioUrl }] : []
   })
   return (
     <>
@@ -168,19 +168,55 @@ function Question({ mistake, review, place }: { mistake: Mistake; review: Attemp
         </Row>
       </dl>
 
-      {/* said in words, so the card does not just end: Listening has no explanations yet */}
+      {/* said in words, so the card does not just end */}
       {notes.length === 0 && <p style={{ margin: '16px 0 0', fontSize: 13.5, color: 'var(--text-3)' }}>{t('mistakes.noNote')}</p>}
       {notes.length > 0 && (
         <section style={{ marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
           <h3 style={{ margin: '0 0 6px', fontSize: 14, fontWeight: 700 }}>{t('mistakes.why')}</h3>
           {notes.map(n => (
-            <p key={n.id} style={{ margin: '0 0 8px', fontSize: 15, lineHeight: 1.6 }}>
-              {notes.length > 1 && <b>{n.key}. </b>}{n.text}
-            </p>
+            <div key={n.id} style={{ marginBottom: 12 }}>
+              <p style={{ margin: '0 0 8px', fontSize: 15, lineHeight: 1.6 }}>
+                {notes.length > 1 && <b>{n.key}. </b>}{n.text}
+              </p>
+              {skill === 'listening' && n.quotes.length > 0 && <Excerpt quotes={n.quotes} audio={n.audio} from={n.from} />}
+            </div>
           ))}
         </section>
       )}
     </>
+  )
+}
+
+/** The words of the recording that prove the answer, and a button that plays them. */
+function Excerpt({ quotes, audio, from }: { quotes: string[]; audio: string | null; from?: number | null }) {
+  const { t } = useLanguage()
+  const player = useRef<HTMLAudioElement>(null)
+  const [playing, setPlaying] = useState(false)
+  const [failed, setFailed] = useState(false)
+  // A little earlier, so that the first word is not missed.
+  const start = Math.max(0, (from ?? 0) - 2)
+  const toggle = () => {
+    const el = player.current
+    if (!el) return
+    if (playing) { el.pause(); return }
+    setFailed(false)
+    el.currentTime = start
+    el.play().catch(err => { if (err?.name !== 'AbortError') setFailed(true) })
+  }
+  return (
+    <div style={{ background: 'var(--bg-soft)', borderRadius: 10, padding: '12px 14px' }}>
+      <div style={{ fontSize: 12.5, color: 'var(--text-3)', marginBottom: 4 }}>{t('mistakes.recording')}</div>
+      <p lang="en" style={{ margin: 0, fontSize: 15, lineHeight: 1.6 }}>{quotes.join(' ')}</p>
+      {audio && from != null && (
+        <>
+          <audio ref={player} src={audio} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+          <button type="button" onClick={toggle} style={{ marginTop: 10, minHeight: 44, padding: '0 18px', borderRadius: 10, border: '1px solid var(--border-strong)', background: 'transparent', color: 'var(--text)', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
+            {playing ? t('mistakes.stop') : t('mistakes.listen', { time: `${Math.floor(start / 60)}:${String(Math.floor(start % 60)).padStart(2, '0')}` })}
+          </button>
+          {failed && <p role="alert" style={{ margin: '8px 0 0', fontSize: 13, color: 'var(--danger)' }}>{t('mistakes.audioFailed')}</p>}
+        </>
+      )}
+    </div>
   )
 }
 
