@@ -81,6 +81,8 @@ test('a text missing in the language is shown in English, never as its key', () 
 test('every page with language addresses has its file for each language', () => {
   for (const lang of ADDRESS_LANGS) {
     assert.ok(existsSync(new URL(`../app/${lang}/layout.tsx`, import.meta.url)), `app/${lang}/layout.tsx`)
+    // the picture of a link preview, with its words in this language
+    assert.ok(existsSync(new URL(`../public/og/${lang}.png`, import.meta.url)), `public/og/${lang}.png`)
     for (const path of LOCALIZED_PATHS) {
       const file = `app/${lang}${path === '/' ? '' : path}/page.tsx`
       assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), file)

@@ -21,9 +21,10 @@ function preview(lang: Language, path: string, title: string, description: strin
     type: 'website',
     siteName: 'ielts.camp',
     locale: OG_LOCALE[lang],
-    // named here: the picture file lies next to the English home page, and a page
-    // in another folder that sets its own preview would be left without one
-    images: [{ url: '/opengraph-image.png', width: 1200, height: 630, type: 'image/png', alt: title }],
+    // Named here: a page that sets its own preview does not inherit the picture.
+    // The words on the picture are in the language of the page: the English one
+    // lies next to the home page, the others in public/og.
+    images: [{ url: lang === 'en' ? '/opengraph-image.png' : `/og/${lang}.png`, width: 1200, height: 630, type: 'image/png', alt: title }],
   }
 }
 
