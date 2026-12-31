@@ -1,5 +1,6 @@
 'use client'
 
+import { newUuid } from '@/lib/utils/uuid'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -101,7 +102,7 @@ export default function MockTestsPage() {
       if (redirectToPaywallOn403(res)) return
       if (!res.ok) { setStartFailed(true); setStarting(false); return }
       const mock: CurrentMock = {
-        id: (globalThis.crypto?.randomUUID?.() ?? String(Date.now())),
+        id: newUuid(),
         startedAt: new Date().toISOString(),
         listeningTestId: lid || null,
         readingTestId: rid || null,

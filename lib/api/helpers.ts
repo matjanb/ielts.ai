@@ -2,6 +2,7 @@ import 'server-only'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { DatabaseDownError } from '@/lib/supabase/databaseDown'
 import { signInDown } from '@/lib/supabase/signInDown'
 import { isSubscriptionActive } from '@/lib/subscription'
 import { mayGiveBack } from '@/lib/services/checkerQuota.server'
@@ -16,14 +17,6 @@ export async function getApiUser() {
   if (signInDown(error)) throw new DatabaseDownError('the signed-in user', error)
   if (error || !user) return null
   return user
-}
-
-/** The database did not answer. Never treat it as "no subscription". */
-export class DatabaseDownError extends Error {
-  constructor(what: string, cause: unknown) {
-    super(`Could not read ${what}`, { cause })
-    this.name = 'DatabaseDownError'
-  }
 }
 
 /** The answer for a request that could not check the user's plan. */

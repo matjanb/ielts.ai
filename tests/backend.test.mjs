@@ -303,6 +303,20 @@ test('promo codes cannot be guessed', async () => {
   assert.deepEqual([statuses[0], statuses[19], statuses[20]], [404, 404, 429])
   assert.equal((await validatePromo(post({ code: 'REAL' }))).status, 429)
 })
+test('a broken counter is our failure, not "too many attempts"', async () => {
+  fake.dbDown = 'anon_checker_usage'
+  const status = await quiet(async () => (await validatePromo(post({ code: 'REAL' }))).status)
+  fake.dbDown = null
+  assert.equal(status, 503)
+})
+test('a free mock whose first answer got lost can still be opened, an hour later it is used', async () => {
+  const [me] = fake.tables.profiles
+  me.free_mock_used = false
+  assert.equal((await startMock(json({}))).status, 200)
+  assert.equal((await startMock(json({}))).status, 200)
+  me.free_mock_started_at = new Date(Date.now() - 3600_000).toISOString()
+  assert.equal((await startMock(json({}))).status, 403)
+})
 
 test('a Telegram chat gets ten tries at a link code a day', async () => {
   process.env.TELEGRAM_WEBHOOK_SECRET = 's'

@@ -1,6 +1,7 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
 import type { createAdminClient } from '@/lib/supabase/admin'
+import { DatabaseDownError } from '@/lib/supabase/databaseDown'
 
 // Free essay-checker quota, one counter row per (key, day).
 //
@@ -95,7 +96,11 @@ export async function withinDailyLimit(
   { failOpen = false } = {},
 ): Promise<boolean> {
   const claim = await claimCheck(db, hashKey(`${scope}:${id}`), new Date().toISOString().slice(0, 10), limit)
-  if (claim.status === 'unavailable') return failOpen
+  if (claim.status === 'unavailable') {
+    if (failOpen) return true
+    // Not "too many attempts": the caller answers that we are down.
+    throw new DatabaseDownError('the daily limit', scope)
+  }
   return claim.status === 'ok'
 }
 

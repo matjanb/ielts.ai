@@ -26,14 +26,16 @@ const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 /** The grade of an essay this section already sent, if the server has finished it. */
 async function findGraded(task: Task, content: string, since: number): Promise<Graded | null> {
-  const { data } = await createClient()
+  const { data, error } = await createClient()
     .from('writing_submissions')
     .select('id, content, band_score')
     .eq('task_type', task)
     .gte('created_at', new Date(since).toISOString())
     .order('created_at', { ascending: false })
     .limit(5)
-  const row = data?.find(r => r.content === content)
+  // "Not known" must not turn into a second paid grading: the section offers a retry.
+  if (error) throw new TypeError(error.message)
+  const row = data.find(r => r.content === content)
   return row?.band_score == null ? null : { band: Number(row.band_score), id: row.id }
 }
 

@@ -22,6 +22,7 @@ export async function reportError(where: string, error: unknown): Promise<void> 
     const text = `⚠️ Сбой на сайте: ${where}\n${describeError(error)}`
     await Promise.all(chats.map(id => sendTelegramMessage(id, text)))
   } catch (e) {
+    lastSent.delete(where) // nobody was told, so the next failure must try again
     console.error('[reportError] alert failed', e)
   }
 }

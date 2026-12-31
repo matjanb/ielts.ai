@@ -4,6 +4,8 @@ import { createAdminClient } from '@/lib/supabase/admin'
 
 export const runtime = 'nodejs'
 
+const RETRY_MS = 5 * 60_000
+
 // Claim the single free mock. Subscribers pass through untouched. For a free
 // user this flips profiles.free_mock_used with a CONDITIONAL update
 // (… WHERE free_mock_used = false) so it's atomic — two tabs racing can't both
@@ -32,8 +34,18 @@ export const POST = guarded(async () => {
     console.error('[mock/start]', error)
     return err('Could not start mock. Please try again.', 500)
   }
-  // Zero rows affected → the flag was already true → free mock already used.
-  if (!data || data.length === 0) return err('Free mock already used', 403)
+  if (data.length > 0) return NextResponse.json({ ok: true })
+
+  // Zero rows affected → the flag was already true. Claimed only a moment ago means
+  // that our first answer got lost on its way: the student never saw the mock open.
+  const { data: profile, error: readError } = await admin
+    .from('profiles').select('free_mock_started_at').eq('id', user.id).maybeSingle()
+  if (readError) {
+    console.error('[mock/start]', readError)
+    return unavailable()
+  }
+  const age = Date.now() - Date.parse(profile?.free_mock_started_at ?? '')
+  if (!(age < RETRY_MS)) return err('Free mock already used', 403)
 
   return NextResponse.json({ ok: true })
 })

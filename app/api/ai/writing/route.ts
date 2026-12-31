@@ -1,3 +1,4 @@
+import { UUID_RE } from '@/lib/utils/uuid'
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
@@ -68,8 +69,9 @@ export const POST = guarded(async (request: NextRequest) => {
     if (saveErr) await reportError('writing: essay not saved', saveErr)
 
     const [history, session] = await Promise.all([
-      // The two tasks of a mock make one Writing band: /api/mock/overall records it.
-      body.mock === true && typeof body.mockId === 'string' ? { error: null } : admin.from('band_score_history').insert({
+      // The two tasks of a mock make one Writing band: /api/mock/overall records it,
+      // which it can only do for a saved essay and a proper mock id.
+      body.mock === true && submission?.id && typeof body.mockId === 'string' && UUID_RE.test(body.mockId) ? { error: null } : admin.from('band_score_history').insert({
         user_id:   user.id,
         skill:     'writing',
         score:     scored.band_score,

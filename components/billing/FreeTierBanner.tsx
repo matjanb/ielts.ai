@@ -20,7 +20,7 @@ export function FreeTierBanner() {
   useEffect(() => {
     getEntitlement().then(async e => {
       const id = await getSessionUserId()
-      setInProgress(!!id && await openMock(id) != null)
+      setInProgress(!!id && await openMock(id).then(m => m != null, () => true))
       setEnt(e)
     }).catch(() => { /* plan or mock unknown: no banner */ })
   }, [])

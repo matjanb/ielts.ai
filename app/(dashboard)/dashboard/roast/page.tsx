@@ -342,6 +342,9 @@ function LiveScreen({ mode, onExit, lang, context }: { mode: RoastMode; onExit: 
 
         const pc = new RTCPeerConnection()
         pcRef.current = pc
+        pc.onconnectionstatechange = () => {
+          if (pc.connectionState === 'failed' && !cancelled) { setConnError(t('subscription.errNetwork')); cleanup() }
+        }
         pc.ontrack = e => {
           if (remoteAudioRef.current) remoteAudioRef.current.srcObject = e.streams[0]
           const c = ensureCtx()
@@ -387,7 +390,7 @@ function LiveScreen({ mode, onExit, lang, context }: { mode: RoastMode; onExit: 
         const answer = await resp.text()
         await pc.setRemoteDescription({ type: 'answer', sdp: answer })
         if (!cancelled) setStatus('live')
-      } catch { if (!cancelled) setConnError(t('subscription.errNetwork')) }
+      } catch { if (!cancelled) { setConnError(t('subscription.errNetwork')); cleanup() } }
     })()
 
     return () => { cancelled = true; cleanup() }
@@ -396,9 +399,10 @@ function LiveScreen({ mode, onExit, lang, context }: { mode: RoastMode; onExit: 
 
   // Timer
   useEffect(() => {
+    if (connError) return
     const id = setInterval(() => setElapsed(s => s + 1), 1000)
     return () => clearInterval(id)
-  }, [])
+  }, [connError])
 
   // Particle sphere animation loop
   useEffect(() => {
@@ -453,7 +457,7 @@ function LiveScreen({ mode, onExit, lang, context }: { mode: RoastMode; onExit: 
   const ss = String(elapsed % 60).padStart(2, '0')
   const orbSize = isMobile ? 220 : 280
 
-  const caption = status === 'connecting' ? CONN[lang]
+  const caption = connError ? '' : status === 'connecting' ? CONN[lang]
     : status === 'ending' ? '…'
     : aiSpeaking ? AI_SPEAKING[lang]
     : userSpeaking ? (lang === 'ru' ? 'Слушает…' : lang === 'kz' ? 'Тыңдап жатыр…' : lang === 'ky' ? 'Угуп жатат…' : lang === 'uz' ? 'Eshitmoqda…' : 'Listening…')

@@ -1,3 +1,4 @@
+import { UUID_RE } from '@/lib/utils/uuid'
 import { NextRequest, NextResponse } from 'next/server'
 import { getApiUser, err, guarded } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -7,7 +8,6 @@ import { writingSectionBand } from '@/lib/mock/timing'
 export const runtime = 'nodejs'
 
 const FULL_MOCK = ['listening', 'reading', 'writing', 'speaking'] as const
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /**
  * Records the bands of a mock into band_score_history: one Writing band for both

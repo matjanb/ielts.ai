@@ -149,11 +149,13 @@ async function handleMessage(db: Db, message: any): Promise<void> {
     const admins = await adminChatIds(db)
     const plan = hasActiveSub(profile) ? 'pro' : 'free'
     const relay = TG_ADMIN.reply(profile?.full_name || '—', plan, raw)
+    let passedOn = false
     for (const adminChat of admins) {
-      if (adminChat !== chatId) await sendTelegramMessage(adminChat, relay)
+      if (adminChat === chatId || await sendTelegramMessage(adminChat, relay) != null) passedOn = true
     }
     if (await hasRecentBroadcast(db, existing.user_id)) {
-      await sendTelegramMessage(chatId, t.replyAck)
+      if (!passedOn) console.error('[telegram/webhook] an answer reached no admin')
+      await sendTelegramMessage(chatId, passedOn ? t.replyAck : t.tryAgain)
       return
     }
   }

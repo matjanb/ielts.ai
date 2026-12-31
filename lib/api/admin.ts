@@ -1,7 +1,8 @@
 import 'server-only'
 import { cache } from 'react'
 import type { User } from '@supabase/supabase-js'
-import { DatabaseDownError, getApiUser } from '@/lib/api/helpers'
+import { DatabaseDownError } from '@/lib/supabase/databaseDown'
+import { getApiUser } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 /**
