@@ -544,3 +544,5 @@ a:hover > .nav-tile { transform: scale(1.1) }
 
 /* Empty page: drawing beside the hint, and both centred once they stack on a phone */
 @media (max-width: 600px) { .empty-hint { flex-direction: column; text-align: center } }
+/* In the cabinet on a computer the garland belongs to the side menu alone, folded or not */
+@media (min-width: 769px) { :root:has(.cab-side) .garland { display: none } }
