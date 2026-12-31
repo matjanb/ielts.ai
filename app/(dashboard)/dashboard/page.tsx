@@ -79,10 +79,10 @@ const SKILL_MINUTES: Record<string, string> = { listening: '30', reading: '60', 
 // The picture on a skill card: one plain object per skill, drawn like the
 // stickers of the home page (navy outline, one soft colour inside).
 const SKILL_ART: Record<string, React.ReactNode> = {
-  listening: <><path fill="none" d="M9 29v-5a15 15 0 0 1 30 0v5"/><rect x="5" y="27" width="10" height="15" rx="4.5" fill="#92dfbc"/><rect x="33" y="27" width="10" height="15" rx="4.5" fill="#92dfbc"/></>,
-  reading:   <><path fill="#fffaf0" d="M24 13C19 9 12 9 6 11v25c6-2 13-2 18 2z"/><path fill="#ffc2d4" d="M24 13c5-4 12-4 18-2v25c-6-2-13-2-18 2z"/><path fill="none" d="M11 18c3-1 6-1 9 0M11 24c3-1 6-1 9 0M28 18c3-1 6-1 9 0M28 24c3-1 6-1 9 0"/></>,
-  writing:   <><path fill="#ffd66e" d="M31 7l10 10-21 21-10-10z"/><path fill="#fffaf0" d="M10 28l10 10-13 3z"/><path fill="#ff9db5" d="M31 7l3-3a3 3 0 0 1 4 0l6 6a3 3 0 0 1 0 4l-3 3z"/></>,
-  speaking:  <><rect x="17" y="4" width="14" height="25" rx="7" fill="#c7bbf7"/><path fill="none" d="M10 23a14 14 0 0 0 28 0M24 37v7M16 44h16M22 12h4M22 18h4"/></>,
+  listening: <><path fill="none" d="M9 29v-5a15 15 0 0 1 30 0v5"/><rect x="5" y="27" width="10" height="15" rx="4.5" fill="#5fd0a0"/><rect x="33" y="27" width="10" height="15" rx="4.5" fill="#5fd0a0"/></>,
+  reading:   <><path fill="#fffaf0" d="M24 13C19 9 12 9 6 11v25c6-2 13-2 18 2z"/><path fill="#ff9db5" d="M24 13c5-4 12-4 18-2v25c-6-2-13-2-18 2z"/><path fill="none" d="M11 18c3-1 6-1 9 0M11 24c3-1 6-1 9 0M28 18c3-1 6-1 9 0M28 24c3-1 6-1 9 0"/></>,
+  writing:   <><path fill="#ffc94a" d="M31 7l10 10-21 21-10-10z"/><path fill="#fffaf0" d="M10 28l10 10-13 3z"/><path fill="#ff9db5" d="M31 7l3-3a3 3 0 0 1 4 0l6 6a3 3 0 0 1 0 4l-3 3z"/></>,
+  speaking:  <><rect x="17" y="4" width="14" height="25" rx="7" fill="#a99af2"/><path fill="none" d="M10 23a14 14 0 0 0 28 0M24 37v7M16 44h16M22 12h4M22 18h4"/></>,
 }
 const SKILL_TINT: Record<string, string> = { listening: 'var(--tile-g)', reading: 'var(--tile-r)', writing: 'var(--tile-y)', speaking: 'var(--tile-v)' }
 
@@ -97,8 +97,8 @@ function SkillTile({ skill, score, delta, locked }: { skill: string; score?: num
       <div className="card" style={{ padding: 22, position: 'relative', overflow: 'hidden', height: '100%', minHeight: 178, background: SKILL_TINT[skill] }}>
         <div style={{ height: '100%', display: 'flex', flexDirection: 'column', filter: locked ? 'blur(4px)' : undefined, opacity: locked ? 0.55 : 1, pointerEvents: locked ? 'none' : undefined }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 12 }}>
-            <span className="ink">
-              <svg className="nav-tile" width={46} height={46} viewBox="0 0 48 48" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transition: 'transform .3s cubic-bezier(.3,1.6,.5,1)' }}>
+            <span className="ink nav-tile" style={{ width: 54, height: 54, borderRadius: '50%', background: 'var(--bg-elev)', display: 'grid', placeItems: 'center', transition: 'transform .3s cubic-bezier(.3,1.6,.5,1)' }}>
+              <svg width={34} height={34} viewBox="0 0 48 48" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 {SKILL_ART[skill]}
               </svg>
             </span>
@@ -200,10 +200,10 @@ function StreakCard({ info, week }: { info: StreakInfo | null; week: number[] })
       </div>
 
       {(best > 0 || next) && (
-        <div style={{ fontSize: 12, color: 'var(--text-2)', marginTop: 12 }}>
-          {best > 0 && <><Trophy size={13} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> {t('dash.bestStreak')}: <strong style={{ color: 'var(--text)' }}>{best}</strong></>}
-          {best > 0 && next && ' · '}
-          {next && t('dash.toNextBadge', { n: String(next - streak) })}
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '2px 6px', fontSize: 12.5, color: 'var(--text-2)', marginTop: 12 }}>
+          {best > 0 && <><Trophy size={14} aria-hidden="true" style={{ flexShrink: 0 }} /><span>{t('dash.bestStreak')}: <strong style={{ color: 'var(--text)' }}>{best}</strong></span></>}
+          {best > 0 && next && <span aria-hidden="true">·</span>}
+          {next && <span>{t('dash.toNextBadge', { n: String(next - streak) })}</span>}
         </div>
       )}
     </div>
