@@ -655,7 +655,8 @@ export default function ProgressPage() {
         <div>
           <h1 style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.025em', margin: 0, color: 'var(--text)' }}>{t('progress.title')}</h1>
           <p style={{ fontSize: 15, margin: '6px 0 0', color: 'var(--text-2)' }}>
-            {d.mockAttempts.length} {t('progress.subMocks')} · {formatMinutes(d.periodMins, t)} {t('progress.subPracticed')}{d.streak != null && ` · ${d.streak} ${t('dash.dayStreak')}`}
+            {/* The number goes after the words: "1 tests" reads wrong in every language. */}
+            {t('progress.subMocks')}: {d.mockAttempts.length} · {formatMinutes(d.periodMins, t)} {t('progress.subPracticed')}{d.streak != null && ` · ${d.streak} ${t('dash.dayStreak')}`}
           </p>
         </div>
         <div style={{ display: 'flex', gap: 4, padding: 4, background: 'var(--bg-soft)', borderRadius: 'var(--radius-btn)', border: '1px solid var(--border)' }}>

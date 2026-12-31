@@ -547,7 +547,7 @@
     "correctAnswer": "Correct answer",
     "correct": "Correct",
     "incorrect": "Incorrect",
-    "retakeTest": "Retake Test",
+    "retakeTest": "Retake test",
     "backToDashboard": "Back to Dashboard",
     "allQuestions": "All Questions",
     "sectionLabel": "Part {{n}}",
@@ -576,7 +576,7 @@
     "passage": "Passage",
     "question": "Question",
     "backToDashboard": "Back to Dashboard",
-    "retakeTest": "Retake Test",
+    "retakeTest": "Retake test",
     "overallBand": "Overall Band Score",
     "rawScore": "Correct answers",
     "yourAnswer2": "Your answer",
@@ -989,7 +989,7 @@
   },
   "progress": {
     "title": "Progress",
-    "subMocks": "tests completed",
+    "subMocks": "Tests completed",
     "subPracticed": "practiced",
     "week": "Week",
     "month": "Month",
@@ -1717,10 +1717,11 @@
     "a7": "Write to schools@ielts.camp and tell us how many students you have. We will reply about access for a class.",
     "sumTitle": "In short: payment and refunds",
     "sum1": "Payment goes through Paddle. A subscription renews by itself at the end of each paid period until you cancel it.",
-    "sum2": "You can cancel at any time in Settings. Access stays until the end of the period you have paid for.",
+    "sum2": "You can cancel at any time: Manage in Settings opens the Paddle billing portal. Access stays until the end of the period you have paid for.",
     "sum3": "Your first payment is refunded in full if you ask within 7 days of the purchase, for any reason. Write to {{email}}.",
-    "sum4": "Payments for a renewal are not refunded, so cancel before the renewal date. A double or mistaken charge is refunded, and so is any payment the law requires us to refund.",
-    "sumNote": "This is a summary. The full text below is the one that applies."
+    "sum4": "Payments for a renewal are not refunded, so cancel before the renewal date. A double charge or a charge caused by a technical error is refunded, and so is any payment the law requires us to refund.",
+    "sumNote": "This is a summary. The full English texts are the ones that apply:",
+    "sumRefund": "Refund Policy"
   },
   "home": {
     "sub": "Try IELTS at home. The AI reviews your essay and your spoken answer, then suggests a study plan until exam day.",
@@ -1961,6 +1962,7 @@
     "hint": "Tap a number to go back to that question. A wrong answer costs nothing, so a guess is better than a blank.",
     "back": "Back to the test",
     "submit": "Submit test",
-    "submitAnyway": "Submit with blanks"
+    "submitAnyway": "Submit with blanks",
+    "submitting": "Submitting…"
   }
 }

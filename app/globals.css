@@ -561,7 +561,7 @@ input[aria-label^="Question"]:focus-visible, select[aria-label^="Question"]:focu
 .submit-review-part button:focus-visible, .submit-review-actions .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .submit-review-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
 .submit-review-actions .btn { cursor: pointer; }
-@media (max-width: 520px) { .submit-review-card { padding: 18px; } .submit-review-actions .btn { flex: 1 1 100%; justify-content: center; } }
+@media (max-width: 520px) { .submit-review-card { padding: 18px; } .submit-review-actions .btn { flex: 1 1 100%; justify-content: center; white-space: normal; text-align: center; } }
 
 /* One rule for everyone who asked their device for less motion: nothing loops,
    slides or pulses. A change still happens, only at once. */

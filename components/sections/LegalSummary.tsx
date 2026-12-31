@@ -1,11 +1,13 @@
 'use client'
 
+import Link from 'next/link'
 import { useLanguage, htmlLang } from '@/lib/i18n/LanguageContext'
 import { SUPPORT_EMAIL } from '@/lib/support'
 
 /**
  * Payment and refund terms in a few lines, in the reader's language. The legal
- * text under it is English in every language, and it is the one that applies.
+ * texts are English in every language, and they are the ones that apply: the 7 days
+ * and the refund rules are in the Refund Policy, not in the Terms, so both are linked.
  */
 export function LegalSummary() {
   const { t, language } = useLanguage()
@@ -18,7 +20,11 @@ export function LegalSummary() {
         <li>{t('plans.sum3', { email: SUPPORT_EMAIL })}</li>
         <li>{t('plans.sum4')}</li>
       </ul>
-      <p style={{ margin: '12px 0 0', fontSize: 13, color: 'var(--text-2)' }}>{t('plans.sumNote')}</p>
+      <p style={{ margin: '12px 0 0', fontSize: 13, color: 'var(--text-2)' }}>
+        {t('plans.sumNote')}{' '}
+        <Link href="/terms" style={{ color: 'var(--accent)' }}>{t('footer.terms')}</Link>,{' '}
+        <Link href="/refund" style={{ color: 'var(--accent)' }}>{t('plans.sumRefund')}</Link>.
+      </p>
     </aside>
   )
 }
