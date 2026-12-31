@@ -100,9 +100,9 @@ export function MultiSelectQuestion({
                 cursor: disabled ? 'default' : 'pointer', opacity: disabled && !isSel && !revealed ? 0.5 : 1, transition: 'all .15s' }}>
               {/* Checkbox */}
               <span style={{ flexShrink: 0, marginTop: 1, width: 20, height: 20, borderRadius: 6, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                border: `1.5px solid ${isSel || state === 'correct' ? c.border : 'var(--field-line)'}`,
-                background: isSel || state === 'correct' ? (state === 'wrong' ? 'var(--danger)' : 'var(--accent)') : 'transparent' }}>
-                {(isSel || state === 'correct') && (
+                border: `1.5px solid ${isSel ? c.border : 'var(--field-line)'}`,
+                background: isSel ? c.border : 'transparent' }}>
+                {isSel && (
                   <svg width={11} height={9} viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="var(--accent-fg)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 )}
               </span>
@@ -111,7 +111,11 @@ export function MultiSelectQuestion({
                 fontSize: 11, fontWeight: 800, background: c.fg === 'var(--text)' ? 'var(--bg-soft)' : c.border, color: c.fg === 'var(--text)' ? 'var(--text-2)' : 'var(--accent-fg)' }}>
                 {opt.letter}
               </span>
-              {opt.text && opt.text !== opt.letter && <span lang="en" style={{ marginTop: 1 }}>{opt.text}</span>}
+              <span style={{ marginTop: 1, minWidth: 0 }}>
+                {opt.text && opt.text !== opt.letter && <span lang="en">{opt.text}</span>}
+                {/* Not ticked by the student: say so, or it looks like their own pick. */}
+                {state === 'correct' && !isSel && <span lang={htmlLang(language)} style={{ display: 'block', fontSize: 12, fontWeight: 700 }}>{t('practice.qrCorrect')}</span>}
+              </span>
             </button>
           )
         })}

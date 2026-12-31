@@ -507,7 +507,7 @@ export default function DashboardPage() {
         <p style={{ margin: '10px 0 0', fontSize: isMobile ? 15 : 16.5, color: 'var(--text-2)' }}>
           {t('dash.targetBand')}{' '}
           <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{typeof target === 'number' ? target.toFixed(1) : target}</span>
-          {streak > 0 && <> · <span style={{ color: 'var(--warn)', fontWeight: 600 }}><Flame size={14} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> {streak} {t('dash.dayStreak')}</span></>}
+          {streak > 0 && <> · <span style={{ color: 'var(--warn)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4, whiteSpace: 'nowrap', verticalAlign: 'bottom' }}><Flame size={14} aria-hidden="true" /> {streak} {t('dash.dayStreak')}</span></>}
         </p>
         </div>
       </div>

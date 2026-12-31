@@ -118,10 +118,13 @@ export function FocusPractice({ skill }: { skill: 'reading' | 'listening' }) {
                 {/* Label + bar */}
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 7, flexWrap: 'wrap' }}>
-                    {r.measured && r.accuracy != null && r.accuracy < 0.55 && (
-                      <AlertTriangle size={13} style={{ color: 'var(--danger)', flexShrink: 0 }} />
-                    )}
-                    <span style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text)' }}>{r.label}</span>
+                    {/* The mark stays in the name's line: alone, it wrapped onto a line of its own above a long name. */}
+                    <span style={{ flex: '1 1 120px', minWidth: 0, fontSize: 13.5, fontWeight: 600, color: 'var(--text)', overflowWrap: 'anywhere' }}>
+                      {r.measured && r.accuracy != null && r.accuracy < 0.55 && (
+                        <AlertTriangle size={13} aria-hidden="true" style={{ color: 'var(--danger)', display: 'inline', verticalAlign: '-2px', marginRight: 6 }} />
+                      )}
+                      {r.label}
+                    </span>
                     {isFocus && (
                       <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--accent)', background: 'var(--bg-elev)', padding: '2px 7px', borderRadius: 999 }}>
                         {t('practice.focusBadge')}

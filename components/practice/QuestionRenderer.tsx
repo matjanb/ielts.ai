@@ -5,6 +5,7 @@ import type { Question } from '@/lib/types/database'
 import { isAnswerCorrect } from '@/lib/utils/answerChecking'
 import { parseMcOptions, mcQuestionText, parseImageUrl } from '@/lib/utils/mcOptions'
 import { splitInstruction } from '@/lib/utils/readingInstruction'
+import { letterRange, type PoolItem } from '@/lib/utils/matching'
 import { useLanguage, htmlLang } from '@/lib/i18n/LanguageContext'
 import { TestImage } from '@/components/ui/TestImage'
 
@@ -25,23 +26,21 @@ function parseKeyed(src: string): { key: string; label: string }[] {
   return out
 }
 
-/* Matching-pool questions (e.g. "match each person to a comment A–G") store the
-   shared A–G option box on `options.pool`; the answer is a letter. */
-function matchingPool(q: Question): { key: string; text: string }[] | null {
-  const o = q.options as { pool?: { key: string; text: string }[]; format?: string } | null
-  if (o && Array.isArray(o.pool) && (o.format === 'matching_pool' || o.format === 'matching_pool_ref')) return o.pool
-  return null
+/* "Match each person to a comment A–G": the box of letters, put on every question by withPools(). */
+function matchingPool(q: Question): PoolItem[] | null {
+  const o = q.options as { pool?: PoolItem[]; format?: string } | null
+  return o?.format === 'matching_pool' && Array.isArray(o.pool) ? o.pool : null
 }
 
 const selectStyle: CSSProperties = {
   padding: '8px 12px', borderRadius: 8, fontSize: 14,
   border: '1px solid var(--field-line)', background: 'var(--bg-elev)',
-  color: 'var(--text)', outline: 'none', cursor: 'pointer', maxWidth: '100%',
+  color: 'var(--text)', outline: 'none', cursor: 'pointer', width: '100%', maxWidth: 480,
 }
 const inputStyle: CSSProperties = {
   padding: '9px 12px', borderRadius: 8, fontSize: 14,
   border: '1px solid var(--field-line)', background: 'var(--bg-elev)',
-  color: 'var(--text)', outline: 'none', minWidth: 220,
+  color: 'var(--text)', outline: 'none', width: '100%', maxWidth: 360,
 }
 
 // Visual state of a selectable option (card / button / tile).
@@ -82,9 +81,13 @@ export function QuestionRenderer({
   const qText = type === 'multiple_choice' ? mcQuestionText(question.question_text) : stripPrefix(question.question_text)
 
   // Gap-fill answers are marked by the word limit, so it has to be on screen.
-  const wordLimit = type === 'fill_blank' ? splitInstruction(question.question_text).instruction : ''
+  // So does the task of a matching question, up to its list "A=… B=…", which is in the menu.
+  const matching = type === 'matching' || type === 'matching_headings'
+  const hint = type === 'fill_blank' ? splitInstruction(question.question_text).instruction
+    : matching ? (bracket(question.question_text) ?? '').split(/\s[A-Za-z]{1,4}=/)[0] : ''
 
   let input: React.ReactNode = null
+  let shownAnswer = correctAns // a letter alone says little: its text goes with it
 
   // ── True / False / Not Given  (or Yes / No / Not Given) ───────────────────
   if (type === 'true_false') {
@@ -112,6 +115,18 @@ export function QuestionRenderer({
           )
         })}
       </div>
+    )
+
+  // ── Matching pool (choose a letter A–G from a shared option box) ──────────
+  } else if (matchingPool(question)) {
+    const pool = matchingPool(question)!
+    const right = pool.find(p => p.key === correctAns)
+    if (right?.text) shownAnswer = `${right.key} — ${right.text}`
+    input = (
+      <select aria-label={name} value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={selectStyle}>
+        <option value="" lang={own}>{t('practice.qrSelect')}</option>
+        {pool.map(p => <option key={p.key} value={p.key}>{p.key} — {p.text}</option>)}
+      </select>
     )
 
   // ── Multiple choice  (text cards, single-image, or per-option image tiles) ─
@@ -170,25 +185,19 @@ export function QuestionRenderer({
     }
 
   // ── Matching / Matching headings (keyed dropdown — up to 8 options) ────────
-  } else if (type === 'matching' || type === 'matching_headings') {
-    const opts = parseKeyed(bracket(question.question_text) ?? '')
+  } else if (matching) {
+    const task = bracket(question.question_text) ?? ''
+    const listed = parseKeyed(task)
+    const opts = listed.length > 0 ? listed : letterRange(task).map(key => ({ key, label: '' }))
+    const right = opts.find(o => o.key === correctAns)
+    if (right?.label) shownAnswer = `${right.key} — ${right.label}`
     input = opts.length > 0 ? (
       <select aria-label={name} value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={selectStyle}>
         <option value="" lang={own}>{t('practice.qrSelect')}</option>
-        {opts.map(o => <option key={o.key} value={o.key}>{o.key} — {o.label}</option>)}
+        {opts.map(o => <option key={o.key} value={o.key}>{o.label ? `${o.key} — ${o.label}` : o.key}</option>)}
       </select>
     ) : (
       <input aria-label={name} value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={inputStyle} placeholder={t('practice.qrYourAnswer')} />
-    )
-
-  // ── Matching pool (choose a letter A–G from a shared option box) ──────────
-  } else if (matchingPool(question)) {
-    const pool = matchingPool(question)!
-    input = (
-      <select aria-label={name} value={value} onChange={e => onChange(e.target.value)} disabled={revealed} style={selectStyle}>
-        <option value="" lang={own}>{t('practice.qrSelect')}</option>
-        {pool.map(p => <option key={p.key} value={p.key}>{p.key} — {p.text}</option>)}
-      </select>
     )
 
   // ── Fill in the blank / anything else (free text, optional diagram) ───────
@@ -213,12 +222,12 @@ export function QuestionRenderer({
           Q{question.question_number}
         </span>
         <div lang="en" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {wordLimit && <p style={{ margin: 0, fontSize: 12.5, fontStyle: 'italic', lineHeight: 1.5, color: 'var(--text-3)' }}>{wordLimit}</p>}
+          {hint && <p style={{ margin: 0, fontSize: 12.5, fontStyle: 'italic', lineHeight: 1.5, color: 'var(--text-3)' }}>{hint}</p>}
           {qText && <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: 'var(--text)' }}>{qText}</p>}
           {input}
           {revealed && !isCorrect && (
             <div lang={own} style={{ fontSize: 12.5, color: 'var(--danger)' }}>
-              {t('practice.qrCorrect')}: <strong lang="en" style={{ color: 'var(--text)' }}>{correctAns}</strong>
+              {t('practice.qrCorrect')}: <strong lang="en" style={{ color: 'var(--text)' }}>{shownAnswer}</strong>
             </div>
           )}
         </div>

@@ -86,7 +86,7 @@ export default function ReadingResultsPage() {
 
           {/* Passage breakdown */}
           {sections.length > 0 && (
-            <div style={{ width: '100%', borderTop: '1px solid var(--border)', paddingTop: 20, display: 'grid', gridTemplateColumns: `repeat(${sections.length}, 1fr)`, gap: 12 }}>
+            <div style={{ width: '100%', borderTop: '1px solid var(--border)', paddingTop: 20, display: 'grid', gridTemplateColumns: `repeat(${sections.length}, minmax(0, 1fr))`, gap: 'clamp(6px, 2vw, 12px)' }}>
               {sections.map(sec => {
                 const s = sectionScores[sec.section_number] ?? { correct: 0, total: 0 }
                 const pct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0

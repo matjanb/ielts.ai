@@ -109,6 +109,21 @@ test('highlights cut the text without losing a character', () => {
   assert.deepEqual(passageLines('Title\nA short subtitle\nA  First paragraph here.\nB  Second one.').map(l => l.letter), [undefined, undefined, 'A', 'B'])
 })
 
+test('every matching question of a drill gets the whole box of letters', async () => {
+  const { withPools, letterRange } = await import('../lib/utils/matching.ts')
+  const list = [{ key: 'A', text: 'one' }, { key: 'B', text: 'two' }]
+  const out = withPools([
+    { id: '1', options: { matching_pool: true, pool: { A: 'one', B: 'two' } } }, { id: '2', options: { matching_pool: true } },
+    { id: '3', options: { format: 'matching_pool', pool: [...list, { key: 'C', text: 'three' }] } }, { id: '4', options: { format: 'matching_pool_ref' } },
+    { id: '5', options: { A: 'x', B: 'y' } },
+  ])
+  assert.deepEqual(out.map(q => q.options.pool?.length), [2, 2, 3, 3, undefined])
+  assert.deepEqual(out[1].options, { format: 'matching_pool', pool: list })
+  assert.deepEqual(letterRange('Which section contains it? Write the correct letter, A–C.'), ['A', 'B', 'C'])
+  assert.deepEqual(letterRange('Write the correct letter A-F. NB You may use any letter more than once.').length, 6)
+  assert.deepEqual(letterRange('Choose NO MORE THAN TWO WORDS'), [])
+})
+
 test('a subtitle is not the first paragraph', () => {
   const head = 'PASSAGE 2: Title\n\nYou should spend about 20 minutes on Questions 14-26.\n\n'
   const kinds = text => passageLines(text).map(l => l.kind)
