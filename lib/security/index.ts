@@ -13,4 +13,4 @@ export function secretMatches(received: string | null | undefined, expected: str
   return timingSafeEqual(a, b)
 }
 
-export { safeNextPath } from './nextPath'
+export { safeNextPath } from './nextPath.ts'

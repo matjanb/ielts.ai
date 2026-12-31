@@ -901,10 +901,10 @@ test('a second customer of the account is remembered: its subscription keeps Pro
   await paddleEvent('subscription.created', 'pri_new', { id: 'sub_2', status: 'active', customer_id: 'ctm_2' })
   assert.deepEqual([me.stripe_customer_id, fake.tables.paddle_customers.map(r => [r.user_id, r.customer_id])], ['ctm_1', [['u1', 'ctm_2']]])
   // The first one ends: Paddle is asked about both customers.
-  fake.subs = [{ id: 'sub_2', status: 'active', custom_data: { user_id: 'u1' }, items: [{ price: { id: 'pri_old3' } }], current_billing_period: { ends_at: '2098-01-01T00:00:00Z' } }]
+  fake.subs = [{ id: 'sub_2', customer_id: 'ctm_2', status: 'active', custom_data: { user_id: 'u1' }, items: [{ price: { id: 'pri_old3' } }], current_billing_period: { ends_at: '2098-01-01T00:00:00Z' } }]
   await paddleEvent('subscription.canceled', 'pri_new', { status: 'canceled', customer_id: 'ctm_1', current_billing_period: null })
   assert.ok(fake.asked.some(p => p.includes('customer_id=ctm_1%2Cctm_2')))
-  assert.deepEqual([me.subscription_status, me.subscription_expires_at], ['pro', '2098-01-01T00:00:00Z'])
+  assert.deepEqual([me.subscription_status, me.subscription_expires_at, me.stripe_customer_id], ['pro', '2098-01-01T00:00:00Z', 'ctm_2'])   // its invoices open now
   assert.equal((await deleteAccount()).status, 200)
   assert.deepEqual(fake.posts.map(p => p[0]), ['/subscriptions/sub_2/cancel'])
 })
@@ -923,6 +923,26 @@ test('a renewal that failed gives a week, not the whole unpaid period', async ()
     assert.deepEqual([me.subscription_status, me.subscription_expires_at], ['cancelled', '2099-01-01T00:00:00Z'])
   }
 })
+test('money for an account that is gone stops, and the customer is known before the price', async () => {
+  const [me] = fake.tables.profiles
+  // The price is missing from the settings: no Pro yet, but deleting the account finds the charges.
+  assert.equal(await paddleEvent('subscription.created', 'pri_cheap', { status: 'active', customer_id: 'ctm_5' }), 500)
+  assert.deepEqual(fake.tables.paddle_customers.map(r => r.customer_id), ['ctm_5'])
+  // A broken customers table gives Pro all the same, and Paddle repeats the event.
+  fake.fails = (table, kind) => table === 'paddle_customers' && kind === 'insert'
+  assert.equal(await paddleEvent('subscription.created', 'pri_new', { status: 'active', customer_id: 'ctm_5' }), 500)
+  assert.equal(me.subscription_status, 'pro')
+  fake.fails = null; fake.tables.profiles.length = 0
+  assert.equal(await paddleEvent('subscription.updated', 'pri_new', { status: 'active', customer_id: 'ctm_5' }), 200)
+  assert.deepEqual(fake.posts.map(p => p[0]), ['/subscriptions/sub_9/cancel'])
+})
+test('buying again after a failed renewal cancels the unpaid subscription', async () => {
+  const unpaid = { id: 'sub_old', status: 'past_due', custom_data: { user_id: 'u1' } }
+  fake.subs = [unpaid, { ...unpaid, id: 'sub_other', custom_data: { user_id: 'u2' } }, { ...unpaid, id: 'sub_ok', status: 'active' }]
+  assert.equal(await paddleEvent('subscription.created', 'pri_new', { status: 'active', customer_id: 'ctm_1' }), 200)
+  assert.deepEqual(fake.posts.map(p => p[0]), ['/subscriptions/sub_old/cancel'])
+  assert.equal(fake.tables.profiles[0].subscription_status, 'pro')
+})
 test('an old payment that comes late opens nothing, a payment of a running subscription does', async () => {
   const [me] = fake.tables.profiles
   const pay = data => paddleEvent('transaction.completed', 'pri_new', { id: 'txn_1', subscription_id: 'sub_9', current_billing_period: undefined, billing_period: { ends_at: '2099-01-01T00:00:00Z' }, ...data })
@@ -938,6 +958,11 @@ test('an old payment that comes late opens nothing, a payment of a running subsc
   fake.subs = { id: 'sub_9', status: 'active', current_billing_period: { ends_at: '2098-05-01T00:00:00Z' } }
   await pay({ billing_period: { ends_at: '2026-01-02T00:00:00Z' } })
   assert.equal(me.subscription_expires_at, '2098-05-01T00:00:00Z')
+  // While a renewal is unpaid, an old payment does not open the new period.
+  me.subscription_expires_at = null
+  fake.subs = { id: 'sub_9', status: 'past_due', current_billing_period: { ends_at: '2099-05-01T00:00:00Z' } }
+  await pay({ billing_period: { ends_at: '2026-01-02T00:00:00Z' } })
+  assert.equal(me.subscription_expires_at, '2026-01-02T00:00:00Z')
 })
 test('both spellings of a word are right, a different word is not', () => {
   for (const [typed, key] of [['harbor', 'harbour'], ['Labor', 'labour'], ['flavors', 'flavour(s)'], ['visualization', 'Visualisation'], ['5 liters', '5 litres'], ['harbour', 'harbour'], ['analyzed', 'analysed'], ['theater', 'theatre']]) assert.ok(isAnswerCorrect(typed, key), `${typed} / ${key}`)
