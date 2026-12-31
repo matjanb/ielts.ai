@@ -50,6 +50,14 @@ export function WritingHistory() {
   const [tries, setTries] = useState(0)
   const [open, setOpen] = useState<Submission | null>(null)
 
+  // Esc closes the open breakdown
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(null) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
   useEffect(() => {
     let alive = true
     async function load() {
@@ -90,8 +98,12 @@ export function WritingHistory() {
             <span style={{ flexShrink: 0, fontSize: 11, fontWeight: 700, color: 'var(--accent)', background: 'var(--accent-soft)', padding: '3px 9px', borderRadius: 999 }}>
               Task {s.task_type}
             </span>
-            <span style={{ flex: 1, minWidth: 0, fontSize: 13, color: 'var(--text-2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {/^\(Task \d question not provided/.test(s.prompt) ? t('writingHistory.noPrompt') : s.prompt}
+            <span style={{ flex: 1, minWidth: 0, display: 'grid', gap: 2 }}>
+              <span style={{ fontSize: 13, color: 'var(--text-2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {/^\(Task \d question not provided/.test(s.prompt) ? t('writingHistory.noPrompt') : s.prompt}
+              </span>
+              {/* on a phone the date moves under the task: essays on one task differ only by it */}
+              <span className="narrow-only" style={{ fontSize: 11.5, color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' }}>{formatDate(s.created_at, language)}</span>
             </span>
             <span className="wide-only" style={{ flexShrink: 0, fontSize: 11.5, color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' }}>{formatDate(s.created_at, language)}</span>
             <span style={{ flexShrink: 0, fontSize: 15, fontWeight: 700, color: 'var(--accent)', fontVariantNumeric: 'tabular-nums', minWidth: 34, textAlign: 'right' }}>

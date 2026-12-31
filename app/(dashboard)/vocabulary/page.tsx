@@ -12,10 +12,11 @@ import {
 } from '@/lib/services/vocabulary'
 
 const SRS_BUTTONS: { key: SrsResult; sub: string; color: string }[] = [
-  { key: 'again', sub: '<1min', color: 'var(--danger)' },
-  { key: 'hard',  sub: '~1 day', color: 'var(--warn)'  },
-  { key: 'good',  sub: '~3 days', color: 'var(--accent)' },
-  { key: 'easy',  sub: '~4 days', color: 'var(--info)'  },
+  // `sub` is the key of the line that says when the card comes back
+  { key: 'again', sub: 'vocab.inAgain', color: 'var(--danger)' },
+  { key: 'hard',  sub: 'vocab.inHard',  color: 'var(--warn)'  },
+  { key: 'good',  sub: 'vocab.inGood',  color: 'var(--accent)' },
+  { key: 'easy',  sub: 'vocab.inEasy',  color: 'var(--info)'  },
 ]
 
 // ── Flashcard SRS session ─────────────────────────────────────────────────────
@@ -51,7 +52,7 @@ function FlashcardSession({
           <button onClick={onClose} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 600, color: 'var(--text-2)', background: 'transparent', border: '1px solid var(--border-strong)', borderRadius: 8, padding: '6px 12px', cursor: 'pointer' }}>
             ✕ {t('vocab.exit')}
           </button>
-          <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 220 }}>{title}</span>
+          <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: isMobile ? 130 : 220 }}>{title}</span>
           <span style={{ width: 60 }}/>
         </header>
 
@@ -108,9 +109,9 @@ function FlashcardSession({
           ✕ {t('vocab.exit')}
         </button>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
-          <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 220 }}>{title}</span>
-          <span style={{ fontSize: 12, color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{idx + 1} / {words.length}</span>
-          <div style={{ width: 200, height: 4, background: 'var(--bg-soft)', borderRadius: 999, overflow: 'hidden' }}>
+          <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: isMobile ? 130 : 220 }}>{title}</span>
+          <span style={{ fontSize: 12, color: 'var(--text-3)', fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap', flexShrink: 0 }}>{idx + 1} / {words.length}</span>
+          <div style={{ width: isMobile ? 56 : 200, flexShrink: 0, height: 4, background: 'var(--bg-soft)', borderRadius: 999, overflow: 'hidden' }}>
             <div style={{ height: '100%', width: `${((idx + 1) / words.length) * 100}%`, background: 'var(--accent)', transition: 'width .3s' }}/>
           </div>
         </div>
@@ -174,7 +175,7 @@ function FlashcardSession({
                     onMouseLeave={e => { e.currentTarget.style.background = 'var(--bg-soft)'; e.currentTarget.style.borderColor = 'var(--border)' }}
                     >
                       <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>{t('vocab.' + b.key)}</div>
-                      <div style={{ fontSize: 10, color: 'var(--text-3)', fontFamily: 'var(--font-mono)', marginTop: 2 }}>{b.sub}</div>
+                      <div style={{ fontSize: 10, color: 'var(--text-3)', fontFamily: 'var(--font-mono)', marginTop: 2 }}>{t(b.sub)}</div>
                     </button>
                   ))}
                 </div>
@@ -221,12 +222,19 @@ export default function VocabularyPage() {
     return () => { active = false }
   }, [load, tries])
 
+  // Deck names and lines are stored in English; the student's language comes from the
+  // interface texts, by the deck's slug. A deck added later shows its stored text.
+  const deckText = (d: DeckWithStats) => {
+    const title = t('decks.' + d.slug), description = t('decks.' + d.slug + 'Desc')
+    return { title: title === 'decks.' + d.slug ? d.title : title, description: description === 'decks.' + d.slug + 'Desc' ? d.description : description }
+  }
+
   async function studyDeck(deck: DeckWithStats) {
     setStarting(true); setNoDue(false)
     const words = await getStudyQueue(userId, deck.id).catch(() => null)
     setStarting(false)
     if (!words) { setFailed(true); return }
-    if (words.length) setSession({ words, title: deck.title })
+    if (words.length) setSession({ words, title: deckText(deck).title })
     else setNoDue(true)
   }
 
@@ -254,9 +262,12 @@ export default function VocabularyPage() {
   }
 
   const due = stats?.dueToday ?? 0
+  // With nothing to review, the main button offers new words from the first deck that still has some.
+  const fresh = due > 0 ? undefined : decks.find(d => d.learned < d.total)
+  const idle = due === 0 && !fresh
   const statCards = [
     { big: String(stats?.learned ?? 0), label: 'vocab.learned', color: 'var(--accent)', sub: t('vocab.ofTotal', { total: String(stats?.total ?? 0) }) },
-    { big: String(due), label: 'vocab.dueToday', color: 'var(--warn)', sub: t('vocab.minEst', { min: String(Math.max(1, Math.round(due * 0.4))) }) },
+    { big: String(due), label: 'vocab.dueToday', color: 'var(--warn)', sub: due > 0 ? t('vocab.minEst', { min: String(Math.max(1, Math.round(due * 0.4))) }) : '—' },
     { big: String(stats?.learning ?? 0), label: 'vocab.inLearning', color: 'var(--info)', sub: t('vocab.inProgress') },
     { big: `${stats?.retention ?? 0}%`, label: 'vocab.retention', color: 'var(--accent)', sub: t('vocab.ofSeen') },
   ]
@@ -271,16 +282,18 @@ export default function VocabularyPage() {
             {stats?.learned ?? 0} {t('vocab.wordsLearned')} · {due} {t('vocab.toReview')} · {t('vocab.srsTuned')}
           </p>
         </div>
-        <button onClick={startReview} disabled={starting} style={{
+        <button onClick={fresh ? () => studyDeck(fresh) : startReview} disabled={starting || idle} style={{
           display: 'flex', alignItems: 'center', gap: 8,
           padding: '12px 20px', borderRadius: 'var(--radius-lg)', fontWeight: 600, fontSize: 14,
           background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none',
-          cursor: starting ? 'default' : 'pointer', flexShrink: 0, opacity: starting ? 0.7 : 1,
+          cursor: starting || idle ? 'default' : 'pointer', flexShrink: 0, opacity: starting || idle ? 0.6 : 1,
         }}>
           <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
-          {t('vocab.startReview')} · {due} {t('vocab.due')}
+          {fresh ? t('vocab.learnNew') : <>{t('vocab.startReview')} · {due} {t('vocab.due')}</>}
         </button>
       </div>
+
+      {idle && decks.length > 0 && <p style={{ margin: '12px 0 0', fontSize: 14, color: 'var(--text-2)' }}>{t('vocab.allLearned')}</p>}
 
       {noDue && (
         <div style={{ marginTop: 16, padding: '12px 16px', borderRadius: 10, fontSize: 14, color: 'var(--text-2)', background: 'var(--accent-soft)', border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)' }}>
@@ -307,10 +320,10 @@ export default function VocabularyPage() {
             <div key={d.id} className="card" style={{ padding: 22, position: 'relative', overflow: 'hidden' }}>
               <div style={{ width: 28, height: 4, background: d.color, borderRadius: 2, marginBottom: 16 }}/>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4, gap: 8 }}>
-                <h3 style={{ fontSize: 15, fontWeight: 700, margin: 0, letterSpacing: '-0.01em', color: 'var(--text)' }}>{d.title}</h3>
+                <h3 style={{ fontSize: 15, fontWeight: 700, margin: 0, letterSpacing: '-0.01em', color: 'var(--text)' }}>{deckText(d).title}</h3>
                 <span style={{ fontSize: 11, color: 'var(--text-3)', fontFamily: 'var(--font-mono)', flexShrink: 0 }}>{d.learned}/{d.total}</span>
               </div>
-              <p style={{ fontSize: 13, color: 'var(--text-2)', margin: '0 0 16px', lineHeight: 1.45 }}>{d.description}</p>
+              <p style={{ fontSize: 13, color: 'var(--text-2)', margin: '0 0 16px', lineHeight: 1.45 }}>{deckText(d).description}</p>
               <div style={{ height: 5, background: 'var(--bg-soft)', borderRadius: 999, overflow: 'hidden', marginBottom: 12 }}>
                 <div style={{ height: '100%', width: `${pct}%`, background: d.color, borderRadius: 999 }}/>
               </div>

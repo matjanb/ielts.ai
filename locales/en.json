@@ -720,7 +720,7 @@
     "todayDone": "Done for today",
     "todayGoal": "Study {{mins}} min to earn today's streak",
     "bestStreak": "Best",
-    "toNextBadge": "{{n}} to next badge",
+    "toNextBadge": "Days to next badge: {{n}}",
     "heroNow": "Your band now",
     "heroGoal": "Your goal",
     "heroLeft": "{{n}} bands to your goal. Start with the task below.",
@@ -961,7 +961,13 @@
     "ruleGood": "Knew it — comes back in a day, then less and less often.",
     "ruleEasy": "Knew it instantly — comes back in a few days and counts as learned.",
     "startSession": "Start",
-    "rulesCount": "{{n}} cards in this set"
+    "rulesCount": "Cards in this set: {{n}}",
+    "inAgain": "in a minute",
+    "inHard": "tomorrow",
+    "inGood": "in 1–3 days",
+    "inEasy": "in 4+ days",
+    "learnNew": "Learn new words",
+    "allLearned": "Nothing to review today and no new words left."
   },
   "progress": {
     "title": "Progress",
@@ -1127,7 +1133,12 @@
     "backToEssay": "Back to essay",
     "viewResult": "View result",
     "yourEssay": "Your essay",
-    "submitShort": "Submit"
+    "submitShort": "Submit",
+    "ct_grammar": "Grammar",
+    "ct_vocabulary": "Vocabulary",
+    "ct_spelling": "Spelling",
+    "ct_cohesion": "Cohesion",
+    "ct_task": "Task"
   },
   "daily": {
     "vocabulary0": "Vocabulary review (flashcards)",
@@ -1865,5 +1876,35 @@
     "allTaken": "You have already taken every test available for this challenge. You can take one of them again: only the new attempt will count.",
     "allTakenPro": "You have already taken every free test in this section. If your friend has Pro, tick the box above. Or take a test again: only the new attempt will count.",
     "takeAgain": "Use a test I have taken"
+  },
+  "decks": {
+    "education": "Education",
+    "educationDesc": "Schooling, learning and academic life — for Writing Task 2 and Speaking.",
+    "environment": "Environment & Climate",
+    "environmentDesc": "Climate change, pollution and sustainability vocabulary for essays and discussion.",
+    "technology": "Technology & Internet",
+    "technologyDesc": "Digital life, automation and the internet — common across all IELTS modules.",
+    "health": "Health & Lifestyle",
+    "healthDesc": "Diet, fitness, healthcare and well-being — frequent Writing and Speaking themes.",
+    "workEconomy": "Work & Economy",
+    "workEconomyDesc": "Careers, business and the economy — essential for Task 2 and Part 3 discussion.",
+    "crimeLaw": "Crime & Law",
+    "crimeLawDesc": "Justice, punishment and policing — a classic Writing Task 2 and Part 3 topic.",
+    "societyCulture": "Society & Culture",
+    "societyCultureDesc": "Tradition, diversity and social change — high-value for Writing and Speaking.",
+    "government": "Government & Globalisation",
+    "governmentDesc": "Politics, policy and global affairs — advanced vocabulary for Task 2 essays.",
+    "media": "Media & Advertising",
+    "mediaDesc": "News, social media and advertising — increasingly common across IELTS topics.",
+    "travel": "Travel & Tourism",
+    "travelDesc": "Tourism, transport and travel — handy for Speaking and Task 2 essays.",
+    "awl": "Academic Word List",
+    "awlDesc": "Core high-frequency words from academic English — the backbone of Task 2 writing.",
+    "linkers": "Linkers & Cohesion",
+    "linkersDesc": "Connectives for sequencing, contrasting and exemplifying — the glue of essays.",
+    "collocations": "High-band Collocations",
+    "collocationsDesc": "Natural word partnerships that examiners reward — ready-made for essays.",
+    "speakingIdioms": "Speaking · Part 3 & Idioms",
+    "speakingIdiomsDesc": "Natural phrases and idioms that lift fluency in the Speaking interview."
   }
 }

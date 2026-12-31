@@ -43,19 +43,8 @@ export default function ReadingIndexPage() {
       <div className="card hub-card" style={{ marginTop: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
           <h3 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: 'var(--text)' }}>{t('readingHub.passages')}</h3>
-          <div style={{ display: 'flex', gap: 4 }}>
-            {['Academic', 'General'].map(f => (
-              <button key={f} style={{
-                padding: '5px 10px', borderRadius: 8, fontSize: 12, fontWeight: 600,
-                background: f === 'Academic' ? 'var(--bg-soft)' : 'transparent',
-                color: f === 'Academic' ? 'var(--text)' : 'var(--text-2)',
-                border: f === 'Academic' ? '1px solid var(--border)' : '1px solid transparent',
-                cursor: 'pointer',
-              }}>
-                {f}
-              </button>
-            ))}
-          </div>
+          {/* every test here is Academic; a General switch returns with General tests */}
+          <span style={{ padding: '5px 10px', borderRadius: 8, fontSize: 12, fontWeight: 600, background: 'var(--bg-soft)', color: 'var(--text)', border: '1px solid var(--border)' }}>Academic</span>
         </div>
 
         {state === 'wait' ? (

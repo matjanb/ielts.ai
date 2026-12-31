@@ -17,6 +17,8 @@ const PAGES = [
   { labelKey: 'dashboard.games', icon: 'gamepad', href: '/games' },
   { labelKey: 'dashboard.words', icon: 'bookmark', href: '/words' },
   { labelKey: 'dashboard.challenge', icon: 'users', href: '/challenge' },
+  { labelKey: 'dashboard.bro', icon: 'flame', href: '/dashboard/bro' },
+  { labelKey: 'dashboard.roast', icon: 'compass', href: '/dashboard/roast' },
   { labelKey: 'dashboard.progress', icon: 'activity', href: '/dashboard/progress' },
   { labelKey: 'dashboard.studyPlan', icon: 'calendar', href: '/dashboard/study-plan' },
   { labelKey: 'dashboard.settings', icon: 'settings', href: '/dashboard/settings' },
@@ -24,6 +26,8 @@ const PAGES = [
 ]
 
 const ICONS: Record<string, React.ReactNode> = {
+  flame: <path d="M12 3c.5 3 4 5 4 9.500a4 4 0 0 1-8 0c0-1.800.8-3 1.800-4 .2 1.700 1 2.500 2 2.500 0-3-.8-5 .2-8z"/>,
+  compass: <><circle cx="12" cy="12" r="9"/><path d="M15.5 8.500l-2 5-5 2 2-5z"/></>,
   gamepad: <><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.500h3M15.5 12h.01M18 13.500h.01"/></>,
   bookmark: <path d="M6 3h12v18l-6-4.500L6 21z"/>,
   users: <><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.800a3.5 3.5 0 0 1 0 6.400M18 14.500a6 6 0 0 1 3.5 5.5"/></>,

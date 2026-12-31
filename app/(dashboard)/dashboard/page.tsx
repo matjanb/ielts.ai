@@ -111,7 +111,7 @@ function SkillTile({ skill, score, delta, locked }: { skill: string; score?: num
               Pro
             </span>
           ) : delta !== 0 ? (
-            <span style={{ ...note, color: isPos ? 'var(--accent)' : 'var(--text-2)' }}>{isPos ? '+' : ''}{delta.toFixed(1)}</span>
+            <span style={{ ...note, color: isPos ? 'var(--accent)' : 'var(--text-2)' }}>{isPos ? '+' : '−'}{Math.abs(delta).toFixed(1)}</span>
           ) : (
             <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--text-2)', whiteSpace: 'nowrap' }}>{SKILL_MINUTES[skill]} {t('units.m')}</span>
           )}
@@ -269,7 +269,7 @@ function reasonText(t: (k: string) => string, r?: TaskReason): string {
   return r ? t(REASON_KEY[r]) : ''
 }
 function whyToday(t: (k: string, p?: Record<string, string>) => string, s: DailySummary): string {
-  const skills = s.weakest.map(k => t('dashboard.' + k)).join(' & ')
+  const skills = s.weakest.map(k => t('dashboard.' + k)).join(', ')
   const key = s.urgency === 'high' ? 'daily.whyTodayHigh' : s.urgency === 'med' ? 'daily.whyTodayMed' : 'daily.whyTodayLow'
   return t(key, { skills })
 }

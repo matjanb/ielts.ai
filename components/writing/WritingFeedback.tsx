@@ -110,7 +110,7 @@ export function WritingFeedback({ result, taskType, style }: { result: FeedbackR
                 <div style={{ fontSize: 11.5, lineHeight: 1.5, color: 'var(--danger)', textDecoration: 'line-through', opacity: 0.8 }}>{c.quote}</div>
                 <div style={{ fontSize: 11.5, lineHeight: 1.5, color: 'var(--good)', marginTop: 2 }}>{c.fix}</div>
                 <div style={{ fontSize: 11, lineHeight: 1.45, opacity: 0.6, marginTop: 3 }}>
-                  <span style={{ textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700, fontSize: 9.5 }}>{c.type}</span> · {c.issue}
+                  <span style={{ textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700, fontSize: 9.5 }}>{t('wtest.ct_' + c.type) === 'wtest.ct_' + c.type ? c.type : t('wtest.ct_' + c.type)}</span> · {c.issue}
                 </div>
               </div>
             ))}

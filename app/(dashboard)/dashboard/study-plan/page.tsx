@@ -106,12 +106,12 @@ export default function StudyPlanPage() {
   function qtLabel(type: string): string { return QT_KEY[type] ? t('daily.' + QT_KEY[type]) : type }
   function reasonText(r?: TaskReason): string { return r ? t(REASON_KEY[r]) : '' }
   function whyToday(s: DailySummary): string {
-    const skills = s.weakest.map(k => t('dashboard.' + k)).join(' & ')
+    const skills = s.weakest.map(k => t('dashboard.' + k)).join(', ')
     const key = s.urgency === 'high' ? 'daily.whyTodayHigh' : s.urgency === 'med' ? 'daily.whyTodayMed' : 'daily.whyTodayLow'
     return t(key, { skills })
   }
   function whyWeek(s: DailySummary): string {
-    const skills = s.weakest.map(k => t('dashboard.' + k)).join(' & ')
+    const skills = s.weakest.map(k => t('dashboard.' + k)).join(', ')
     const key = s.urgency === 'high' ? 'daily.whyWeekHigh' : s.urgency === 'med' ? 'daily.whyWeekMed' : 'daily.whyWeekLow'
     return t(key, { skills })
   }

@@ -390,6 +390,7 @@ a:hover > .nav-tile { transform: scale(1.1) }
 .skill-tile:hover .card { transform: translateY(-3px); border-color: var(--accent) }
 
 @media (max-width: 480px) { .wide-only { display: none } }
+@media (min-width: 481px) { .narrow-only { display: none } }
 /* A chart in a narrow column of a wide window: its letters shrink with it, so they start bigger */
 .chart-box { container-type: inline-size }
 @container (max-width: 420px) { .chart-t { font-size: 19px } .chart-t.skip { display: none } }

@@ -586,8 +586,8 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
                 <NavIcon name="bell" size={16} />
                 {unreadCount > 0 && (
                   unreadCount > 9
-                    ? <span style={{ position: 'absolute', top: 3, right: 0, minWidth: 16, height: 14, padding: '0 4px', borderRadius: 7, background: '#ef4444', color: '#fff', fontSize: 9, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1.5px solid var(--bg)', fontVariantNumeric: 'tabular-nums' }}>9+</span>
-                    : <span style={{ position: 'absolute', top: 4, right: 4, minWidth: 14, height: 14, padding: '0 3px', borderRadius: 7, background: '#ef4444', color: '#fff', fontSize: 9, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1.5px solid var(--bg)', fontVariantNumeric: 'tabular-nums' }}>{unreadCount}</span>
+                    ? <span style={{ position: 'absolute', top: -2, right: -7, minWidth: 16, height: 14, padding: '0 4px', borderRadius: 7, background: '#ef4444', color: '#fff', fontSize: 9, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1.5px solid var(--bg)', fontVariantNumeric: 'tabular-nums' }}>9+</span>
+                    : <span style={{ position: 'absolute', top: 1, right: 1, minWidth: 14, height: 14, padding: '0 3px', borderRadius: 7, background: '#ef4444', color: '#fff', fontSize: 9, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1.5px solid var(--bg)', fontVariantNumeric: 'tabular-nums' }}>{unreadCount}</span>
                 )}
               </button>
               <NotificationsPanel
