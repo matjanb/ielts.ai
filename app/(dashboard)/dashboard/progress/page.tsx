@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { formatDate, formatMinutes, formatWeekday } from '@/lib/i18n/format'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { LoadError } from '@/components/ui/LoadError'
 import { getProgressData } from '@/lib/services/progress'
 import { getStreakInfo } from '@/lib/services/streak'
 import { getUser } from '@/lib/services/auth'
@@ -584,6 +585,8 @@ export default function ProgressPage() {
   const [period, setPeriod] = useState(1)
   const [raw, setRaw] = useState<RawProgress | null>(null)
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
 
   useEffect(() => {
     async function load() {
@@ -599,13 +602,16 @@ export default function ProgressPage() {
       setRaw({ ...progress, readingAcc, listeningAcc, streakCurrent: streak?.current ?? 0 })
       setLoading(false)
     }
-    load()
-  }, [])
+    load().catch(() => { setFailed(true); setLoading(false) })
+  }, [tries])
 
   // Derive everything for the selected period — so the week/month/all-time toggle
   // actually changes the trends (it used to only restyle the buttons).
   const data = useMemo(() => (raw ? buildPageData(raw, period) : null), [raw, period])
 
+  if (failed) {
+    return <div className="hub-page"><div className="card"><LoadError onRetry={() => { setFailed(false); setLoading(true); setTries(n => n + 1) }} /></div></div>
+  }
   if (loading) {
     return <SkPage />
   }

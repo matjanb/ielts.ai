@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
 import { fastText } from '@/lib/openai/models'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { getApiUser, getEntitlement, err } from '@/lib/api/helpers'
+import { getApiUser, getEntitlement, unavailable, err } from '@/lib/api/helpers'
 import { claimCheck, hashKey } from '@/lib/services/checkerQuota.server'
 import { buildCapyPrompt } from '@/lib/capy/prompt'
 import { isCapyPath } from '@/lib/capy/pages'
@@ -60,10 +60,13 @@ export async function POST(request: NextRequest) {
   }))
 
   const admin = createAdminClient()
-  const [{ subscribed, locked }, { data: profile }] = await Promise.all([
-    getEntitlement(user.id),
+  const [plan, { data: profile }] = await Promise.all([
+    getEntitlement(user.id).catch(e => { console.error('[capy] plan', e); return null }),
     admin.from('profiles').select('full_name').eq('id', user.id).maybeSingle<{ full_name: string | null }>(),
   ])
+  // Without the plan Capy would tell a paying student that pages are closed.
+  if (!plan) return unavailable()
+  const { subscribed, locked } = plan
   // The name is the student's own text and goes into the prompt: one word, kept short.
   const name = cut(profile?.full_name?.trim().split(/\s+/)[0] ?? '', MAX_NAME)
 
@@ -79,7 +82,9 @@ export async function POST(request: NextRequest) {
 
   try {
     const completion = await openai.chat.completions.create({
-      ...fastText(350, 0.4),
+      // Room for four sentences in Kazakh or Kyrgyz, which take about twice the tokens
+      // of English: an answer cut in the middle is broken JSON.
+      ...fastText(700, 0.4),
       response_format: { type: 'json_object' },
       messages: [
         { role: 'system', content: buildCapyPrompt({ name, lang: body.lang, subscribed, locked }) },

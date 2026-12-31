@@ -60,7 +60,6 @@ test('a true synonym in "guess the word" is close, not wrong', () => {
   assert.equal(judge(' Essential ', crucial), 'near')
   assert.equal(judge('crucial', crucial), 'right')
   assert.equal(judge('water', crucial), 'wrong')
-  // It works from both sides: "sustainable" names "renewable" as its synonym, and "enhance" is not listed by "improve".
   const sustainable = rounds.find(q => q.answer === 'sustainable')
   assert.equal(judge('renewable', sustainable), 'near')
   // In the dictation the word itself is said: a synonym there is a mistake.

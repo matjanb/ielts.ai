@@ -1,4 +1,4 @@
-// Accuracy by question type, from rows of the shape the database returns.
+// Accuracy by question type.
 
 export interface AnswerRow {
   is_correct: boolean | null
@@ -7,13 +7,13 @@ export interface AnswerRow {
 
 export interface TypeAccuracy { type: string; correct: number; total: number; accuracy: number }
 
-/** Weakest type first. `skip` holds types that cannot be practised on their own. */
-export function accuracyByType(rows: AnswerRow[], skip: ReadonlySet<string> = new Set()): TypeAccuracy[] {
+/** Weakest type first. */
+export function accuracyByType(rows: AnswerRow[]): TypeAccuracy[] {
   const buckets = new Map<string, { correct: number; total: number }>()
   for (const { is_correct, questions: q } of rows) {
     // The finer subtype (Listening) when there is one.
     const type = q?.question_subtype ?? q?.question_type
-    if (!type || skip.has(type)) continue
+    if (!type) continue
     const b = buckets.get(type) ?? { correct: 0, total: 0 }
     b.total++
     if (is_correct) b.correct++

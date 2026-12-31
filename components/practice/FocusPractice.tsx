@@ -8,6 +8,7 @@ import { getPracticeFilters, getSubskillAccuracy, type PracticeFilters, type Sub
 import { getUser } from '@/lib/services/auth'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { SkRows } from '@/components/ui/Skeleton'
+import { LoadError } from '@/components/ui/LoadError'
 
 // A type needs at least this many answered questions before we trust its accuracy
 // enough to rank it (and badge the weakest as "Focus").
@@ -34,6 +35,8 @@ export function FocusPractice({ skill }: { skill: 'reading' | 'listening' }) {
   const [filters, setFilters] = useState<PracticeFilters | null>(null)
   const [acc, setAcc] = useState<SubskillStat[]>([])
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
 
   useEffect(() => {
     let alive = true
@@ -50,9 +53,9 @@ export function FocusPractice({ skill }: { skill: 'reading' | 'listening' }) {
       setAcc(a)
       setLoading(false)
     }
-    load()
+    load().catch(() => { if (alive) { setFailed(true); setLoading(false) } })
     return () => { alive = false }
-  }, [skill])
+  }, [skill, tries])
 
   const accByType = new Map(acc.map(a => [a.type, a]))
   const rows: Row[] = (filters?.types ?? []).map(ft => {
@@ -86,6 +89,8 @@ export function FocusPractice({ skill }: { skill: 'reading' | 'listening' }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 18 }}>
         {loading ? (
           <SkRows n={4} h={56} />
+        ) : failed ? (
+          <LoadError onRetry={() => { setFailed(false); setLoading(true); setTries(n => n + 1) }} />
         ) : ordered.length === 0 ? (
           <div style={{ padding: '24px 0', textAlign: 'center', color: 'var(--text-3)', fontSize: 13 }}>{t('practice.noQuestions')}</div>
         ) : ordered.map(r => {

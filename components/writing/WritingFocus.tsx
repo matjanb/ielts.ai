@@ -7,6 +7,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { createClient } from '@/lib/supabase/client'
 import { getUser } from '@/lib/services/auth'
 import { SkRows } from '@/components/ui/Skeleton'
+import { LoadError } from '@/components/ui/LoadError'
 
 // The four official IELTS writing criteria — these are the "weak spots".
 const CRITERIA = [
@@ -27,18 +28,21 @@ export function WritingFocus({ startHref }: { startHref: string }) {
   const [avgs, setAvgs] = useState<Record<string, number>>({})
   const [count, setCount] = useState(0)
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
 
   useEffect(() => {
     let alive = true
     async function load() {
       const { user } = await getUser()
       if (!user) { if (alive) setLoading(false); return }
-      const { data } = await createClient()
+      const { data, error } = await createClient()
         .from('writing_submissions')
         .select('task_achievement, coherence_cohesion, lexical_resource, grammatical_accuracy')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(30)
+      if (error) throw error
       if (!alive) return
       const rows = data ?? []
       setCount(rows.length)
@@ -50,9 +54,9 @@ export function WritingFocus({ startHref }: { startHref: string }) {
       setAvgs(a)
       setLoading(false)
     }
-    load()
+    load().catch(() => { if (alive) { setFailed(true); setLoading(false) } })
     return () => { alive = false }
-  }, [])
+  }, [tries])
 
   const measured = CRITERIA
     .filter(c => avgs[c.key] != null)
@@ -73,6 +77,8 @@ export function WritingFocus({ startHref }: { startHref: string }) {
 
       {loading ? (
         <div style={{ marginTop: 16 }}><SkRows n={3} h={48} /></div>
+      ) : failed ? (
+        <LoadError onRetry={() => { setFailed(false); setLoading(true); setTries(n => n + 1) }} />
       ) : count === 0 ? (
         <div style={{ marginTop: 16, padding: 16, background: 'var(--bg-soft)', borderRadius: 12 }}>
           <p style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.5, margin: '0 0 12px' }}>{t('writingFocus.empty')}</p>

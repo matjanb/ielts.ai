@@ -1,7 +1,7 @@
 'use client'
 
 import { Flame, Trophy } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
@@ -18,7 +18,8 @@ import { Reader, Plane, Buddy } from '@/components/landing/Doodles'
 import { formatWeekday } from '@/lib/i18n/format'
 import { getEntitlement } from '@/lib/services/entitlement'
 import { currentBands } from '@/lib/utils/currentBands'
-import { SkDashboard } from '@/components/ui/Skeleton'
+import { SkDashboard, SkRows } from '@/components/ui/Skeleton'
+import { LoadError } from '@/components/ui/LoadError'
 
 // ── Sparkline (mini SVG line chart) ───────────────────────────────────────────
 function Sparkline({ data, width = 120, height = 28 }: { data: number[]; width?: number; height?: number }) {
@@ -352,6 +353,8 @@ function BroCard() {
   )
 }
 
+type Load = 'wait' | 'ok' | 'error'
+
 // ── Main page ─────────────────────────────────────────────────────────────────
 export default function DashboardPage() {
   const { t } = useLanguage()
@@ -366,28 +369,46 @@ export default function DashboardPage() {
   const [dailyTasks, setDailyTasks]   = useState<Array<{ task: DailyTask; done: boolean }> | null>(null)
   const [dailySummary, setDailySummary] = useState<DailySummary | null>(null)
   const [dailyKey, setDailyKey]       = useState<string>('')
+  const [userId, setUserId]           = useState('')
   const [streakInfo, setStreakInfo]   = useState<StreakInfo | null>(null)
-  const [loading, setLoading]         = useState(true)
+  const [state, setState]             = useState<Load>('wait')
+  const [planState, setPlanState]     = useState<Load>('wait')
+  const [streakState, setStreakState] = useState<Load>('wait')
   const [lockedSkills, setLockedSkills] = useState<Set<string>>(new Set())
-  useEffect(() => { getEntitlement().then(e => setLockedSkills(new Set(e.subscribed ? [] : e.locked))) }, [])
+  // Plan unknown: no locks are drawn; the server checks access itself.
+  useEffect(() => { getEntitlement().then(e => setLockedSkills(new Set(e.subscribed ? [] : e.locked))).catch(() => {}) }, [])
 
   const hour = new Date().getHours()
   const greetingTime = hour < 6 ? t('dash.greetingNight') : hour < 12 ? t('dash.greetingMorning') : hour < 18 ? t('dash.greetingAfternoon') : t('dash.greetingEvening')
 
-  useEffect(() => {
-    async function load() {
+  // Today's plan: the single adaptive engine shared with the Study Plan page,
+  // from the weakest skills, weak question types and days to the exam.
+  const loadPlan = useCallback((userId: string) => getDailyPlan(userId).then(({ tasks, summary, doneKey }) => {
+    setDailyKey(doneKey)
+    setDailySummary(summary)
+    let done: boolean[] = []
+    try { done = JSON.parse(localStorage.getItem(doneKey) ?? '[]') } catch { /* ignore */ }
+    setDailyTasks(tasks.map((task, i) => ({ task, done: !!done[i] })))
+    setPlanState('ok')
+  }).catch(e => { console.error('[dashboard] plan failed', e); setPlanState('error') }), [])
+
+  const loadStreak = useCallback(() => getStreakInfo()
+    .then(info => { setStreakInfo(info); setStreakState('ok') })
+    .catch(e => { console.error('[dashboard] streak failed', e); setStreakState('error') }), [])
+
+  const load = useCallback(async () => {
+    try {
       // An expired session used to `return` here with loading=true — an
       // infinite spinner. Send the user to login instead.
       const { user } = await getUser()
       if (!user) { router.replace('/login'); return }
 
-      // The dashboard data, today's plan and the streak are independent — run them
-      // in parallel instead of one after another (this was the main slowdown).
-      const [dashData, daily, streak] = await Promise.all([
-        getDashboardData(user.id),
-        getDailyPlan(user.id).catch(() => null),
-        getStreakInfo().catch(() => null),
-      ])
+      setUserId(user.id)
+      // All three start at once and each part of the page appears when its own
+      // data is here: a slow plan does not hold back the scores.
+      loadPlan(user.id)
+      loadStreak()
+      const dashData = await getDashboardData(user.id)
       setProfile(dashData.profile)
 
       const bands = currentBands(dashData.bandHistory)
@@ -421,27 +442,20 @@ export default function DashboardPage() {
         })),
       ]
       setRecentItems(items.slice(0, 3))
-
-      // Today's plan — the single adaptive engine shared with the Study Plan page:
-      // weakest skills + weak question types + days-to-exam pressure.
-      if (daily) {
-        const { tasks, summary, doneKey } = daily
-        setDailyKey(doneKey)
-        setDailySummary(summary)
-        let done: boolean[] = []
-        try { done = JSON.parse(localStorage.getItem(doneKey) ?? '[]') } catch { /* ignore */ }
-        setDailyTasks(tasks.map((task, i) => ({ task, done: !!done[i] })))
-      }
-
-      setStreakInfo(streak)
+      setState('ok')
+    } catch (e) {
+      console.error('[dashboard] load failed', e)
+      setState('error')
     }
-    // However load() ends — success or a failed fetch — drop the spinner; the
-    // page renders fine with whatever subset of the data arrived.
-    load().catch(e => console.error('[dashboard] load failed', e)).finally(() => setLoading(false))
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [router, loadPlan, loadStreak])
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState comes after a request
+  useEffect(() => { load() }, [load])
 
-  if (loading) {
+  if (state === 'wait') {
     return <SkDashboard />
+  }
+  if (state === 'error') {
+    return <div className="hub-page"><div className="card"><LoadError onRetry={() => { setState('wait'); setPlanState('wait'); setStreakState('wait'); load() }} /></div></div>
   }
 
   const name = profile?.full_name?.split(' ')[0] ?? t('dash.there')
@@ -504,12 +518,16 @@ export default function DashboardPage() {
       {(() => {
         const next = todaySessions.find(x => !x.done)
         return <ScoreHero current={typeof overall === 'number' && overall > 0 ? overall : null} target={typeof target === 'number' ? target : 7.5}
-          startHref={next?.href ?? '/mock-tests'} startLabel={next ? next.label + (next.meta ? ' · ' + next.meta : '') : t('dash.startMock')} />
+          startHref={planState === 'wait' ? null : next?.href ?? '/mock-tests'} startLabel={next ? next.label + (next.meta ? ' · ' + next.meta : '') : t('dash.startMock')} />
       })()}
 
       {/* Main grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16, marginBottom: 16 }}>
-        <TodayCard sessions={todaySessions} daily={dailyMode} note={dailyMode && dailySummary ? whyToday(t, dailySummary) : undefined} onToggle={dailyMode ? toggleDaily : undefined} />
+        {planState !== 'ok' ? (
+          <div className="card hub-card">
+            {planState === 'wait' ? <SkRows n={5} h={56} /> : <LoadError onRetry={() => { setPlanState('wait'); loadPlan(userId) }} />}
+          </div>
+        ) : <TodayCard sessions={todaySessions} daily={dailyMode} note={dailyMode && dailySummary ? whyToday(t, dailySummary) : undefined} onToggle={dailyMode ? toggleDaily : undefined} />}
         <BroCard />
       </div>
 
@@ -522,7 +540,11 @@ export default function DashboardPage() {
 
       {/* Bottom grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16 }}>
-        <StreakCard info={streakInfo} />
+        {streakState !== 'ok' ? (
+          <div className="card hub-card">
+            {streakState === 'wait' ? <SkRows n={3} h={56} /> : <LoadError onRetry={() => { setStreakState('wait'); loadStreak() }} />}
+          </div>
+        ) : <StreakCard info={streakInfo} />}
         <CalendarStrip heatmap={heatmap} />
       </div>
     </div>

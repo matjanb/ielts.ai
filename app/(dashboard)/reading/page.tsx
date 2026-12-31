@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { getReadingTests } from '@/lib/services/tests'
 import { getEntitlement } from '@/lib/services/entitlement'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
@@ -8,23 +8,21 @@ import { SkillHubHeader, TestCard } from '@/components/dashboard/SkillHub'
 import { FocusPractice } from '@/components/practice/FocusPractice'
 import type { IeltsTest } from '@/lib/types/database'
 import { SkRows } from '@/components/ui/Skeleton'
+import { LoadError } from '@/components/ui/LoadError'
 
 export default function ReadingIndexPage() {
   const { t } = useLanguage()
   const [tests, setTests] = useState<IeltsTest[]>([])
-  const [loading, setLoading] = useState(true)
+  const [state, setState] = useState<'wait' | 'ok' | 'error'>('wait')
   // null until known: no badges flash for subscribers.
   const [subscribed, setSubscribed] = useState<boolean | null>(null)
 
-  useEffect(() => {
-    async function load() {
-      const [list, ent] = await Promise.all([getReadingTests(), getEntitlement()])
-      setTests(list)
-      setSubscribed(ent.subscribed)
-      setLoading(false)
-    }
-    load().catch(() => setLoading(false))
+  const load = useCallback(() => {
+    getReadingTests().then(list => { setTests(list); setState('ok') }).catch(() => setState('error'))
+    // Plan unknown: the list stays without "free" and "locked" marks.
+    getEntitlement().then(ent => setSubscribed(ent.subscribed)).catch(() => {})
   }, [])
+  useEffect(load, [load])
 
   const firstTest = tests[0]
   const startHref = firstTest ? `/reading/${firstTest.id}` : '#'
@@ -60,8 +58,10 @@ export default function ReadingIndexPage() {
           </div>
         </div>
 
-        {loading ? (
+        {state === 'wait' ? (
           <SkRows />
+        ) : state === 'error' ? (
+          <LoadError onRetry={() => { setState('wait'); load() }} />
         ) : tests.length === 0 ? (
           <div style={{ padding: '32px 0', textAlign: 'center', color: 'var(--text-3)', fontSize: 14 }}>
             {t('readingHub.empty')}

@@ -5,6 +5,7 @@ import { useRouter, useParams } from 'next/navigation'
 import { Send, Clock, BookOpen } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import type { IeltsTest, TestSection, Question } from '@/lib/types/database'
+import { LoadError } from '@/components/ui/LoadError'
 import { getTestById, getSectionsByTestId, getTestQuestions } from '@/lib/services/tests'
 import { createAttempt, saveAnswer as saveAnswerService } from '@/lib/services/attempts'
 import { getUser } from '@/lib/services/auth'
@@ -257,6 +258,8 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
   const [attemptId, setAttemptId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
   const [activePassage, setActivePassage] = useState(1)
   const isMobile = useIsMobile()
   // On phones the text/questions can't sit side-by-side — show one at a time via a toggle.
@@ -316,6 +319,8 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
 
         const sectionIds = secs.map((s: TestSection) => s.id)
         const rawQ = await getTestQuestions(sectionIds)
+        // A test with no questions cannot be taken, so it never opens as an empty sheet.
+        if (rawQ.length === 0) { setFailed(true); return }
 
         const sectionMap = new Map(secs.map((s: TestSection) => [s.id, s]))
         const enriched: QuestionWithSection[] = rawQ.map((q: Question) => ({
@@ -338,14 +343,14 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
           setStarted(true)
         }
       } catch {
-        setError(t('reading.failedToLoad'))
+        setFailed(true)
       } finally {
         setLoading(false)
       }
     }
     load()
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [testId])
+  }, [testId, tries])
 
   async function handleStart() {
     let id: string | null = null
@@ -436,6 +441,13 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
   }
 
   if (loading) return <SkTestStart />
+  if (failed) return (
+    <div className="card" style={{ maxWidth: 560, margin: 'auto', padding: 16 }}>
+      <LoadError onRetry={() => { setFailed(false); setLoading(true); setTries(n => n + 1) }}>
+        {!mockId && <button type="button" className="btn" onClick={() => router.back()}>{t('common.back')}</button>}
+      </LoadError>
+    </div>
+  )
   if (error || !test) return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: 260, gap: 12 }}>
       <div style={{ fontSize: 14, color: 'var(--danger)' }}>{error ?? t('reading.testNotFound')}</div>

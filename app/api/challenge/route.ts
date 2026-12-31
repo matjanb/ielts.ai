@@ -1,7 +1,7 @@
 import { randomInt } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { getApiUser, hasActiveSubscription, err } from '@/lib/api/helpers'
+import { getApiUser, hasActiveSubscription, unavailable, err } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
 import { makeCode, cleanCode, resultFor, outcome, CODE_LENGTH, CODE_DAYS, MAX_OPEN, type Attempt } from '@/lib/games/challenge'
 
@@ -54,24 +54,43 @@ export async function GET() {
   return NextResponse.json({ challenges })
 }
 
-/** Make a code: a test the creator has not taken yet, free ones only for a free account. */
+/** The database failed: the student must hear "try again", never "no such code" or "Pro only". */
+async function down(what: string, error: unknown) {
+  await reportError(`challenge: ${what} failed`, error)
+  return unavailable()
+}
+
+/**
+ * Make a code. The test is a free one, so that any friend can open it; a
+ * subscriber may say that the friend has Pro too (`friendPro`). When the
+ * creator has taken every such test, no code is made until they agree to take
+ * one of them again (`again`).
+ */
 export async function POST(request: NextRequest) {
   const user = await getApiUser()
   if (!user) return err('Unauthorized', 401)
   // `?? {}`: the body `null` is valid JSON.
-  const { type } = ((await request.json().catch(() => null)) ?? {}) as { type?: string }
+  const { type, friendPro, again } = ((await request.json().catch(() => null)) ?? {}) as { type?: unknown; friendPro?: unknown; again?: unknown }
   if (type !== 'reading' && type !== 'listening') return err('bad_type', 400)
   const admin = db()
 
+  let anyTest = false
+  try {
+    anyTest = friendPro === true && await hasActiveSubscription(user.id)
+  } catch (e) {
+    return down('subscription', e)
+  }
   let query = admin.from('tests').select('id').eq('type', type)
-  if (!(await hasActiveSubscription(user.id))) query = query.eq('is_free', true)
-  const [{ data: tests }, { data: taken }] = await Promise.all([
+  if (!anyTest) query = query.eq('is_free', true)
+  const [{ data: tests, error: testsError }, { data: taken, error: takenError }] = await Promise.all([
     query,
     admin.from('user_attempts').select('test_id').eq('user_id', user.id).not('completed_at', 'is', null),
   ])
+  if (testsError || takenError) return down('choosing a test', testsError ?? takenError)
   if (!tests?.length) return err('no_test', 404)
   const done = new Set((taken ?? []).map(a => a.test_id))
   const fresh = tests.filter(t => !done.has(t.id))
+  if (!fresh.length && again !== true) return err('all_taken', 409)
   const pool = fresh.length ? fresh : tests
   const test = pool[randomInt(pool.length)]
 
@@ -105,7 +124,8 @@ export async function PUT(request: NextRequest) {
   if (code.length !== CODE_LENGTH) return err('not_found', 404)
   const admin = db()
 
-  const { data } = await admin.from('challenges').select('*').eq('code', code).maybeSingle()
+  const { data, error: findError } = await admin.from('challenges').select('*').eq('code', code).maybeSingle()
+  if (findError) return down('finding a code', findError)
   const row = data as Row | null
   if (!row) return err('not_found', 404)
   if (row.creator_id === user.id) return err('own', 409)
@@ -113,8 +133,13 @@ export async function PUT(request: NextRequest) {
   if (row.opponent_id) return err('taken', 409)
   if (Date.now() - Date.parse(row.created_at) > CODE_DAYS * DAY) return err('not_found', 404)
 
-  const { data: test } = await admin.from('tests').select('is_free').eq('id', row.test_id).single()
-  if (!test?.is_free && !(await hasActiveSubscription(user.id))) return err('pro_test', 403)
+  const { data: test, error: testError } = await admin.from('tests').select('is_free').eq('id', row.test_id).maybeSingle()
+  if (testError) return down('reading the test', testError)
+  try {
+    if (!test?.is_free && !(await hasActiveSubscription(user.id))) return err('pro_test', 403)
+  } catch (e) {
+    return down('subscription', e)
+  }
 
   // Only the first of two friends typing the same code at once gets the place.
   const { data: taken, error } = await admin.from('challenges')

@@ -496,7 +496,10 @@
     "days": "days",
     "toggleTheme": "Toggle theme",
     "snow": "Snow",
-    "submitBlankConfirm": "{{n}} blank — submit anyway?"
+    "submitBlankConfirm": "{{n}} blank — submit anyway?",
+    "loadFailed": "Could not load",
+    "loadFailedNote": "The connection to our server failed. Your results and answers are safe.",
+    "reload": "Try again"
   },
   "listening": {
     "title": "Listening Tests",
@@ -1776,7 +1779,9 @@
     "erase": "Delete letter",
     "mark_hit": "right place",
     "mark_near": "wrong place",
-    "mark_miss": "not in the word"
+    "mark_miss": "not in the word",
+    "near": "“{{word}}” is close in meaning. Try once more.",
+    "unknownWord": "{{word}} is not in our word list. This try is not counted."
   },
   "words": {
     "title": "Word list",
@@ -1838,7 +1843,12 @@
     "err_pro_test": "This test is part of Pro.",
     "err_limit": "That is enough codes for today.",
     "err_no_test": "No test is available yet.",
-    "err_other": "Something went wrong. Try again."
+    "err_other": "Something went wrong. Try again.",
+    "friendPro": "My friend has Pro too",
+    "friendProNote": "Then we choose from all tests, not only the free ones.",
+    "allTaken": "You have already taken every test in this section. You can take one of them again: only the new attempt will count.",
+    "allTakenPro": "You have already taken every free test in this section. If your friend has Pro, tick the box above. Or take a test again: only the new attempt will count.",
+    "takeAgain": "Get a code for a test I have taken"
   },
   "capy": {
     "open": "Ask Capy, the site guide",

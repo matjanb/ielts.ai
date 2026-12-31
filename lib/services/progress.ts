@@ -1,6 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createClient } from '@/lib/supabase/client'
 
+/** An unread table must not look like a student with no results. */
+function check(...answers: { error: unknown }[]) {
+  const failed = answers.find(a => a.error)
+  if (failed) throw failed.error
+}
+
 function db() {
   return createClient()
 }
@@ -16,6 +22,7 @@ export async function getDashboardData(userId: string) {
       supabase.from('writing_submissions').select('band_score,task_type,created_at').eq('user_id', userId).order('created_at', { ascending: false }).limit(5),
       supabase.from('speaking_submissions').select('band_score,part,created_at').eq('user_id', userId).order('created_at', { ascending: false }).limit(5),
     ])
+  check(profile, bandHistory, studySessions, attempts, writingSubmissions, speakingSubmissions)
 
   return {
     profile: profile.data,
@@ -38,6 +45,7 @@ export async function getProgressData(userId: string) {
       supabase.from('study_sessions').select('skill,duration_minutes,created_at').eq('user_id', userId).order('created_at', { ascending: false }).limit(500),
       supabase.from('profiles').select('target_band_score').eq('id', userId).maybeSingle(),
     ])
+  check(bandHistory, writingSubmissions, speakingSubmissions, attempts, studySessions, profile)
 
   return {
     // The newest 400, given oldest first as the page draws them.

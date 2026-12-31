@@ -46,6 +46,11 @@ const { PLANS } = await import('../lib/pricing.ts')
 const { gradeChoiceGroups } = await import('../lib/services/grading.server.ts')
 const { splitInstruction, trueFalseChoices, letterRange } = await import('../lib/utils/readingInstruction.ts')
 const { testAudioPath, signTestAudio } = await import('../lib/services/testAudio.ts')
+const { POST: makeChallenge, PUT: joinChallenge } = await import('../app/api/challenge/route.ts')
+const { GET: entitlement } = await import('../app/api/entitlement/route.ts')
+const { GET: accuracy } = await import('../app/api/accuracy/route.ts')
+const { POST: startMock } = await import('../app/api/mock/start/route.ts')
+const { POST: gradeAttempt } = await import('../app/api/attempts/grade/route.ts')
 const { POST: capy } = await import('../app/api/capy/route.ts')
 
 // A tiny in-memory stand-in for the Supabase query builder.
@@ -60,6 +65,10 @@ function fakeDb(tables, files) {
       select: (_, o) => { head = !!o?.head; return q },
       eq: (k, v) => { filters.push(r => r[k] === v); return q },
       gte: (k, v) => { filters.push(r => r[k] >= v); return q },
+      is: (k, v) => { filters.push(r => (r[k] ?? null) === v); return q },
+      not: (k, _, v) => { filters.push(r => (r[k] ?? null) !== v); return q },
+      in: (k, v) => { filters.push(r => v.includes(r[k])); return q },
+      order: (k, o) => { const all = action; action = () => all().sort((a, b) => (a[k] < b[k] ? -1 : 1) * (o?.ascending === false ? -1 : 1)); return q },
       limit: () => q,
       single: () => { one = 'single'; return q },
       maybeSingle: () => { one = 'maybe'; return q },
@@ -148,7 +157,7 @@ test('a failed request gives the free try back, a paid-only feature stays closed
 })
 test('limits close when the database is down', async () => {
   subscribe(); fake.dbDown = 'ai_usage'
-  assert.equal((await reserveAiUsage('u1', 'writing')).error.status, 503)
+  assert.equal((await reserveAiUsage('u-down', 'writing')).error.status, 503)
   fake.dbDown = 'anon_checker_usage'
   assert.equal((await claimCheck(fake.db, 'ip', 'd', 2)).status, 'unavailable')
 })
@@ -394,7 +403,7 @@ test('Capy returns the answer and only pages that exist on the site', async () =
   assert.equal(res.status, 200)
   assert.deepEqual(await res.json(), { reply: 'Reading tests are on the Reading page.', pages: ['/reading'] })
   assert.deepEqual(model.sent.messages.at(-1), { role: 'user', content: question })
-  assert.deepEqual([model.sent.response_format.type, model.sent.max_completion_tokens], ['json_object', 350])
+  assert.deepEqual([model.sent.response_format.type, model.sent.max_completion_tokens], ['json_object', 700])
 })
 
 test('Capy gives at most three pages, drops a broken page list and cuts a long answer', async () => {
@@ -501,14 +510,15 @@ test('parallel questions to Capy cannot go past the daily limit', async () => {
   assert.ok(statuses.every(s => [200, 429, 503].includes(s)), String(statuses))
 })
 
-test('Capy closes when the counter is down, and still answers when the profile cannot be read', async () => {
+test('Capy asks to try again when the counter or the plan cannot be read', async () => {
   fake.user = { id: 'u-capy-down' }
   const model = capyModel()
   fake.dbDown = 'anon_checker_usage'
   assert.equal((await askCapy()).status, 503)
   assert.equal(model.calls, 0)
-  fake.dbDown = 'profiles'
-  assert.equal((await askCapy()).status, 200)
+  fake.dbDown = 'profiles'   // or Capy would tell a paying student that pages are closed
+  assert.equal((await quiet(askCapy)).status, 503)
+  assert.equal(model.calls, 0)
 })
 
 test('a failed answer from Capy costs the student nothing and raises an alert', async () => {
@@ -532,4 +542,121 @@ test('a failed answer from Capy costs the student nothing and raises an alert', 
   for (let i = 0; i < 15; i++) assert.equal((await askCapy()).status, 200)
   assert.equal((await askCapy()).status, 429)
   assert.equal(model.calls, 15)
+})
+
+// ── A database failure is not a free plan ──
+const quiet = async run => { const log = console.error; console.error = () => {}; try { return await run() } finally { console.error = log } }
+
+test('when the plan cannot be read, nobody is called free, new or unsubscribed', async () => {
+  subscribe()
+  fake.dbDown = 'profiles'
+  await quiet(async () => {
+    for (const [name, res] of [
+      ['entitlement', await entitlement()],
+      ['mock', await startMock(json({}))],
+      ['capy', await askCapy()],
+    ]) assert.equal(res.status, 503, name)
+    assert.equal((await reserveAiUsage('u-down', 'writing')).error.status, 503)
+  })
+  fake.dbDown = null
+  assert.equal((await (await entitlement()).json()).subscribed, true)
+})
+
+test('a finished test is not refused as "not found" or "unpaid" when the database is down', async () => {
+  fake.tables.tests = [{ id: 't1', type: 'reading', is_free: false }]
+  const hand = () => gradeAttempt(json({ testId: 't1', skill: 'reading', answers: {} }))
+  await quiet(async () => {
+    fake.dbDown = 'tests'
+    assert.equal((await hand()).status, 503)
+    fake.dbDown = 'profiles'
+    assert.equal((await hand()).status, 503)
+  })
+  fake.dbDown = null
+  assert.equal((await hand()).status, 403)
+})
+
+// ── Challenge a friend ──
+const challengeTests = () => {
+  fake.tables.tests = [
+    { id: 'free1', type: 'reading', is_free: true }, { id: 'free2', type: 'reading', is_free: true },
+    ...Array.from({ length: 30 }, (_, i) => ({ id: `pro${i}`, type: 'reading', is_free: false })),
+  ]
+  fake.tables.user_attempts = []
+  fake.tables.challenges = []
+}
+const take = (...ids) => fake.tables.user_attempts.push(...ids.map(test_id => ({ user_id: 'u1', test_id, completed_at: '2026-12-01T00:00:00Z' })))
+const challenge = (more = {}) => makeChallenge(json({ type: 'reading', ...more }))
+const chosen = () => fake.tables.challenges.map(c => c.test_id)
+
+test('a challenge uses a free test, so any friend can open it, also when a subscriber makes it', async () => {
+  challengeTests(); subscribe()
+  for (let i = 0; i < 8; i++) assert.equal((await challenge()).status, 200)
+  assert.ok(chosen().every(id => id.startsWith('free')), chosen().join())
+})
+
+test('a paid test is chosen only when a subscriber says that the friend has Pro too', async () => {
+  challengeTests(); take('free1', 'free2')
+  assert.equal((await challenge({ friendPro: true })).status, 409)   // a free account: the box changes nothing
+  subscribe()
+  assert.equal((await challenge({ friendPro: true })).status, 200)
+  assert.match(chosen()[0], /^pro/)
+})
+
+test('when every test is taken the student hears it before a code is made', async () => {
+  challengeTests(); take('free1', 'free2')
+  const res = await challenge()
+  assert.equal(res.status, 409)
+  assert.equal((await res.json()).error, 'all_taken')
+  assert.equal(chosen().length, 0)
+  assert.equal((await challenge({ again: true })).status, 200)
+  assert.match(chosen()[0], /^free/)
+})
+
+test('a database failure in a challenge is an error, not "no code" or "Pro only"', async () => {
+  challengeTests()
+  fake.tables.challenges.push({ id: 'c1', code: 'ABCD2345', test_id: 'pro1', creator_id: 'u9', opponent_id: null, created_at: new Date().toISOString() })
+  const join = () => joinChallenge(json({ code: 'abcd-2345' }))
+  await quiet(async () => {
+    for (const table of ['tests', 'user_attempts', 'profiles']) {
+      fake.dbDown = table
+      assert.equal((await challenge({ friendPro: true })).status, 503, table)
+    }
+    for (const table of ['challenges', 'tests', 'profiles']) {
+      fake.dbDown = table
+      assert.equal((await join()).status, 503, table)
+    }
+  })
+  fake.dbDown = null
+  assert.equal((await join()).status, 403)
+  subscribe()
+  assert.equal((await join()).status, 200)
+  assert.equal(fake.tables.challenges[0].opponent_id, 'u1')
+})
+
+test('accuracy by question type counts only the student\'s own finished tests, each skill apart', async () => {
+  fake.tables.tests = [{ id: 'r', type: 'reading' }, { id: 'l', type: 'listening' }, { id: 'w', type: 'writing' }]
+  const done = '2026-12-01T00:00:00Z'
+  fake.tables.user_attempts = [
+    { id: 'a1', user_id: 'u1', test_id: 'r', completed_at: done }, { id: 'a2', user_id: 'u1', test_id: 'l', completed_at: done },
+    { id: 'a3', user_id: 'u1', test_id: 'r', completed_at: null }, { id: 'a4', user_id: 'u2', test_id: 'r', completed_at: done },
+  ]
+  fake.tables.questions = [
+    { id: 'q1', question_type: 'gap', question_subtype: null }, { id: 'q2', question_type: 'choice', question_subtype: null },
+    { id: 'q3', question_type: 'gap', question_subtype: 'map' },
+  ]
+  fake.tables.user_answers = [
+    { attempt_id: 'a1', question_id: 'q1', is_correct: true }, { attempt_id: 'a1', question_id: 'q2', is_correct: false },
+    { attempt_id: 'a2', question_id: 'q3', is_correct: true }, { attempt_id: 'a3', question_id: 'q1', is_correct: false },
+    { attempt_id: 'a4', question_id: 'q1', is_correct: false },
+  ]
+  assert.deepEqual(await (await accuracy()).json(), {
+    reading: [{ type: 'choice', correct: 0, total: 1, accuracy: 0 }, { type: 'gap', correct: 1, total: 1, accuracy: 1 }],
+    listening: [{ type: 'map', correct: 1, total: 1, accuracy: 1 }],
+  })
+  for (const table of ['tests', 'user_attempts', 'user_answers', 'questions']) {
+    fake.dbDown = table
+    assert.equal((await quiet(accuracy)).status, 503, table)
+  }
+  fake.dbDown = null; fake.user = null
+  assert.equal((await accuracy()).status, 401)
 })

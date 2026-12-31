@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const stub = src => `data:text/javascript,${encodeURIComponent(src)}`
 const STUBS = {
   'server-only': '',
-  '@/lib/api/helpers': 'export const getApiUser = async () => globalThis.fake.user; export const err = (error, status) => Response.json({ error }, { status }); export const hasActiveSubscription = async () => true; export const recordUsage = async () => {}',
+  '@/lib/api/helpers': 'export const getApiUser = async () => globalThis.fake.user; export const err = (error, status) => Response.json({ error }, { status }); export const hasActiveSubscription = async () => true; export const recordUsage = async () => {}; export const unavailable = () => err("down", 503)',
   '@/lib/supabase/admin': 'export const createAdminClient = () => ({ from: table => globalThis.fake.query(table) })',
   '@/lib/agent/reactions': 'export const buildInstantReaction = async () => ({ text: "" })',
 }

@@ -76,11 +76,13 @@ export async function getRecentActivity(userId: string, limit = 5) {
 }
 
 export async function getStudyPlan(userId: string) {
-  const { data } = await db()
+  const { data, error } = await db()
     .from('study_plans')
     .select('*')
     .eq('user_id', userId)
     .maybeSingle()
+  // "No plan" would invite the student to make a new one over the old.
+  if (error) throw error
   return data
 }
 

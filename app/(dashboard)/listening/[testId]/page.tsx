@@ -6,6 +6,7 @@ import { Play, Pause, Volume2, VolumeX, AlertCircle } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { TestTimer } from '@/components/test/TestTimer'
 import type { IeltsTest, TestSection, Question } from '@/lib/types/database'
+import { LoadError } from '@/components/ui/LoadError'
 import { getTestById, getSectionsByTestId, getTestQuestions } from '@/lib/services/tests'
 import { createAttempt, saveAnswer as saveAnswerService } from '@/lib/services/attempts'
 import { getUser } from '@/lib/services/auth'
@@ -1975,6 +1976,8 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
   const [attemptId, setAttemptId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
   const [sectionToast, setSectionToast] = useState<string | null>(null)
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const startedAtRef = useRef<number | null>(null)
@@ -2002,6 +2005,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
     async function load() {
       setLoading(true)
       setLoadError(null)
+      setFailed(false)
       try {
         const testData = await getTestById(testId)
         if (!testData) {
@@ -2047,14 +2051,15 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
           setStarted(true)
         }
       } catch (e) {
-        setLoadError(`Unexpected error: ${e instanceof Error ? e.message : String(e)}`)
+        console.error('[listening] load failed', e)
+        setFailed(true)
       } finally {
         setLoading(false)
       }
     }
     load()
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [testId])
+  }, [testId, tries])
 
   // Scroll to top + show section toast when section changes
   useEffect(() => {
@@ -2175,6 +2180,16 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
 
   if (loading) {
     return <SkTestStart />
+  }
+
+  if (failed) {
+    return (
+      <div className="card" style={{ maxWidth: 560, margin: 'auto', padding: 16 }}>
+        <LoadError onRetry={() => setTries(n => n + 1)}>
+          {!mockId && <button type="button" className="btn" onClick={() => router.back()}>{t('common.back')}</button>}
+        </LoadError>
+      </div>
+    )
   }
 
   if (loadError || !test) {

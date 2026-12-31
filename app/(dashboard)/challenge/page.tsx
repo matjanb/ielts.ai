@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useToast } from '@/lib/toast'
+import { getEntitlement } from '@/lib/services/entitlement'
 import { formatDate } from '@/lib/i18n/format'
 import { SkRows } from '@/components/ui/Skeleton'
 import { CODE_LENGTH, cleanCode, type Outcome, type Result } from '@/lib/games/challenge'
@@ -27,6 +28,12 @@ export default function ChallengePage() {
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState('')
   const [made, setMade] = useState('')
+  const [pro, setPro] = useState(false)
+  const [friendPro, setFriendPro] = useState(false)
+  const [allTaken, setAllTaken] = useState(false)
+
+  // Plan unknown: the box stays hidden and a free test is chosen, which suits everyone.
+  useEffect(() => { getEntitlement().then(e => setPro(e.subscribed)).catch(() => {}) }, [])
 
   const load = useCallback(async () => {
     try {
@@ -46,10 +53,11 @@ export default function ChallengePage() {
   }, [load])
 
   const send = async (method: 'POST' | 'PUT', body: object) => {
-    setBusy(true); setProblem('')
+    setBusy(true); setProblem(''); setAllTaken(false)
     try {
       const res = await fetch('/api/challenge', { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       const data = await res.json().catch(() => ({}))
+      if (data.error === 'all_taken') { setAllTaken(true); return null }
       if (!res.ok) { setProblem(t('challenge.err_' + (ERRORS.includes(data.error) ? data.error : 'other'))); return null }
       await load()
       return data as { code?: string }
@@ -59,7 +67,11 @@ export default function ChallengePage() {
     } finally { setBusy(false) }
   }
 
-  const create = async () => { const data = await send('POST', { type }); if (data?.code) setMade(data.code) }
+  const create = async (again = false) => {
+    setMade('')
+    const data = await send('POST', { type, friendPro: pro && friendPro, again })
+    if (data?.code) setMade(data.code)
+  }
   const join = async () => { if (await send('PUT', { code })) { setCode(''); toast(t('challenge.joined')) } }
   const copy = async (value: string) => {
     try { await navigator.clipboard.writeText(value); toast(t('challenge.copied')) } catch { /* the code is on screen */ }
@@ -77,11 +89,23 @@ export default function ChallengePage() {
         <div className="card" style={{ padding: 24 }}>
           <h2 style={title}>{t('challenge.createTitle')}</h2>
           <p style={note}>{t('challenge.createSub')}</p>
-          <select className="input" value={type} onChange={e => setType(e.target.value as 'reading' | 'listening')} aria-label={t('challenge.section')} style={{ width: '100%', marginBottom: 12 }}>
+          <select className="input" value={type} onChange={e => { setType(e.target.value as 'reading' | 'listening'); setAllTaken(false) }} aria-label={t('challenge.section')} style={{ width: '100%', marginBottom: 12 }}>
             <option value="reading">Reading</option>
             <option value="listening">Listening</option>
           </select>
-          <button type="button" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }} onClick={create} disabled={busy}>{t('challenge.generate')}</button>
+          {pro && (
+            <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 14, fontSize: 14, lineHeight: 1.45, color: 'var(--text)', cursor: 'pointer' }}>
+              <input type="checkbox" checked={friendPro} onChange={e => { setFriendPro(e.target.checked); setAllTaken(false) }} style={{ width: 18, height: 18, flex: 'none', margin: '1px 0 0', accentColor: 'var(--accent)' }} />
+              <span>{t('challenge.friendPro')}<span style={{ display: 'block', fontSize: 13, color: 'var(--text-2)' }}>{t('challenge.friendProNote')}</span></span>
+            </label>
+          )}
+          <button type="button" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }} onClick={() => create()} disabled={busy}>{t('challenge.generate')}</button>
+          {allTaken && (
+            <div role="status" className="gm-result near">
+              {t(pro && !friendPro ? 'challenge.allTakenPro' : 'challenge.allTaken')}
+              <button type="button" className="btn" onClick={() => create(true)} disabled={busy} style={{ marginTop: 10 }}>{t('challenge.takeAgain')}</button>
+            </div>
+          )}
           {made && (
             <div role="status" style={{ marginTop: 16, textAlign: 'center' }}>
               <div style={{ fontSize: 30, fontWeight: 700, letterSpacing: '.3em', color: 'var(--text)', userSelect: 'all' }}>{made}</div>

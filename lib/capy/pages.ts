@@ -18,7 +18,7 @@ export const CAPY_PAGES = [
   { path: '/dashboard/study-plan', key: 'dashboard.studyPlan',  area: 'studyPlan',  about: 'Study plan: a personal plan up to the exam date, made by AI from the student\'s level and goal.' },
   { path: '/dashboard/roast',      key: 'dashboard.roast',      area: 'roast',      about: 'Strategy: a voice coach that talks through how to prepare and where the points are being lost.' },
   { path: '/dashboard/progress',   key: 'dashboard.progress',   about: 'Progress: band history by skill, weak question types, the log of everything done.' },
-  { path: '/dashboard/settings',   key: 'dashboard.settings',   about: 'Settings: name, password, interface language, light or dark theme, Telegram reminders, deleting the account.' },
+  { path: '/dashboard/settings',   key: 'dashboard.settings',   about: 'Settings: name, target score, password, interface language, light or dark theme, Telegram reviews, managing or cancelling the plan, deleting the account.' },
   { path: '/subscription',         key: 'nav.subscription',     about: 'Subscription: the plans, paying, and managing or cancelling the current plan.' },
 ] as const satisfies ReadonlyArray<{ path: string; key: string; about: string; area?: string }>
 

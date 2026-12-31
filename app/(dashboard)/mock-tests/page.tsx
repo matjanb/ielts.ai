@@ -77,7 +77,7 @@ export default function MockTestsPage() {
         setWeakSkills(skillEntries.map(([skill, band]) => ({ skill, band })).sort((a, b) => a.band - b.band).slice(0, 3))
       }
     }
-    loadStats()
+    loadStats().catch(() => { /* the statistics beside the form stay hidden */ })
   }, [])
 
   function autoFill() {

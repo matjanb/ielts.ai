@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { getWritingTests } from '@/lib/services/tests'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { SkillHubHeader, TestCard } from '@/components/dashboard/SkillHub'
@@ -9,18 +9,17 @@ import { WritingCoach } from '@/components/writing/WritingCoach'
 import { WritingHistory } from '@/components/writing/WritingHistory'
 import type { IeltsTest } from '@/lib/types/database'
 import { SkRows } from '@/components/ui/Skeleton'
+import { LoadError } from '@/components/ui/LoadError'
 
 export default function WritingIndexPage() {
   const { t } = useLanguage()
   const [tests, setTests] = useState<IeltsTest[]>([])
-  const [loading, setLoading] = useState(true)
+  const [state, setState] = useState<'wait' | 'ok' | 'error'>('wait')
 
-  useEffect(() => {
-    getWritingTests()
-      .then(setTests)
-      .catch(() => setTests([]))
-      .finally(() => setLoading(false))
+  const load = useCallback(() => {
+    getWritingTests().then(list => { setTests(list); setState('ok') }).catch(() => setState('error'))
   }, [])
+  useEffect(load, [load])
 
   const firstTest = tests[0]
   const startHref = firstTest ? `/writing/${firstTest.id}` : '#'
@@ -49,8 +48,10 @@ export default function WritingIndexPage() {
           <h3 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: 'var(--text)' }}>{t('writingHub.listTitle')}</h3>
         </div>
 
-        {loading ? (
+        {state === 'wait' ? (
           <SkRows />
+        ) : state === 'error' ? (
+          <LoadError onRetry={() => { setState('wait'); load() }} />
         ) : tests.length === 0 ? (
           <div style={{ padding: '32px 0', textAlign: 'center', color: 'var(--text-3)', fontSize: 14 }}>
             {t('writingHub.empty')}

@@ -457,7 +457,10 @@
     "days": "kun",
     "toggleTheme": "Mavzuni almashtirish",
     "snow": "Qor",
-    "submitBlankConfirm": "Bo‘sh: {{n}} — baribir topshirasizmi?"
+    "submitBlankConfirm": "Bo‘sh: {{n}} — baribir topshirasizmi?",
+    "loadFailed": "Yuklab bo'lmadi",
+    "loadFailedNote": "Server bilan aloqa yo'q. Natijalaringiz va javoblaringiz saqlangan.",
+    "reload": "Qayta urinish"
   },
   "listening": {
     "title": "Tinglash Testlari",
@@ -1776,7 +1779,9 @@
     "erase": "Harfni o'chirish",
     "mark_hit": "o'z joyida",
     "mark_near": "boshqa joyda",
-    "mark_miss": "so'zda yo'q"
+    "mark_miss": "so'zda yo'q",
+    "near": "«{{word}}» ma'nosi yaqin. Yana bir bor urinib ko'ring.",
+    "unknownWord": "{{word}} so'zi lug'atimizda yo'q. Urinish sarflanmadi."
   },
   "words": {
     "title": "So'zlar ro'yxati",
@@ -1838,7 +1843,12 @@
     "err_pro_test": "Bu test Pro obunasida.",
     "err_limit": "Bugunga kodlar yetarli.",
     "err_no_test": "Hozircha test yo'q.",
-    "err_other": "Xatolik. Yana urinib ko'ring."
+    "err_other": "Xatolik. Yana urinib ko'ring.",
+    "friendPro": "Do'stimda ham Pro bor",
+    "friendProNote": "Unda faqat bepul testlardan emas, barcha testlardan tanlaymiz.",
+    "allTaken": "Bu bo'limdagi barcha testlarni topshirib bo'lgansiz. Birini qayta topshirish mumkin: faqat yangi natija hisobga olinadi.",
+    "allTakenPro": "Bu bo'limdagi barcha bepul testlarni topshirib bo'lgansiz. Do'stingizda Pro bo'lsa, yuqoridagi belgini qo'ying. Yoki testni qayta topshiring: faqat yangi natija hisobga olinadi.",
+    "takeAgain": "Topshirilgan test uchun kod olish"
   },
   "capy": {
     "open": "Sayt bo'yicha yordamchi Capy’dan so'rash",

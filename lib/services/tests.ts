@@ -2,7 +2,7 @@
 import { createClient } from '@/lib/supabase/client'
 import type { IeltsTest, TestSection, Question } from '@/lib/types/database'
 import { signTestAudio } from '@/lib/services/testAudio'
-import { accuracyByType, type AnswerRow } from '@/lib/utils/subskills'
+import type { TypeAccuracy } from '@/lib/utils/subskills'
 
 function db() {
   return createClient()
@@ -319,34 +319,23 @@ export interface SubskillStat { type: string; label: string; correct: number; to
 
 // Asked for by the dashboard, the progress page and the daily plan, often several
 // times per visit, so an answer is kept for a minute and shared while on its way.
-const _subskillCache = new Map<string, { at: number; data: Promise<SubskillStat[]> }>()
-const SUBSKILL_TTL = 60_000
+type Accuracy = Record<'listening' | 'reading', TypeAccuracy[]>
+const _accuracy = new Map<string, { at: number; data: Promise<Accuracy> }>()
+const ACCURACY_TTL = 60_000
 
-/**
- * Accuracy per question type in the student's finished tests of a skill, weakest
- * first; [] when there are none yet. One request: the database joins the
- * answers, their questions and their tests. It returns 1000 rows at most, so
- * the newest answers (about 25 tests) are the ones that count.
- */
-export function getSubskillAccuracy(userId: string, skill: 'listening' | 'reading'): Promise<SubskillStat[]> {
-  const key = `${userId}:${skill}`
-  const cached = _subskillCache.get(key)
-  if (cached && Date.now() - cached.at < SUBSKILL_TTL) return cached.data
-  const data = loadSubskillAccuracy(userId, skill)
-  _subskillCache.set(key, { at: Date.now(), data })
-  data.catch(() => _subskillCache.delete(key)) // a failure is not kept
-  return data
-}
-
-async function loadSubskillAccuracy(userId: string, skill: 'listening' | 'reading'): Promise<SubskillStat[]> {
-  const { data, error } = await db()
-    .from('user_answers')
-    .select('is_correct, questions!inner(question_type, question_subtype), user_attempts!inner(completed_at, tests!inner(type))')
-    .eq('user_attempts.user_id', userId)
-    .not('user_attempts.completed_at', 'is', null)
-    .eq('user_attempts.tests.type', skill)
-    .order('user_attempts(completed_at)', { ascending: false })
-  if (error) throw error
-  return accuracyByType((data ?? []) as unknown as AnswerRow[], NON_DRILLABLE)
+/** Accuracy per question type in the student's newest finished tests, weakest first; [] when there are none yet. */
+export async function getSubskillAccuracy(userId: string, skill: 'listening' | 'reading'): Promise<SubskillStat[]> {
+  let entry = _accuracy.get(userId)
+  if (!entry || Date.now() - entry.at > ACCURACY_TTL) {
+    const data = fetch('/api/accuracy').then(res => {
+      if (!res.ok) throw new Error(`accuracy ${res.status}`)
+      return res.json() as Promise<Accuracy>
+    })
+    entry = { at: Date.now(), data }
+    _accuracy.set(userId, entry)
+    data.catch(() => _accuracy.delete(userId)) // a failure is not kept
+  }
+  return (await entry.data)[skill]
+    .filter(s => !NON_DRILLABLE.has(s.type))
     .map(s => ({ ...s, label: questionTypeLabel(s.type) }))
 }

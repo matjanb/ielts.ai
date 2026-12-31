@@ -1,5 +1,6 @@
 'use client'
 
+import { Sk } from '@/components/ui/Skeleton'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { Climb } from '@/components/landing/Doodles'
@@ -25,7 +26,8 @@ const pin = (left: string, color: string): React.CSSProperties => ({
   background: 'var(--bg-elev)', border: `5px solid ${color}`, boxSizing: 'border-box',
 })
 
-export function ScoreHero({ current, target, startHref, startLabel }: { current: number | null; target: number; startHref: string; startLabel: string }) {
+/** `startHref` is null while the plan for today is still on its way. */
+export function ScoreHero({ current, target, startHref, startLabel }: { current: number | null; target: number; startHref: string | null; startLabel: string }) {
   const { t } = useLanguage()
   const has = current != null && current > 0
   // The scale starts at 4, or lower for someone who is below it
@@ -75,11 +77,11 @@ export function ScoreHero({ current, target, startHref, startLabel }: { current:
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 14, marginTop: 22, paddingTop: 20, borderTop: '1px solid var(--border)' }}>
         <div style={{ minWidth: 0 }}>
           <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--text)' }}>{t('dash.startHere')}</div>
-          <div style={{ fontSize: 14, color: 'var(--text-2)', marginTop: 2 }}>{startLabel}</div>
+          <div style={{ fontSize: 14, color: 'var(--text-2)', marginTop: 2 }}>{startHref ? startLabel : <Sk w={180} style={{ marginTop: 6 }} />}</div>
         </div>
-        <Link href={startHref} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 48, padding: '0 26px', borderRadius: 'var(--radius-btn)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 15 }}>
+        {startHref ? <Link href={startHref} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 48, padding: '0 26px', borderRadius: 'var(--radius-btn)', background: 'var(--accent)', color: 'var(--accent-fg)', fontWeight: 700, fontSize: 15 }}>
           {t('dash.startBtn')} →
-        </Link>
+        </Link> : <Sk w={124} h={48} r="var(--radius-btn)" />}
       </div>
     </section>
   )

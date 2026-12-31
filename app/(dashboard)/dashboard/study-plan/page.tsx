@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { BrainCircuit, RefreshCw, AlertCircle, Calendar, Target, Clock, Layers, ArrowRight, Info } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getDailyPlan } from '@/lib/services/dailyPlan'
+import { LoadError } from '@/components/ui/LoadError'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
 import type { DailySummary, DailyTask, TaskReason } from '@/lib/dailyPlan'
 import { SkPage } from '@/components/ui/Skeleton'
@@ -78,6 +79,8 @@ export default function StudyPlanPage() {
   function showProgress(next: Record<string, boolean>) { latest.current = next; setProgress(next) }
   const [userId, setUserId]     = useState<string | null>(null)
   const [loading, setLoading]   = useState(true)
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
   const [generating, setGenerating] = useState(false)
   const [error, setError]       = useState('')
   const [activeWeek, setActiveWeek] = useState(1)
@@ -154,12 +157,15 @@ export default function StudyPlanPage() {
         showProgress(saved.current)
           setActiveWeek(currentWeekOf(sp))
         }
+      } catch (e) {
+        console.error('[study-plan] load failed', e)
+        setFailed(true)
       } finally {
         setLoading(false)
       }
     }
     loadPlan()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [tries]) // eslint-disable-line react-hooks/exhaustive-deps
 
   async function handleGenerate() {
     setError('')
@@ -215,6 +221,9 @@ export default function StudyPlanPage() {
 
   if (loading) {
     return <SkPage />
+  }
+  if (failed) {
+    return <div className="hub-page"><div className="card"><LoadError onRetry={() => { setFailed(false); setLoading(true); setTries(n => n + 1) }} /></div></div>
   }
 
   const weeks: WeekPlan[] = plan?.plan_data?.weeks ?? []

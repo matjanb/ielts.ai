@@ -43,6 +43,10 @@ export async function getDailyPlanContext(userId: string): Promise<DailyPlanCont
     getSubskillAccuracy(userId, 'listening').catch(() => []),
   ])
 
+  // A plan made without these would look personal and be a guess.
+  const failed = diag.error ?? onb.error ?? hist.error
+  if (failed) throw failed
+
   // Weakest question type per skill — only trust it once enough questions answered.
   const weakestType = (rows: { type: string; total: number; accuracy: number }[]) => {
     const eligible = rows.filter(r => r.total >= 4)

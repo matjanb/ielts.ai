@@ -38,7 +38,7 @@ async function fetchStrategyContext(): Promise<StrategyContext> {
     const supabase = createClient()
     const [dash, streak, onb, fb] = await Promise.all([
       getDashboardData(user.id),
-      getStreakInfo(),
+      getStreakInfo().catch(() => null),
       supabase.from('onboarding_data').select('timeline').eq('user_id', user.id).maybeSingle(),
       supabase.from('speaking_submissions').select('ai_feedback').eq('user_id', user.id).order('created_at', { ascending: false }).limit(5),
     ])
@@ -80,8 +80,8 @@ async function fetchStrategyContext(): Promise<StrategyContext> {
       perSkill,
       weakestSkill: weakest?.[0] ?? null,
       trend,
-      streakDays: streak.current ?? null,
-      dailyMinutes: streak.dailyMinutes ?? null,
+      streakDays: streak?.current ?? null,
+      dailyMinutes: streak?.dailyMinutes ?? null,
       timeline: (onb.data as { timeline?: string | null } | null)?.timeline ?? null,
       themes: [...new Set(themes)].slice(0, 4),
       hasData: overall != null || skillEntries.length > 0,
