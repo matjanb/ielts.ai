@@ -12,6 +12,8 @@
   --bg-soft: #f3f1ea;
   --border: #e5e3dc;
   --border-strong: #cfcbbf;
+  /* the line of a field a student types in: 3:1 against the paper, a plain border is too faint */
+  --field-line: #8a8678;
   --text: #15233d;
   --text-2: #4c586b;
   --text-3: #626877;
@@ -56,6 +58,7 @@
   --bg-soft: #1f2637;
   --border: #2a3246;
   --border-strong: #3d4760;
+  --field-line: #707b99;
   --text: #f3f1ea;
   --text-2: #b9bfcd;
   --text-3: #9ba3b4;
@@ -505,3 +508,16 @@ a:hover > .nav-tile { transform: scale(1.1) }
 @media (max-width: 600px) { .empty-hint { flex-direction: column; text-align: center } }
 /* In the cabinet the garland belongs to the side menu alone, folded or not */
 :root:has(.cab-side) .garland { display: none }
+
+/* Shown only when the keyboard reaches it */
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 400; padding: 10px 16px; border-radius: var(--radius-btn); background: var(--accent); color: var(--accent-fg); font-size: 14px; font-weight: 600; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+
+/* One rule for everyone who asked their device for less motion: nothing loops,
+   slides or pulses. A change still happens, only at once. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}

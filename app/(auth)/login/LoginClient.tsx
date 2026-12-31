@@ -128,16 +128,16 @@ export default function LoginClient() {
         {/* Form */}
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {shownError && (
-            <div style={{ padding: '12px 14px', borderRadius: 10, background: 'color-mix(in srgb, var(--danger) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)', fontSize: 13, color: 'var(--danger)' }}>
+            <div role="alert" style={{ padding: '12px 14px', borderRadius: 10, background: 'color-mix(in srgb, var(--danger) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)', fontSize: 13, color: 'var(--danger)' }}>
               {shownError}
             </div>
           )}
 
           {emailNotConfirmed && (
-            <div style={{ padding: '12px 14px', borderRadius: 10, background: 'color-mix(in srgb, var(--warn) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--warn) 30%, transparent)', fontSize: 13, color: 'var(--warn)', display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div role="alert" style={{ padding: '12px 14px', borderRadius: 10, background: 'color-mix(in srgb, var(--warn) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--warn) 30%, transparent)', fontSize: 13, color: 'var(--warn)', display: 'flex', flexDirection: 'column', gap: 8 }}>
               <p style={{ margin: 0 }}>{t('auth.errorEmailNotConfirmed')}</p>
               {resendSuccess ? (
-                <p style={{ margin: 0, color: 'var(--accent)' }}>{t('auth.resendEmailSent')}</p>
+                <p role="status" style={{ margin: 0, color: 'var(--accent)' }}>{t('auth.resendEmailSent')}</p>
               ) : (
                 <button type="button" onClick={handleResend} disabled={resendLoading} style={{ background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', fontSize: 13, color: 'inherit', opacity: resendLoading ? 0.6 : 1 }}>
                   {resendLoading ? t('auth.resendEmailLoading') : t('auth.resendEmail')}
@@ -147,10 +147,10 @@ export default function LoginClient() {
           )}
 
           <div>
-            <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: 'var(--text-3)', letterSpacing: '0.06em', marginBottom: 6 }}>
+            <label htmlFor="login-email" style={{ display: 'block', fontSize: 11, fontWeight: 600, color: 'var(--text-3)', letterSpacing: '0.06em', marginBottom: 6 }}>
               {t('auth.emailLabel').toUpperCase()}
             </label>
-            <input ref={emailRef} type="email" value={email} onChange={e => setEmail(e.target.value)} required
+            <input id="login-email" autoComplete="email" ref={emailRef} type="email" value={email} onChange={e => setEmail(e.target.value)} required
               placeholder="you@example.com"
               style={{ width: '100%', padding: '11px 14px', borderRadius: 8, fontSize: 14, border: '1px solid var(--border-strong)', background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none', boxSizing: 'border-box' }}
               onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
@@ -160,7 +160,7 @@ export default function LoginClient() {
 
           <div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-              <label style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-3)', letterSpacing: '0.06em' }}>
+              <label htmlFor="login-password" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-3)', letterSpacing: '0.06em' }}>
                 {t('auth.passwordLabel').toUpperCase()}
               </label>
               <Link href="/forgot-password" style={{ fontSize: 12, color: 'var(--accent)' }}>
@@ -168,14 +168,15 @@ export default function LoginClient() {
               </Link>
             </div>
             <div style={{ position: 'relative' }}>
-              <input ref={passwordRef} type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} required
+              <input id="login-password" autoComplete="current-password" ref={passwordRef} type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} required
                 placeholder="••••••••"
-                style={{ width: '100%', padding: '11px 42px 11px 14px', borderRadius: 8, fontSize: 14, border: '1px solid var(--border-strong)', background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none', boxSizing: 'border-box' }}
+                style={{ width: '100%', padding: '11px 46px 11px 14px', borderRadius: 8, fontSize: 14, border: '1px solid var(--border-strong)', background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none', boxSizing: 'border-box' }}
                 onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
                 onBlur={e => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
               />
-              <button type="button" onClick={() => setShowPassword(s => !s)} style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-3)', background: 'none', border: 'none', cursor: 'pointer' }}>
-                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              <button type="button" onClick={() => setShowPassword(s => !s)} aria-label={t(showPassword ? 'auth.hidePassword' : 'auth.showPassword')} aria-pressed={showPassword}
+                style={{ position: 'absolute', right: 4, top: '50%', transform: 'translateY(-50%)', width: 36, height: 36, display: 'grid', placeItems: 'center', color: 'var(--text-2)', background: 'none', border: 'none', borderRadius: 8, cursor: 'pointer' }}>
+                {showPassword ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}
               </button>
             </div>
           </div>

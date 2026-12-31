@@ -18,6 +18,8 @@ import { REACTION_STORAGE_KEY } from '@/components/agent/ReactionBanner'
 import { PassageText } from '@/components/test/PassageText'
 import { AnnotatedPassage } from '@/components/mock/AnnotatedPassage'
 import { ExamClock } from '@/components/mock/ExamClock'
+import { TimeLeftNote } from '@/components/test/TimeLeftNote'
+import { paneKeys } from '@/lib/utils/paneKeys'
 import { ExamQuestionNav, useQuestionJump, type NavQuestion } from '@/components/mock/ExamQuestionNav'
 import { loadSection, saveSection } from '@/lib/mock/section'
 import { READING_SECONDS } from '@/lib/mock/timing'
@@ -46,12 +48,13 @@ function Timer({ totalSeconds, onExpire }: { totalSeconds: number; onExpire: () 
     return () => clearInterval(interval)
   }, [onExpire])
 
+  const { t } = useLanguage()
   const m = Math.floor(seconds / 60)
   const s = seconds % 60
   const urgent = seconds < 300
 
   return (
-    <div style={{
+    <div role="timer" aria-label={t('qnav.timeLeft')} style={{
       display: 'flex', alignItems: 'center', gap: 8,
       padding: '5px 12px', borderRadius: 8, fontSize: 13, fontWeight: 600, fontVariantNumeric: 'tabular-nums',
       background: urgent ? 'color-mix(in srgb, var(--danger) 12%, transparent)' : 'var(--bg-soft)',
@@ -59,6 +62,7 @@ function Timer({ totalSeconds, onExpire }: { totalSeconds: number; onExpire: () 
     }}>
       <Clock size={13} strokeWidth={2} />
       {m}:{String(s).padStart(2, '0')}
+      <TimeLeftNote seconds={seconds} />
     </div>
   )
 }
@@ -76,25 +80,27 @@ function ReadingQuestion({
 }) {
   const { t } = useLanguage()
   const qText = splitInstruction(question.question_text).text
+  // The test is in English, so its fields are named in English as well.
+  const name = `Question ${question.question_number}`
 
   const selectStyle: React.CSSProperties = {
     padding: '6px 10px', borderRadius: 8, fontSize: 14,
-    border: '1px solid var(--border-strong)', background: 'var(--bg-elev)',
+    border: '1px solid var(--field-line)', background: 'var(--bg-elev)',
     color: 'var(--text)', outline: 'none', cursor: 'pointer',
   }
 
   if (question.question_type === 'true_false') {
     return (
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-        <select value={answer} onChange={e => onChange(e.target.value)}
+        <select aria-label={name} value={answer} onChange={e => onChange(e.target.value)}
           style={{ ...selectStyle, flexShrink: 0 }}
           onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
-          onBlur={e => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
+          onBlur={e => (e.currentTarget.style.borderColor = 'var(--field-line)')}
         >
           <option value="">{t('reading.select')}</option>
           {trueFalseChoices(question.question_text).map(c => <option key={c}>{c}</option>)}
         </select>
-        <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.6, margin: 0 }}>{qText}</p>
+        <p lang="en" style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.6, margin: 0 }}>{qText}</p>
       </div>
     )
   }
@@ -105,13 +111,13 @@ function ReadingQuestion({
     const optionMatches = text.match(/[A-D]\) [\s\S]+?(?=[A-D]\)|$)/g) ?? []
     const letters = ['A', 'B', 'C', 'D']
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div lang="en" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <p style={{ fontSize: 15, color: 'var(--text)', fontWeight: 500, margin: 0, lineHeight: 1.6 }}>{questionPart}</p>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div role="group" aria-label={name} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           {optionMatches.map((opt, i) => {
             const sel = answer === letters[i]
             return (
-              <button key={i} onClick={() => onChange(letters[i])} style={{
+              <button key={i} type="button" aria-pressed={sel} onClick={() => onChange(letters[i])} style={{
                 width: '100%', textAlign: 'left', display: 'flex', alignItems: 'flex-start', gap: 10,
                 padding: '10px 14px', borderRadius: 10, fontSize: 15,
                 border: `1px solid ${sel ? 'var(--accent)' : 'var(--border)'}`,
@@ -140,10 +146,10 @@ function ReadingQuestion({
         : letterRange(question.question_text).map(key => ({ key, label: '' }))
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.6, margin: 0 }}>{qText}</p>
-        <select value={answer} onChange={e => onChange(e.target.value)} style={{ ...selectStyle, maxWidth: '100%' }}
+        <p lang="en" style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.6, margin: 0 }}>{qText}</p>
+        <select aria-label={name} value={answer} onChange={e => onChange(e.target.value)} style={{ ...selectStyle, maxWidth: '100%' }}
           onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
-          onBlur={e => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
+          onBlur={e => (e.currentTarget.style.borderColor = 'var(--field-line)')}
         >
           <option value="">{t('reading.selectDash')}</option>
           {choices.map(({ key, label }) => <option key={key} value={key}>{label ? `${key} — ${label}` : key}</option>)}
@@ -158,12 +164,12 @@ function ReadingQuestion({
       {question.image_url && (
         <TestImage src={question.image_url} alt="Question diagram" style={{ borderRadius: 10, border: '1px solid var(--border)' }} />
       )}
-      <p style={{ fontSize: 14, color: 'var(--text)', lineHeight: 1.55, margin: 0 }}>{qText}</p>
-      <input type="text" value={answer} onChange={e => onChange(e.target.value)}
+      <p lang="en" style={{ fontSize: 14, color: 'var(--text)', lineHeight: 1.55, margin: 0 }}>{qText}</p>
+      <input type="text" aria-label={name} value={answer} onChange={e => onChange(e.target.value)}
         placeholder={t('reading.typeAnswer')}
-        style={{ padding: '9px 12px', borderRadius: 8, fontSize: 15, border: '1px solid var(--border-strong)', background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none' }}
+        style={{ padding: '9px 12px', borderRadius: 8, fontSize: 15, border: '1px solid var(--field-line)', background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none' }}
         onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
-        onBlur={e => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
+        onBlur={e => (e.currentTarget.style.borderColor = 'var(--field-line)')}
       />
     </div>
   )
@@ -177,7 +183,7 @@ function BlockInstruction({ question }: { question: Question }) {
   const { instruction, heading, options } = splitInstruction(question.question_text)
   if (!instruction && options.length === 0) return null
   return (
-    <div style={{ marginBottom: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <div lang="en" style={{ marginBottom: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
       {instruction && <p style={{ fontSize: 14, fontStyle: 'italic', color: 'var(--text-2)', lineHeight: 1.55, margin: 0 }}>{instruction}</p>}
       {heading && <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)', margin: 0 }}>{heading}</p>}
       {options.length > 0 && (
@@ -243,13 +249,12 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
   // Two-step submit when questions are blank: one stray click on the header
   // button used to hand in an empty test (band 2.5) and, in the free mock,
   // burn the user's only Listening/Reading grade.
+  // The question stays until the student answers something more: it used to
+  // vanish after five seconds, too fast for a screen reader or a slow hand.
   const [confirmBlank, setConfirmBlank] = useState(false)
-  const confirmTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   function requestSubmit(unanswered: number) {
     if (unanswered > 0 && !confirmBlank) {
       setConfirmBlank(true)
-      if (confirmTimerRef.current) clearTimeout(confirmTimerRef.current)
-      confirmTimerRef.current = setTimeout(() => setConfirmBlank(false), 5000)
       return
     }
     setConfirmBlank(false)
@@ -379,6 +384,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
   }, [attemptId])
 
   function setAnswer(questionId: string, value: string) {
+    setConfirmBlank(false)
     setAnswers(prev => ({ ...prev, [questionId]: value }))
     saveAnswer(questionId, value)
   }
@@ -502,7 +508,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
 
       {/* Grading failed: retry banner */}
       {submitError && (
-        <div style={{ position: 'sticky', top: 0, zIndex: 60, display: 'flex', justifyContent: 'center' }}>
+        <div role="alert" style={{ position: 'sticky', top: 0, zIndex: 60, display: 'flex', justifyContent: 'center' }}>
           <div style={{ marginTop: 6, padding: '8px 16px', borderRadius: 10, background: '#b3362a', color: '#fff', fontSize: 13, fontWeight: 600, boxShadow: 'var(--shadow-lg)', display: 'flex', alignItems: 'center', gap: 12 }}>
             {t('common.gradeFailed')}
             <button onClick={handleSubmit} disabled={submitting}
@@ -527,6 +533,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
             style={{ padding: '5px 14px', background: confirmBlank ? '#c0392b' : 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
             {submitting ? t('reading.submitting') : confirmBlank ? t('common.submitBlankConfirm', { n: String(totalQuestions - answeredCount) }) : t('reading.reviewSubmit')}
           </button>
+          <span className="sr-only" role="status">{confirmBlank ? t('common.submitBlankConfirm', { n: String(totalQuestions - answeredCount) }) : ''}</span>
         </div>
       </div>
 
@@ -572,7 +579,10 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
 
         {/* Drag divider — desktop only */}
         {!isMobile && (
-          <div onMouseDown={startResize} style={{ width: 6, background: 'var(--border)', cursor: 'col-resize', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div onMouseDown={startResize} role="separator" aria-orientation="vertical" tabIndex={0}
+            aria-label={t('qnav.paneWidth')} aria-valuenow={Math.round(leftWidth)} aria-valuemin={25} aria-valuemax={75}
+            onKeyDown={paneKeys(leftWidth, setLeftWidth)}
+            style={{ width: 6, background: 'var(--border)', cursor: 'col-resize', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div style={{ width: 3, height: 40, borderRadius: 999, background: 'var(--border-strong)' }}/>
           </div>
         )}
@@ -654,7 +664,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
             const allDone = done === secQs.length && secQs.length > 0
             const active = activePassage === sec.section_number
             return (
-              <button key={sec.id} onClick={() => setActivePassage(sec.section_number)} style={{
+              <button key={sec.id} type="button" aria-current={active ? 'true' : undefined} onClick={() => setActivePassage(sec.section_number)} style={{
                 flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center',
                 padding: '12px 8px',
                 borderTop: `2px solid ${active ? 'var(--accent)' : 'transparent'}`,
@@ -664,7 +674,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
                 <span style={{ fontSize: 12, fontWeight: 700, color: active ? 'var(--accent)' : 'var(--text-2)' }}>
                   {t('reading.passage')} {sec.section_number}
                 </span>
-                <span style={{ fontSize: 10, marginTop: 2, fontVariantNumeric: 'tabular-nums', color: allDone ? 'var(--accent)' : active ? 'color-mix(in srgb, var(--accent) 60%, transparent)' : 'var(--text-3)' }}>
+                <span style={{ fontSize: 11, marginTop: 2, fontVariantNumeric: 'tabular-nums', color: allDone || active ? 'var(--accent)' : 'var(--text-2)' }}>
                   {done}/{secQs.length}
                 </span>
               </button>

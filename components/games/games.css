@@ -31,6 +31,9 @@
 .gm-cell { height: 54px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-elev); font-size: 24px; font-weight: 700; text-transform: uppercase; color: var(--text); }
 .gm-cell.hit, .gm-key.hit { background: #2f7d4f; border-color: #2f7d4f; color: #fff; }
 .gm-cell.near, .gm-key.near { background: #94600f; border-color: #94600f; color: #fff; }
+/* Green and amber differ in hue only, so the shape says it too: round means the letter is elsewhere. */
+.gm-cell.near { border-radius: 50%; }
+.gm-key.near { border-radius: 999px; }
 .gm-cell.miss, .gm-key.miss { background: var(--text-3); border-color: var(--text-3); color: var(--bg-elev); }
 .gm-keys { display: grid; gap: 6px; }
 .gm-keyrow { display: flex; justify-content: center; gap: 4px; }

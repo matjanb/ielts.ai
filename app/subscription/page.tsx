@@ -204,10 +204,11 @@ function SubscriptionContent() {
         <div style={{ textAlign: 'center', marginBottom: 56 }}>
           {/* why the student is here: the closed part they just tapped, in words */}
           {cameFrom && !subscribed && (
-            <p style={{ display: 'inline-flex', alignItems: 'center', gap: 8, margin: '0 0 18px', padding: '7px 14px', borderRadius: 999, background: 'var(--accent-soft)', color: 'var(--text)', fontSize: 14, fontWeight: 500 }}>
-              <svg aria-hidden="true" width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <p style={{ display: 'inline-flex', alignItems: 'center', gap: 8, margin: '0 0 18px', padding: '8px 14px', borderRadius: 14, background: 'var(--accent-soft)', color: 'var(--text)', fontSize: 14, fontWeight: 500, lineHeight: 1.4, textAlign: 'left', maxWidth: '100%' }}>
+              <svg aria-hidden="true" width={14} height={14} style={{ flexShrink: 0 }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
               {cameFrom === 'practice' ? t('subscription.lockedPractice')
                 : cameFrom === 'reading' || cameFrom === 'listening' ? t('subscription.lockedTest')
+                : cameFrom === 'mockTests' ? t('subscription.lockedMock')
                 : t('subscription.lockedArea', { name: t(`dashboard.${cameFrom}`) })}
             </p>
           )}

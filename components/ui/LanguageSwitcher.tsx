@@ -1,13 +1,13 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { useLanguage, type Language } from '@/lib/i18n/LanguageContext'
+import { useLanguage, htmlLang, type Language } from '@/lib/i18n/LanguageContext'
 
 const LANGS: { code: Language; label: string; short: string }[] = [
   { code: 'en', label: 'English',  short: 'EN' },
   { code: 'ru', label: 'Русский',  short: 'RU' },
   { code: 'kz', label: 'Қазақша', short: 'KZ' },
-  { code: 'uz', label: "O'zbek",  short: 'UZ' },
+  { code: 'uz', label: 'Oʻzbek',  short: 'UZ' },
   { code: 'kg', label: 'Кыргызча', short: 'KG' },
 ]
 
@@ -43,6 +43,8 @@ export function LanguageSwitcher() {
         onMouseEnter={e => (e.currentTarget.style.background = 'var(--bg-soft)')}
         onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
         aria-label={t('nav.language')}
+        aria-expanded={open}
+        aria-haspopup="true"
       >
         <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
@@ -55,6 +57,8 @@ export function LanguageSwitcher() {
           {LANGS.map(lang => (
             <button
               key={lang.code}
+              lang={htmlLang(lang.code)}
+              aria-current={lang.code === language ? 'true' : undefined}
               onClick={() => { setLanguage(lang.code); setOpen(false) }}
               style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',

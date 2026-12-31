@@ -3,7 +3,7 @@
     "en": "English",
     "ru": "Русский",
     "kz": "Қазақша",
-    "uz": "O'zbek"
+    "uz": "Oʻzbek"
   },
   "nav": {
     "home": "Home",
@@ -24,7 +24,9 @@
     "language": "Language",
     "group_exam": "Exam",
     "group_words": "Words and games",
-    "group_plan": "Plan and progress"
+    "group_plan": "Plan and progress",
+    "skip": "Skip to content",
+    "closeMenu": "Close the menu"
   },
   "stat": {
     "students": "active learners",
@@ -395,7 +397,8 @@
     "signOut": "Sign Out",
     "lockedArea": "{{name}} is part of Pro.",
     "lockedTest": "This test is part of Pro. The first 3 Reading and 3 Listening tests are free.",
-    "lockedPractice": "Practice by question type is part of Pro."
+    "lockedPractice": "Practice by question type is part of Pro.",
+    "lockedMock": "You have used your free mock test. The rest are part of Pro."
   },
   "mockTest": {
     "startTest": "Start Test",
@@ -534,7 +537,7 @@
     "playAudio": "Play",
     "pauseAudio": "Pause",
     "speed": "Speed",
-    "noAudio": "No audio file attached to this section",
+    "noAudio": "No recording for this part",
     "resultsTitle": "Listening Results",
     "overallBand": "Overall Band Score",
     "rawScore": "Correct answers",
@@ -559,7 +562,10 @@
     "sectionsLabel": "sections",
     "part": "Part",
     "questionSingular": "Question",
-    "audioStarting": "{{part}} {{n}} — audio starting"
+    "audioStarting": "{{part}} {{n}} — audio starting",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "audioProgress": "Position in the recording"
   },
   "reading": {
     "startSubtitle": "40 questions · 60 minutes · 3 passages",
@@ -1248,7 +1254,10 @@
     "questions": "Questions",
     "current": "Current",
     "answered": "Answered",
-    "notAnswered": "Not answered"
+    "notAnswered": "Not answered",
+    "timeUnder": "Less than {{n}} min left",
+    "timeLeft": "Time left",
+    "paneWidth": "Width of the text and the questions. Left and right arrows change it."
   },
   "testimonials": {
     "eyebrow": "Used by candidates in 92 countries",

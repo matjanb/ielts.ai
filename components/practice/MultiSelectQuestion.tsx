@@ -93,14 +93,14 @@ export function MultiSelectQuestion({
           const isSel = selected.includes(opt.value)
           const disabled = revealed || (!isSel && atMax)
           return (
-            <button key={opt.value} onClick={() => toggle(opt.value)} disabled={disabled}
+            <button key={opt.value} type="button" aria-pressed={isSel} onClick={() => toggle(opt.value)} disabled={disabled}
               style={{ width: '100%', textAlign: 'left', display: 'flex', alignItems: 'flex-start', gap: 12,
                 padding: '11px 14px', borderRadius: 11, fontSize: 14, lineHeight: 1.45,
                 border: `1.5px solid ${c.border}`, background: c.bg, color: c.fg,
                 cursor: disabled ? 'default' : 'pointer', opacity: disabled && !isSel && !revealed ? 0.5 : 1, transition: 'all .15s' }}>
               {/* Checkbox */}
               <span style={{ flexShrink: 0, marginTop: 1, width: 20, height: 20, borderRadius: 6, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                border: `1.5px solid ${isSel || state === 'correct' ? c.border : 'var(--border-strong)'}`,
+                border: `1.5px solid ${isSel || state === 'correct' ? c.border : 'var(--field-line)'}`,
                 background: isSel || state === 'correct' ? (state === 'wrong' ? 'var(--danger)' : 'var(--accent)') : 'transparent' }}>
                 {(isSel || state === 'correct') && (
                   <svg width={11} height={9} viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="var(--accent-fg)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>

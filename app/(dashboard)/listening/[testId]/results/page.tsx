@@ -67,7 +67,7 @@ export default function ListeningResultsPage() {
           <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 56, lineHeight: 1, fontWeight: 500, color: bandColor }}>
             {band.toFixed(1)}
           </span>
-          <span style={{ fontSize: 11, fontWeight: 600, color: bandColor, opacity: 0.7, letterSpacing: '0.06em' }}>{t('speak.band')}</span>
+          <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-2)', letterSpacing: '0.06em' }}>{t('speak.band')}</span>
         </div>
 
         {/* Raw score */}

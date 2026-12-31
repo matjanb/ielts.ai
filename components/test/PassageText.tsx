@@ -7,7 +7,7 @@ export function PassageText({ text, marks = [], onMarkClick }: {
   onMarkClick?: (mark: Mark, element: HTMLElement) => void
 }) {
   return (
-    <div style={{ fontSize: 16, color: 'var(--text)', lineHeight: 1.7, display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <div lang="en" style={{ fontSize: 16, color: 'var(--text)', lineHeight: 1.7, display: 'flex', flexDirection: 'column', gap: 12 }}>
       {passageLines(text).map((line, i) => {
         const own = marks.filter(m => m.line === i)
         const content = own.length === 0 ? line.text : splitByMarks(line.text, own).map(({ text: piece, mark }, k) => mark ? (

@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { Play, Pause, Volume2, VolumeX, AlertCircle } from 'lucide-react'
-import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { useLanguage, htmlLang } from '@/lib/i18n/LanguageContext'
 import { TestTimer } from '@/components/test/TestTimer'
 import type { IeltsTest, TestSection, Question } from '@/lib/types/database'
 import { LoadError } from '@/components/ui/LoadError'
@@ -40,6 +40,7 @@ function AudioPlayer({
   autoPlay?: boolean
   sectionLabel?: string
 }) {
+  const { t } = useLanguage()
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const isMobile = useIsMobile()
   const [playing, setPlaying] = useState(false)
@@ -133,30 +134,30 @@ function AudioPlayer({
 
       {!audioUrl ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--text-2)' }}>
-          <Volume2 size={16} stroke="var(--text-2)" /> No audio for this section
+          <Volume2 size={16} stroke="var(--text-2)" /> {t('listening.noAudio')}
         </div>
       ) : (
         <>
-          <button onClick={togglePlay} style={{
+          <button type="button" onClick={togglePlay} aria-label={t(playing ? 'listening.pauseAudio' : 'listening.playAudio')} style={{
             width: 32, height: 32, borderRadius: 16, background: '#fff', border: '1px solid var(--border-strong)',
             display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0,
             animation: autoPlayBlocked ? 'pulse 1.2s ease-in-out infinite' : 'none',
           }}>
             {playing ? <Pause size={14} stroke="#000" /> : <Play size={14} stroke="#000" />}
           </button>
-          <button onClick={toggleMute} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 2, flexShrink: 0 }}>
+          <button type="button" onClick={toggleMute} aria-label={t(muted ? 'listening.unmute' : 'listening.mute')} aria-pressed={muted} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 6, margin: -4, flexShrink: 0 }}>
             {muted ? <VolumeX size={16} stroke="#c00" /> : <Volume2 size={16} stroke="var(--text-2)" />}
           </button>
           <input
             type="range" min={0} max={duration || 1} value={progress} onChange={seek}
             style={{ flex: 1, minWidth: 0, height: 6, accentColor: 'var(--exam-btn)', cursor: 'pointer' }}
-            aria-label="Audio progress"
+            aria-label={t('listening.audioProgress')} aria-valuetext={`${fmt(progress)} / ${fmt(duration)}`}
           />
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-2)', flexShrink: 0 }}>
             {isMobile ? fmt(progress) : `${fmt(progress)} / ${fmt(duration)}`}
           </span>
-          <button onClick={cycleSpeed} style={{
-            fontSize: 12, fontWeight: 700, color: 'var(--exam-btn)', background: 'var(--bg-elev)', border: '1px solid var(--border-strong)',
+          <button type="button" onClick={cycleSpeed} aria-label={`${t('listening.speed')}: ${speed}x`} style={{
+            fontSize: 12, fontWeight: 700, color: 'var(--text)', background: 'var(--bg-elev)', border: '1px solid var(--border-strong)',
             padding: '2px 8px', borderRadius: 7, cursor: 'pointer', fontVariantNumeric: 'tabular-nums', flexShrink: 0,
           }}>
             {speed}x
@@ -220,6 +221,7 @@ function RadioQuestion({
             return (
               <button
                 key={opt.value}
+                type="button" aria-pressed={selected}
                 onClick={() => onChange(opt.value)}
                 className={`flex flex-col rounded-xl overflow-hidden border-2 transition-all duration-150 text-left ${
                   selected
@@ -237,7 +239,7 @@ function RadioQuestion({
                   selected ? 'bg-[var(--accent-soft)]' : 'bg-[var(--bg-elev)]'
                 }`}>
                   <div className={`shrink-0 w-[18px] h-[18px] rounded-full border-2 flex items-center justify-center transition-all ${
-                    selected ? 'border-[var(--accent)] bg-[var(--accent)]' : 'border-[var(--border-strong)]'
+                    selected ? 'border-[var(--accent)] bg-[var(--accent)]' : 'border-[var(--field-line)]'
                   }`}>
                     {selected && <div className="w-[7px] h-[7px] rounded-full bg-white" />}
                   </div>
@@ -259,6 +261,7 @@ function RadioQuestion({
             return (
               <button
                 key={opt.value}
+                type="button" aria-pressed={selected}
                 onClick={() => onChange(opt.value)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl border-2 font-bold text-sm transition-all duration-150 ${
                   selected
@@ -267,7 +270,7 @@ function RadioQuestion({
                 }`}
               >
                 <div className={`shrink-0 w-[16px] h-[16px] rounded-full border-2 flex items-center justify-center transition-all ${
-                  selected ? 'border-[var(--accent)] bg-[var(--accent)]' : 'border-[var(--border-strong)]'
+                  selected ? 'border-[var(--accent)] bg-[var(--accent)]' : 'border-[var(--field-line)]'
                 }`}>
                   {selected && <div className="w-[6px] h-[6px] rounded-full bg-white" />}
                 </div>
@@ -283,6 +286,7 @@ function RadioQuestion({
             return (
               <button
                 key={opt.value}
+                type="button" aria-pressed={selected}
                 onClick={() => onChange(opt.value)}
                 className="flex items-start gap-3 w-full text-left group"
               >
@@ -451,11 +455,11 @@ function FormCard({
               {/* Value column */}
               <div className="flex-1 flex items-baseline flex-wrap gap-x-1 text-sm text-[var(--text)] leading-7">
                 {prefill && <span>{prefill}</span>}
-                <input data-q={q.question_number}
+                <input data-q={q.question_number} aria-label={`Question ${q.question_number}`}
                   type="text"
                   value={answers[q.id] ?? ''}
                   onChange={e => onAnswer(q.id, e.target.value)}
-                  className="w-28 border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
+                  className="w-28 border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
                   placeholder="..."
                 />
                 {after && <span className="text-[var(--text-2)]">{after}</span>}
@@ -496,7 +500,7 @@ function PassageBlock({
                 <sup className="text-[9px] font-bold text-[var(--accent)] leading-none">
                   ({q.question_number})
                 </sup>
-                <input data-q={q.question_number}
+                <input data-q={q.question_number} aria-label={`Question ${q.question_number}`}
                   type="text"
                   value={answers[q.id] ?? ''}
                   onChange={e => onAnswer(q.id, e.target.value)}
@@ -541,11 +545,11 @@ function NotepadCard({
                 ({q.question_number})
               </span>
               {before && <span>{before}</span>}
-              <input data-q={q.question_number}
+              <input data-q={q.question_number} aria-label={`Question ${q.question_number}`}
                 type="text"
                 value={answers[q.id] ?? ''}
                 onChange={e => onAnswer(q.id, e.target.value)}
-                className="inline-block w-32 px-1 pb-0.5 border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors"
+                className="inline-block w-32 px-1 pb-0.5 border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors"
                 placeholder="..."
               />
               {after && <span>{after}</span>}
@@ -603,11 +607,11 @@ function StructuredBoxCard({
             ({q.question_number})
           </span>
           {before && <span>{before}</span>}
-          <input data-q={q.question_number}
+          <input data-q={q.question_number} aria-label={`Question ${q.question_number}`}
             type="text"
             value={answers[q.id] ?? ''}
             onChange={e => onAnswer(q.id, e.target.value)}
-            className="w-28 border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
+            className="w-28 border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
             placeholder="..."
           />
           {after && <span>{after}</span>}
@@ -643,8 +647,8 @@ function StructuredBoxCard({
               <div key={q.id} className="flex items-baseline flex-wrap gap-x-1 text-sm text-[var(--text)] leading-7">
                 <span className="font-bold text-[var(--text-2)] shrink-0 mr-0.5">({q.question_number})</span>
                 {before && <span>{before}</span>}
-                <input data-q={q.question_number} type="text" value={answers[q.id] ?? ''} onChange={e => onAnswer(q.id, e.target.value)}
-                  className="inline-block w-32 px-1 pb-0.5 border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors"
+                <input data-q={q.question_number} aria-label={`Question ${q.question_number}`} type="text" value={answers[q.id] ?? ''} onChange={e => onAnswer(q.id, e.target.value)}
+                  className="inline-block w-32 px-1 pb-0.5 border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors"
                   placeholder="..." />
                 {after && <span>{after}</span>}
               </div>
@@ -782,11 +786,11 @@ function TwoColFormCard({
                             {getOptionsObj(row.q)?.prefill as string}
                           </span>
                         )}
-                        <input data-q={row.q.question_number}
+                        <input data-q={row.q.question_number} aria-label={`Question ${row.q.question_number}`}
                           type="text"
                           value={answers[row.q.id] ?? ''}
                           onChange={e => onAnswer(row.q.id, e.target.value)}
-                          className="flex-1 min-w-0 border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
+                          className="flex-1 min-w-0 border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
                           placeholder="..."
                         />
                       </div>
@@ -831,11 +835,11 @@ function TwoColFormCard({
                 {prefill && (
                   <span className="text-sm font-semibold text-[var(--text)]">{prefill}</span>
                 )}
-                <input data-q={q.question_number}
+                <input data-q={q.question_number} aria-label={`Question ${q.question_number}`}
                   type="text"
                   value={answers[q.id] ?? ''}
                   onChange={e => onAnswer(q.id, e.target.value)}
-                  className="flex-1 min-w-0 border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
+                  className="flex-1 min-w-0 border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
                   placeholder="..."
                 />
               </div>
@@ -892,11 +896,11 @@ function BoxCard({
                     ({q.question_number})
                   </span>
                   {before && <span>{before}</span>}
-                  <input data-q={q.question_number}
+                  <input data-q={q.question_number} aria-label={`Question ${q.question_number}`}
                     type="text"
                     value={answers[q.id] ?? ''}
                     onChange={e => onAnswer(q.id, e.target.value)}
-                    className="w-28 border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
+                    className="w-28 border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
                     placeholder="..."
                   />
                   {after && <span>{after}</span>}
@@ -952,11 +956,11 @@ function TableCard({
         <span className="inline-flex items-baseline flex-wrap gap-x-1">
           {prefix && <span>{prefix}</span>}
           <sup className="text-[10px] font-bold text-[var(--accent)]">({question.question_number})</sup>
-          <input data-q={question.question_number}
+          <input data-q={question.question_number} aria-label={`Question ${question.question_number}`}
             type="text"
             value={answers[question.id] ?? ''}
             onChange={e => onAnswer(question.id, e.target.value)}
-            className="w-24 border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5 align-baseline"
+            className="w-24 border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5 align-baseline"
             placeholder="..."
           />
           {suffix && <span>{suffix}</span>}
@@ -1109,11 +1113,11 @@ function TableCard({
 
     function renderInput(q: QuestionWithSection) {
       return (
-        <input data-q={q.question_number}
+        <input data-q={q.question_number} aria-label={`Question ${q.question_number}`}
           type="text"
           value={answers[q.id] ?? ''}
           onChange={e => onAnswer(q.id, e.target.value)}
-          className="mx-1 inline-block w-24 border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5 align-baseline"
+          className="mx-1 inline-block w-24 border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5 align-baseline"
           placeholder="..."
         />
       )
@@ -1253,11 +1257,11 @@ function TableCard({
           ({q.question_number})
         </sup>
         {prefix && <span>{prefix}</span>}
-        <input data-q={q.question_number}
+        <input data-q={q.question_number} aria-label={`Question ${q.question_number}`}
           type="text"
           value={answers[q.id] ?? ''}
           onChange={e => onAnswer(q.id, e.target.value)}
-          className="w-28 border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
+          className="w-28 border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
           placeholder="..."
         />
         {suffix && <span>{suffix}</span>}
@@ -1317,11 +1321,11 @@ function ZoneQuestions({ qs, answers, onAnswer }: {
           <div key={q.id} className="space-y-1">
             <div className="text-[10px] font-bold text-[var(--accent)]">({q.question_number})</div>
             {before && <p className="text-xs text-[var(--text-2)] leading-snug">{before}</p>}
-            <input data-q={q.question_number}
+            <input data-q={q.question_number} aria-label={`Question ${q.question_number}`}
               type="text"
               value={answers[q.id] ?? ''}
               onChange={e => onAnswer(q.id, e.target.value)}
-              className="w-full border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
+              className="w-full border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
               placeholder="..."
             />
             {after && <p className="text-xs text-[var(--text-2)] leading-snug">{after}</p>}
@@ -1442,6 +1446,7 @@ function MultiBoxCard({
             return (
               <button
                 key={letter}
+                type="button" aria-pressed={isSelected}
                 onClick={() => !isDisabled && handleToggle(letter)}
                 disabled={isDisabled}
                 className={`flex items-center gap-3 px-3 py-2 rounded-lg border-2 text-left transition-all duration-150 ${
@@ -1523,11 +1528,11 @@ function DiagramLabelsCard({
                     ({q.question_number})
                   </span>
                   {before && <span className="font-semibold">{before}</span>}
-                  <input data-q={q.question_number}
+                  <input data-q={q.question_number} aria-label={`Question ${q.question_number}`}
                     type="text"
                     value={answers[q.id] ?? ''}
                     onChange={e => onAnswer(q.id, e.target.value)}
-                    className="w-full border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
+                    className="w-full border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
                     placeholder="..."
                   />
                   {after && <span>{after}</span>}
@@ -1567,11 +1572,11 @@ function DiagramBox({ q, answers, onAnswer }: {
   return (
     <div className="flex-1 border-2 border-[var(--border-strong)] rounded-lg p-3 text-center space-y-2">
       <div className="text-[10px] font-bold text-[var(--accent)]">({q.question_number})</div>
-      <input data-q={q.question_number}
+      <input data-q={q.question_number} aria-label={`Question ${q.question_number}`}
         type="text"
         value={answers[q.id] ?? ''}
         onChange={e => onAnswer(q.id, e.target.value)}
-        className="w-full border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
+        className="w-full border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5"
         placeholder="..."
       />
       {level && <p className="text-[10px] text-[var(--text-2)] leading-tight">{level}</p>}
@@ -1673,6 +1678,7 @@ function MultiSelectBlock({
           return (
             <button
               key={opt}
+              type="button" aria-pressed={isSelected}
               onClick={() => !isDisabled && handleToggle(opt)}
               disabled={isDisabled}
               className={`w-full flex items-center gap-3 px-4 py-2.5 text-left transition-all duration-150 ${
@@ -1760,11 +1766,11 @@ function MapMatchingCard({
               {q.question_number}
             </span>
             <span className="flex-1 text-sm text-[var(--text)]">{getLabel(q)}</span>
-            <input data-q={q.question_number}
+            <input data-q={q.question_number} aria-label={`Question ${q.question_number}`}
               type="text"
               value={answers[q.id] ?? ''}
               onChange={e => onAnswer(q.id, e.target.value.toUpperCase().slice(0, 1))}
-              className="w-10 border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5 uppercase font-bold"
+              className="w-10 border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5 uppercase font-bold"
               placeholder="_"
               maxLength={1}
             />
@@ -1819,11 +1825,11 @@ function MatchingPoolCard({
               {q.question_number}
             </span>
             <span className="flex-1 text-sm text-[var(--text)]">{q.question_text}</span>
-            <input data-q={q.question_number}
+            <input data-q={q.question_number} aria-label={`Question ${q.question_number}`}
               type="text"
               value={answers[q.id] ?? ''}
               onChange={e => onAnswer(q.id, e.target.value.toUpperCase().slice(0, 1))}
-              className="w-10 border-b-2 border-[var(--border-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5 uppercase font-bold"
+              className="w-10 border-b-2 border-[var(--field-line)] bg-transparent focus:outline-none focus:border-[var(--accent)]  text-sm text-[var(--text)] placeholder-[var(--text-3)] text-center transition-colors pb-0.5 uppercase font-bold"
               placeholder="_"
               maxLength={1}
             />
@@ -1946,7 +1952,9 @@ function StartScreen({ test, sections, questionCount, starting, onStart, t }: {
 // recordings play once in a row, then two minutes to check, question bar), and it
 // reports its band instead of navigating to its own results page.
 export function ListeningExam({ testId, mockId, onComplete }: { testId: string; mockId?: string; onComplete?: (band: number) => void }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  // The test is English; the few words of ours inside it keep the page's language.
+  const ours = htmlLang(language)
   const router = useRouter()
   const isMobile = useIsMobile()
 
@@ -1962,13 +1970,12 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
   // Two-step submit when questions are blank: one stray click on the header
   // button used to hand in an empty test (band 2.5) and, in the free mock,
   // burn the user's only Listening/Reading grade.
+  // The question stays until the student answers something more: it used to
+  // vanish after five seconds, too fast for a screen reader or a slow hand.
   const [confirmBlank, setConfirmBlank] = useState(false)
-  const confirmTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   function requestSubmit(unanswered: number) {
     if (unanswered > 0 && !confirmBlank) {
       setConfirmBlank(true)
-      if (confirmTimerRef.current) clearTimeout(confirmTimerRef.current)
-      confirmTimerRef.current = setTimeout(() => setConfirmBlank(false), 5000)
       return
     }
     setConfirmBlank(false)
@@ -2102,6 +2109,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
   }, [attemptId])
 
   function setAnswer(questionId: string, value: string) {
+    setConfirmBlank(false)
     setAnswers(prev => ({ ...prev, [questionId]: value }))
     saveAnswer(questionId, value)
   }
@@ -2282,7 +2290,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
 
       {/* ── Grading failed: retry banner ── */}
       {submitError && (
-        <div style={{ position: 'sticky', top: 0, zIndex: 60, display: 'flex', justifyContent: 'center' }}>
+        <div role="alert" style={{ position: 'sticky', top: 0, zIndex: 60, display: 'flex', justifyContent: 'center' }}>
           <div style={{ marginTop: 6, padding: '8px 16px', borderRadius: 10, background: '#b3362a', color: '#fff', fontSize: 13, fontWeight: 600, boxShadow: 'var(--shadow-lg)', display: 'flex', alignItems: 'center', gap: 12 }}>
             {t('common.gradeFailed')}
             <button onClick={handleSubmit} disabled={submitting}
@@ -2311,6 +2319,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
             style={{ padding: '5px 14px', background: confirmBlank ? '#c0392b' : 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
             {submitting ? t('listening.submitting') : confirmBlank ? t('common.submitBlankConfirm', { n: String(questions.length - answeredCount) }) : t('listening.submitTest')}
           </button>
+          <span className="sr-only" role="status">{confirmBlank ? t('common.submitBlankConfirm', { n: String(questions.length - answeredCount) }) : ''}</span>
         </div>
       </div>
 
@@ -2333,12 +2342,12 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
       {/* ── Main scrollable content ── */}
       <div ref={contentRef} onFocusCapture={track} onClickCapture={track}
         style={{ flex: 1, overflowY: 'auto', padding: mockId ? (isMobile ? '20px 16px 32px' : '32px 48px') : isMobile ? '20px 16px 120px' : '32px 48px 120px' }}>
-        <div style={{ maxWidth: 800, margin: '0 auto' }}>
+        <div lang="en" style={{ maxWidth: 800, margin: '0 auto' }}>
 
         {/* Section header */}
         <div style={{ marginBottom: 32 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-            <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent)', background: 'var(--accent-soft)', padding: '3px 10px', borderRadius: 999 }}>
+            <span lang={ours} style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent)', background: 'var(--accent-soft)', padding: '3px 10px', borderRadius: 999 }}>
               {t('listening.part')} {currentSection?.section_number}
             </span>
           </div>
@@ -2357,7 +2366,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
             return (
               <div key={gi}>
                 <div style={{ marginBottom: 12 }}>
-                  <p style={{ fontSize: 16, fontWeight: 700, fontStyle: 'normal', color: 'var(--text)', margin: '0 0 8px' }}>{rangeLabel}</p>
+                  <p lang={ours} style={{ fontSize: 16, fontWeight: 700, fontStyle: 'normal', color: 'var(--text)', margin: '0 0 8px' }}>{rangeLabel}</p>
                   <div style={{ height: 1, background: 'var(--border)' }}/>
                 </div>
 
@@ -2431,7 +2440,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
             const allDone = done === sqs.length && sqs.length > 0
             const active = i === currentSectionIdx
             return (
-              <button key={s.id} onClick={() => setCurrentSectionIdx(i)} style={{
+              <button key={s.id} type="button" aria-current={active ? 'true' : undefined} onClick={() => setCurrentSectionIdx(i)} style={{
                 flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center',
                 padding: '12px 8px',
                 borderTop: `2px solid ${active ? 'var(--accent)' : 'transparent'}`,
@@ -2441,7 +2450,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
                 <span style={{ fontSize: 12, fontWeight: 700, color: active ? 'var(--accent)' : 'var(--text-2)' }}>
                   {t('listening.part')} {s.section_number}
                 </span>
-                <span style={{ fontSize: 10, marginTop: 2, fontVariantNumeric: 'tabular-nums', color: allDone ? 'var(--accent)' : active ? 'color-mix(in srgb, var(--accent) 60%, transparent)' : 'var(--text-3)' }}>
+                <span style={{ fontSize: 11, marginTop: 2, fontVariantNumeric: 'tabular-nums', color: allDone || active ? 'var(--accent)' : 'var(--text-2)' }}>
                   {done}/{sqs.length}
                 </span>
               </button>

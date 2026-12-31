@@ -176,7 +176,7 @@ export default function SignupPage() {
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div
+            <div role="alert"
               className="px-4 py-3 rounded-xl text-sm"
               style={{ background: 'var(--danger-soft, rgba(220,38,38,0.1))', color: 'var(--danger, #dc2626)', border: '1px solid var(--danger, #dc2626)' }}
             >
@@ -185,10 +185,11 @@ export default function SignupPage() {
           )}
 
           <div>
-            <label style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", letterSpacing: "0.06em", display: "block", marginBottom: 6 }}>
+            <label htmlFor="signup-name" style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", letterSpacing: "0.06em", display: "block", marginBottom: 6 }}>
               {t('auth.nameLabel')}
             </label>
             <input
+              id="signup-name" autoComplete="name"
               ref={nameRef}
               type="text"
               value={name}
@@ -200,10 +201,11 @@ export default function SignupPage() {
           </div>
 
           <div>
-            <label style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", letterSpacing: "0.06em", display: "block", marginBottom: 6 }}>
+            <label htmlFor="signup-email" style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", letterSpacing: "0.06em", display: "block", marginBottom: 6 }}>
               {t('auth.emailLabel')}
             </label>
             <input
+              id="signup-email" autoComplete="email"
               ref={emailRef}
               type="email"
               value={email}
@@ -215,35 +217,38 @@ export default function SignupPage() {
           </div>
 
           <div>
-            <label style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", letterSpacing: "0.06em", display: "block", marginBottom: 6 }}>
+            <label htmlFor="signup-password" style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", letterSpacing: "0.06em", display: "block", marginBottom: 6 }}>
               {t('auth.passwordLabel')}
             </label>
             <div className="relative">
               <input
+                id="signup-password" autoComplete="new-password"
                 ref={passwordRef}
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 required
                 minLength={8}
-                className="input" style={{ paddingRight: 44 }}
+                className="input" style={{ paddingRight: 46 }}
                 placeholder={t('auth.minChars')}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(s => !s)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-3)]"
+                aria-label={t(showPassword ? 'auth.hidePassword' : 'auth.showPassword')} aria-pressed={showPassword}
+                className="absolute right-1 top-1/2 -translate-y-1/2 grid place-items-center w-9 h-9 rounded-lg text-[var(--text-2)]"
               >
-                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                {showPassword ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}
               </button>
             </div>
           </div>
 
           <div>
-            <label style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", letterSpacing: "0.06em", display: "block", marginBottom: 6 }}>
+            <label htmlFor="signup-confirm" style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", letterSpacing: "0.06em", display: "block", marginBottom: 6 }}>
               {t('auth.confirmPasswordLabel')}
             </label>
             <input
+              id="signup-confirm" autoComplete="new-password"
               ref={confirmRef}
               type="password"
               value={confirmPassword}
@@ -270,9 +275,9 @@ export default function SignupPage() {
         {/* Terms */}
         <p className="text-center text-xs text-[var(--text-3)] dark:text-gray-500 mt-4">
           {t('auth.agreeToTerms')}{' '}
-          <Link href="/terms" className="text-indigo-500 hover:underline">{t('auth.termsLink')}</Link>
+          <Link href="/terms" className="underline" style={{ color: 'var(--accent)' }}>{t('auth.termsLink')}</Link>
           {' '}{t('auth.andWord')}{' '}
-          <Link href="/privacy" className="text-indigo-500 hover:underline">{t('auth.privacyLink')}</Link>
+          <Link href="/privacy" className="underline" style={{ color: 'var(--accent)' }}>{t('auth.privacyLink')}</Link>
         </p>
 
         {/* Sign in link */}

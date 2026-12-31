@@ -67,8 +67,11 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    if (!open) { setQ(''); setHighlighted(0) }
-    else setTimeout(() => inputRef.current?.focus(), 50)
+    if (!open) { setQ(''); setHighlighted(0); return }
+    // Closing puts the focus back on what opened the search, usually its button.
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const timer = setTimeout(() => inputRef.current?.focus(), 50)
+    return () => { clearTimeout(timer); opener?.focus() }
   }, [open])
 
   const pages = PAGES.map(p => ({ ...p, label: t(p.labelKey) }))
@@ -90,6 +93,15 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     if (e.key === 'Escape') onClose()
   }
 
+  // Tab stays inside the search while it is open: the page behind is covered.
+  const trapTab = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'Tab') return
+    const stops = e.currentTarget.querySelectorAll<HTMLElement>('input, button')
+    const first = stops[0], last = stops[stops.length - 1]
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus() }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus() }
+  }
+
   if (!open) return null
 
   return (
@@ -104,7 +116,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         animation: 'fadeIn .15s ease both',
       }}
     >
-      <div onClick={e => e.stopPropagation()} className="card animate-fade-up" style={{
+      <div role="dialog" aria-modal="true" aria-label={t('dashboard.quickFind')} onClick={e => e.stopPropagation()} onKeyDown={trapTab} className="card animate-fade-up" style={{
         width: '100%', maxWidth: 560, padding: 0, overflow: 'hidden',
         boxShadow: 'var(--shadow-lg)',
       }}>
@@ -117,6 +129,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             onChange={e => setQ(e.target.value)}
             onKeyDown={onKey}
             placeholder={t('cmd.searchPlaceholder')}
+            aria-label={t('cmd.searchPlaceholder')}
             style={{
               flex: 1, border: 'none', outline: 'none',
               background: 'transparent', fontSize: 15, color: 'var(--text)',

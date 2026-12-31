@@ -89,7 +89,7 @@ export default function ReadingResultsPage() {
               <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: 52, lineHeight: 1, fontWeight: 500, color: bandColor }}>
                 {band.toFixed(1)}
               </span>
-              <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.08em', color: bandColor, opacity: 0.7, marginTop: 2 }}>{t('speak.band')}</span>
+              <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.08em', color: 'var(--text-2)', marginTop: 2 }}>{t('speak.band')}</span>
             </div>
             <div style={{ textAlign: 'center' }}>
               <div style={{ fontSize: 11, color: 'var(--text-3)', marginBottom: 2 }}>{t('reading.rawScore')}</div>

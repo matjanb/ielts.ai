@@ -53,7 +53,16 @@ function Call({ lang, spicy, onAgain, onExit }: { lang: BroLang; spicy: boolean;
         <div role="img" aria-label={t('bro.score', { score: String(score), total: String(results.length) })} style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           {Array.from({ length: total }, (_, i) => {
             const color = results[i] === undefined ? 'var(--border-strong)' : results[i] ? 'var(--accent)' : 'var(--danger)'
-            return <span key={i} style={{ width: 16, height: 16, borderRadius: '50%', border: `2px solid ${color}`, background: results[i] === undefined ? 'transparent' : color, transition: 'background .3s' }} />
+            // right and wrong differ by the sign inside, not by colour alone
+            return (
+              <span key={i} style={{ width: 18, height: 18, borderRadius: '50%', border: `2px solid ${color}`, background: results[i] === undefined ? 'transparent' : color, display: 'grid', placeItems: 'center', transition: 'background .3s' }}>
+                {results[i] !== undefined && (
+                  <svg aria-hidden="true" width={10} height={10} viewBox="0 0 10 10" fill="none" stroke="var(--bg-elev)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={results[i] ? 'M2 5.2l2.2 2.2L8 3' : 'M2.5 2.5l5 5M7.5 2.5l-5 5'} />
+                  </svg>
+                )}
+              </span>
+            )
           })}
         </div>
         {!over && (

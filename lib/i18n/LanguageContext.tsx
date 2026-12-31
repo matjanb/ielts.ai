@@ -76,6 +76,9 @@ function browserLanguage(): Language {
   return DEFAULT_LANG
 }
 
+/** The code a browser and a screen reader know: ours for Kazakh and Kyrgyz are the countries'. */
+export const htmlLang = (language: Language): string => language === 'kz' ? 'kk' : language === 'kg' ? 'ky' : language
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>(DEFAULT_LANG)
   const [translations, setTranslations] = useState<Translations>(EN)
@@ -94,7 +97,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   // Screen readers and the browser's own translation go by this.
   useEffect(() => {
-    document.documentElement.lang = language === 'kz' ? 'kk' : language === 'kg' ? 'ky' : language
+    document.documentElement.lang = htmlLang(language)
   }, [language])
 
   function setLanguage(lang: Language) {

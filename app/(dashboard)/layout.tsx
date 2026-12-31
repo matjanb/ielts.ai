@@ -137,6 +137,18 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   // Mobile drawer
   const [isMobile, setIsMobile] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
+
+  // The open drawer takes the focus and gives it back; Escape closes it.
+  useEffect(() => {
+    if (!isMobile || !mobileNavOpen) return
+    const opener = menuButton.current
+    closeButton.current?.focus()
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMobileNavOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => { window.removeEventListener('keydown', onKey); opener?.focus() }
+  }, [isMobile, mobileNavOpen])
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)')
@@ -308,6 +320,8 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
 
   return (
     <div style={{ position: 'relative', minHeight: 'var(--full-h)', background: 'var(--bg)' }}>
+      {/* first Tab stop: past the menu, straight to the page */}
+      <a href="#main" className="skip-link" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>{t('nav.skip')}</a>
 
       {/* Invisible left-edge hover zone (desktop only) */}
       {/* Only while the menu floats over the page: a pinned menu has the page beside it,
@@ -337,8 +351,12 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
         className="cab-side" data-open={mobileNavOpen}
         // A closed drawer is off the screen: its links must not take keyboard focus or be read aloud
         inert={isMobile && !mobileNavOpen}
+        aria-label={t('home.menu')}
         onMouseEnter={isMobile ? undefined : onEnter}
         onMouseLeave={isMobile ? undefined : onLeave}
+        // folded to icons, the menu opens for the keyboard as it does for the mouse
+        onFocus={isMobile ? undefined : onEnter}
+        onBlur={isMobile ? undefined : onLeave}
         style={{
           position: 'fixed', top: 0, left: 0, bottom: 0,
           zIndex: isMobile ? 50 : 55,
@@ -366,7 +384,13 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
               </span>
             )}
           </Link>
-          {expanded && !folded && (
+          {isMobile && (
+            <button ref={closeButton} type="button" onClick={() => setMobileNavOpen(false)} aria-label={t('nav.closeMenu')}
+              style={{ width: 36, height: 36, display: 'grid', placeItems: 'center', flexShrink: 0, borderRadius: 8, color: 'var(--text-2)', background: 'transparent', border: 'none', cursor: 'pointer' }}>
+              <svg aria-hidden="true" width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          )}
+          {expanded && !folded && !isMobile && (
             <button onClick={togglePin} aria-label={t(pinned ? 'nav.unpin' : 'nav.pin')} title={t(pinned ? 'nav.unpin' : 'nav.pin')}
               style={{ padding: 6, color: pinned ? 'var(--accent)' : 'var(--text-3)', flexShrink: 0, background: 'transparent', border: 'none', cursor: 'pointer' }}>
               <NavIcon
@@ -518,7 +542,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
       </aside>}
 
       {/* Main content */}
-      <main className="cab-main" tabIndex={-1} style={{ outline: 'none',
+      <main id="main" className="cab-main" tabIndex={-1} inert={isMobile && mobileNavOpen} style={{ outline: 'none',
         marginLeft: isMobile || isMock ? 0 : (pinned ? EXPANDED_W : RAIL_W),
         minHeight: 'var(--full-h)', height: 'var(--full-h)', display: 'flex', flexDirection: 'column', overflow: 'hidden',
       }}>
@@ -533,9 +557,9 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
           {/* Breadcrumb */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, minWidth: 0 }}>
             {isMobile && (
-              <button
+              <button ref={menuButton} type="button"
                 onClick={() => setMobileNavOpen(true)}
-                aria-label={t('home.menu')}
+                aria-label={t('home.menu')} aria-expanded={mobileNavOpen}
                 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, marginLeft: -6, borderRadius: 8, color: 'var(--text)', flexShrink: 0 }}
               >
                 <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

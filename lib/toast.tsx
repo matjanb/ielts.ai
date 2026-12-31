@@ -28,7 +28,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const toast = useCallback((msg: string, kind: ToastKind = 'info') => {
     const id = Math.random().toString(36).slice(2)
     setToasts(prev => [...prev.slice(-2), { id, msg, kind }])
-    setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 2800)
+    // Long enough to read a line in a second language, and for a screen reader to say it.
+    setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 6000)
   }, [])
 
   const colorFor = (kind: ToastKind) => {
@@ -41,7 +42,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ toast }}>
       {children}
-      <div style={{
+      <div role="status" style={{
         position: 'fixed', bottom: 20, right: 20, zIndex: 200,
         display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-end',
         pointerEvents: 'none',
@@ -59,7 +60,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             minWidth: 240,
             pointerEvents: 'auto',
           }}>
-            <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke={colorFor(t.kind)} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg aria-hidden="true" width={14} height={14} viewBox="0 0 24 24" fill="none" stroke={colorFor(t.kind)} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12l5 5L20 7"/>
             </svg>
             <span>{t.msg}</span>
