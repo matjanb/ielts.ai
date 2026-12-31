@@ -168,6 +168,8 @@ function Question({ mistake, review, place }: { mistake: Mistake; review: Attemp
         </Row>
       </dl>
 
+      {/* said in words, so the card does not just end: Listening has no explanations yet */}
+      {notes.length === 0 && <p style={{ margin: '16px 0 0', fontSize: 13.5, color: 'var(--text-3)' }}>{t('mistakes.noNote')}</p>}
       {notes.length > 0 && (
         <section style={{ marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
           <h3 style={{ margin: '0 0 6px', fontSize: 14, fontWeight: 700 }}>{t('mistakes.why')}</h3>

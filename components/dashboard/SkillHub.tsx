@@ -126,7 +126,8 @@ export function TestCard({ test, href, icon, questionsLabel = '40 questions', ti
   const { t } = useLanguage()
   const locked = access === 'locked'
   return (
-    <Link href={locked ? '/subscription' : href} title={locked ? t('freeTier.navLock') : undefined} style={{ textDecoration: 'none', display: 'block' }}>
+    // minWidth 0: inside a grid a long title must shorten with "…", not push the card past the screen
+    <Link href={locked ? `/subscription?from=${href.startsWith('/listening') ? 'listening' : 'reading'}` : href} title={locked ? t('freeTier.navLock') : undefined} style={{ textDecoration: 'none', display: 'block', minWidth: 0 }}>
       <div style={{
         display: 'flex', alignItems: 'center', gap: 16,
         padding: '16px 18px', borderRadius: 12,

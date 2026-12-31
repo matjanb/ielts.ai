@@ -18,6 +18,9 @@ import { PlanCards, PlanTable } from '@/components/pricing/Plans'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
 import { Sk } from '@/components/ui/Skeleton'
 
+// Parts of the cabinet that can send a free student here; anything else in ?from= is ignored.
+const LOCKED_FROM = ['listening', 'reading', 'writing', 'speaking', 'mockTests', 'vocabulary', 'studyPlan', 'roast', 'practice']
+
 const PROMO_ERRORS: Record<string, string> = {
   invalid: 'subscription.promoInvalid', expired: 'subscription.promoExpired',
   usedUp: 'subscription.promoUsedUp', tooMany: 'subscription.promoTooMany',
@@ -33,6 +36,7 @@ function SubscriptionContent() {
   const { t, language } = useLanguage()
   const router = useRouter()
   const [initialPlan, setInitialPlan] = useState('3mo')
+  const [cameFrom, setCameFrom] = useState<string | null>(null)
   const [activating, setActivating] = useState(false)
   // undefined until the profile is read: no plans and no checkout before that.
   const [profile, setProfile] = useState<Profile | null | undefined>(undefined)
@@ -72,10 +76,14 @@ function SubscriptionContent() {
   }
 
   // The pricing page sends the chosen period along: /subscription?plan=12mo
+  // A closed part of the cabinet sends its name: /subscription?from=writing
   useEffect(() => {
-    const plan = new URLSearchParams(window.location.search).get('plan')
+    const params = new URLSearchParams(window.location.search)
+    const plan = params.get('plan')
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only known in the browser
     if (PLANS.some(p => p.id === plan)) setInitialPlan(plan!)
+    const from = params.get('from')
+    if (from && LOCKED_FROM.includes(from)) setCameFrom(from)
   }, [])
 
   // Funnel: did the user actually reach the paywall?
@@ -194,6 +202,15 @@ function SubscriptionContent() {
       <div style={{ maxWidth: 1180, margin: '0 auto', padding: 'clamp(36px, 8vw, 60px) 20px 80px' }}>
         {/* Heading */}
         <div style={{ textAlign: 'center', marginBottom: 56 }}>
+          {/* why the student is here: the closed part they just tapped, in words */}
+          {cameFrom && !subscribed && (
+            <p style={{ display: 'inline-flex', alignItems: 'center', gap: 8, margin: '0 0 18px', padding: '7px 14px', borderRadius: 999, background: 'var(--accent-soft)', color: 'var(--text)', fontSize: 14, fontWeight: 500 }}>
+              <svg aria-hidden="true" width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              {cameFrom === 'practice' ? t('subscription.lockedPractice')
+                : cameFrom === 'reading' || cameFrom === 'listening' ? t('subscription.lockedTest')
+                : t('subscription.lockedArea', { name: t(`dashboard.${cameFrom}`) })}
+            </p>
+          )}
           <h1 style={{ fontSize: 'clamp(30px, 7vw, 52px)', fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 14px', color: 'var(--text)' }}>
             {t(subscribed ? 'subscription.haveTitle' : 'subscription.title')}
           </h1>

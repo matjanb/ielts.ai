@@ -1703,8 +1703,9 @@ function MultiSelectBlock({
               </span>
               {/* Description */}
               <span className={`text-sm ${
+                // --accent-fg is the colour for text ON the accent; this row is only tinted
                 isSelected
-                  ? 'text-[var(--accent-fg)] font-medium'
+                  ? 'text-[var(--text)] font-medium'
                   : 'text-[var(--text)]'
               }`}>
                 {text}
@@ -2016,7 +2017,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
 
         const secs = await getSectionsByTestId(testId)
         // A paid test opened by a free account comes back without its sections.
-        if (secs.length === 0 && !testData.is_free) { router.replace('/subscription'); return }
+        if (secs.length === 0 && !testData.is_free) { router.replace('/subscription?from=listening'); return }
         setSections(secs)
 
         if (secs.length === 0) {

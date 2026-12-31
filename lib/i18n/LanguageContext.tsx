@@ -58,13 +58,34 @@ export async function saveLanguage(userId: string) {
   if (!error) localStorage.setItem(SAVED_KEY, saved)
 }
 
+const LANGS: Language[] = ['en', 'ru', 'kz', 'uz', 'kg']
+
+/**
+ * First visit, nothing chosen yet: go by the languages the browser asks for, in
+ * the visitor's own order. A student from Almaty with a Russian phone sees
+ * Russian from the first second, not English.
+ */
+function browserLanguage(): Language {
+  const asked = navigator.languages?.length ? navigator.languages : [navigator.language ?? '']
+  for (const tag of asked) {
+    const code = tag.toLowerCase().split('-')[0]
+    if (code === 'kk') return 'kz'
+    if (code === 'ky') return 'kg'
+    if (code === 'en' || code === 'ru' || code === 'uz') return code
+  }
+  return DEFAULT_LANG
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>(DEFAULT_LANG)
   const [translations, setTranslations] = useState<Translations>(EN)
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY) as Language | null
-    const initial = saved && ['en', 'ru', 'kz', 'uz', 'kg'].includes(saved) ? saved : DEFAULT_LANG
+    const chosen = saved && LANGS.includes(saved) ? saved : null
+    const initial = chosen ?? browserLanguage()
+    // kept, so that the profile (coach, emails) later gets the same language as the screen
+    if (!chosen) localStorage.setItem(STORAGE_KEY, initial)
     // syncing the persisted language choice on mount (localStorage is client-only)
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLanguageState(initial)

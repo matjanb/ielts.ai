@@ -314,7 +314,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
 
         const secs = await getSectionsByTestId(testId)
         // A paid test opened by a free account comes back without its sections.
-        if (secs.length === 0 && !testData.is_free) { router.replace('/subscription'); return }
+        if (secs.length === 0 && !testData.is_free) { router.replace('/subscription?from=reading'); return }
         setSections(secs)
 
         const sectionIds = secs.map((s: TestSection) => s.id)

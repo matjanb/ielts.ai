@@ -383,7 +383,7 @@
   },
   "subscription": {
     "title": "Cheksiz SI tayyorgarligini oching",
-    "subtitle": "Bepul — bitta to'liq sinov testi. Obuna cheksiz mashqni, testlarni va SI siz uchun qiladigan hamma narsani ochadi.",
+    "subtitle": "Bepul: bitta toʻliq sinov testi hamda dastlabki 3 ta Reading va 3 ta Listening testi. Obuna barcha testlarni, cheksiz mashqni va SI siz uchun qiladigan hamma narsani ochadi.",
     "monthly": "Oylik",
     "yearly": "Yillik",
     "saveLabel": "2 oy bepul",
@@ -446,7 +446,10 @@
     "trustRefund": "Birinchi to‘lovdan keyin 7 kun ichida pulni qaytarish",
     "trustCancel": "Sozlamalarda istalgan vaqtda bekor qilish mumkin",
     "trustAccess": "To‘lovdan so‘ng darhol kirish",
-    "signOut": "Chiqish"
+    "signOut": "Chiqish",
+    "lockedArea": "«{{name}}» boʻlimi Pro tarkibiga kiradi.",
+    "lockedTest": "Bu test Pro tarkibiga kiradi. Dastlabki 3 ta Reading va 3 ta Listening testi bepul.",
+    "lockedPractice": "Savol turlari boʻyicha mashq Pro tarkibiga kiradi."
   },
   "common": {
     "aiScoreNote": "Bu — sunʼiy intellektning IELTS mezonlari boʻyicha bahosi, rasmiy natija emas. Imtihondagi ball boshqacha boʻlishi mumkin.",
@@ -510,9 +513,9 @@
     "failedToLoad": "Testni yuklab bo‘lmadi",
     "testNotFound": "Test topilmadi",
     "starting": "Boshlanmoqda…",
-    "noQuestionsFound": "Savollar topilmadi. Maʼlumotlar bazasi migratsiyasi va seed hali qoʻllanilmagan boʻlishi mumkin.",
-    "noSectionsFound": "Bu test uchun boʻlimlar topilmadi. Seed maʼlumotlarini ishga tushiring.",
-    "noQuestionsSeed": "Bu test uchun savollar topilmadi. Seed maʼlumotlarini ishga tushiring.",
+    "noQuestionsFound": "Bu test hozircha mavjud emas. Boshqasini tanlang.",
+    "noSectionsFound": "Bu test hozircha mavjud emas. Boshqasini tanlang.",
+    "noQuestionsSeed": "Bu test hozircha mavjud emas. Boshqasini tanlang.",
     "practiceTag": "Listening amaliyoti",
     "sectionsLabel": "boʻlim",
     "part": "Qism",
@@ -1461,7 +1464,7 @@
       "q1": "Sunʼiy intellekt bahosi qanchalik aniq?",
       "a1": "Sunʼiy intellekt ochiq IELTS mezonlari boʻyicha baholaydi. Bu taxminiy baho: rasmiy ballni faqat imtihonning oʻzi beradi.",
       "q2": "Bepul nima qilsa boʻladi?",
-      "a2": "Writing va Speaking tekshiriladigan bitta toʻliq sinov testini topshirish. Karta kerak emas.",
+      "a2": "Writing va Speaking tekshiriladigan bitta toʻliq sinov testini hamda dastlabki 3 ta Reading va 3 ta Listening testini topshirish. Karta kerak emas.",
       "q3": "Telefondan shugʻullansa boʻladimi?",
       "a3": "Ha, sayt telefon, planshet va kompyuterda ishlaydi.",
       "q4": "Obunani qanday bekor qilaman?",
@@ -1602,7 +1605,8 @@
     "why": "Nega bu javob to‘g‘ri",
     "passage": "Matn",
     "failed": "Xatolaringizni yuklab bo‘lmadi.",
-    "question": "{{n}}-savol"
+    "question": "{{n}}-savol",
+    "noNote": "Bu savolga hozircha izoh yoʻq."
   },
   "plans": {
     "period": "Obuna muddati",
@@ -1666,7 +1670,7 @@
       "progressSub": "Ballaringiz va ularning oʻzgarishi"
     },
     "q1": "Saytni sinab koʻrishga bepul variant yetadimi?",
-    "a1": "Ha. Bitta toʻliq sinov testini topshirasiz, Writing va Speakingni sunʼiy intellekt tekshiradi. Karta kerak emas.",
+    "a1": "Ha. Bitta toʻliq sinov testini topshirasiz, Writing va Speakingni sunʼiy intellekt tekshiradi. Dastlabki 3 ta Reading va 3 ta Listening testi ham bepul. Karta kerak emas.",
     "q2": "1, 3 va 12 oy nimasi bilan farq qiladi?",
     "a2": "Faqat narxi bilan. Har qanday muddat Proni toʻliq ochadi. Muddat qancha uzun boʻlsa, bir oy shuncha arzon.",
     "q3": "Obuna oʻzi uzayadimi?",

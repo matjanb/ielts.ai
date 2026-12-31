@@ -297,7 +297,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
     }
     if (ent.subscribed) return
     const area = areaOf(pathname)
-    if (area && ent.locked.includes(area)) router.replace('/subscription')
+    if (area && ent.locked.includes(area)) router.replace(`/subscription?from=${area}`)
   }, [ent, pathname, router])
 
   // Current page label for breadcrumb
@@ -397,7 +397,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
                     : <span style={{ position: 'absolute', left: 12, right: 12, bottom: 9, borderTop: '1px solid var(--border)' }} />}
                 </div>
               )}
-              <Link href={locked ? '/subscription' : resumeMock ? '/mock-tests/run' : href}
+              <Link href={locked ? `/subscription?from=${key}` : resumeMock ? '/mock-tests/run' : href}
                 onClick={e => {
                   if (isMobile) setMobileNavOpen(false)
                   // The mock may have been finished (and cleared) since load.
@@ -647,13 +647,23 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
           }}>
             {TAB_ITEMS.map(({ href, icon, key }) => {
               const active = href === '/dashboard' ? pathname === '/dashboard' : pathname.startsWith(href)
+              // the same lock as in the side menu: a closed part says so before the tap
+              const locked = lockedSet.has(key)
               return (
-                <Link key={href} href={href} style={{
+                <Link key={href} href={locked ? `/subscription?from=${key}` : href} aria-current={active ? 'page' : undefined} style={{
                   flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                   gap: 3, padding: '8px 0 9px', textDecoration: 'none',
                   color: active ? 'var(--accent)' : 'var(--text-3)',
                 }}>
-                  <NavIcon name={icon} size={21} color={active ? 'var(--accent)' : 'var(--text-3)'} strokeWidth={active ? 2.2 : 1.8} />
+                  <span style={{ position: 'relative', display: 'flex' }}>
+                    <NavIcon name={icon} size={21} color={active ? 'var(--accent)' : 'var(--text-3)'} strokeWidth={active ? 2.2 : 1.8} />
+                    {locked && (
+                      <span style={{ position: 'absolute', right: -9, top: -5, display: 'grid', placeItems: 'center', width: 15, height: 15, borderRadius: 999, background: 'var(--bg)' }}>
+                        <NavIcon name="lock" size={10} color="var(--text-3)" strokeWidth={2.2} />
+                        <span className="sr-only">{t('freeTier.navLock')}</span>
+                      </span>
+                    )}
+                  </span>
                   <span style={{ fontSize: 10, fontWeight: active ? 700 : 500, letterSpacing: '0.01em', maxWidth: '100%', padding: '0 2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t(`dashboard.${key}`)}</span>
                 </Link>
               )

@@ -108,7 +108,7 @@ export function FocusPractice({ skill }: { skill: 'reading' | 'listening' }) {
           const pct = r.accuracy != null ? Math.round(r.accuracy * 100) : null
           const color = r.measured && r.accuracy != null ? barColor(r.accuracy) : 'var(--text-3)'
           return (
-            <Link key={r.type} href={locked ? '/subscription' : `/${skill}/practice?type=${r.type}`} title={locked ? t('freeTier.navLock') : undefined} style={{ textDecoration: 'none' }}>
+            <Link key={r.type} href={locked ? '/subscription?from=practice' : `/${skill}/practice?type=${r.type}`} title={locked ? t('freeTier.navLock') : undefined} style={{ textDecoration: 'none' }}>
               <div className="focus-row" style={{
                 display: 'flex', alignItems: 'center', gap: 14, padding: '12px 14px', borderRadius: 12,
                 border: `1px solid ${isFocus ? 'var(--accent)' : 'var(--border)'}`,

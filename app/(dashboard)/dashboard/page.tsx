@@ -95,7 +95,7 @@ function SkillTile({ skill, score, delta, locked }: { skill: string; score?: num
   const skillLabel = t('dash.skill' + skill.charAt(0).toUpperCase() + skill.slice(1))
   const note: React.CSSProperties = { fontSize: 12, fontWeight: 600, padding: '3px 9px', borderRadius: 999, background: 'var(--bg-elev)', whiteSpace: 'nowrap' }
   return (
-    <Link href={locked ? '/subscription' : SKILL_HREFS[skill] ?? '/dashboard'} className="skill-tile" style={{ textDecoration: 'none', display: 'block' }}
+    <Link href={locked ? `/subscription?from=${skill}` : SKILL_HREFS[skill] ?? '/dashboard'} className="skill-tile" style={{ textDecoration: 'none', display: 'block' }}
       aria-label={locked ? `${skillLabel}: ${t('dash.proLocked')}` : undefined}>
       <div className="card" style={{ padding: 22, position: 'relative', overflow: 'hidden', height: '100%', minHeight: 178, background: SKILL_TINT[skill], display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, marginBottom: 12 }}>
