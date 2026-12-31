@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { clearKeptEssay, hasKeptEssay } from '@/lib/utils/keptEssay'
@@ -59,6 +60,8 @@ export function KeptEssayCard() {
         {note && (
           <p role="alert" style={{ margin: '8px 0 0', fontSize: 13, lineHeight: 1.5, color: 'var(--danger)' }}>
             {note === 'limit' ? t('dash.keptEssayLimit') : t('common.unavailable')}
+            {/* A subscriber is not limited, so a plan does open the essay. */}
+            {note === 'limit' && <>{' '}<Link href="/subscription" style={{ color: 'var(--accent)', fontWeight: 600 }}>{t('freeTier.usedCta')}</Link></>}
           </p>
         )}
       </div>
