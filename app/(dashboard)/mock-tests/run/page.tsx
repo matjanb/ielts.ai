@@ -33,6 +33,7 @@ function stepsOf(m: CurrentMock): MockSkill[] {
 }
 
 class OtherAccount extends Error {}
+class NotCounted extends Error {}
 
 export default function MockRunPage() {
   const { t } = useLanguage()
@@ -42,6 +43,7 @@ export default function MockRunPage() {
   const [userId, setUserId] = useState<string | null>(null)
   const [state, setState] = useState<'wait' | 'ok' | 'error'>('wait')
   const [saveFailed, setSaveFailed] = useState(false)
+  const [notCounted, setNotCounted] = useState(false)
   const [saving, setSaving] = useState(false)
   const [stepIdx, setStepIdx] = useState(0)
   const [bands, setBands] = useState<Partial<Record<MockSkill, number>>>({})
@@ -99,15 +101,20 @@ export default function MockRunPage() {
   // The server dedupes on the mock id (so an F5 of this screen can't append a
   // duplicate history row) and keeps no overall for partial mocks, whose 1-2
   // section average isn't a real IELTS overall.
-  const record = useCallback(async (m: CurrentMock, overallBand?: number) => {
+  const record = useCallback(async (m: CurrentMock, finished?: Partial<Record<MockSkill, number>>) => {
     // Another tab may have signed in as somebody else since the page opened.
     const { user } = await getUser()
     if (!user || user.id !== userId) throw new OtherAccount()
     const res = await fetch('/api/mock/overall', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mockId: m.id, overall: overallBand, skills: stepsOf(m), essays: m.essays }),
+      body: JSON.stringify({
+        mockId: m.id, startedAt: m.startedAt, skills: stepsOf(m), essays: m.essays,
+        bands: finished, tests: { listening: m.listeningTestId, reading: m.readingTestId },
+      }),
     })
+    // The server has no trace of one of the grades: trying again changes nothing.
+    if (res.status === 409) throw new NotCounted()
     if (!res.ok) throw new Error(`mock result ${res.status}`)
   }, [userId])
 
@@ -116,12 +123,13 @@ export default function MockRunPage() {
     if (!mock || overall == null) return
     setSaveFailed(false)
     setSaving(true)
-    record(mock, overall).catch(e => {
+    record(mock, bands).catch(e => {
       // The mock stays under its owner's key; the page opens again for whoever is signed in now.
       if (e instanceof OtherAccount) window.location.reload()
+      else if (e instanceof NotCounted) setNotCounted(true)
       else setSaveFailed(true)
     }).finally(() => setSaving(false))
-  }, [mock, overall, record])
+  }, [mock, overall, bands, record])
   useEffect(() => {
     if (!allDone || overall == null || savedRef.current) return
     savedRef.current = true
@@ -219,6 +227,7 @@ export default function MockRunPage() {
           ))}
         </div>
 
+        {notCounted && <p role="status" style={{ margin: '0 0 12px', fontSize: 14, lineHeight: 1.6, textAlign: 'center', color: 'var(--text-2)' }}>{t('mock.notCounted')}</p>}
         {saveFailed ? (
           <div role="alert" className="card" style={{ padding: 18, textAlign: 'center' }}>
             <p style={{ margin: '0 0 12px', fontSize: 14.5, lineHeight: 1.6, color: 'var(--text)' }}>{t('mock.notSaved')}</p>

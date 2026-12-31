@@ -17,8 +17,8 @@ kz: Мата сарғыш жасыл болып шығады, тек кейін,
 uz: Mato sarg'ish yashil bo'lib chiqadi, faqat keyin, "as the air reaches it, turns blue".
 kg: Кездеме саргыч жашыл болуп чыгат, кийин гана, "as the air reaches it, turns blue".
 4 24
-en: "The Indian plant contained far more of the dye" than woad did, so its blue was stronger.
-ru: "The Indian plant contained far more of the dye", чем вайда, поэтому его цвет был сильнее.
+en: "The Indian plant contained far more of the dye" than woad did.
+ru: "The Indian plant contained far more of the dye", чем вайда.
 kz: "The Indian plant contained far more of the dye", яғни вайдадан гөрі бояуы әлдеқайда көп болған.
 uz: "The Indian plant contained far more of the dye", ya'ni unda vaydaga qaraganda bo'yoq ancha ko'p bo'lgan.
 kg: "The Indian plant contained far more of the dye", башкача айтканда, вайдага караганда боёгу алда канча көп болгон.

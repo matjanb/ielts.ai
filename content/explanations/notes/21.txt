@@ -11,11 +11,11 @@ kz: Жолда "More than half of the ice survived", демек мұздың к�
 uz: Yo'lda "More than half of the ice survived", demak muzning ko'p qismi erimagan.
 kg: Жолдо "More than half of the ice survived", демек муздун көп бөлүгү эриген эмес.
 3 -
-en: The passage says that Tudor was imprisoned for debt and later paid off his debts, but it never says that his family paid them.
-ru: В тексте сказано, что Тюдор сидел в тюрьме за долги и позже их выплатил, но о том, что платила семья, ничего нет.
-kz: Мәтінде Тюдордың қарызы үшін түрмеге отырғаны, кейін оны төлегені айтылады, бірақ отбасы төлегені туралы ештеңе жоқ.
-uz: Matnda Tudor qarzi uchun qamalgani va keyin uni to'lagani aytilgan, lekin oilasi to'lagani haqida hech narsa yo'q.
-kg: Текстте Тюдор карызы үчүн камалганы жана кийин аны төлөгөнү айтылат, бирок үй-бүлөсү төлөгөнү тууралуу эч нерсе жок.
+en: The passage says that Tudor was imprisoned for debt, but nothing about visits from his family.
+ru: В тексте сказано, что Тюдор сидел в тюрьме за долги, но о том, навещала ли его семья, ничего нет.
+kz: Мәтінде Тюдордың қарызы үшін түрмеге отырғаны айтылады, бірақ отбасы оған барғаны туралы ештеңе жоқ.
+uz: Matnda Tudor qarzi uchun qamalgani aytilgan, lekin oilasi uni ko'rgani borgani haqida hech narsa yo'q.
+kg: Текстте Тюдор карызы үчүн камалганы айтылат, бирок үй-бүлөсү ага барганы тууралуу эч нерсе жок.
 4 16
 en: The condition was the opposite: they had to sell chilled drinks "at the same price as ordinary ones".
 ru: Условие было обратным: холодные напитки надо было продавать "at the same price as ordinary ones".

@@ -1,3 +1,4 @@
+import { firstName } from '@/lib/utils/firstName'
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '../types/database'
@@ -43,11 +44,10 @@ export async function digestForUser(db: Db, userId: string, now = new Date()): P
     getResourceForSignal(db, primary),
     db.from('profiles').select('full_name, preferred_language').eq('id', userId).maybeSingle(),
   ])
-  const fullName = profileRes.data?.full_name ?? null
 
   const language = profileRes.data?.preferred_language ?? null
   const content = await composeDigest({
-    firstName: fullName ? fullName.trim().split(/\s+/)[0] : null,
+    firstName: firstName(profileRes.data?.full_name),
     language,
     signal: primary,
     resource,
@@ -80,6 +80,7 @@ async function activeUserIds(db: Db, days: number): Promise<string[]> {
   ])
   const ids = new Set<string>()
   for (const res of [attempts, writing, speaking, events]) {
+    if (res.error) console.error('[agent/digest] active students', res.error.message)
     for (const row of res.data ?? []) ids.add(row.user_id)
   }
   return [...ids].slice(0, MAX_USERS_PER_RUN)

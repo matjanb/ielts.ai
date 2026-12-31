@@ -11,7 +11,7 @@ The end came gradually. Machines capable of manufacturing ice had been demonstra
 @TFNG
 Tudor had to purchase a ship because others were unwilling to transport his ice. => TRUE ~ No shipowner would agree to carry it
 Most of the ice sent to Martinique had melted by the time it arrived. => FALSE ~ More than half of the ice survived the three-week voyage
-Tudor's family paid the debts for which he was sent to prison. => NOT GIVEN ~ he was imprisoned for debt on more than one occasion
+Tudor's family visited him when he was in prison. => NOT GIVEN ~ he was imprisoned for debt on more than one occasion
 Bar owners who received free ice had to charge more for cold drinks. => FALSE ~ on condition that they sold chilled drinks at the same price
 The sawdust used by Tudor cost him very little. => TRUE ~ were happy to give away
 The ice cutter was designed by Tudor himself. => FALSE ~ Nathaniel Wyeth, invented a cutter

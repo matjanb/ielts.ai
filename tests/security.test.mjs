@@ -29,7 +29,7 @@ const { NextRequest } = await import('next/server')
 
 test('after sign-in, only paths on this site are allowed', () => {
   assert.equal(safeNextPath('/dashboard/settings?tab=1'), '/dashboard/settings?tab=1')
-  for (const bad of ['https://evil.com', '//evil.com', '/\\evil.com', '/\t/evil.com', '/\n/evil.com', 'evil.com', '', null, 'javascript:alert(1)', '/' + 'a'.repeat(600)]) {
+  for (const bad of ['/.//evil.com', '/a/..//evil.com', 'https://evil.com', '//evil.com', '/\\evil.com', '/\t/evil.com', '/\n/evil.com', 'evil.com', '', null, 'javascript:alert(1)', '/' + 'a'.repeat(600)]) {
     assert.equal(safeNextPath(bad), '/dashboard', String(bad))
   }
 })

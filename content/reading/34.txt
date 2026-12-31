@@ -16,7 +16,7 @@ The lichens that were sent into space grew more quickly after their return. => N
 The lichens growing in European cities now are not all the same as those of the past. => TRUE ~ though not always the same ones
 @GAP ONE WORD ONLY | notes | The importance of lichens
 Dating rocks: the ___ of a lichen shows how long a rock has been exposed => size ~ the size of the largest lichen on a rock
-Making soil: lichens attack stone by producing ___ => acids ~ They produce acids that eat into the surface of a stone
+Making soil: lichens attack stone by producing ___ => acid(s) ~ They produce acids that eat into the surface of a stone
 Deserts: lichens prevent ___ from being blown away => sand ~ hold the sand in place
 Dyes: orchil was used instead of a colour that came from ___ => shellfish ~ the costly purple that the Romans obtained from shellfish
 Dyes: in Scotland, coloured wool was believed to be protected against ___ => moths ~ a smell that was said to keep moths away
@@ -48,7 +48,7 @@ Some volunteers are not given enough respect. => B ~ are treated with less consi
 @GAP NO MORE THAN TWO WORDS | sentences
 The object discovered by Hanny van Arkel is an enormous ___ of gas. => cloud ~ a cloud of gas the size of our own galaxy
 The people of Louisiana used ___ to collect air. => plastic buckets // buckets ~ take samples with plastic buckets
-Computers now deal with the simpler ___, leaving the rest to volunteers. => pictures ~ The easy pictures go to the computer and the difficult ones to people
+Computers now deal with the simpler ___, leaving the rest to volunteers. => pictures // images // photographs ~ The easy pictures go to the computer and the difficult ones to people
 ### hard | Winner takes all
 Why do a few people at the top of so many professions earn so much more than the rest?
 In 1801 Elizabeth Billington, the most celebrated soprano of her day, earned somewhere between ten and fifteen thousand pounds for a season of singing in London. It was a sensational sum, and people talked about it for years. Seventy years later the economist Alfred Marshall used her as an example. However great her talent, he observed, 'the number of persons who can be reached by a human voice is strictly limited', and so her earnings must be limited too. Marshall was a careful man, and he added that this might not always be so. He died in 1924, just as the gramophone and the radio were proving him right.

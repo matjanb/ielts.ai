@@ -87,7 +87,10 @@ export async function updateSession(request: NextRequest) {
   const isAuthRoute = pathname === '/login' || pathname === '/signup'
 
   if (needsAuth && !user && !authDown) {
-    return NextResponse.redirect(new URL('/login', request.url))
+    // The page they were going to: the sign-in brings them back to it.
+    const login = new URL('/login', request.url)
+    if (pathname !== '/dashboard') login.searchParams.set('next', pathname + request.nextUrl.search)
+    return NextResponse.redirect(login)
   }
 
   if (isAuthRoute && user) {

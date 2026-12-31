@@ -15,7 +15,7 @@ Annan had worked in the same factory as Knight. => NOT GIVEN ~ One of the visito
 Annan was unable to show any early work of his own. => TRUE ~ was able to produce nothing that he had made before he saw hers
 Knight was a rich woman when she died. => FALSE ~ she left less than three hundred dollars
 @GAP ONE WORD ONLY | notes | The history of the bag
-Before the paper bag: goods were often sold in a paper ___ => cone ~ a sheet of paper twisted into a cone
+Before the paper bag: goods were often sold in paper twisted into a ___ => cone ~ a sheet of paper twisted into a cone
 Knight's first model: was made of wood; a second one was made of ___ => iron ~ she needed a model in iron
 The court case: Knight presented drawings and parts of her ___ as proof => diary ~ pages from her diary
 1883: Stilwell's bag had folded ___, so that it took up less space => sides ~ patented a bag with pleated sides

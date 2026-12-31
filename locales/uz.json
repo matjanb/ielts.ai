@@ -233,7 +233,7 @@
     "signUpLink": "Ro'yxatdan o'tish",
     "signInLink": "Kirish",
     "orContinueWith": "Yoki quyidagi orqali davom eting",
-    "googleBtn": "Google orqali kirish",
+    "googleBtn": "Google orqali davom etish",
     "agreeToTerms": "Hisob yaratish orqali siz quyidagilarga rozilik bildirasiz:",
     "termsLink": "Foydalanish shartlari",
     "andWord": "va",
@@ -251,7 +251,8 @@
     "resendEmailLoading": "Yuborilmoqda…",
     "resendEmailSent": "Xat yuborildi! Kiruvchi xatlarni tekshiring.",
     "errorEmailNotConfirmed": "Avval elektron pochtangizni tasdiqlang. Kiruvchi xatlar yoki spam papkasini tekshiring.",
-    "minChars": "Kamida 8 ta belgi"
+    "minChars": "Kamida 8 ta belgi",
+    "errorLinkExpired": "Bu havola endi ishlamaydi. Parol bilan kiring yoki yangi havola soʻrang."
   },
   "bro": {
     "title": "Bro, IELTS o'qituvchisi",
@@ -443,7 +444,7 @@
     "haveChange": "Boshqa muddat kerakmi? Bizga yozing, ikkinchi obunasiz tarifni almashtiramiz:",
     "trustPay": "Paddle orqali xavfsiz to‘lov",
     "trustRefund": "Birinchi to‘lovdan keyin 7 kun ichida pulni qaytarish",
-    "trustCancel": "Istalgan vaqtda bekor qilish",
+    "trustCancel": "Sozlamalarda istalgan vaqtda bekor qilish mumkin",
     "trustAccess": "To‘lovdan so‘ng darhol kirish",
     "signOut": "Chiqish"
   },
@@ -864,6 +865,7 @@
     "refresh": "Progressni yangilash",
     "finishClear": "Tugatish va tozalash",
     "notSaved": "Natija hali tarixingizga saqlanmadi: aloqa yo‘q. Sahifani yopmasdan, qaytadan urinib ko‘ring.",
+    "notCounted": "Ballaringiz shu yerda ko'rsatilgan, lekin umumiy ballni «Taraqqiyot» bo'limiga qo'shib bo'lmadi.",
     "discard": "Sinovni bekor qilish",
     "noMock": "Faol sinov yo‘q.",
     "fbListening": "Listening testi",
@@ -1385,11 +1387,11 @@
       "intro": "Tagiga chizilgan joyda ball yoʻqoladi. Bosing, tuzatish va qoidani koʻrasiz.",
       "fixLabel": "tuzatishni koʻrsatish",
       "e1t": "People allaqachon koʻplik",
-      "e1": "Bitta odam — person, koʻp odam — people. -s qoʻshimchasi kerak emas.",
+      "e1": "Bitta odam — person, koʻp odam — people. -\u2060s qoʻshimchasi kerak emas.",
       "e2t": "Agree — feʼl",
       "e2": "Uning oldidan am qoʻyilmaydi: I agree, I disagree.",
       "e3t": "Education — «u»",
-      "e3": "Present Simple da he, she, it dan keyin feʼlga -s qoʻshiladi: education gives.",
+      "e3": "Present Simple da he, she, it dan keyin feʼlga -\u2060s qoʻshiladi: education gives.",
       "e4t": "Depend dan keyin on keladi",
       "e4": "Har doim depend on, hech qachon depend of emas.",
       "all": "Toʻrttasi ham topildi.",
@@ -1813,7 +1815,7 @@
   "words": {
     "title": "So'zlar ro'yxati",
     "sub": "Misol va ovozi bilan so'z va idiomalar: {{n}}",
-    "search": "So'z, ma'no yoki mavzu bo'yicha qidirish",
+    "search": "Soʻz, maʼno yoki mavzu",
     "none": "Hech narsa topilmadi",
     "word": "So'z",
     "definition": "Ma'nosi",

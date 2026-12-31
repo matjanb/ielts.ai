@@ -3,6 +3,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { useEarlyInput } from '@/lib/hooks/useEarlyInput'
 
 /** The card of the password pages, in the look of the sign-in page. */
 export function AuthCard({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
@@ -24,13 +25,14 @@ export function AuthField({ label, type, value, onChange, autoComplete, placehol
   const { t } = useLanguage()
   const id = useId()
   const [shown, setShown] = useState(false)
+  const inputRef = useEarlyInput(onChange)
   const secret = type === 'password'
 
   return (
     <div>
       <label htmlFor={id} style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--text-2)', marginBottom: 6 }}>{label}</label>
       <div style={{ position: 'relative' }}>
-        <input id={id} type={secret && shown ? 'text' : type} value={value} onChange={e => onChange(e.target.value)} required
+        <input ref={inputRef} id={id} type={secret && shown ? 'text' : type} value={value} onChange={e => onChange(e.target.value)} required
           autoComplete={autoComplete} placeholder={placeholder}
           className="border border-[var(--border-strong)] focus:border-[var(--accent)]"
           style={{ width: '100%', padding: secret ? '11px 46px 11px 14px' : '11px 14px', borderRadius: 8, fontSize: 16, background: 'var(--bg-elev)', color: 'var(--text)', outline: 'none', boxSizing: 'border-box' }} />

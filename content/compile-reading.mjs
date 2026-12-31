@@ -64,13 +64,13 @@ export function compile(file) {
           const [q, a, ev] = split(l)
           if (how !== 'questions' && q.split('___').length !== 2) E(`${at} gap missing: ${q}`)
           for (const alt of a.split(' // ')) {
-            const plain = alt.replace(/\([^)]*\)/g, '').trim()
+            const plain = alt.replace(/\([^)]*\)/g, '').split('/')[0].trim() // "colour/color": the passage has the first
             if (words(plain) > max && !(num_ && words(plain) <= max + 1)) E(`${at} answer over the limit: ${alt}`)
             const inText = NUMBERS[plain] ?? plain // "9" is allowed where the passage says "nine"
             if (!new RegExp(`(^|[^A-Za-z])${inText.replace(/[.*+?^$()|[\]\\]/g, '\\$&')}([^A-Za-z]|$)`, 'i').test(body)) E(`${at} answer not in the text: ${alt}`)
             if (new RegExp(`\\b${plain.replace(/[.*+?^$()|[\]\\]/g, '\\$&')}\\b`, 'i').test(q)) E(`${at} the question gives the answer away: ${q}`)
           }
-          if (!ev.split(' ^^ ').some(f => sentence(body, f).toLowerCase().includes(a.split(' // ')[0].replace(/\([^)]*\)/g, '').trim().toLowerCase()))) E(`${at} evidence sentence lacks the answer ${a}`)
+          if (!ev.split(' ^^ ').some(f => sentence(body, f).toLowerCase().includes(a.split(' // ')[0].replace(/\([^)]*\)/g, '').split('/')[0].trim().toLowerCase()))) E(`${at} evidence sentence lacks the answer ${a}`)
           if (used.has(a)) E(`${at} answer used twice: ${a}`)
           used.add(a)
           add('fill_blank', intro + q, a, ev)

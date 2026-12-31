@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getApiUser, err, guarded } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { stopCharges } from '@/lib/paddle/closeAccount.server'
+import { customersOf } from '@/lib/paddle/customers.server'
 import { deleteAllRecordings } from '@/lib/services/speakingAudio.server'
 import { reportError } from '@/lib/monitoring/report.server'
 
@@ -17,7 +18,7 @@ export const POST = guarded(async () => {
 
   const admin = createAdminClient()
   const { data: profile, error: profileErr } = await admin
-    .from('profiles').select('id, stripe_customer_id, subscription_status').eq('id', user.id).maybeSingle()
+    .from('profiles').select('id, stripe_customer_id, subscription_status, subscription_source').eq('id', user.id).maybeSingle()
   if (profileErr) {
     await reportError('account deletion: profile not read', profileErr)
     return err('Could not delete the account. Please try again.', 500)
@@ -25,7 +26,8 @@ export const POST = guarded(async () => {
 
   if (profile) {
     try {
-      await stopCharges(profile)
+      // Historic column name; it holds a Paddle customer id (see the webhook).
+      await stopCharges(profile, await customersOf(admin, user.id, profile.stripe_customer_id))
     } catch (e) {
       await reportError('account deletion: subscription not cancelled', e)
       return err('We could not cancel your subscription, so your account was not deleted. Please contact support and we will do it for you.', 502)

@@ -16,7 +16,7 @@ Hill believed that the envelope would be more popular than the stamp. => TRUE ~ 
 The Post Office earned more money as soon as the price of letters was reduced. => FALSE ~ It took more than thirty years
 @GAP ONE WORD ONLY | notes | The development of the postage stamp
 Hill's research: the cost of ___ letters was tiny compared with other costs => carrying ~ the cost of actually carrying a letter
-The Penny Black: the ___ of the stamp was soon changed, because marks on it were hard to see => colour ~ the colour of the stamp had been changed to red
+The Penny Black: the ___ of the stamp was soon changed, because marks on it were hard to see => colour/color ~ the colour of the stamp had been changed to red
 1840s: ___ were needed to separate stamps => scissors ~ had to be cut from the sheet with scissors
 Results: more people wanted to be able to ___ letters as well as write them => read ~ an encouragement to learn to read and write
 1874: the new union assumed that each letter would be followed by an ___ => answer ~ every letter would receive an answer

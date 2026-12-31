@@ -21,7 +21,9 @@ export const POST = guarded(async (request: NextRequest) => {
   }
 
   const { question_text, correct_answer, user_answer, passage_text } = body
-  if (!question_text?.trim() || !correct_answer) {
+  // An array has a length too, and could carry any amount of text.
+  if ([question_text, correct_answer, user_answer ?? '', passage_text ?? ''].some(v => typeof v !== 'string')) return err('Invalid request body', 400)
+  if (!question_text.trim() || !correct_answer) {
     return err('question_text and correct_answer are required', 400)
   }
   // Upper bounds — passage is the only large field; the rest are short answers.

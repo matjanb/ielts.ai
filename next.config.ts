@@ -13,7 +13,7 @@ const isDev = process.env.NODE_ENV !== "production";
 const csp = [
   `default-src 'self'`,
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://cdn.paddle.com https://*.paddle.com https://challenges.cloudflare.com`,
-  `style-src 'self' 'unsafe-inline'`,
+  `style-src 'self' 'unsafe-inline' https://cdn.paddle.com`,
   `img-src 'self' data: blob: https://*.supabase.co https://*.paddle.com`,
   `font-src 'self' data:`,
   `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.paddle.com https://challenges.cloudflare.com`,

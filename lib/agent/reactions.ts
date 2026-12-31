@@ -7,6 +7,7 @@
 // Honesty rules: a decline never gets praise, and a low band (< 4) never gets
 // a celebratory closer even when it improved — quiet encouragement instead.
 
+import { firstName } from '@/lib/utils/firstName'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database, SkillType } from '../types/database'
 // Explicit .ts extension so plain Node (calibration scripts, future cron
@@ -132,7 +133,6 @@ export async function buildInstantReaction(
     a => moduleTestIds.has(a.test_id) && a.id !== excludeAttemptId
   )
   const prevBand = prior.length ? prior[prior.length - 1].band_score : null
-  const fullName = profileRes.data?.full_name ?? null
 
   // Consecutive tests at exactly this band, counting backwards incl. this one.
   let sameBandStreak = 1
@@ -146,7 +146,7 @@ export async function buildInstantReaction(
     delta: prevBand !== null ? Math.round((band - prevBand) * 10) / 10 : null,
     testsCount: prior.length + 1,
     sameBandStreak,
-    firstName: fullName ? fullName.trim().split(/\s+/)[0] : null,
+    firstName: firstName(profileRes.data?.full_name),
   }
   ctx.text = renderReaction(profileRes.data?.preferred_language ?? 'en', ctx)
   return ctx

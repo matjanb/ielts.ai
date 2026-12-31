@@ -21,6 +21,7 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 const STORAGE_KEY = 'ielts-ai-lang'
+const SAVED_KEY = 'ielts-ai-lang-saved'
 const DEFAULT_LANG: Language = 'en'
 
 async function loadTranslations(lang: Language): Promise<Translations> {
@@ -41,6 +42,20 @@ function resolve(obj: Translations, key: string): string {
     cur = (cur as Record<string, unknown>)[part]
   }
   return typeof cur === 'string' ? cur : key
+}
+
+/**
+ * Copies the language chosen in this browser to the student's profile: the coach,
+ * the emails and Telegram read it there. Most students choose it on the home page,
+ * before they have an account, so the cabinet calls this too.
+ */
+export async function saveLanguage(userId: string) {
+  const lang = localStorage.getItem(STORAGE_KEY)
+  const saved = `${userId}:${lang}`
+  if (!lang || localStorage.getItem(SAVED_KEY) === saved) return
+  const { createClient } = await import('@/lib/supabase/client')
+  const { error } = await createClient().from('profiles').update({ preferred_language: lang }).eq('id', userId)
+  if (!error) localStorage.setItem(SAVED_KEY, saved)
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -72,11 +87,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     ;(async () => {
       try {
         const { createClient } = await import('@/lib/supabase/client')
-        const supabase = createClient()
-        const { data } = await supabase.auth.getUser()
-        if (data.user) {
-          await supabase.from('profiles').update({ preferred_language: lang }).eq('id', data.user.id)
-        }
+        const { data } = await createClient().auth.getUser()
+        if (data.user) await saveLanguage(data.user.id)
       } catch { /* signed out or offline — localStorage still has it */ }
     })()
   }

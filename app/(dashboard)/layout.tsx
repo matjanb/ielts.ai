@@ -6,7 +6,7 @@ import { takePendingPlan } from '@/lib/pendingPlan'
 import { usePathname, useRouter } from 'next/navigation'
 import { useTheme } from 'next-themes'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
-import { LanguageProvider, useLanguage } from '@/lib/i18n/LanguageContext'
+import { LanguageProvider, saveLanguage, useLanguage } from '@/lib/i18n/LanguageContext'
 import { ToastProvider, useToast } from '@/lib/toast'
 import { CommandPalette } from '@/components/ui/CommandPalette'
 import { SessionTracker } from '@/components/analytics/SessionTracker'
@@ -174,6 +174,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
       setUserName(name)
       setUserEmail(user.email ?? '')
       setUserInitials(name.split(' ').map((n: string) => n[0]).join('').slice(0, 2).toUpperCase())
+      saveLanguage(user.id).catch(() => { /* tried again with the next page */ })
       try {
         setNotifications(await getNotifications(user.id))
       } catch { /* notifications are best-effort */ }

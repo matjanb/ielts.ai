@@ -26,13 +26,13 @@ export async function GET(request: NextRequest) {
   const oauthErrorDescription = searchParams.get('error_description')
   if (oauthError) {
     console.error('[auth/callback] OAuth provider error:', oauthError, oauthErrorDescription)
-    return NextResponse.redirect(
-      `${origin}/login?error=${encodeURIComponent(oauthErrorDescription ?? oauthError)}`
-    )
+    // "Cancel" on Google's page is a choice, not an error.
+    const code = searchParams.get('error_code')
+    const cancelled = oauthError === 'access_denied' && !code
+    return NextResponse.redirect(`${origin}/login${cancelled ? '' : code === 'otp_expired' ? '?error=link' : '?error=auth_error'}`)
   }
 
   const code = searchParams.get('code')
-  const next = safeNextPath(searchParams.get('next'))
 
   if (!code) {
     console.error('[auth/callback] No code in callback — redirecting to login')
@@ -41,6 +41,8 @@ export async function GET(request: NextRequest) {
 
   try {
     const cookieStore = await cookies()
+    const next = safeNextPath(searchParams.get('next') ?? cookieStore.get('after_login')?.value)
+    cookieStore.delete({ name: 'after_login', path: '/auth' })
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -59,9 +61,7 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code)
     if (error) {
       console.error('[auth/callback] exchangeCodeForSession error:', error.message, error)
-      return NextResponse.redirect(
-        `${origin}/login?error=${encodeURIComponent(error.message)}`
-      )
+      return NextResponse.redirect(`${origin}/login?error=auth_error`)
     }
 
     // Referral attribution (first-touch). Covers email-confirm and OAuth — the

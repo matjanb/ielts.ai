@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
   const next = safeNextPath(searchParams.get('next'))
 
   if (!tokenHash || !type) {
-    return NextResponse.redirect(`${origin}/login?error=invalid_confirmation_link`)
+    return NextResponse.redirect(`${origin}/login?error=link`)
   }
 
   try {
@@ -49,7 +49,9 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash })
     if (error) {
       console.error('[auth/confirm] verifyOtp error:', error.message)
-      return NextResponse.redirect(`${origin}/login?error=${encodeURIComponent(error.message)}`)
+      // Our sign-in service failing for a moment does not make the link a dead one.
+      const refused = error.status !== undefined && error.status >= 400 && error.status < 500 && error.status !== 429
+      return NextResponse.redirect(`${origin}/login?error=${refused ? 'link' : 'auth_error'}`)
     }
 
     // Email-confirm signups never pass through /auth/callback, so referral +

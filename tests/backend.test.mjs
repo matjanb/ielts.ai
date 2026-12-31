@@ -113,11 +113,12 @@ function fakeDb(tables, files) {
   return { from, storage: { from: () => bucket }, auth: { admin: { deleteUser: async id => { fake.deleted.push(id); return { error: null } } } } }
 }
 
+const U1 = '11111111-1111-4111-8111-111111111111'
 let fake
 beforeEach(() => {
-  const tables = { profiles: [{ id: 'u1', subscription_status: 'free', subscription_expires_at: null, lifetime_access: false, stripe_customer_id: null }], ai_usage: [], anon_checker_usage: [] }
-  const files = ['u1/s1/full.wav', 'u1/s2/full.wav', 'u2/s1/full.wav']
-  fake = globalThis.fake = { user: { id: 'u1' }, tables, files, deleted: [], alerts: [], events: [], downloads: [], posts: [], patches: [], subs: [], paddleDown: false, dbDown: null, fails: null, telegram: [], ai: async () => { throw new Error('no AI') } }
+  const tables = { profiles: [{ id: U1, subscription_status: 'free', subscription_expires_at: null, lifetime_access: false, stripe_customer_id: null }], ai_usage: [], anon_checker_usage: [] }
+  const files = [`${U1}/s1/full.wav`, `${U1}/s2/full.wav`, 'u2/s1/full.wav']
+  fake = globalThis.fake = { user: { id: U1 }, tables, files, deleted: [], alerts: [], events: [], downloads: [], posts: [], asked: [], patches: [], subs: [], paddleDown: false, dbDown: null, fails: null, telegram: [], ai: async () => { throw new Error('no AI') } }
   fake.db = fakeDb(tables, files)
   process.env.PADDLE_API_KEY = 'test'
   process.env.NEXT_PUBLIC_PADDLE_ENV = 'sandbox'
@@ -125,6 +126,7 @@ beforeEach(() => {
 globalThis.fetch = async (url, init = {}) => {
   const u = new URL(url)
   assert.equal(u.origin, 'https://sandbox-api.paddle.com')
+  fake.asked.push(u.pathname + u.search)
   if (fake.paddleDown) return Response.json({ error: { code: 'internal_error' } }, { status: 500 })
   if (init.method === 'PATCH') { fake.patches.push([u.pathname, JSON.parse(init.body).status]); return Response.json({ data: {} }) }
   if (init.method === 'POST') { fake.posts.push([u.pathname, JSON.parse(init.body)]); return Response.json({ data: {} }) }
@@ -159,17 +161,17 @@ test('still rejects wrong and partial answers', () => {
 
 // ── Limits ──
 test('parallel requests cannot exceed the free allowance', async () => {
-  const gates = await Promise.all(Array.from({ length: 8 }, () => reserveAiUsage('u1', 'writing')))
+  const gates = await Promise.all(Array.from({ length: 8 }, () => reserveAiUsage(U1, 'writing')))
   assert.ok(gates.filter(g => !g.error).length <= 2)
   assert.ok(fake.tables.ai_usage.length <= 2)
 })
 test('a failed request gives the free try back, a paid-only feature stays closed', async () => {
-  const first = await reserveAiUsage('u1', 'speaking')
+  const first = await reserveAiUsage(U1, 'speaking')
   assert.equal(first.error, null)
-  assert.equal((await reserveAiUsage('u1', 'speaking')).error.status, 403)
+  assert.equal((await reserveAiUsage(U1, 'speaking')).error.status, 403)
   await first.release()
-  assert.equal((await reserveAiUsage('u1', 'speaking')).error, null)
-  assert.equal((await reserveAiUsage('u1', 'study_plan')).error.status, 403)
+  assert.equal((await reserveAiUsage(U1, 'speaking')).error, null)
+  assert.equal((await reserveAiUsage(U1, 'study_plan')).error.status, 403)
 })
 test('limits close when the database is down', async () => {
   subscribe(); fake.dbDown = 'ai_usage'
@@ -189,11 +191,11 @@ test('the essay checker quota holds under parallel requests and refunds failures
 // ── Account deletion ──
 test('deletion cancels only this user\'s subscription, removes their recordings, then the account', async () => {
   subscribe()
-  fake.subs = [{ id: 'sub_1', custom_data: { user_id: 'u1' } }, { id: 'sub_2', custom_data: { user_id: 'u2' } }]
+  fake.subs = [{ id: 'sub_1', custom_data: { user_id: U1 } }, { id: 'sub_2', custom_data: { user_id: 'u2' } }]
   assert.equal((await deleteAccount()).status, 200)
   assert.deepEqual(fake.posts, [['/subscriptions/sub_1/cancel', { effective_from: 'immediately' }]])
   assert.deepEqual(fake.files, ['u2/s1/full.wav'])
-  assert.deepEqual(fake.deleted, ['u1'])
+  assert.deepEqual(fake.deleted, [U1])
 })
 test('the account stays when the charges cannot be stopped', async () => {
   subscribe(); fake.paddleDown = true
@@ -205,13 +207,13 @@ test('the account stays when the charges cannot be stopped', async () => {
 test('a user who never paid can delete the account without Paddle', async () => {
   delete process.env.PADDLE_API_KEY
   assert.equal((await deleteAccount()).status, 200)
-  assert.deepEqual(fake.deleted, ['u1'])
+  assert.deepEqual(fake.deleted, [U1])
 })
 
 // ── Speaking ──
 test('only the user\'s own recording path is accepted', () => {
-  assert.equal(ownRecordingPath('u1/s1/full.wav', 'u1'), 'u1/s1/full.wav')
-  for (const bad of ['u2/s1/full.wav', 'u1/../u2/full.wav', 'u1/s1/../../u2/s1/full.wav', 'u1/full.wav', '', null, 7]) assert.equal(ownRecordingPath(bad, 'u1'), undefined)
+  assert.equal(ownRecordingPath(`${U1}/s1/full.wav`, U1), `${U1}/s1/full.wav`)
+  for (const bad of ['u2/s1/full.wav', `${U1}/../u2/full.wav`, `${U1}/s1/../../u2/s1/full.wav`, `${U1}/full.wav`, '', null, 7]) assert.equal(ownRecordingPath(bad, U1), undefined)
 })
 const turn = { part: 2, question: 'Describe a place.', answer: 'I would like to talk about a small town near the mountains where I grew up with my family and friends.' }
 test('someone else\'s recording is never opened, and a missing band is not invented', async () => {
@@ -322,7 +324,7 @@ test('a free mock whose first answer got lost can still be opened, an hour later
 
 test('a Telegram chat gets ten tries at a link code a day', async () => {
   process.env.TELEGRAM_WEBHOOK_SECRET = 's'
-  fake.tables.telegram_links = [{ user_id: 'u1', link_code: 'ABCDEFGH', link_code_expires_at: '2099-01-01T00:00:00Z', telegram_chat_id: null }]
+  fake.tables.telegram_links = [{ user_id: U1, link_code: 'ABCDEFGH', link_code_expires_at: '2099-01-01T00:00:00Z', telegram_chat_id: null }]
   const send = text => telegramWebhook({ headers: new Headers({ 'x-telegram-bot-api-secret-token': 's' }), json: async () => ({ message: { chat: { id: 42 }, text } }) })
   for (let i = 0; i < 10; i++) await send(`/start WRONG${String(i).padStart(3, '2')}`.replace(/[01]/g, '2'))
   await send('/start ABCDEFGH')
@@ -441,7 +443,7 @@ const challengeTests = () => {
   fake.tables.user_attempts = []
   fake.tables.challenges = []
 }
-const take = (...ids) => fake.tables.user_attempts.push(...ids.map(test_id => ({ user_id: 'u1', test_id, completed_at: '2026-12-01T00:00:00Z' })))
+const take = (...ids) => fake.tables.user_attempts.push(...ids.map(test_id => ({ user_id: U1, test_id, completed_at: '2026-12-01T00:00:00Z' })))
 const challenge = (more = {}) => makeChallenge(json({ type: 'reading', ...more }))
 const chosen = () => fake.tables.challenges.map(c => c.test_id)
 
@@ -487,15 +489,15 @@ test('a database failure in a challenge is an error, not "no code" or "Pro only"
   assert.equal((await join()).status, 403)
   subscribe()
   assert.equal((await join()).status, 200)
-  assert.equal(fake.tables.challenges[0].opponent_id, 'u1')
+  assert.equal(fake.tables.challenges[0].opponent_id, U1)
 })
 
 test('accuracy by question type counts only the student\'s own finished tests, each skill apart', async () => {
   fake.tables.tests = [{ id: 'r', type: 'reading' }, { id: 'l', type: 'listening' }, { id: 'w', type: 'writing' }]
   const done = '2026-12-01T00:00:00Z'
   fake.tables.user_attempts = [
-    { id: 'a1', user_id: 'u1', test_id: 'r', completed_at: done }, { id: 'a2', user_id: 'u1', test_id: 'l', completed_at: done },
-    { id: 'a3', user_id: 'u1', test_id: 'r', completed_at: null }, { id: 'a4', user_id: 'u2', test_id: 'r', completed_at: done },
+    { id: 'a1', user_id: U1, test_id: 'r', completed_at: done }, { id: 'a2', user_id: U1, test_id: 'l', completed_at: done },
+    { id: 'a3', user_id: U1, test_id: 'r', completed_at: null }, { id: 'a4', user_id: 'u2', test_id: 'r', completed_at: done },
   ]
   fake.tables.questions = [
     { id: 'q1', question_type: 'gap', question_subtype: null }, { id: 'q2', question_type: 'choice', question_subtype: null },
@@ -536,7 +538,7 @@ const lastDays = n => Array.from({ length: n }, (_, i) => n - 1 - i)   // oldest
 // Sessions on the given days back from today.
 const study = (days, perDay = 1, minutes = 10) => {
   const rows = fake.tables.study_sessions ??= []
-  for (const d of days) for (let i = 0; i < perDay; i++) rows.push({ id: `s${String(rows.length).padStart(5, '0')}`, user_id: 'u1', created_at: new Date(Date.now() - d * DAY).toISOString(), duration_minutes: minutes })
+  for (const d of days) for (let i = 0; i < perDay; i++) rows.push({ id: `s${String(rows.length).padStart(5, '0')}`, user_id: U1, created_at: new Date(Date.now() - d * DAY).toISOString(), duration_minutes: minutes })
 }
 const streak = () => streakRoute(json({ tzOffset: 0 }))
 const saved = () => { const { streak_freezes, streak_frozen_days, streak_last_award, updated_at } = fake.tables.profiles[0]; return { streak_freezes, streak_frozen_days, streak_last_award, updated_at } }
@@ -615,11 +617,11 @@ const say = text => bot({ message: { chat: { id: 42 }, from: { language_code: 'r
 const press = data => bot({ callback_query: { id: 'cb1', data, from: { language_code: 'ru' }, message: { chat: { id: 42 }, message_id: 7 } } })
 const linked = (profile = {}) => {
   Object.assign(fake.tables.profiles[0], { preferred_language: 'ru', ...profile })
-  fake.tables.telegram_links = [{ user_id: 'u1', telegram_chat_id: 42 }]
+  fake.tables.telegram_links = [{ user_id: U1, telegram_chat_id: 42 }]
 }
 const draft = () => {
   linked({ is_admin: true })
-  fake.tables.telegram_broadcasts = [{ id: 'b1', created_by: 'u1', status: 'draft', content: 'Hi' }]
+  fake.tables.telegram_broadcasts = [{ id: 'b1', created_by: U1, status: 'draft', content: 'Hi' }]
   return fake.tables.telegram_broadcasts[0]
 }
 
@@ -677,7 +679,7 @@ test('an admin hears it when a broadcast draft cannot be saved', async () => {
 test('a link code survives a failed plan read, and a paying student is not welcomed as a free one', async () => {
   subscribe()
   fake.tables.profiles[0].preferred_language = 'ru'
-  fake.tables.telegram_links = [{ user_id: 'u1', link_code: 'ABCDEFGH', link_code_expires_at: '2099-01-01T00:00:00Z', telegram_chat_id: null }]
+  fake.tables.telegram_links = [{ user_id: U1, link_code: 'ABCDEFGH', link_code_expires_at: '2099-01-01T00:00:00Z', telegram_chat_id: null }]
   const link = fake.tables.telegram_links[0]
   fake.dbDown = 'profiles'
   await say('/start ABCDEFGH')
@@ -699,14 +701,14 @@ test('results that cannot be read are not reported as "no finished tests yet"', 
   fake.dbDown = null
   await press('progress')
   assert.deepEqual(fake.telegram, [['cb1', undefined], [42, ru.noData]])
-  fake.tables.writing_submissions = [{ user_id: 'u1', band_score: 6.5, created_at: '2026-12-01T00:00:00Z' }]
+  fake.tables.writing_submissions = [{ user_id: U1, band_score: 6.5, created_at: '2026-12-01T00:00:00Z' }]
   await press('progress')
   assert.deepEqual(fake.telegram, [['cb1', undefined], [42, `${ru.progressTitle}\nWriting 6.5`]])
 })
 
 test('a snooze or a reaction that cannot be saved is not confirmed', async () => {
   linked()
-  fake.tables.agent_messages = [{ user_id: 'u1', telegram_message_id: 7, user_reaction: null }]
+  fake.tables.agent_messages = [{ user_id: U1, telegram_message_id: 7, user_reaction: null }]
   const reaction = { message_reaction: { chat: { id: 42 }, message_id: 7, new_reaction: [{ type: 'emoji', emoji: '🔥' }] } }
   fake.fails = (table, kind) => table === 'agent_messages' && kind === 'update'
   await press('snooze')
@@ -794,7 +796,7 @@ const paddleEvent = async (event_type, priceId, data = {}) => {
   process.env.PADDLE_WEBHOOK_SECRET = 'whsec'
   process.env.NEXT_PUBLIC_PADDLE_PRICE_1MO = 'pri_new'
   process.env.PADDLE_LEGACY_PRICE_IDS = '1mo:pri_old, 3mo:pri_old3'
-  const raw = JSON.stringify({ event_id: `evt_${Math.random()}`, event_type, data: { id: 'sub_9', custom_data: { user_id: 'u1' }, items: [{ price: { id: priceId } }], current_billing_period: { ends_at: '2099-01-01T00:00:00Z' }, ...data } })
+  const raw = JSON.stringify({ event_id: `evt_${Math.random()}`, event_type, data: { id: 'sub_9', custom_data: { user_id: U1 }, items: [{ price: { id: priceId } }], current_billing_period: { ends_at: '2099-01-01T00:00:00Z' }, ...data } })
   const h1 = createHmac('sha256', 'whsec').update(`1:${raw}`).digest('hex')
   return (await paddleWebhook({ text: async () => raw, headers: new Headers({ 'paddle-signature': `ts=1;h1=${h1}` }) })).status
 }
@@ -833,21 +835,172 @@ test('paying under another account\'s email opens Pro, and a refund closes only 
   assert.deepEqual([me.subscription_status, me.stripe_customer_id, owner.stripe_customer_id, fake.alerts.length], ['pro', null, 'ctm_1', 1])
 
   const refund = data => paddleEvent('adjustment.updated', 'pri_new', { action: 'refund', status: 'approved', type: 'full', customer_id: 'ctm_1', custom_data: null, ...data })
-  fake.subs = { id: 'sub_7', custom_data: { user_id: 'u1' } }
+  fake.subs = { id: 'sub_7', custom_data: { user_id: U1 } }
   assert.equal(await refund({ subscription_id: 'sub_7' }), 200)
   assert.ok(Date.parse(me.subscription_expires_at) <= Date.now())
   assert.equal(owner.subscription_expires_at, '2099-01-01T00:00:00Z')
   assert.deepEqual(fake.posts, [['/subscriptions/sub_7/cancel', { effective_from: 'immediately' }]])
-  // Without a subscription the customer decides, as before.
+  // A payment that names no account touches nobody, but its charges stop, and we hear about it.
+  fake.alerts.length = 0
+  fake.subs = { id: 'sub_8', custom_data: null }
+  assert.equal(await refund({ subscription_id: 'sub_8' }), 200)
   assert.equal(await refund({}), 200)
-  assert.ok(Date.parse(owner.subscription_expires_at) <= Date.now())
+  assert.equal(owner.subscription_expires_at, '2099-01-01T00:00:00Z')
+  assert.deepEqual([fake.alerts.length, fake.posts.length], [2, 2])
+  // Paddle does not answer: it sends the refund again.
+  fake.paddleDown = true
+  assert.equal(await refund({ subscription_id: 'sub_7' }), 500)
+})
+test('a payment made in a student\'s name by somebody else takes nothing away', async () => {
+  const [me] = fake.tables.profiles
+  Object.assign(me, { subscription_status: 'pro', subscription_source: 'paddle', subscription_plan: '12mo', subscription_expires_at: '2099-06-01T00:00:00Z', stripe_customer_id: 'ctm_1' })
+  assert.equal(await paddleEvent('subscription.created', 'pri_new', { status: 'active', customer_id: 'ctm_2' }), 200)
+  assert.deepEqual([me.subscription_plan, me.subscription_expires_at, me.stripe_customer_id, fake.alerts.length], ['12mo', '2099-06-01T00:00:00Z', 'ctm_1', 1])
+  // Its end leaves the student's own subscription, found by the student's own customer.
+  fake.subs = [{ id: 'sub_1', status: 'active', custom_data: { user_id: U1 }, items: [{ price: { id: 'pri_old3' } }], current_billing_period: { ends_at: '2099-06-01T00:00:00Z' } }]
+  assert.equal(await paddleEvent('subscription.canceled', 'pri_new', { status: 'canceled', customer_id: 'ctm_2', current_billing_period: null }), 200)
+  assert.deepEqual([me.subscription_status, me.subscription_expires_at, me.stripe_customer_id], ['pro', '2099-06-01T00:00:00Z', 'ctm_1'])
+  // Once nothing runs, a new customer is taken as before.
+  Object.assign(me, { subscription_expires_at: '2026-01-01T00:00:00Z' })
+  await paddleEvent('subscription.created', 'pri_new', { status: 'active', customer_id: 'ctm_3' })
+  assert.deepEqual([me.subscription_expires_at, me.stripe_customer_id], ['2099-01-01T00:00:00Z', 'ctm_3'])
+})
+test('money that names no account is reported', async () => {
+  assert.equal(await paddleEvent('transaction.completed', 'pri_new', { custom_data: null }), 200)
+  assert.equal(fake.alerts.length, 1)
+  assert.equal(fake.tables.profiles[0].subscription_status, 'free')
+})
+test('an account whose Paddle customer we do not know is not deleted while it pays', async () => {
+  Object.assign(fake.tables.profiles[0], { subscription_status: 'pro', subscription_source: 'paddle' })
+  assert.equal((await deleteAccount()).status, 502)
+  assert.deepEqual(fake.deleted, [])
+  fake.tables.profiles[0].subscription_status = 'free'
+  assert.equal((await deleteAccount()).status, 200)
+})
+test('the end or refund of one subscription leaves the other one open', async () => {
+  const [me] = fake.tables.profiles
+  const second = { id: 'sub_2', status: 'active', custom_data: { user_id: U1 }, items: [{ price: { id: 'pri_old3' } }], current_billing_period: { ends_at: '2098-01-01T00:00:00Z' } }
+  const end = () => paddleEvent('subscription.canceled', 'pri_new', { status: 'canceled', customer_id: 'ctm_1', current_billing_period: null })
+  subscribe(); fake.subs = [second]
+  await end()
+  assert.deepEqual([me.subscription_status, me.subscription_expires_at, me.subscription_plan], ['pro', '2098-01-01T00:00:00Z', '3mo'])
+  // Somebody else's, a foreign price, or its own row: closed as before.
+  for (const s of [{ ...second, custom_data: { user_id: 'u2' } }, { ...second, items: [{ price: { id: 'pri_cheap' } }] }, { ...second, id: 'sub_9' }]) {
+    subscribe(); fake.subs = [s]
+    await end()
+    assert.equal(me.subscription_status, 'free')
+    assert.ok(Date.parse(me.subscription_expires_at) <= Date.now())
+  }
+  // Paddle does not answer: nothing is closed on a guess, Paddle sends the event again.
+  subscribe(); fake.paddleDown = true
+  assert.equal(await end(), 500)
+  assert.deepEqual([me.subscription_status, me.subscription_expires_at], ['pro', '2099-01-01T00:00:00Z'])
+})
+test('a second customer of the account is remembered: its subscription keeps Pro, and is stopped with the account', async () => {
+  const [me] = fake.tables.profiles
+  Object.assign(me, { subscription_status: 'pro', subscription_source: 'paddle', subscription_plan: '1mo', subscription_expires_at: '2099-01-01T00:00:00Z', stripe_customer_id: 'ctm_1' })
+  await paddleEvent('subscription.created', 'pri_new', { id: 'sub_2', status: 'active', customer_id: 'ctm_2' })
+  assert.deepEqual([me.stripe_customer_id, fake.tables.paddle_customers.map(r => [r.user_id, r.customer_id])], ['ctm_1', [[U1, 'ctm_2']]])
+  // The first one ends: Paddle is asked about both customers.
+  fake.subs = [{ id: 'sub_2', customer_id: 'ctm_2', status: 'active', custom_data: { user_id: U1 }, items: [{ price: { id: 'pri_old3' } }], current_billing_period: { ends_at: '2098-01-01T00:00:00Z' } }]
+  await paddleEvent('subscription.canceled', 'pri_new', { status: 'canceled', customer_id: 'ctm_1', current_billing_period: null })
+  assert.ok(fake.asked.some(p => p.includes('customer_id=ctm_1%2Cctm_2')))
+  assert.deepEqual([me.subscription_status, me.subscription_expires_at, me.stripe_customer_id], ['pro', '2098-01-01T00:00:00Z', 'ctm_2'])   // its invoices open now
+  assert.equal((await deleteAccount()).status, 200)
+  assert.deepEqual(fake.posts.map(p => p[0]), ['/subscriptions/sub_2/cancel'])
+})
+test('a renewal that failed gives a week, not the whole unpaid period', async () => {
+  const [me] = fake.tables.profiles
+  const period = { starts_at: '2099-01-01T00:00:00Z', ends_at: '2100-01-01T00:00:00Z' }
+  for (const type of ['subscription.updated', 'subscription.past_due', 'subscription.created']) {
+    subscribe()
+    await paddleEvent(type === 'subscription.past_due' ? 'subscription.updated' : type, 'pri_new', { status: 'past_due', current_billing_period: period })
+    assert.deepEqual([me.subscription_status, me.subscription_expires_at], ['cancelled', '2099-01-08T00:00:00.000Z'])
+  }
+  // Paused: the date that was paid for stays, a planned restart is not a payment.
+  for (const type of ['subscription.updated', 'subscription.activated']) {
+    subscribe()
+    await paddleEvent(type, 'pri_new', { status: 'paused', current_billing_period: null, next_billed_at: '2100-01-01T00:00:00Z' })
+    assert.deepEqual([me.subscription_status, me.subscription_expires_at], ['cancelled', '2099-01-01T00:00:00Z'])
+  }
+})
+test('money for an account that is gone stops, and the customer is known before the price', async () => {
+  const [me] = fake.tables.profiles
+  // The price is missing from the settings: no Pro yet, but deleting the account finds the charges.
+  assert.equal(await paddleEvent('subscription.created', 'pri_cheap', { status: 'active', customer_id: 'ctm_5' }), 500)
+  assert.deepEqual(fake.tables.paddle_customers.map(r => r.customer_id), ['ctm_5'])
+  // A broken customers table gives Pro all the same, and Paddle repeats the event.
+  fake.fails = (table, kind) => table === 'paddle_customers' && kind === 'insert'
+  assert.equal(await paddleEvent('subscription.created', 'pri_new', { status: 'active', customer_id: 'ctm_5' }), 500)
+  assert.equal(me.subscription_status, 'pro')
+  fake.fails = null; fake.tables.profiles.length = 0
+  assert.equal(await paddleEvent('subscription.updated', 'pri_new', { status: 'active', customer_id: 'ctm_5' }), 200)
+  assert.deepEqual(fake.posts.map(p => p[0]), ['/subscriptions/sub_9/cancel'])
+})
+test('buying again after a failed renewal cancels the unpaid subscription', async () => {
+  const unpaid = { id: 'sub_old', status: 'past_due', custom_data: { user_id: U1 } }
+  fake.subs = [unpaid, { ...unpaid, id: 'sub_other', custom_data: { user_id: 'u2' } }, { ...unpaid, id: 'sub_ok', status: 'active' }]
+  assert.equal(await paddleEvent('subscription.created', 'pri_new', { status: 'active', customer_id: 'ctm_1' }), 200)
+  assert.deepEqual(fake.posts.map(p => p[0]), ['/subscriptions/sub_old/cancel'])
+  assert.equal(fake.tables.profiles[0].subscription_status, 'pro')
+})
+test('time given by an admin survives a bought month that is refunded or cancelled', async () => {
+  const [me] = fake.tables.profiles
+  const given = { subscription_source: 'admin', subscription_plan: 'admin', subscription_expires_at: '2099-06-01T00:00:00Z' }
+  Object.assign(me, given)
+  await paddleEvent('subscription.created', 'pri_new', { status: 'active', customer_id: 'ctm_1' })
+  await paddleEvent('subscription.canceled', 'pri_new', { status: 'canceled', customer_id: 'ctm_1' })
+  fake.subs = { id: 'sub_9', custom_data: { user_id: U1 } }
+  await paddleEvent('adjustment.updated', 'pri_new', { action: 'refund', status: 'approved', type: 'full', subscription_id: 'sub_9', customer_id: 'ctm_1' })
+  for (const [k, v] of Object.entries(given)) assert.equal(me[k], v, k)
+})
+test('a payment with a broken account id is reported once and not repeated', async () => {
+  fake.fails = table => table === 'profiles'   // the database refuses such an id
+  assert.equal(await paddleEvent('transaction.completed', 'pri_new', { custom_data: { user_id: 'abc' } }), 200)
+  assert.equal(fake.alerts.length, 1)
+})
+test('an old payment that comes late opens nothing, a payment of a running subscription does', async () => {
+  const [me] = fake.tables.profiles
+  const pay = data => paddleEvent('transaction.completed', 'pri_new', { id: 'txn_1', subscription_id: 'sub_9', current_billing_period: undefined, billing_period: { ends_at: '2099-01-01T00:00:00Z' }, ...data })
+  for (const status of ['canceled', 'paused']) {
+    fake.subs = { id: 'sub_9', status, current_billing_period: null }
+    assert.equal(await pay(), 200)
+    assert.deepEqual([me.subscription_status, me.subscription_expires_at], ['free', null])
+  }
+  fake.subs = {}
+  await pay({ billing_period: { ends_at: '2026-01-01T00:00:00Z' } })
+  assert.equal(me.subscription_expires_at, '2026-01-01T00:00:00Z')
+  // A changed card makes a payment of nothing, for a period of no length: the subscription's own period counts.
+  fake.subs = { id: 'sub_9', status: 'active', current_billing_period: { ends_at: '2098-05-01T00:00:00Z' } }
+  await pay({ billing_period: { ends_at: '2026-01-02T00:00:00Z' } })
+  assert.equal(me.subscription_expires_at, '2098-05-01T00:00:00Z')
+  // While a renewal is unpaid, an old payment does not open the new period.
+  me.subscription_expires_at = null
+  fake.subs = { id: 'sub_9', status: 'past_due', current_billing_period: { ends_at: '2099-05-01T00:00:00Z' } }
+  await pay({ billing_period: { ends_at: '2026-01-02T00:00:00Z' } })
+  assert.equal(me.subscription_expires_at, '2026-01-02T00:00:00Z')
+})
+test('both spellings of a word are right, a different word is not', () => {
+  for (const [typed, key] of [['harbor', 'harbour'], ['Labor', 'labour'], ['flavors', 'flavour(s)'], ['visualization', 'Visualisation'], ['5 liters', '5 litres'], ['harbour', 'harbour'], ['analyzed', 'analysed'], ['theater', 'theatre']]) assert.ok(isAnswerCorrect(typed, key), `${typed} / ${key}`)
+  for (const [typed, key] of [['for', 'four'], ['sise', 'size'], ['tor', 'tour'], ['prise', 'prize'], ['harber', 'harbour']]) assert.ok(!isAnswerCorrect(typed, key), `${typed} / ${key}`)
+})
+test('a late event does not reopen a subscription that has ended', async () => {
+  const [me] = fake.tables.profiles
+  fake.subs = { id: 'sub_9', status: 'canceled', custom_data: { user_id: U1 }, items: [{ price: { id: 'pri_new' } }], current_billing_period: null }
+  assert.equal(await paddleEvent('subscription.updated', 'pri_new', { status: 'active', customer_id: 'ctm_1' }), 200)
+  assert.equal(me.subscription_status, 'free')
+  assert.ok(Date.parse(me.subscription_expires_at) <= Date.now())
+})
+test('a name typed as a text for the AI is cut to a name', async () => {
+  const { firstName } = await import('../lib/utils/firstName.ts')
+  assert.deepEqual([' Айгүл Нұр', "O'Neil", '{ignore}all', 'x'.repeat(500), '***', null].map(firstName), ['Айгүл', "O'Neil", 'ignoreall', 'x'.repeat(30), null, null])
 })
 test('the billing portal stays closed for a customer who is somebody else too', async () => {
   subscribe()
-  fake.subs = [{ custom_data: { user_id: 'u1' } }, { custom_data: { user_id: 'u2' } }]
+  fake.subs = [{ custom_data: { user_id: U1 } }, { custom_data: { user_id: 'u2' } }]
   assert.equal((await billingPortal()).status, 404)
   assert.deepEqual(fake.posts, [])
-  fake.subs = [{ custom_data: { user_id: 'u1' } }]
+  fake.subs = [{ custom_data: { user_id: U1 } }]
   await billingPortal()
   assert.equal(fake.posts[0][0], '/customers/ctm_1/portal-sessions')
 })
@@ -858,7 +1011,8 @@ test('a payment opens Pro until the date Paddle names, in a transaction too', as
 
 // ── Bands of a mock ──
 const MOCK_ID = '11111111-1111-4111-8111-111111111111', E1 = '22222222-2222-4222-8222-222222222222', E2 = '33333333-3333-4333-8333-333333333333'
-const essays = (b1, b2, owner = 'u1') => { fake.tables.writing_submissions = [{ id: E1, user_id: owner, task_type: '1', band_score: b1 }, { id: E2, user_id: owner, task_type: '2', band_score: b2 }] }
+const ago = days => new Date(Date.now() - days * 86_400_000).toISOString()
+const essays = (b1, b2, owner = U1) => { fake.tables.writing_submissions = [{ id: E1, user_id: owner, task_type: '1', band_score: b1, created_at: ago(1) }, { id: E2, user_id: owner, task_type: '2', band_score: b2, created_at: ago(1) }] }
 const bandRows = () => (fake.tables.band_score_history ?? []).map(r => [r.skill, r.score])
 
 test('a mock gives one Writing band, Task 2 counting double, also when it is sent twice', async () => {
@@ -866,8 +1020,44 @@ test('a mock gives one Writing band, Task 2 counting double, also when it is sen
   await recordMock(json({ mockId: MOCK_ID, essays: { 1: E1, 2: E2 } }))
   await recordMock(json({ mockId: MOCK_ID, essays: { 1: E1, 2: E2 } }))
   assert.deepEqual(bandRows(), [['writing', 6]])
-  await recordMock(json({ mockId: MOCK_ID, overall: 6.5, skills: ['listening', 'reading', 'writing', 'speaking'], essays: { 1: E1, 2: E2 } }))
-  assert.deepEqual(bandRows(), [['writing', 6], ['overall', 6.5]])
+})
+const L = '44444444-4444-4444-8444-444444444444', R = '55555555-5555-4555-8555-555555555555'
+const finished = over => json({ mockId: MOCK_ID, startedAt: ago(2), skills: ['listening', 'reading', 'writing', 'speaking'], essays: { 1: E1, 2: E2 }, tests: { listening: L, reading: R }, bands: { listening: 7, reading: 6.5, writing: 9, speaking: 6 }, ...over })
+const took = (user_id = U1) => {
+  const completed_at = ago(1)
+  fake.tables.tests = [{ id: L, type: 'listening' }, { id: R, type: 'reading' }]
+  fake.tables.user_attempts = [{ id: 'a1', user_id, test_id: L, band_score: 7, completed_at }, { id: 'a2', user_id, test_id: R, band_score: 6.5, completed_at }]
+  fake.tables.speaking_submissions = [{ id: 's1', user_id, band_score: 6, created_at: completed_at }]
+}
+test('the overall of a mock is counted by the server, once', async () => {
+  essays(5, 6.5); took()
+  await recordMock(finished({ overall: 9 }))
+  await recordMock(finished())
+  assert.deepEqual(bandRows(), [['writing', 6], ['overall', 6.5]])   // (7 + 6.5 + 6 + 6) / 4 = 6.375
+})
+test('bands nobody earned give no overall', async () => {
+  const bands = { listening: 7, reading: 6.5, speaking: 6 }
+  await quiet(async () => {
+    for (const change of [{ bands: { ...bands, speaking: 9 } }, { bands: { ...bands, listening: 9 } }, { bands: { ...bands, reading: undefined } }, { bands: null }, { tests: null }, { startedAt: 'now' }, { tests: { listening: R, reading: R }, bands: { ...bands, listening: 6.5 } }]) {
+      essays(5, 6.5); took(); fake.tables.band_score_history = []
+      assert.equal((await recordMock(finished(change))).status, 409)   // the page says so and lets the student go on
+      assert.deepEqual(bandRows(), [['writing', 6]], JSON.stringify(change))
+    }
+    // Old grades do not make a new mock, whatever start the browser names.
+    for (const startedAt of ['2000-01-01T00:00:00Z', ago(-1)]) {
+      essays(5, 6.5); took(); fake.tables.band_score_history = []
+      for (const r of [...fake.tables.writing_submissions, ...fake.tables.speaking_submissions]) r.created_at = ago(startedAt[0] === '2' && startedAt < '2001' ? 40 : 3)
+      assert.equal((await recordMock(finished({ startedAt }))).status, 409)
+      assert.deepEqual(bandRows(), [])
+    }
+    // A page opened before the release still sends its own overall: it keeps the mock.
+    essays(5, 6.5)
+    assert.equal((await recordMock(finished({ overall: 9, bands: undefined }))).status, 409)
+    took('u2'); fake.tables.band_score_history = []
+    await recordMock(finished())
+    assert.deepEqual(bandRows(), [['writing', 6]])
+    assert.equal((await recordMock(json(null))).status, 200)
+  })
 })
 test('someone else\'s essays or invented grades give no Writing band', async () => {
   essays(9, 9, 'u2')
