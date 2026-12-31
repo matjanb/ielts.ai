@@ -135,7 +135,7 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         {groups.map(g => (
-          <div key={g.sectionId} className="card" style={{ padding: 20 }}>
+          <div key={g.sectionId} lang="en" className="card" style={{ padding: 20 }}>
             <h3 style={{ margin: '0 0 12px', fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>{g.title}</h3>
 
             {skill === 'listening' && g.audioUrl && (

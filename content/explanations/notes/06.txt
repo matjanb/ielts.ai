@@ -23,11 +23,11 @@ kz: Кәдімгі ферма өнімдері "treated with something like 17 d
 uz: Oddiy ferma mahsulotlari "treated with something like 17 different pesticides", ya'ni kimyoviy moddalar turi ko'p.
 kg: Кадимки ферманын азыктары "treated with something like 17 different pesticides", башкача айтканда, химикаттын түрү көп.
 5 19
-en: The varieties in shops "were picked because they can stand such long journeys", not for their taste.
-ru: Сорта для магазинов "were picked because they can stand such long journeys", а не за вкус.
-kz: Дүкендегі сорттар дәмі үшін емес, "were picked because they can stand such long journeys", яғни ұзақ жолға шыдайтыны үшін таңдалған.
-uz: Do'kondagi navlar ta'mi uchun emas, "were picked because they can stand such long journeys", ya'ni uzoq yo'lga chidagani uchun tanlangan.
-kg: Дүкөндөгү сорттор даамы үчүн эмес, "were picked because they can stand such long journeys", башкача айтканда, узак жолго чыдаганы үчүн тандалган.
+en: The varieties in shops "were picked because they can stand journeys like these", not for their taste.
+ru: Сорта для магазинов "were picked because they can stand journeys like these", а не за вкус.
+kz: Дүкендегі сорттар дәмі үшін емес, "were picked because they can stand journeys like these", яғни ұзақ жолға шыдайтыны үшін таңдалған.
+uz: Do'kondagi navlar ta'mi uchun emas, "were picked because they can stand journeys like these", ya'ni uzoq yo'lga chidagani uchun tanlangan.
+kg: Дүкөндөгү сорттор даамы үчүн эмес, "were picked because they can stand journeys like these", башкача айтканда, узак жолго чыдаганы үчүн тандалган.
 6 18
 en: "80% of the price I pay goes to wholesalers and transport companies, not the producers", so producers get little.
 ru: "80% of the price I pay goes to wholesalers and transport companies, not the producers", то есть фермерам достаётся мало.
@@ -53,11 +53,11 @@ kz: Жабдықтың жеңіл әрі арзан екені айтылған.
 uz: Uskuna yengil va arzon ekani aytilgan. Uni qo'lda yasash mumkinmi, aytilmagan.
 kg: Жабдуу жеңил жана арзан экени айтылган. Аны колдон жасоого болобу, айтылган эмес.
 10 24
-en: The method "needs less electricity than any other way of growing the same crops"; the statement says the opposite.
-ru: Этот способ "needs less electricity than any other way of growing the same crops", а в утверждении сказано наоборот.
-kz: Бұл әдіс "needs less electricity than any other way of growing the same crops", ал тұжырымда керісінше айтылған.
-uz: Bu usul "needs less electricity than any other way of growing the same crops", tasdiqda esa aksi aytilgan.
-kg: Бул ыкма "needs less electricity than any other way of growing the same crops", ал эми ырастоодо тескерисинче айтылган.
+en: The method "needs less electricity than other types of farming"; the statement says the opposite.
+ru: Этот способ "needs less electricity than other types of farming", а в утверждении сказано наоборот.
+kz: Бұл әдіс "needs less electricity than other types of farming", ал тұжырымда керісінше айтылған.
+uz: Bu usul "needs less electricity than other types of farming", tasdiqda esa aksi aytilgan.
+kg: Бул ыкма "needs less electricity than other types of farming", ал эми ырастоодо тескерисинче айтылган.
 11 30
 en: The prices "are lower than soil-based organic growers", so this produce is cheaper than organic food grown in soil.
 ru: Цены "are lower than soil-based organic growers", то есть ниже, чем у органических ферм с обычной почвой.
@@ -143,11 +143,11 @@ kz: "Trees with many cavities are extremely important habitats": оларда т
 uz: "Trees with many cavities are extremely important habitats": ularda qizilishton, ko'rshapalak va mayda hayvonlar yashaydi.
 kg: "Trees with many cavities are extremely important habitats": аларда тоңкулдак, жарганат жана майда жаныбарлар жашайт.
 25 30
-en: "Many species like hawthorn provide food for wildlife"; "wildlife" means animals and insects.
-ru: "Many species like hawthorn provide food for wildlife"; "wildlife" это дикие животные и насекомые.
-kz: "Many species like hawthorn provide food for wildlife"; "wildlife" жабайы аңдар мен жәндіктер дегенді білдіреді.
-uz: "Many species like hawthorn provide food for wildlife"; "wildlife" yovvoyi hayvonlar va hasharotlar degani.
-kg: "Many species like hawthorn provide food for wildlife"; "wildlife" жапайы жаныбарлар менен курт-кумурскалар дегенди билдирет.
+en: "Many small species like hawthorn provide food for wildlife"; "wildlife" means animals and insects.
+ru: "Many small species like hawthorn provide food for wildlife"; "wildlife" это дикие животные и насекомые.
+kz: "Many small species like hawthorn provide food for wildlife"; "wildlife" жабайы аңдар мен жәндіктер дегенді білдіреді.
+uz: "Many small species like hawthorn provide food for wildlife"; "wildlife" yovvoyi hayvonlar va hasharotlar degani.
+kg: "Many small species like hawthorn provide food for wildlife"; "wildlife" жапайы жаныбарлар менен курт-кумурскалар дегенди билдирет.
 26 31
 en: They should be kept: "rare species of trees in a forest should also stay behind as they add to its structural diversity".
 ru: Их нужно оставить: "rare species of trees in a forest should also stay behind as they add to its structural diversity".

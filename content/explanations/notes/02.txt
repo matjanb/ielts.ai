@@ -76,19 +76,19 @@ ru: Он "replaced the original grips of his rackets with something thinner"; "r
 kz: Ол "replaced the original grips of his rackets with something thinner"; "replaced" сөзі "changed" дегенге сәйкес.
 uz: U "replaced the original grips of his rackets with something thinner"; "replaced" so'zi "changed" so'ziga mos.
 kg: Ал "replaced the original grips of his rackets with something thinner"; "replaced" сөзү "changed" дегенге туура келет.
-14 25
+14 26
 en: The king "rejected Akhenaten's claims of a connection with the Lukka"; to reject a claim is to deny it.
 ru: Царь "rejected Akhenaten's claims of a connection with the Lukka", то есть отрицал связь с пиратами.
 kz: Патша "rejected Akhenaten's claims of a connection with the Lukka", яғни қарақшылармен байланысын жоққа шығарған.
 uz: Podsho "rejected Akhenaten's claims of a connection with the Lukka", ya'ni qaroqchilar bilan aloqasini inkor qilgan.
 kg: Падыша "rejected Akhenaten's claims of a connection with the Lukka", башкача айтканда, каракчылар менен байланышын четке каккан.
-15 42,43
+15 43,44
 en: The campaign is described: "Pompey divided the entire Mediterranean into 13 districts", and the fleet cleared them one by one.
 ru: Описан ход кампании: "Pompey divided the entire Mediterranean into 13 districts", и флот очищал их по очереди.
 kz: Жорықтың барысы сипатталған: "Pompey divided the entire Mediterranean into 13 districts", флот оларды кезекпен тазартқан.
 uz: Yurishning borishi tasvirlangan: "Pompey divided the entire Mediterranean into 13 districts", flot ularni navbat bilan tozalagan.
 kg: Жортуулдун жүрүшү сүрөттөлгөн: "Pompey divided the entire Mediterranean into 13 districts", флот аларды кезеги менен тазалаган.
-16 18
+16 19
 en: Governments used pirates "especially during wartime, employing their skills and numbers against their opponents".
 ru: Государства нанимали пиратов, "especially during wartime, employing their skills and numbers against their opponents".
 kz: Мемлекеттер қарақшыларды жалдаған, "especially during wartime, employing their skills and numbers against their opponents".
@@ -100,7 +100,7 @@ ru: "An image springs to most people's minds": авантюристы на па�
 kz: "An image springs to most people's minds": Кариб теңізіндегі желкенді кемедегі авантюристер бейнесі.
 uz: "An image springs to most people's minds": Karib dengizidagi yelkanli kemadagi sarguzashtchilar.
 kg: "An image springs to most people's minds": Кариб деңизиндеги желкендүү кемедеги укмуштуу окуя издегендер.
-18 44
+18 45
 en: Many pirates "were offered land in fertile areas located far from the sea", so they became farmers.
 ru: Многим пиратам дали землю, "were offered land in fertile areas located far from the sea", и они стали крестьянами.
 kz: Көп қарақшыға жер берілген, "were offered land in fertile areas located far from the sea", сөйтіп олар диқан болған.
@@ -112,43 +112,43 @@ ru: Большинство судов "were restricted to a few well-known navig
 kz: Кемелердің көбі "were restricted to a few well-known navigable routes that followed the coastline", яғни жағалаумен жүзген.
 uz: Kemalarning ko'pi "were restricted to a few well-known navigable routes that followed the coastline", ya'ni qirg'oq bo'ylab suzgan.
 kg: Кемелердин көбү "were restricted to a few well-known navigable routes that followed the coastline", башкача айтканда, жээк бойлоп сүзгөн.
-20 3,13
-en: They sailed around "avoiding pursuers" and had "unsurpassed knowledge of the local coastline and sailing routes".
-ru: Пираты плавали, "avoiding pursuers", и имели "unsurpassed knowledge of the local coastline and sailing routes".
-kz: Қарақшылар "avoiding pursuers" жүзген, оларда "unsurpassed knowledge of the local coastline and sailing routes" болған.
-uz: Qaroqchilar "avoiding pursuers" suzgan, ularda "unsurpassed knowledge of the local coastline and sailing routes" bo'lgan.
-kg: Каракчылар "avoiding pursuers" сүзүшкөн, аларда "unsurpassed knowledge of the local coastline and sailing routes" болгон.
+20 13,18
+en: Pirates had "unsurpassed knowledge of the local coastline and sailing routes", so they "could then easily slip away from any fleet".
+ru: Пираты имели "unsurpassed knowledge of the local coastline and sailing routes", поэтому "could then easily slip away from any fleet".
+kz: Қарақшыларда "unsurpassed knowledge of the local coastline and sailing routes" болған, сондықтан олар "could then easily slip away from any fleet".
+uz: Qaroqchilarda "unsurpassed knowledge of the local coastline and sailing routes" bo'lgan, shuning uchun ular "could then easily slip away from any fleet".
+kg: Каракчыларда "unsurpassed knowledge of the local coastline and sailing routes" болгон, ошондуктан алар "could then easily slip away from any fleet".
 21 11,12
 en: Some areas were hilly and hard to farm, so people there "relied heavily on marine resources".
 ru: Местами земля была гористой, и жители "relied heavily on marine resources", то есть жили за счёт моря.
 kz: Кей жерлер таулы болған, тұрғындар "relied heavily on marine resources", яғни теңізге сүйеніп күн көрген.
 uz: Ba'zi joylar tog'li bo'lgan, aholi "relied heavily on marine resources", ya'ni dengiz hisobiga yashagan.
 kg: Кээ бир жерлер тоолуу болгон, тургундар "relied heavily on marine resources", башкача айтканда, деңиздин эсебинен жашашкан.
-22 30,31
+22 31,32
 en: "Even high-ranking members of the state were not beyond engaging in such activities", for example ambassadors.
 ru: "Even high-ranking members of the state were not beyond engaging in such activities", например послы.
 kz: "Even high-ranking members of the state were not beyond engaging in such activities", мысалы, елшілер.
 uz: "Even high-ranking members of the state were not beyond engaging in such activities", masalan, elchilar.
 kg: "Even high-ranking members of the state were not beyond engaging in such activities", мисалы, элчилер.
-23 28
+23 29
 en: The historian Thucydides "glorified pirates' daring attacks on ships or even cities"; "glorified" means praised.
 ru: Историк Фукидид "glorified pirates' daring attacks on ships or even cities"; "glorified" значит прославлял.
 kz: Тарихшы Фукидид "glorified pirates' daring attacks on ships or even cities"; "glorified" дәріптеген дегенді білдіреді.
 uz: Tarixchi Fukidid "glorified pirates' daring attacks on ships or even cities"; "glorified" ulug'lagan degani.
 kg: Тарыхчы Фукидид "glorified pirates' daring attacks on ships or even cities"; "glorified" даңазалаган дегенди билдирет.
-24 37
+24 38
 en: Attacks on ships with grain made people angry: "Pirate attacks on grain ships led to angry voices in the Senate".
 ru: Недовольство вызвали нападения на суда с зерном: "Pirate attacks on grain ships led to angry voices in the Senate".
 kz: Астық кемелеріне шабуыл наразылық туғызған: "Pirate attacks on grain ships led to angry voices in the Senate".
 uz: Don kemalariga hujum norozilik uyg'otgan: "Pirate attacks on grain ships led to angry voices in the Senate".
 kg: Дан кемелерине чабуул нааразылык жараткан: "Pirate attacks on grain ships led to angry voices in the Senate".
-25 37
-en: Attacks on grain ships made the Senate angry, and it "demanded punishment for the men behind them".
-ru: Из-за нападений на суда с зерном Сенат "demanded punishment for the men behind them", то есть потребовал наказания.
-kz: Астық кемелеріне шабуылдан кейін Сенат "demanded punishment for the men behind them", яғни жазалауды талап етті.
-uz: Don kemalariga hujumlardan keyin Senat "demanded punishment for the men behind them", ya'ni jazolashni talab qildi.
-kg: Дан кемелерине чабуулдан кийин Сенат "demanded punishment for the men behind them", башкача айтканда, жазалоону талап кылды.
-26 38
+25 38
+en: Attacks on grain ships made the Senate angry, and it "demanded punishment for the attackers".
+ru: Из-за нападений на суда с зерном Сенат "demanded punishment for the attackers", то есть потребовал наказания.
+kz: Астық кемелеріне шабуылдан кейін Сенат "demanded punishment for the attackers", яғни жазалауды талап етті.
+uz: Don kemalariga hujumlardan keyin Senat "demanded punishment for the attackers", ya'ni jazolashni talab qildi.
+kg: Дан кемелерине чабуулдан кийин Сенат "demanded punishment for the attackers", башкача айтканда, жазалоону талап кылды.
+26 39
 en: Pirates "kidnapped prominent Roman dignitaries, asking for a large ransom to be paid".
 ru: Пираты "kidnapped prominent Roman dignitaries, asking for a large ransom to be paid", то есть требовали выкуп.
 kz: Қарақшылар "kidnapped prominent Roman dignitaries, asking for a large ransom to be paid", яғни төлем сұраған.

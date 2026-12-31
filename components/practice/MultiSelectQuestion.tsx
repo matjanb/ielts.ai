@@ -4,7 +4,7 @@ import type { Question } from '@/lib/types/database'
 import { isAnswerCorrect } from '@/lib/utils/answerChecking'
 import { parseMcOptions, mcQuestionText, parseImageUrl } from '@/lib/utils/mcOptions'
 import { distributeSelection } from '@/lib/utils/multiSelect'
-import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { htmlLang, useLanguage } from '@/lib/i18n/LanguageContext'
 import { TestImage } from '@/components/ui/TestImage'
 
 type OptState = 'idle' | 'selected' | 'correct' | 'wrong'
@@ -30,7 +30,7 @@ export function MultiSelectQuestion({
   onChange: (id: string, value: string) => void
   revealed?: boolean
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const primary = questions[0]
   const options = parseMcOptions(primary)
   const optionOrder = options.map(o => o.value)
@@ -72,7 +72,7 @@ export function MultiSelectQuestion({
         <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' }}>
           Q{firstN}{lastN !== firstN ? `–${lastN}` : ''}
         </span>
-        <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 9px', borderRadius: 999, background: 'var(--bg-soft)', color: 'var(--text-2)' }}>
+        <span lang={htmlLang(language)} style={{ fontSize: 11, fontWeight: 700, padding: '2px 9px', borderRadius: 999, background: 'var(--bg-soft)', color: 'var(--text-2)' }}>
           {t('practice.chooseN', { n: String(count) })}
         </span>
         <span style={{ marginLeft: 'auto', fontSize: 11.5, fontWeight: 700, color: selected.length === count ? 'var(--accent)' : 'var(--text-3)', fontVariantNumeric: 'tabular-nums' }}>

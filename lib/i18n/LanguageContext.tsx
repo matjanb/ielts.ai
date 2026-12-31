@@ -143,3 +143,8 @@ export function useLanguage(): LanguageContextValue {
   if (!ctx) throw new Error('useLanguage must be used inside LanguageProvider')
   return ctx
 }
+
+// Our codes for Kazakh and Kyrgyz are country codes; browsers and screen readers need the language ones.
+export function htmlLang(language: string) {
+  return language === 'kz' ? 'kk' : language === 'kg' ? 'ky' : language
+}

@@ -179,11 +179,11 @@ kz: 1920-жылдарға қарай сәулетшілер өзгеріс із�
 uz: 1920-yillarga kelib me'morlar o'zgarish istadi va "A new style known as Modernism emerged".
 kg: 1920-жылдарга карата архитекторлор өзгөрүүнү каалашты, ошентип "A new style known as Modernism emerged".
 31 10
-en: "By the 1930s many buildings were designed in the International Style", and this gives both the date and the name.
-ru: "By the 1930s many buildings were designed in the International Style": здесь есть и время, и название.
-kz: "By the 1930s many buildings were designed in the International Style": мұнда уақыты да, аты да бар.
-uz: "By the 1930s many buildings were designed in the International Style": bu yerda vaqti ham, nomi ham bor.
-kg: "By the 1930s many buildings were designed in the International Style": бул жерде убактысы да, аты да бар.
+en: "By the 1930s some buildings were designed in the International Style", and this gives both the date and the name.
+ru: "By the 1930s some buildings were designed in the International Style": здесь есть и время, и название.
+kz: "By the 1930s some buildings were designed in the International Style": мұнда уақыты да, аты да бар.
+uz: "By the 1930s some buildings were designed in the International Style": bu yerda vaqti ham, nomi ham bor.
+kg: "By the 1930s some buildings were designed in the International Style": бул жерде убактысы да, аты да бар.
 32 14,15
 en: Making parts in advance "led to many badly designed buildings", such as the estates of the 1960s.
 ru: Сборка из готовых частей "led to many badly designed buildings", например, к жилым кварталам 1960-х.
