@@ -32,6 +32,8 @@ interface CheckerResult {
   totalIssues: number
   /** For a visitor without an account: the breakdown waits on the server to be opened after sign-up. */
   kept?: boolean
+  /** For a signed-in student: the essay saved in the account, or null when saving failed. */
+  id?: string | null
 }
 
 const card: React.CSSProperties = { background: 'var(--bg-elev)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }
@@ -91,6 +93,8 @@ export function EssayCheckerForm() {
   // is present (soft). The button lights as soon as there are enough words.
   const canSubmit = words >= minWords && !loading
   const lost = visitor === 'guest' && result?.kept === false
+  // A signed-in student whose essay did not reach the account has no breakdown to open either.
+  const unsaved = visitor !== 'guest' && !!result && !result.id
 
   async function submit() {
     if (!canSubmit) return
@@ -245,9 +249,9 @@ export function EssayCheckerForm() {
             </div>
             <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, textAlign: 'center', padding: 20, background: 'color-mix(in srgb, var(--bg-elev) 55%, transparent)' }}>
               {/* A visitor whose breakdown could not be kept is not promised it. */}
-              <div style={{ fontSize: 16, fontWeight: 700 }}>{t(lost ? 'checker.gateLostT' : 'checker.gateT')}</div>
-              <div style={{ fontSize: 13, color: 'var(--text-2)' }}>{lost ? t('checker.gateLostS') : t('checker.gateS', { n: String(result.totalIssues) })}</div>
-              <SignupCta visitor={visitor} checked />
+              <div style={{ fontSize: 16, fontWeight: 700 }}>{t(lost || unsaved ? 'checker.gateLostT' : 'checker.gateT')}</div>
+              {!unsaved && <div style={{ fontSize: 13, color: 'var(--text-2)' }}>{lost ? t('checker.gateLostS') : t('checker.gateS', { n: String(result.totalIssues) })}</div>}
+              <SignupCta visitor={visitor} essayId={result.id ?? undefined} />
             </div>
           </div>
 
@@ -269,10 +273,11 @@ type Visitor = 'guest' | 'free' | 'pro'
  * Sign-up for visitors. People with an account go to the page they can use: Writing is closed
  * on the free plan, so after a check they open the essay page, which every account can read.
  */
-function SignupCta({ visitor, checked }: { visitor: Visitor; checked?: boolean }) {
+function SignupCta({ visitor, essayId }: { visitor: Visitor; essayId?: string }) {
   const { t } = useLanguage()
-  const href = visitor === 'guest' ? '/signup' : checked ? '/dashboard/essay/latest' : visitor === 'pro' ? '/dashboard/writing' : '/dashboard'
-  const label = visitor === 'guest' ? 'checker.signup' : checked ? 'checker.openFull' : visitor === 'pro' ? 'checker.signedIn' : 'checker.signedInFree'
+  const open = visitor !== 'guest' && !!essayId
+  const href = visitor === 'guest' ? '/signup' : open ? `/dashboard/essay/${essayId}` : visitor === 'pro' ? '/dashboard/writing' : '/dashboard'
+  const label = visitor === 'guest' ? 'checker.signup' : open ? 'checker.openFull' : visitor === 'pro' ? 'checker.signedIn' : 'checker.signedInFree'
   return (
     <Link href={href} onClick={() => { if (visitor === 'guest') track('checker_signup_cta_clicked') }} style={{
       display: 'inline-flex', alignItems: 'center', gap: 8, padding: '12px 22px', borderRadius: 'var(--radius-btn)',
