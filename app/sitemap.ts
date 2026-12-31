@@ -16,6 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/login`, changeFrequency: 'monthly', priority: 0.3 },
     { url: `${base}/terms`, lastModified: '2026-06-02', changeFrequency: 'yearly', priority: 0.2 },
     { url: `${base}/privacy`, lastModified: '2026-06-02', changeFrequency: 'yearly', priority: 0.2 },
-    { url: `${base}/refund`, lastModified: '2026-12-21', changeFrequency: 'yearly', priority: 0.2 },
+    { url: `${base}/refund`, lastModified: '2027-01-01', changeFrequency: 'yearly', priority: 0.2 },
   ]
 }
