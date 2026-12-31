@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyPaddleSignature } from '@/lib/paddle/server'
+import { paddle } from '@/lib/paddle/api.server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { logEventForUser } from '@/lib/analytics/track.server'
 import { reportError } from '@/lib/monitoring/report.server'
@@ -149,20 +150,29 @@ export async function POST(request: NextRequest) {
       return
     }
 
+    const { data: matches, error: matchErr } = await admin
+      .from('profiles').select('id').eq('stripe_customer_id', customerId)
+    if (matchErr) throw new Error(`refund lookup failed: ${matchErr.message}`)
+    let refunded = matches.map(m => m.id)
+    // Paddle finds the customer by the email typed at the checkout, so two accounts
+    // can share one. Then only the account that this subscription was bought for loses access.
+    if (refunded.length > 1) {
+      if (typeof data?.subscription_id !== 'string') throw new Error(`${action} ${data?.id}: several accounts share customer ${customerId}`)
+      const sub = await paddle<{ custom_data: { user_id?: string } | null }>(`/subscriptions/${encodeURIComponent(data.subscription_id)}`)
+      refunded = refunded.filter(id => id === sub.custom_data?.user_id)
+      if (!refunded.length) throw new Error(`${action} ${data?.id}: the refunded account is not known`)
+    }
+
     const nowIso = new Date().toISOString()
     // Live column is still `stripe_customer_id` (see setStatus note above).
     const { data: updated, error } = await admin
       .from('profiles')
       .update({ subscription_status: 'free', subscription_expires_at: nowIso, updated_at: nowIso })
-      .eq('stripe_customer_id', customerId)
+      .in('id', refunded)
       .select('id')
     if (error) throw new Error(`refund revoke failed: ${error.message}`)
-    if (!updated?.length) {
-      // e.g. the account was deleted. Ack instead of retrying forever.
-      console.warn(`[paddle/webhook] ${action} adjustment ${data?.id}: no profile for customer ${customerId}`)
-      return
-    }
-    console.info(`[paddle/webhook] ${action} adjustment ${data?.id}: access revoked for ${updated.length} profile(s)`)
+    // Nobody: e.g. the account was deleted. The charges are stopped all the same.
+    console.info(`[paddle/webhook] ${action} adjustment ${data?.id}: access revoked for ${updated?.length ?? 0} profile(s)`)
 
     await cancelRefundedSubscription(data?.subscription_id, String(data?.id))
   }
@@ -226,6 +236,8 @@ export async function POST(request: NextRequest) {
     // date for an active subscription).
     const paddlePeriodEnd: string | undefined =
       (typeof data.current_billing_period?.ends_at === 'string' && data.current_billing_period.ends_at) ||
+      // Transactions name it differently.
+      (typeof data.billing_period?.ends_at === 'string' && data.billing_period.ends_at) ||
       (typeof data.next_billed_at === 'string' && data.next_billed_at) ||
       undefined
 
@@ -233,13 +245,14 @@ export async function POST(request: NextRequest) {
     // the Paddle account into the checkout. Throwing alerts us and makes Paddle
     // repeat the event for two days, so a real price missing from the settings
     // (PADDLE_LEGACY_PRICE_IDS) can be added and the buyer still gets access.
-    // Someone who already pays us keeps the plan they have: an old price missing
-    // from the settings is our mistake, and we still get the alert.
+    // A subscription that already gave Pro goes on, for the period Paddle names: an
+    // old price missing from the settings is our mistake, and we still get the alert.
     const requireKnownPrice = async (userId: string) => {
       if (plan) return
-      const { data: payer, error } = await admin.from('profiles').select('subscription_source, subscription_plan').eq('id', userId).maybeSingle()
+      const { data: payer, error } = await admin.from('profiles').select('subscription_source, subscription_plan, stripe_customer_id').eq('id', userId).maybeSingle()
       if (error) throw new Error(`profile read failed: ${error.message}`)
-      const current = payer?.subscription_source === 'paddle' ? payer.subscription_plan : null
+      const goesOn = event.event_type === 'subscription.updated' && paddlePeriodEnd && payer?.subscription_source === 'paddle' && payer.stripe_customer_id === customerId
+      const current = goesOn ? payer.subscription_plan : null
       if (!current || !(current in PLAN_DAYS)) throw new Error(`unknown price in ${event.event_type} ${data.id ?? ''}: no access given`)
       plan = current
       await reportError(`paddle webhook: add this price to PADDLE_LEGACY_PRICE_IDS (${data.id ?? event.event_type})`, new Error('unknown price of a paying subscriber'))

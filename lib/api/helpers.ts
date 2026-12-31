@@ -4,6 +4,10 @@ import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { signInDown } from '@/lib/supabase/signInDown'
 import { isSubscriptionActive } from '@/lib/subscription'
+import { mayGiveBack } from '@/lib/services/checkerQuota.server'
+
+/** The database refuses a longer study session (migration 043). */
+export const MAX_SESSION_MINUTES = 240
 
 /** `null` means signed out. Throws DatabaseDownError when the sign-in service does not answer. */
 export async function getApiUser() {
@@ -246,10 +250,11 @@ export async function reserveAiUsage(userId: string, feature: string): Promise<A
     console.error('[reserveAiUsage]', feature, error?.message)
     return { error: unavailable() }
   }
-  const release = async () => {
+  const remove = async () => {
     const { error: releaseErr } = await admin.from('ai_usage').delete().eq('id', row.id)
     if (releaseErr) console.error('[reserveAiUsage] release', feature, releaseErr.message)
   }
+  const release = async () => { if (await mayGiveBack(admin, userId)) await remove() }
 
   const today = new Date()
   today.setUTCHours(0, 0, 0, 0)
@@ -265,7 +270,7 @@ export async function reserveAiUsage(userId: string, feature: string): Promise<A
     : daily > limit ? err(`You've reached today's limit of ${limit} for this feature. It resets at midnight UTC.`, 429)
     : null
   if (denied) {
-    await release()
+    await remove()
     return { error: denied }
   }
   return { error: null, release }

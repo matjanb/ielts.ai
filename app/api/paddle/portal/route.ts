@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { paddle } from '@/lib/paddle/api.server'
 
 export const runtime = 'nodejs'
 
@@ -24,6 +25,20 @@ export async function POST() {
   const customerId = profile?.stripe_customer_id
   if (!customerId || !customerId.startsWith('ctm_')) {
     return NextResponse.json({ error: 'No Paddle customer for this account' }, { status: 404 })
+  }
+
+  // Paddle finds the customer by the email typed at the checkout: somebody who paid
+  // under another student's email must not open that student's invoices.
+  try {
+    const subs = await paddle<{ custom_data: { user_id?: string } | null }[]>(
+      `/subscriptions?customer_id=${encodeURIComponent(customerId)}&per_page=200`)
+    if (subs.some(s => s.custom_data?.user_id !== user.id)) {
+      console.error('[paddle/portal] customer shared by several accounts', customerId)
+      return NextResponse.json({ error: 'No Paddle customer for this account' }, { status: 404 })
+    }
+  } catch (e) {
+    console.error('[paddle/portal] subscriptions', e)
+    return NextResponse.json({ error: 'Billing portal unavailable' }, { status: 502 })
   }
 
   const base = process.env.NEXT_PUBLIC_PADDLE_ENV === 'sandbox'

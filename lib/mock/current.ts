@@ -46,16 +46,17 @@ export function clearCurrentMock(userId: string) {
   try { localStorage.removeItem(key(userId)) } catch { /* storage blocked */ }
 }
 
-export const hasOldMock = () => read(OLD_KEY) != null
+export const oldMock = () => read(OLD_KEY)
+export const hasOldMock = () => oldMock() != null
 
-/**
- * Give a record without an owner to the student whose one free mock was claimed
- * at that very moment. Anyone else's stays where it is and is never shown.
- */
-export function adoptOldMock(userId: string, freeMockStartedAt: string | null | undefined) {
-  const old = read(OLD_KEY)
-  if (!old || !freeMockStartedAt || read(key(userId))) return
-  if (Math.abs(Date.parse(old.startedAt) - Date.parse(freeMockStartedAt)) > 10 * 60_000) return
+/** The one free mock was claimed at the very moment this mock began. */
+export const isFreeMock = (mock: CurrentMock, freeMockStartedAt: string | null | undefined) =>
+  !!freeMockStartedAt && Math.abs(Date.parse(mock.startedAt) - Date.parse(freeMockStartedAt)) <= 10 * 60_000
+
+/** Give the record without an owner to the student it was proved to belong to. */
+export function adoptOldMock(userId: string) {
+  const old = oldMock()
+  if (!old || read(key(userId))) return
   saveCurrentMock(userId, old)
   localStorage.removeItem(OLD_KEY)
 }

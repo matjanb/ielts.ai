@@ -32,6 +32,8 @@ function stepsOf(m: CurrentMock): MockSkill[] {
   )
 }
 
+class OtherAccount extends Error {}
+
 export default function MockRunPage() {
   const { t } = useLanguage()
   const router = useRouter()
@@ -40,6 +42,7 @@ export default function MockRunPage() {
   const [userId, setUserId] = useState<string | null>(null)
   const [state, setState] = useState<'wait' | 'ok' | 'error'>('wait')
   const [saveFailed, setSaveFailed] = useState(false)
+  const [saving, setSaving] = useState(false)
   const [stepIdx, setStepIdx] = useState(0)
   const [bands, setBands] = useState<Partial<Record<MockSkill, number>>>({})
   const [leaving, setLeaving] = useState(false)
@@ -99,7 +102,7 @@ export default function MockRunPage() {
   const record = useCallback(async (m: CurrentMock, overallBand?: number) => {
     // Another tab may have signed in as somebody else since the page opened.
     const { user } = await getUser()
-    if (!user || user.id !== userId) throw new Error('another account')
+    if (!user || user.id !== userId) throw new OtherAccount()
     const res = await fetch('/api/mock/overall', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -112,7 +115,12 @@ export default function MockRunPage() {
   const saveResult = useCallback(() => {
     if (!mock || overall == null) return
     setSaveFailed(false)
-    record(mock, overall).catch(() => setSaveFailed(true))
+    setSaving(true)
+    record(mock, overall).catch(e => {
+      // The mock stays under its owner's key; the page opens again for whoever is signed in now.
+      if (e instanceof OtherAccount) window.location.reload()
+      else setSaveFailed(true)
+    }).finally(() => setSaving(false))
   }, [mock, overall, record])
   useEffect(() => {
     if (!allDone || overall == null || savedRef.current) return
@@ -136,7 +144,8 @@ export default function MockRunPage() {
     const progress = { ...bands, [skill]: band }
     setBands(progress)
     track('mock_section_completed', { skill, band, step: stepIdx + 1, of: steps.length })
-    setStepIdx(i => i + 1)
+    // By name, not "one further": a repeated call must not skip a section.
+    setStepIdx(steps.indexOf(skill) + 1)
     if (mock && userId) {
       // Persist into the mock record so a refresh resumes with the right bands.
       const next = { ...mock, progress, essays: essays ?? mock.essays }
@@ -213,11 +222,11 @@ export default function MockRunPage() {
         {saveFailed ? (
           <div role="alert" className="card" style={{ padding: 18, textAlign: 'center' }}>
             <p style={{ margin: '0 0 12px', fontSize: 14.5, lineHeight: 1.6, color: 'var(--text)' }}>{t('mock.notSaved')}</p>
-            <button type="button" className="btn btn-primary" onClick={saveResult}>{t('common.reload')}</button>
+            <button type="button" className="btn btn-primary" onClick={() => { document.querySelector('main')?.focus(); saveResult() }}>{t('common.reload')}</button>
           </div>
-        ) : <button onClick={finish} style={{
-          marginTop: 4, width: '100%', padding: '14px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700,
-          background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer',
+        ) : <button onClick={finish} disabled={saving} style={{
+          marginTop: 4, opacity: saving ? 0.6 : 1, width: '100%', padding: '14px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700,
+          background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: saving ? 'wait' : 'pointer',
         }}>
           {t('mock.finishClear')}
         </button>}

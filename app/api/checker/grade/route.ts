@@ -3,7 +3,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { err, getApiUser, guarded } from '@/lib/api/helpers'
 import { gradeWriting } from '@/lib/ielts/writingGrader.server'
 import { sendUpsell } from '@/lib/agent/upsell.server'
-import { claimCheck, clientIp, hashKey, type Claim } from '@/lib/services/checkerQuota.server'
+import { claimCheck, clientIp, hashKey, mayGiveBack, type Claim } from '@/lib/services/checkerQuota.server'
 import { reportError } from '@/lib/monitoring/report.server'
 import { countWords } from '@/lib/ielts/wordCount'
 
@@ -165,7 +165,7 @@ export const POST = guarded(async (request: NextRequest) => {
       wordCount,
     })
   } catch (e) {
-    await claim.release()
+    if (await mayGiveBack(admin, user?.id ?? ip)) await claim.release()
     await reportError('checker: grading failed', e)
     return err('Could not analyse the essay. Please try again.', 500)
   }

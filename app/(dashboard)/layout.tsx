@@ -17,7 +17,7 @@ import { signOut, getUser, getSessionUserId } from '@/lib/services/auth'
 import { getNotifications, type NotifItem } from '@/lib/services/notifications'
 import { getEntitlement, type Entitlement } from '@/lib/services/entitlement'
 import { openMock } from '@/lib/services/mock'
-import { loadCurrentMock } from '@/lib/mock/current'
+import { hasOldMock, loadCurrentMock } from '@/lib/mock/current'
 import type { ReactNode } from 'react'
 
 const noopSubscribe = () => () => {}
@@ -255,7 +255,8 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   const handleSignOut = async () => {
     // On a shared computer the student must not believe they have left when they have not.
     setSignOutFailed(false)
-    const failed = await signOut().then(r => !!r.error, () => true)
+    // An expired session gives an error too, but is removed from this browser.
+    const failed = await signOut().then(async r => !!r.error && !!(await getSessionUserId()), () => true)
     if (failed) { setSignOutFailed(true); return }
     // Hard navigation so the server re-evaluates with the cleared session.
     window.location.href = '/'
@@ -399,7 +400,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
                 onClick={e => {
                   if (isMobile) setMobileNavOpen(false)
                   // The mock may have been finished (and cleared) since load.
-                  if (resumeMock && mockOwner && !loadCurrentMock(mockOwner)) { e.preventDefault(); setMockOwner(null); router.push('/subscription') }
+                  if (resumeMock && mockOwner && !loadCurrentMock(mockOwner) && !hasOldMock()) { e.preventDefault(); setMockOwner(null); router.push('/subscription') }
                 }}
                 title={locked ? t('freeTier.navLock') : undefined}
                 style={{

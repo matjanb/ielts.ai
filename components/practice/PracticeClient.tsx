@@ -129,7 +129,7 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
       {timeLost && (
         <div role="alert" className="card" style={{ padding: 16, marginBottom: 20, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
           <span style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--text)' }}>{t('practice.timeNotSaved')}</span>
-          <button type="button" className="btn btn-primary" onClick={logTime}>{t('common.reload')}</button>
+          <button type="button" className="btn btn-primary" onClick={() => { document.querySelector('main')?.focus(); logTime() }}>{t('common.reload')}</button>
         </div>
       )}
 

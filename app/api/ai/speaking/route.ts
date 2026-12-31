@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { MODELS, carefulText } from '@/lib/openai/models'
-import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
+import { getApiUser, reserveAiUsage, err, guarded, MAX_SESSION_MINUTES } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
 import { downloadSpeakingAudioBase64, ownRecordingPath } from '@/lib/services/speakingAudio.server'
 import { SPEAKING_RUBRIC, EXAMINER_PERSONA } from '@/lib/ielts/rubrics'
@@ -180,7 +180,7 @@ export const POST = guarded(async (request: NextRequest) => {
   // derived from the whole recording (accurate pauses + speech rate); the summed
   // per-turn VAD metrics are the fallback when that Whisper pass was unavailable.
   const whisperMetrics = sanitizeFluencyMetrics(body.fluencyMetrics)
-  const fluencyMetrics: FluencyMetrics | null = whisperMetrics ?? (agg.duration_ms > 0 ? aggMetrics : null)
+  const fluencyMetrics: FluencyMetrics | null = whisperMetrics ?? sanitizeFluencyMetrics(agg.duration_ms > 0 ? aggMetrics : null)
   const fluencySummary = fluencyMetrics
     ? describeFluency(fluencyMetrics)
     : 'no timing metrics available (judge fluency from wording only)'
@@ -320,10 +320,8 @@ export const POST = guarded(async (request: NextRequest) => {
 
     // Real duration: prefer the client-reported elapsed time, fall back to the
     // summed recording time, then to a sensible minimum.
-    const durationMinutes = Math.max(
-      1,
-      Math.round(body.durationMinutes ?? (agg.duration_ms / 60_000)),
-    )
+    const reported = Number(body.durationMinutes ?? agg.duration_ms / 60_000)
+    const durationMinutes = Math.min(MAX_SESSION_MINUTES, Math.max(1, Math.round(reported) || 1))
     await admin.from('study_sessions').insert({
       user_id:          user.id,
       skill:            'speaking',

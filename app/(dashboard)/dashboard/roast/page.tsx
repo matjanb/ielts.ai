@@ -510,7 +510,7 @@ function LiveScreen({ mode, onExit, lang, context }: { mode: RoastMode; onExit: 
           </div>
         )}
 
-        {connError && <div style={{ fontSize: 13, color: '#f87171', textAlign: 'center' }}>{connError}</div>}
+        {connError && <div role="alert" style={{ fontSize: 13, color: '#f87171', textAlign: 'center' }}>{connError}</div>}
       </div>
     </div>
   )

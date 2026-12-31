@@ -2158,7 +2158,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
       band = data.band ?? 0
       sections = data.sections ?? {}
       finalAttempt = data.attemptId ?? attemptId
-      if (data.reaction) {
+      if (data.reaction && !mockId) {   // a mock has no results page to show it on
         try { sessionStorage.setItem(REACTION_STORAGE_KEY, JSON.stringify(data.reaction)) } catch { /* ignore */ }
       }
     } catch {

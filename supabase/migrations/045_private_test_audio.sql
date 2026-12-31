@@ -1,10 +1,7 @@
 -- 045_private_test_audio.sql
--- Apply right AFTER the code that signs audio links is live: the old code plays
--- the public links, which stop working once the bucket is private.
-
--- Listening audio: no more public links. The site asks for a short-lived
--- signed link, which storage only signs when the test is open to this user.
-update storage.buckets set public = false where id = 'test-audio';
+-- Apply BEFORE the code that signs audio links: storage signs a link only for a
+-- file that the student may read. The old code is not affected.
+-- The bucket itself is closed by 055, after the code.
 drop policy if exists "Read audio of open tests" on storage.objects;
 create policy "Read audio of open tests" on storage.objects
   for select to authenticated using (

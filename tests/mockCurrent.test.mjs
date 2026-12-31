@@ -1,6 +1,6 @@
 import test, { beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
-import { adoptOldMock, clearCurrentMock, hasOldMock, loadCurrentMock, saveCurrentMock } from '../lib/mock/current.ts'
+import { adoptOldMock, clearCurrentMock, hasOldMock, isFreeMock, loadCurrentMock, saveCurrentMock } from '../lib/mock/current.ts'
 
 let store
 beforeEach(() => {
@@ -21,11 +21,12 @@ test('an unfinished mock opens only for its own student', () => {
 
 test('an old mock without an owner goes only to the student whose free mock began at that moment', () => {
   store.set('mock:current', JSON.stringify(mock('old')))
-  adoptOldMock('bob', null)
-  adoptOldMock('bob', '2026-12-30T10:00:00+00:00')
+  assert.equal(isFreeMock(mock('old'), null), false)
+  assert.equal(isFreeMock(mock('old'), '2026-12-30T10:00:00+00:00'), false)
   assert.equal(loadCurrentMock('bob'), null)
   assert.equal(hasOldMock(), true)
-  adoptOldMock('ann', '2026-12-31T09:59:58.123+00:00')
+  assert.equal(isFreeMock(mock('old'), '2026-12-31T09:59:58.123+00:00'), true)
+  adoptOldMock('ann')
   assert.equal(loadCurrentMock('ann').id, 'old')
   assert.equal(hasOldMock(), false)
 })
@@ -33,7 +34,7 @@ test('an old mock without an owner goes only to the student whose free mock bega
 test('an old mock never replaces a newer one, and broken records are no mock', () => {
   store.set('mock:current', JSON.stringify(mock('old')))
   saveCurrentMock('ann', mock('new'))
-  adoptOldMock('ann', at)
+  adoptOldMock('ann')
   assert.equal(loadCurrentMock('ann').id, 'new')
   store.set('mock:current:eve', '{oops')
   assert.equal(loadCurrentMock('eve'), null)

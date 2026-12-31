@@ -98,3 +98,11 @@ export async function withinDailyLimit(
   if (claim.status === 'unavailable') return failOpen
   return claim.status === 'ok'
 }
+
+/**
+ * A failed request gives its try back, but only a few times a day: a text can be
+ * written so that the AI answers and the grading still fails, and every such
+ * request costs us money.
+ */
+export const mayGiveBack = (db: ReturnType<typeof createAdminClient>, id: string) =>
+  withinDailyLimit(db, 'ai-failed', id, 5, { failOpen: true })

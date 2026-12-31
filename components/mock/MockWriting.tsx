@@ -98,8 +98,12 @@ export function MockWriting({ testId, mockId, onComplete }: { testId: string; mo
     return { band: data.band_score, id: data.submission_id }
   }
 
+  // After a reload both the expired clock and the unfinished submission call this
+  // in the same moment, before `submitting` is seen.
+  const busy = useRef(false)
   async function submit() {
-    if (submitting || !prompts) return
+    if (busy.current || !prompts) return
+    busy.current = true
     setConfirming(false); setError(''); setSubmitting(true)
     const state = loadSection<WritingState>(mockId, 'writing')
     const resumed = state.submittedAt != null
@@ -123,6 +127,7 @@ export function MockWriting({ testId, mockId, onComplete }: { testId: string; mo
     const failed = one.status === 'rejected' ? one : two as PromiseRejectedResult
     setError(failed.reason instanceof TypeError ? t('wtest.networkError') : failed.reason?.message || t('wtest.failed'))
     setSubmitting(false)
+    busy.current = false
   }
 
   const left = useDeadline(prompts?.length ? startedAt : null, WRITING_SECONDS, submit)

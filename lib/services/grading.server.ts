@@ -1,5 +1,6 @@
 import 'server-only'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { MAX_SESSION_MINUTES } from '@/lib/api/helpers'
 import type { Question } from '@/lib/types/database'
 import { isAnswerCorrect } from '@/lib/utils/answerChecking'
 import { groupQuestions } from '@/lib/utils/multiSelect'
@@ -175,7 +176,7 @@ export async function gradeAttempt(input: GradeAttemptInput): Promise<GradeResul
 
   if (attemptId) {
     const minutes = input.durationSeconds && input.durationSeconds > 0
-      ? Math.max(1, Math.round(input.durationSeconds / 60))
+      ? Math.min(MAX_SESSION_MINUTES, Math.max(1, Math.round(input.durationSeconds / 60)))
       : (skill === 'reading' ? 60 : 30)
 
     const answerRows = results.map(r => ({

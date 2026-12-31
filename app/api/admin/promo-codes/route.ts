@@ -22,6 +22,8 @@ async function switchDiscount(discountId: string, on: boolean): Promise<boolean>
     await paddle(`/discounts/${encodeURIComponent(discountId)}`, { status: on ? 'active' : 'archived' }, 'PATCH')
     return true
   } catch (e) {
+    // Mistyped when the code was made: there is no discount to switch off.
+    if (!on && String(e).includes('Paddle API 404')) return true
     console.error('[admin/promo-codes] Paddle discount', discountId, e)
     return false
   }
