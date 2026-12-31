@@ -106,7 +106,12 @@ ru: Джонстон предпочитает океан, а не "continually l
 kz: Джонстон "continually looking at the fast depleting land resources" орнына мұхитты қалайды; "depleting" сарқылып бара жатқан дегенді білдіреді.
 uz: Jonston "continually looking at the fast depleting land resources" o'rniga okeanni afzal ko'radi; "depleting" tugab borayotgan degani.
 kg: Жонстон "continually looking at the fast depleting land resources" ордуна океанды артык көрөт; "depleting" түгөнүп бараткан дегенди билдирет.
-19 skip
+19 22
+en: The three authors write about "a general disregard for environmental and social impacts" and for the rights of local peoples.
+ru: Три автора пишут про "a general disregard for environmental and social impacts", то есть вред для природы и людей не замечают.
+kz: Үш автор "a general disregard for environmental and social impacts" туралы жазады, яғни табиғат пен адамдарға келетін зиян ескерілмейді.
+uz: Uch muallif "a general disregard for environmental and social impacts" haqida yozadi, ya'ni tabiat va odamlarga zarar e'tiborga olinmaydi.
+kg: Үч автор "a general disregard for environmental and social impacts" жөнүндө жазат, башкача айтканда, табиятка жана адамдарга келген зыян эске алынбайт.
 20 8,10
 en: Upton looks for new medicines in the sea and says that "this could be a better way of exploiting the economic potential of the deep sea".
 ru: Аптон ищет в море лекарства и говорит: "this could be a better way of exploiting the economic potential of the deep sea".
@@ -119,7 +124,12 @@ ru: Танниклифф называет добычу "the greatest assault on 
 kz: Танниклифф өндіруді "the greatest assault on deep-sea ecosystems ever inflicted by humans" деп атайды.
 uz: Tanniklif qazib olishni "the greatest assault on deep-sea ecosystems ever inflicted by humans" deb ataydi.
 kg: Танниклифф казып алууну "the greatest assault on deep-sea ecosystems ever inflicted by humans" деп атайт.
-22 skip
+22 23
+en: The same three authors add that the Moon, Mars and Venus "have all been mapped and studied in much greater detail" than the deep sea.
+ru: Те же авторы добавляют, что Луна, Марс и Венера "have all been mapped and studied in much greater detail", чем глубины моря.
+kz: Сол авторлар Ай, Марс және Шолпан теңіз түбіне қарағанда "have all been mapped and studied in much greater detail" деп қосады.
+uz: O'sha mualliflar Oy, Mars va Venera dengiz tubiga qaraganda "have all been mapped and studied in much greater detail" deb qo'shadi.
+kg: Ошол эле авторлор Ай, Марс жана Чолпон деңиз түбүнө караганда "have all been mapped and studied in much greater detail" деп кошумчалайт.
 23 28
 en: Copley says that on deep sea vents "scientists are clear": "we don't want mining on them".
 ru: Копли говорит о глубоководных источниках: "scientists are clear", "we don't want mining on them".

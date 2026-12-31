@@ -4,7 +4,12 @@ ru: Они "stored fire by keeping slow burning logs alight", то есть ст
 kz: Олар "stored fire by keeping slow burning logs alight", яғни отты сақтауға тырысқан.
 uz: Ular "stored fire by keeping slow burning logs alight", ya'ni olovni saqlashga harakat qilgan.
 kg: Алар "stored fire by keeping slow burning logs alight", башкача айтканда, отту сактоого аракет кылышкан.
-2 skip
+2 ~5
+en: Early people lived "with no idea that this was within their power", so they were unaware that they could make fire.
+ru: Древние люди жили "with no idea that this was within their power", то есть не знали, что могут сами развести огонь.
+kz: Ежелгі адамдар "with no idea that this was within their power" өмір сүрді, яғни отты өздері жаға алатынын білмеді.
+uz: Qadimgi odamlar "with no idea that this was within their power" yashagan, ya'ni olovni o'zlari yoqa olishini bilmagan.
+kg: Байыркы адамдар "with no idea that this was within their power" жашаган, башкача айтканда, отту өздөрү жага аларын билишкен эмес.
 3 ~7
 en: It was "accidentally made during tool-making operations with wood or stone"; "accidentally" means that nobody planned it.
 ru: Огонь "accidentally made during tool-making operations with wood or stone"; "accidentally" значит случайно.
@@ -41,38 +46,48 @@ ru: Фосфор "isolated in 1669", но сталь и кремень "remained
 kz: Фосфор "isolated in 1669", бірақ болат пен шақпақтас "remained the main method of fire-lighting until the mid 19th century".
 uz: Fosfor "isolated in 1669", lekin po'lat va chaqmoqtosh "remained the main method of fire-lighting until the mid 19th century".
 kg: Фосфор "isolated in 1669", бирок болот менен оттук таш "remained the main method of fire-lighting until the mid 19th century".
-9 26
+9 28
 en: The "safety matches used non-toxic red phosphorus"; "non-toxic" means not poisonous.
 ru: "safety matches used non-toxic red phosphorus"; "non-toxic" значит неядовитый.
 kz: "safety matches used non-toxic red phosphorus"; "non-toxic" улы емес деген сөз.
 uz: "safety matches used non-toxic red phosphorus"; "non-toxic" zaharli emas degani.
 kg: "safety matches used non-toxic red phosphorus"; "non-toxic" уулуу эмес дегенди билдирет.
-10 22
+10 24
 en: Walker's match "was copied by Samuel Jones, who marketed his product as Lucifers"; a copy is identical.
 ru: Спичку Уокера "was copied by Samuel Jones, who marketed his product as Lucifers", то есть это была копия.
 kz: Уокер сіріңкесі "was copied by Samuel Jones, who marketed his product as Lucifers", яғни бұл көшірме болған.
 uz: Uoker gugurti "was copied by Samuel Jones, who marketed his product as Lucifers", ya'ni bu nusxa bo'lgan.
 kg: Уокердин ширеңкеси "was copied by Samuel Jones, who marketed his product as Lucifers", башкача айтканда, бул көчүрмө болгон.
-11 23,24
+11 25,26
 en: This match used white phosphorus, and "white phosphorus is a deadly poison" that made workers ill.
 ru: В этой спичке был белый фосфор, а "white phosphorus is a deadly poison", и рабочие от него болели.
 kz: Бұл сіріңкеде ақ фосфор болған, ал "white phosphorus is a deadly poison", жұмысшылар одан ауырған.
 uz: Bu gugurtda oq fosfor bo'lgan, "white phosphorus is a deadly poison", ishchilar undan kasallangan.
 kg: Бул ширеңкеде ак фосфор болгон, ал эми "white phosphorus is a deadly poison", жумушчулар андан оорушкан.
-12 20,21
+12 21,22
 en: "The first matches resembling those used today were made in 1827 by John Walker", and Congreves were his type.
 ru: "The first matches resembling those used today were made in 1827 by John Walker", его спички и описаны как Congreves.
 kz: "The first matches resembling those used today were made in 1827 by John Walker", оның сіріңкелері Congreves деп сипатталған.
 uz: "The first matches resembling those used today were made in 1827 by John Walker", uning gugurtlari Congreves deb tasvirlangan.
 kg: "The first matches resembling those used today were made in 1827 by John Walker", анын ширеңкелери Congreves деп сүрөттөлгөн.
-13 skip
+13 29,30
+en: After book matches appeared, "A brewery soon had its name printed on ten million of them"; this is advertising.
+ru: Когда появились book matches, "A brewery soon had its name printed on ten million of them"; это и есть реклама.
+kz: Book matches шыққан соң "A brewery soon had its name printed on ten million of them"; бұл жарнама.
+uz: Book matches paydo bo'lgach, "A brewery soon had its name printed on ten million of them"; bu reklama.
+kg: Book matches чыккандан кийин "A brewery soon had its name printed on ten million of them"; бул жарнама.
 14 18
 en: The Ethereal Match was "a sealed glass tube containing a twist of paper"; "sealed" matches "airtight".
 ru: Ethereal Match это "a sealed glass tube containing a twist of paper"; "sealed" соответствует "airtight".
 kz: Ethereal Match дегеніміз "a sealed glass tube containing a twist of paper"; "sealed" сөзі "airtight" дегенге сәйкес.
 uz: Ethereal Match bu "a sealed glass tube containing a twist of paper"; "sealed" so'zi "airtight" so'ziga mos.
 kg: Ethereal Match деген "a sealed glass tube containing a twist of paper"; "sealed" сөзү "airtight" дегенге туура келет.
-15 skip
+15 22,23
+en: Walker "had the recipe from William Congreve, a maker of army rockets"; the army is the military source.
+ru: Уокер "had the recipe from William Congreve, a maker of army rockets", то есть состав пришёл от военных.
+kz: Уокер "had the recipe from William Congreve, a maker of army rockets", яғни құрамы әскери көзден алынған.
+uz: Uoker "had the recipe from William Congreve, a maker of army rockets", ya'ni tarkib harbiy manbadan olingan.
+kg: Уокер "had the recipe from William Congreve, a maker of army rockets", башкача айтканда, курамы аскердик булактан алынган.
 16 3
 en: The writer says of the advertisement: "so patently did it distort reality"; to distort reality is to be dishonest.
 ru: Автор пишет о рекламе: "so patently did it distort reality", то есть она явно искажает правду.
@@ -163,48 +178,63 @@ ru: К 1920-м архитекторы хотели перемен, и "A new sty
 kz: 1920-жылдарға қарай сәулетшілер өзгеріс іздеді, сөйтіп "A new style known as Modernism emerged".
 uz: 1920-yillarga kelib me'morlar o'zgarish istadi va "A new style known as Modernism emerged".
 kg: 1920-жылдарга карата архитекторлор өзгөрүүнү каалашты, ошентип "A new style known as Modernism emerged".
-31 9
-en: "By the 1930s many buildings were designed in the International Style", and this gives both the date and the name.
-ru: "By the 1930s many buildings were designed in the International Style": здесь есть и время, и название.
-kz: "By the 1930s many buildings were designed in the International Style": мұнда уақыты да, аты да бар.
-uz: "By the 1930s many buildings were designed in the International Style": bu yerda vaqti ham, nomi ham bor.
-kg: "By the 1930s many buildings were designed in the International Style": бул жерде убактысы да, аты да бар.
-32 12,13
+31 10
+en: "By the 1930s some buildings were designed in the International Style", and this gives both the date and the name.
+ru: "By the 1930s some buildings were designed in the International Style": здесь есть и время, и название.
+kz: "By the 1930s some buildings were designed in the International Style": мұнда уақыты да, аты да бар.
+uz: "By the 1930s some buildings were designed in the International Style": bu yerda vaqti ham, nomi ham bor.
+kg: "By the 1930s some buildings were designed in the International Style": бул жерде убактысы да, аты да бар.
+32 14,15
 en: Making parts in advance "led to many badly designed buildings", such as the estates of the 1960s.
 ru: Сборка из готовых частей "led to many badly designed buildings", например, к жилым кварталам 1960-х.
 kz: Дайын бөліктерден құрастыру "led to many badly designed buildings", мысалы, 1960-жылдардағы тұрғын аудандар.
 uz: Tayyor qismlardan qurish "led to many badly designed buildings", masalan, 1960-yillardagi turar joy mavzelari.
 kg: Даяр бөлүктөрдөн куруу "led to many badly designed buildings", мисалы, 1960-жылдардагы турак жай конуштары.
-33 16,17
+33 18,19
 en: "By the 1970s, a new respect for historic buildings arose", and "Preservation grew common".
 ru: "By the 1970s, a new respect for historic buildings arose", и "Preservation grew common", то есть здания стали беречь.
 kz: "By the 1970s, a new respect for historic buildings arose", сөйтіп "Preservation grew common", яғни ғимараттарды сақтай бастаған.
 uz: "By the 1970s, a new respect for historic buildings arose" va "Preservation grew common", ya'ni binolarni asray boshlashgan.
 kg: "By the 1970s, a new respect for historic buildings arose", ошентип "Preservation grew common", башкача айтканда, имараттарды сактай башташкан.
-34 18
+34 20
 en: "The High Tech style celebrated engineering achievements"; the text describes it between the 1970s and the 1980s.
 ru: "The High Tech style celebrated engineering achievements"; в тексте этот стиль стоит между 1970-ми и 1980-ми.
 kz: "The High Tech style celebrated engineering achievements"; мәтінде бұл стиль 1970 және 1980-жылдардың арасында тұр, өз орнында.
 uz: "The High Tech style celebrated engineering achievements"; matnda bu uslub 1970 va 1980-yillar orasida turadi.
 kg: "The High Tech style celebrated engineering achievements"; текстте бул стиль 1970 жана 1980-жылдардын ортосунда турат.
-35 ~19
+35 ~21
 en: "By the 1980s the coexistence of different styles became known as Post Modern"; to coexist is to exist together.
 ru: "By the 1980s the coexistence of different styles became known as Post Modern", то есть стили жили рядом.
 kz: "By the 1980s the coexistence of different styles became known as Post Modern", яғни стильдер қатар өмір сүрген.
 uz: "By the 1980s the coexistence of different styles became known as Post Modern", ya'ni uslublar yonma-yon yashagan.
 kg: "By the 1980s the coexistence of different styles became known as Post Modern", башкача айтканда, стилдер катар жашаган.
 36 6
-en: When many people move to a city, it grows fast, and "rapid and uncontrolled growth helped to turn parts of cities into slums".
-ru: Когда люди едут в город, он быстро растёт, а "rapid and uncontrolled growth helped to turn parts of cities into slums".
-kz: Адамдар қалаға көшсе, ол тез өседі, ал "rapid and uncontrolled growth helped to turn parts of cities into slums".
-uz: Odamlar shaharga ko'chsa, u tez o'sadi, "rapid and uncontrolled growth helped to turn parts of cities into slums".
-kg: Адамдар шаарга көчсө, ал тез өсөт, ал эми "rapid and uncontrolled growth helped to turn parts of cities into slums".
-37 skip
-38 skip
-39 13,15
+en: When many people move to a city, it grows fast, and "rapid and uncontrolled growth left whole districts overcrowded, dirty and poor".
+ru: Когда люди едут в город, он быстро растёт, а "rapid and uncontrolled growth left whole districts overcrowded, dirty and poor".
+kz: Адамдар қалаға көшсе, ол тез өседі, ал "rapid and uncontrolled growth left whole districts overcrowded, dirty and poor".
+uz: Odamlar shaharga ko'chsa, u tez o'sadi, "rapid and uncontrolled growth left whole districts overcrowded, dirty and poor".
+kg: Адамдар шаарга көчсө, ал тез өсөт, ал эми "rapid and uncontrolled growth left whole districts overcrowded, dirty and poor".
+37 9
+en: Buildings had "to be plain and to do its job", so "ornament of every kind was stripped away".
+ru: Здание должно было "to be plain and to do its job", поэтому "ornament of every kind was stripped away", то есть украшения убрали.
+kz: Ғимарат "to be plain and to do its job" болуы керек еді, сондықтан "ornament of every kind was stripped away", яғни әшекейлер алынып тасталды.
+uz: Bino "to be plain and to do its job" bo'lishi kerak edi, shuning uchun "ornament of every kind was stripped away", ya'ni bezaklar olib tashlandi.
+kg: Имарат "to be plain and to do its job" болушу керек эле, ошондуктан "ornament of every kind was stripped away", башкача айтканда, кооздуктар алынып салынды.
+38 12
+en: Because of the slump and the war, "it was only after 1950 that their ideas were widely put into practice".
+ru: Из-за кризиса и войны "it was only after 1950 that their ideas were widely put into practice".
+kz: Дағдарыс пен соғыс салдарынан "it was only after 1950 that their ideas were widely put into practice".
+uz: Inqiroz va urush tufayli "it was only after 1950 that their ideas were widely put into practice".
+kg: Кризис менен согуштун айынан "it was only after 1950 that their ideas were widely put into practice".
+39 15,17
 en: Cities "built multi-storey housing estates in the 1960s", but "Many have since been demolished".
 ru: Города "built multi-storey housing estates in the 1960s", но "Many have since been demolished", то есть их снесли.
 kz: Қалалар "built multi-storey housing estates in the 1960s", бірақ "Many have since been demolished", яғни оларды бұзған.
 uz: Shaharlar "built multi-storey housing estates in the 1960s", lekin "Many have since been demolished", ya'ni ular buzilgan.
 kg: Шаарлар "built multi-storey housing estates in the 1960s", бирок "Many have since been demolished", башкача айтканда, аларды бузушкан.
-40 skip
+40 23,24
+en: Steel frames and lifts "were developed because space in the cities was running out".
+ru: Стальные каркасы и лифты "were developed because space in the cities was running out", то есть из-за нехватки земли.
+kz: Болат қаңқалар мен лифтілер "were developed because space in the cities was running out", яғни жер жетіспегендіктен.
+uz: Po'lat karkaslar va liftlar "were developed because space in the cities was running out", ya'ni yer yetishmagani uchun.
+kg: Болот каркастар менен лифттер "were developed because space in the cities was running out", башкача айтканда, жер жетишпегендиктен.

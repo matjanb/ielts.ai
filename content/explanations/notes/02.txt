@@ -76,19 +76,19 @@ ru: Он "replaced the original grips of his rackets with something thinner"; "r
 kz: Ол "replaced the original grips of his rackets with something thinner"; "replaced" сөзі "changed" дегенге сәйкес.
 uz: U "replaced the original grips of his rackets with something thinner"; "replaced" so'zi "changed" so'ziga mos.
 kg: Ал "replaced the original grips of his rackets with something thinner"; "replaced" сөзү "changed" дегенге туура келет.
-14 25
+14 26
 en: The king "rejected Akhenaten's claims of a connection with the Lukka"; to reject a claim is to deny it.
 ru: Царь "rejected Akhenaten's claims of a connection with the Lukka", то есть отрицал связь с пиратами.
 kz: Патша "rejected Akhenaten's claims of a connection with the Lukka", яғни қарақшылармен байланысын жоққа шығарған.
 uz: Podsho "rejected Akhenaten's claims of a connection with the Lukka", ya'ni qaroqchilar bilan aloqasini inkor qilgan.
 kg: Падыша "rejected Akhenaten's claims of a connection with the Lukka", башкача айтканда, каракчылар менен байланышын четке каккан.
-15 42,43
+15 43,44
 en: The campaign is described: "Pompey divided the entire Mediterranean into 13 districts", and the fleet cleared them one by one.
 ru: Описан ход кампании: "Pompey divided the entire Mediterranean into 13 districts", и флот очищал их по очереди.
 kz: Жорықтың барысы сипатталған: "Pompey divided the entire Mediterranean into 13 districts", флот оларды кезекпен тазартқан.
 uz: Yurishning borishi tasvirlangan: "Pompey divided the entire Mediterranean into 13 districts", flot ularni navbat bilan tozalagan.
 kg: Жортуулдун жүрүшү сүрөттөлгөн: "Pompey divided the entire Mediterranean into 13 districts", флот аларды кезеги менен тазалаган.
-16 18
+16 19
 en: Governments used pirates "especially during wartime, employing their skills and numbers against their opponents".
 ru: Государства нанимали пиратов, "especially during wartime, employing their skills and numbers against their opponents".
 kz: Мемлекеттер қарақшыларды жалдаған, "especially during wartime, employing their skills and numbers against their opponents".
@@ -100,7 +100,7 @@ ru: "An image springs to most people's minds": авантюристы на па�
 kz: "An image springs to most people's minds": Кариб теңізіндегі желкенді кемедегі авантюристер бейнесі.
 uz: "An image springs to most people's minds": Karib dengizidagi yelkanli kemadagi sarguzashtchilar.
 kg: "An image springs to most people's minds": Кариб деңизиндеги желкендүү кемедеги укмуштуу окуя издегендер.
-18 44
+18 45
 en: Many pirates "were offered land in fertile areas located far from the sea", so they became farmers.
 ru: Многим пиратам дали землю, "were offered land in fertile areas located far from the sea", и они стали крестьянами.
 kz: Көп қарақшыға жер берілген, "were offered land in fertile areas located far from the sea", сөйтіп олар диқан болған.
@@ -112,38 +112,43 @@ ru: Большинство судов "were restricted to a few well-known navig
 kz: Кемелердің көбі "were restricted to a few well-known navigable routes that followed the coastline", яғни жағалаумен жүзген.
 uz: Kemalarning ko'pi "were restricted to a few well-known navigable routes that followed the coastline", ya'ni qirg'oq bo'ylab suzgan.
 kg: Кемелердин көбү "were restricted to a few well-known navigable routes that followed the coastline", башкача айтканда, жээк бойлоп сүзгөн.
-20 3,13
-en: They sailed around "avoiding pursuers" and had "unsurpassed knowledge of the local coastline and sailing routes".
-ru: Пираты плавали, "avoiding pursuers", и имели "unsurpassed knowledge of the local coastline and sailing routes".
-kz: Қарақшылар "avoiding pursuers" жүзген, оларда "unsurpassed knowledge of the local coastline and sailing routes" болған.
-uz: Qaroqchilar "avoiding pursuers" suzgan, ularda "unsurpassed knowledge of the local coastline and sailing routes" bo'lgan.
-kg: Каракчылар "avoiding pursuers" сүзүшкөн, аларда "unsurpassed knowledge of the local coastline and sailing routes" болгон.
+20 13,18
+en: Pirates had "unsurpassed knowledge of the local coastline and sailing routes", so they "could then easily slip away from any fleet".
+ru: Пираты имели "unsurpassed knowledge of the local coastline and sailing routes", поэтому "could then easily slip away from any fleet".
+kz: Қарақшыларда "unsurpassed knowledge of the local coastline and sailing routes" болған, сондықтан олар "could then easily slip away from any fleet".
+uz: Qaroqchilarda "unsurpassed knowledge of the local coastline and sailing routes" bo'lgan, shuning uchun ular "could then easily slip away from any fleet".
+kg: Каракчыларда "unsurpassed knowledge of the local coastline and sailing routes" болгон, ошондуктан алар "could then easily slip away from any fleet".
 21 11,12
 en: Some areas were hilly and hard to farm, so people there "relied heavily on marine resources".
 ru: Местами земля была гористой, и жители "relied heavily on marine resources", то есть жили за счёт моря.
 kz: Кей жерлер таулы болған, тұрғындар "relied heavily on marine resources", яғни теңізге сүйеніп күн көрген.
 uz: Ba'zi joylar tog'li bo'lgan, aholi "relied heavily on marine resources", ya'ni dengiz hisobiga yashagan.
 kg: Кээ бир жерлер тоолуу болгон, тургундар "relied heavily on marine resources", башкача айтканда, деңиздин эсебинен жашашкан.
-22 30,31
+22 31,32
 en: "Even high-ranking members of the state were not beyond engaging in such activities", for example ambassadors.
 ru: "Even high-ranking members of the state were not beyond engaging in such activities", например послы.
 kz: "Even high-ranking members of the state were not beyond engaging in such activities", мысалы, елшілер.
 uz: "Even high-ranking members of the state were not beyond engaging in such activities", masalan, elchilar.
 kg: "Even high-ranking members of the state were not beyond engaging in such activities", мисалы, элчилер.
-23 28
+23 29
 en: The historian Thucydides "glorified pirates' daring attacks on ships or even cities"; "glorified" means praised.
 ru: Историк Фукидид "glorified pirates' daring attacks on ships or even cities"; "glorified" значит прославлял.
 kz: Тарихшы Фукидид "glorified pirates' daring attacks on ships or even cities"; "glorified" дәріптеген дегенді білдіреді.
 uz: Tarixchi Fukidid "glorified pirates' daring attacks on ships or even cities"; "glorified" ulug'lagan degani.
 kg: Тарыхчы Фукидид "glorified pirates' daring attacks on ships or even cities"; "glorified" даңазалаган дегенди билдирет.
-24 37
+24 38
 en: Attacks on ships with grain made people angry: "Pirate attacks on grain ships led to angry voices in the Senate".
 ru: Недовольство вызвали нападения на суда с зерном: "Pirate attacks on grain ships led to angry voices in the Senate".
 kz: Астық кемелеріне шабуыл наразылық туғызған: "Pirate attacks on grain ships led to angry voices in the Senate".
 uz: Don kemalariga hujum norozilik uyg'otgan: "Pirate attacks on grain ships led to angry voices in the Senate".
 kg: Дан кемелерине чабуул нааразылык жараткан: "Pirate attacks on grain ships led to angry voices in the Senate".
-25 skip
-26 38
+25 38
+en: Attacks on grain ships made the Senate angry, and it "demanded punishment for the attackers".
+ru: Из-за нападений на суда с зерном Сенат "demanded punishment for the attackers", то есть потребовал наказания.
+kz: Астық кемелеріне шабуылдан кейін Сенат "demanded punishment for the attackers", яғни жазалауды талап етті.
+uz: Don kemalariga hujumlardan keyin Senat "demanded punishment for the attackers", ya'ni jazolashni talab qildi.
+kg: Дан кемелерине чабуулдан кийин Сенат "demanded punishment for the attackers", башкача айтканда, жазалоону талап кылды.
+26 39
 en: Pirates "kidnapped prominent Roman dignitaries, asking for a large ransom to be paid".
 ru: Пираты "kidnapped prominent Roman dignitaries, asking for a large ransom to be paid", то есть требовали выкуп.
 kz: Қарақшылар "kidnapped prominent Roman dignitaries, asking for a large ransom to be paid", яғни төлем сұраған.
@@ -167,13 +172,13 @@ ru: Автор перечисляет "At least three observations", котор�
 kz: Автор "At least three observations" атайды, олар "warrant the attention of researchers, policy makers", яғни қазір маңызды.
 uz: Muallif "At least three observations"ni sanaydi, ular "warrant the attention of researchers, policy makers", ya'ni hozir muhim.
 kg: Автор "At least three observations" санап өтөт, алар "warrant the attention of researchers, policy makers", башкача айтканда, азыр маанилүү.
-30 23
+30 24
 en: Such programs are useful, but they "do not keep false advertising off the airwaves".
 ru: Такие программы полезны, но "do not keep false advertising off the airwaves", то есть ложь всё равно выходит в эфир.
 kz: Мұндай бағдарламалар пайдалы, бірақ "do not keep false advertising off the airwaves", яғни өтірік жарнама бәрібір шығады.
 uz: Bunday dasturlar foydali, lekin "do not keep false advertising off the airwaves", ya'ni yolg'on reklama baribir chiqadi.
 kg: Мындай программалар пайдалуу, бирок "do not keep false advertising off the airwaves", башкача айтканда, калп жарнама баары бир чыгат.
-31 29
+31 30
 en: "We live at a time when widespread misinformation is common", so people meet it often.
 ru: "We live at a time when widespread misinformation is common", то есть люди часто с ней сталкиваются.
 kz: "We live at a time when widespread misinformation is common", яғни адамдар онымен жиі кездеседі.
@@ -186,11 +191,11 @@ kz: Философтар ойлауды әртүрлі сипаттаған, "wi
 uz: Faylasuflar tafakkurni har xil tasvirlagan, "with conflicting predictions"; "conflicting" so'zi "different" so'ziga mos.
 kg: Философтор ой жүгүртүүнү ар башкача сүрөттөшкөн, "with conflicting predictions"; "conflicting" сөзү "different" дегенге туура келет.
 33 18
-en: For Spinoza people first accept information "and then subsequently verify or reject it", and this checking is a separate act of the mind.
-ru: По Спинозе, люди сначала верят, "and then subsequently verify or reject it", и эта проверка есть отдельное действие ума.
-kz: Спинозаның ойынша, адамдар алдымен сенеді, "and then subsequently verify or reject it", бұл тексеру ақылдың бөлек әрекеті.
-uz: Spinoza fikricha, odamlar avval ishonadi, "and then subsequently verify or reject it", bu tekshirish aqlning alohida ishi.
-kg: Спинозанын оюнча, адамдар адегенде ишенет, "and then subsequently verify or reject it", бул текшерүү акылдын өзүнчө иши.
+en: Spinoza thought that people check information "through a separate cognitive process"; this is the same as a mental operation.
+ru: По Спинозе, люди проверяют сведения "through a separate cognitive process"; это и есть отдельное действие ума.
+kz: Спинозаның ойынша, адамдар ақпаратты "through a separate cognitive process" тексереді; бұл ойдың жеке әрекеті.
+uz: Spinozaning fikricha, odamlar ma'lumotni "through a separate cognitive process" tekshiradi; bu aqlning alohida amali.
+kg: Спинозанын оюнча, адамдар маалыматты "through a separate cognitive process" текшерет; бул акылдын өзүнчө аракети.
 34 19
 en: "Recent empirical evidence has supported Spinoza's account", so new data confirmed his theory.
 ru: "Recent empirical evidence has supported Spinoza's account", то есть новые данные подтвердили его теорию.
@@ -203,8 +208,13 @@ ru: Люди принимают сведения за правду, "even if onl
 kz: Адамдар ақпаратты шындық деп қабылдайды, "even if only momentarily"; "momentarily" бір сәтке дегенді білдіреді.
 uz: Odamlar ma'lumotni rost deb qabul qiladi, "even if only momentarily"; "momentarily" bir lahzaga degani.
 kg: Адамдар маалыматты чындык деп кабыл алышат, "even if only momentarily"; "momentarily" бир көз ирмемге дегенди билдирет.
-36 skip
-37 26
+36 ~20
+en: The two steps "do not even happen in the same place", so the parts of the brain are in different locations.
+ru: Два шага "do not even happen in the same place", то есть за них отвечают разные места мозга.
+kz: Екі қадам "do not even happen in the same place", яғни оларға мидың әр жері жауап береді.
+uz: Ikki qadam "do not even happen in the same place", ya'ni ular uchun miyaning turli joylari javob beradi.
+kg: Эки кадам "do not even happen in the same place", башкача айтканда, аларга мээнин ар башка жерлери жооп берет.
+37 27
 en: "For corrective campaigns to be persuasive, audiences need to be able to comprehend them"; "comprehend" means understand.
 ru: "For corrective campaigns to be persuasive, audiences need to be able to comprehend them"; "comprehend" значит понимать.
 kz: "For corrective campaigns to be persuasive, audiences need to be able to comprehend them"; "comprehend" түсіну дегенді білдіреді.
@@ -216,7 +226,7 @@ ru: Сказано, что такие уроки в начальной школ�
 kz: Бастауыш мектепте мұндай сабақтар пайдалы болар еді делінген. Біреудің қарсы болғаны айтылмаған.
 uz: Boshlang'ich maktabda bunday darslar foydali bo'lishi aytilgan. Kimdir qarshi bo'lgani haqida hech narsa yo'q.
 kg: Башталгыч мектепте мындай сабактар пайдалуу болору айтылган. Бирөө каршы болгону тууралуу эч нерсе жок.
-39 31,34
+39 32,35
 en: "The journey forward undoubtedly will be a long and arduous one", and efforts are needed "over time".
 ru: "The journey forward undoubtedly will be a long and arduous one", и усилия нужны "over time", то есть это надолго.
 kz: "The journey forward undoubtedly will be a long and arduous one", күш-жігер "over time" қажет, яғни бұл ұзаққа созылады.

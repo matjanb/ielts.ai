@@ -80,7 +80,7 @@ export async function getListeningTests(): Promise<IeltsTest[]> {
     .from('tests')
     .select('id, title, book_number, test_number, difficulty, type, created_at, is_free')
     .eq('type', 'listening')
-    .order('created_at', { ascending: true })
+    .order('created_at', { ascending: true }).order('id')
   if (error) throw error
   return data ?? []
 }
@@ -90,7 +90,7 @@ export async function getReadingTests(): Promise<IeltsTest[]> {
     .from('tests')
     .select('id, title, book_number, test_number, difficulty, type, created_at, is_free')
     .eq('type', 'reading')
-    .order('created_at', { ascending: true })
+    .order('created_at', { ascending: true }).order('id')
   if (error) throw error
   return data ?? []
 }
@@ -100,7 +100,7 @@ export async function getWritingTests(): Promise<IeltsTest[]> {
     .from('tests')
     .select('id, title, book_number, test_number, difficulty, type, created_at, is_free')
     .eq('type', 'writing')
-    .order('created_at', { ascending: true })
+    .order('created_at', { ascending: true }).order('id')
   if (error) throw error
   return data ?? []
 }
@@ -173,7 +173,7 @@ export async function getWritingPrompts(): Promise<WritingPrompt[]> {
     .from('tests')
     .select('id, title')
     .eq('type', 'writing')
-    .order('created_at', { ascending: true })
+    .order('created_at', { ascending: true }).order('id')
   if (testsError) throw testsError
   const testIds = (tests ?? []).map((t: any) => t.id)
   if (testIds.length === 0) return []

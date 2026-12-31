@@ -34,7 +34,7 @@ ru: Железа требовалось больше из-за войн и "the 
 kz: Темір соғыстар мен "the expansion of the railways from the 1830s" үшін көбірек қажет болған; "expansion" сөзі "growth" дегенге сәйкес.
 uz: Temir urushlar va "the expansion of the railways from the 1830s" uchun ko'proq kerak bo'lgan; "expansion" so'zi "growth" so'ziga mos.
 kg: Темир согуштар жана "the expansion of the railways from the 1830s" үчүн көбүрөөк керек болгон; "expansion" сөзү "growth" дегенге туура келет.
-7 26
+7 27
 en: "Overcrowded cities suffered from pollution and inadequate sanitation"; "inadequate" means not sufficient.
 ru: "Overcrowded cities suffered from pollution and inadequate sanitation"; "inadequate" значит недостаточный.
 kz: "Overcrowded cities suffered from pollution and inadequate sanitation"; "inadequate" жеткіліксіз дегенді білдіреді.
@@ -53,18 +53,23 @@ kz: "This method was cheaper", яғни шығын өспеген, азайға�
 uz: "This method was cheaper", ya'ni xarajat oshmagan, kamaygan.
 kg: "This method was cheaper", башкача айтканда, чыгым өскөн эмес, азайган.
 10 -
-en: The passage describes only the system of Cooke and Wheatstone. Samuel Morse is not mentioned, so there is nothing to compare.
-ru: Описана только система Кука и Уитстона. Сэмюэл Морзе в тексте не упомянут, сравнивать не с чем.
-kz: Тек Кук пен Уитстонның жүйесі сипатталған. Сэмюэл Морзе мәтінде аталмаған, салыстыру жоқ.
-uz: Faqat Kuk va Uitston tizimi tasvirlangan. Semyuel Morze matnda tilga olinmagan, solishtirish yo'q.
-kg: Кук менен Уитстондун системасы гана сүрөттөлгөн. Сэмюэл Морзе текстте аталган эмес, салыштыруу жок.
-11 27
-en: The country produced more, but "many poor people continued to struggle", so not everyone gained.
-ru: Страна производила больше, но "many poor people continued to struggle", то есть выиграли не все.
-kz: Ел көбірек өндірген, бірақ "many poor people continued to struggle", яғни бәрі бірдей ұтпаған.
-uz: Mamlakat ko'proq ishlab chiqargan, lekin "many poor people continued to struggle", ya'ni hamma ham yutmagan.
-kg: Өлкө көбүрөөк өндүргөн, бирок "many poor people continued to struggle", башкача айтканда, баары эле уткан эмес.
-12 skip
+en: Morse "was working on an invention of the same kind", but the passage does not say whose system was more reliable.
+ru: Морзе "was working on an invention of the same kind", но чья система была надёжнее, в тексте не сказано.
+kz: Морзе "was working on an invention of the same kind", бірақ кімнің жүйесі сенімдірек болғаны айтылмаған.
+uz: Morze "was working on an invention of the same kind", lekin kimning tizimi ishonchliroq bo'lgani aytilmagan.
+kg: Морзе "was working on an invention of the same kind", бирок кимдин системасы ишенимдүүрөөк болгону айтылган эмес.
+11 28
+en: Life became better for "the middle and upper classes", but "many poor people continued to struggle".
+ru: Лучше стало жить "the middle and upper classes", а "many poor people continued to struggle", то есть выиграли не все.
+kz: "the middle and upper classes" жақсы өмір сүре бастады, ал "many poor people continued to struggle", яғни бәрі бірдей ұтқан жоқ.
+uz: "the middle and upper classes" yaxshiroq yashay boshladi, lekin "many poor people continued to struggle", ya'ni hamma ham yutmagan.
+kg: "the middle and upper classes" жакшыраак жашай баштады, ал эми "many poor people continued to struggle", башкача айтканда, баары эле уткан жок.
+12 30,31
+en: The Luddites were weavers who "had trained for years" and "feared that untrained machine operators would soon take their places".
+ru: Луддиты были ткачами, которые "had trained for years" и "feared that untrained machine operators would soon take their places".
+kz: Луддиттер "had trained for years" тоқымашылар еді және "feared that untrained machine operators would soon take their places", яғни жұмысынан айырылудан қорықты.
+uz: Luddchilar "had trained for years" to'quvchilar edi va "feared that untrained machine operators would soon take their places", ya'ni ishsiz qolishdan qo'rqdi.
+kg: Луддиттер "had trained for years" токуучулар болгон жана "feared that untrained machine operators would soon take their places", башкача айтканда, жумушсуз калуудан коркушкан.
 13 -
 en: The passage says that a few Luddites were shot near Huddersfield. It mentions neither arrests there nor what local people felt.
 ru: Сказано, что под Хаддерсфилдом застрелили нескольких луддитов. Об арестах там и чувствах жителей ничего нет.
@@ -77,7 +82,7 @@ ru: Стресс влияет на "the production of adrenaline and cortisol - 
 kz: Стресс "the production of adrenaline and cortisol - also known as stress hormones" әсер етеді: екі зат осы.
 uz: Stress "the production of adrenaline and cortisol - also known as stress hormones"ga ta'sir qiladi: ikki modda shu.
 kg: Стресс "the production of adrenaline and cortisol - also known as stress hormones" таасир этет: эки зат ушул.
-15 28,31
+15 29,32
 en: "There are many ways athletes can ensure they respond positively under pressure", and the paragraph gives examples.
 ru: "There are many ways athletes can ensure they respond positively under pressure", и дальше идут примеры.
 kz: "There are many ways athletes can ensure they respond positively under pressure", әрі қарай мысалдар берілген.
@@ -95,7 +100,7 @@ ru: Связь показали исследования: "Research shows that t
 kz: Байланысты зерттеулер көрсеткен: "Research shows that the challenge states lead to good performance".
 uz: Bog'liqlikni tadqiqotlar ko'rsatgan: "Research shows that the challenge states lead to good performance".
 kg: Байланышты изилдөөлөр көрсөткөн: "Research shows that the challenge states lead to good performance".
-18 29,30
+18 30,31
 en: Coaches, parents and psychologists can "help athletes change how they see their physiological responses".
 ru: Тренеры, родители и психологи могут "help athletes change how they see their physiological responses".
 kz: Жаттықтырушылар, ата-аналар және психологтар "help athletes change how they see their physiological responses" алады.
@@ -113,13 +118,13 @@ ru: Кортизол "has been associated with more unsuccessful serves", то �
 kz: Кортизол "has been associated with more unsuccessful serves", яғни допты сәтті беру азаяды.
 uz: Kortizol "has been associated with more unsuccessful serves", ya'ni yaxshi uzatishlar kamayadi.
 kg: Кортизол "has been associated with more unsuccessful serves", башкача айтканда, топту жакшы киргизүү азаят.
-21 30
+21 31
 en: Psychologists help athletes to see "a higher heart rate as excitement, rather than nerves".
 ru: Психологи учат видеть в частом пульсе радостное волнение: "a higher heart rate as excitement, rather than nerves".
 kz: Психологтар жүректің жиі соғуын басқаша көруге үйретеді: "a higher heart rate as excitement, rather than nerves".
 uz: Psixologlar yurakning tez urishiga boshqacha qarashni o'rgatadi: "a higher heart rate as excitement, rather than nerves".
 kg: Психологдор жүрөктүн тез согушуна башкача кароого үйрөтөт: "a higher heart rate as excitement, rather than nerves".
-22 31
+22 32
 en: This technique is named: "psychological skills, such as visualisation, can also help decrease physiological responses to threat".
 ru: Этот приём назван прямо: "psychological skills, such as visualisation, can also help decrease physiological responses to threat".
 kz: Бұл тәсіл тікелей аталған: "psychological skills, such as visualisation, can also help decrease physiological responses to threat".
@@ -137,19 +142,24 @@ ru: Причиной было "the accumulation of the excitement and the buzz",
 kz: Себебі "the accumulation of the excitement and the buzz", яғни турнирдің айналасындағы толқу мен дүрмек.
 uz: Sababi "the accumulation of the excitement and the buzz", ya'ni turnir atrofidagi hayajon va shov-shuv.
 kg: Себеби "the accumulation of the excitement and the buzz", башкача айтканда, турнирдин айланасындагы толкундануу жана ызы-чуу.
-25 skip
-26 27
+25 25
+en: "How strongly it is felt depends on" two things: the event and the expectations. These are the factors that decide how severe it is.
+ru: "How strongly it is felt depends on" двух вещей: самого события и ожиданий. Это и есть факторы силы тревоги.
+kz: "How strongly it is felt depends on" екі нәрсеге байланысты: жарыстың маңызы мен күтілетін нәтиже. Бұл үрейдің күшін анықтайтын факторлар.
+uz: "How strongly it is felt depends on" ikki narsaga bog'liq: musobaqaning ahamiyati va kutilayotgan natija. Bular xavotir kuchini belgilaydigan omillar.
+kg: "How strongly it is felt depends on" эки нерсеге байланыштуу: мелдештин маанисине жана күтүлгөн натыйжага. Бул тынчсыздануунун күчүн аныктаган факторлор.
+26 28
 en: Frequent anxiety does harm: "repeated episodes of anxiety coupled with negative responses can increase risk of heart disease".
 ru: Частая тревога вредит: "repeated episodes of anxiety coupled with negative responses can increase risk of heart disease".
 kz: Жиі мазасыздану зиян: "repeated episodes of anxiety coupled with negative responses can increase risk of heart disease".
 uz: Tez-tez xavotirlanish zarar: "repeated episodes of anxiety coupled with negative responses can increase risk of heart disease".
 kg: Көп тынчсыздануу зыян: "repeated episodes of anxiety coupled with negative responses can increase risk of heart disease".
-27 4
-en: "She was the only woman to win the Fields Medal", which makes her unlike anyone else.
-ru: "She was the only woman to win the Fields Medal", то есть в этом она не похожа ни на кого.
-kz: "She was the only woman to win the Fields Medal", яғни бұл жағынан оған ешкім ұқсамайды.
-uz: "She was the only woman to win the Fields Medal", ya'ni bu jihatdan unga hech kim o'xshamaydi.
-kg: "She was the only woman to win the Fields Medal", башкача айтканда, бул жагынан ага эч ким окшошпойт.
+27 ~4
+en: "In her lifetime she was the only woman to win the Fields Medal", which makes her unlike anyone else.
+ru: "In her lifetime she was the only woman to win the Fields Medal", то есть в этом она не похожа ни на кого.
+kz: "In her lifetime she was the only woman to win the Fields Medal", яғни ол ешкімге ұқсамайды.
+uz: "In her lifetime she was the only woman to win the Fields Medal", ya'ni u hech kimga o'xshamaydi.
+kg: "In her lifetime she was the only woman to win the Fields Medal", башкача айтканда, ал эч кимге окшобойт.
 28 8
 en: At school "maths wasn't her interest - reading was", so maths did not attract her.
 ru: В школе "maths wasn't her interest - reading was", то есть математика её не привлекала.
