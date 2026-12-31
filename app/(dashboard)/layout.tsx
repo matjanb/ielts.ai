@@ -325,6 +325,8 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
       {/* Sidebar */}
       {!isMock && <aside
         className="cab-side" data-open={mobileNavOpen}
+        // A closed drawer is off the screen: its links must not take keyboard focus or be read aloud
+        inert={isMobile && !mobileNavOpen}
         onMouseEnter={isMobile ? undefined : onEnter}
         onMouseLeave={isMobile ? undefined : onLeave}
         style={{

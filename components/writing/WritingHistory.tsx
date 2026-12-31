@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { formatDate } from '@/lib/i18n/format'
 import { createClient } from '@/lib/supabase/client'
 import { getUser } from '@/lib/services/auth'
 import { SampleComparison } from './SampleComparison'
@@ -41,7 +42,7 @@ function toResult(s: Submission): FeedbackResult | null {
 }
 
 export function WritingHistory() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [rows, setRows] = useState<Submission[]>([])
   const [loading, setLoading] = useState(true)
   const [open, setOpen] = useState<Submission | null>(null)
@@ -87,7 +88,7 @@ export function WritingHistory() {
             <span style={{ flex: 1, minWidth: 0, fontSize: 13, color: 'var(--text-2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {/^\(Task \d question not provided/.test(s.prompt) ? t('writingHistory.noPrompt') : s.prompt}
             </span>
-            <span className="wide-only" style={{ flexShrink: 0, fontSize: 11.5, color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' }}>{s.created_at.slice(0, 10)}</span>
+            <span className="wide-only" style={{ flexShrink: 0, fontSize: 11.5, color: 'var(--text-3)', fontVariantNumeric: 'tabular-nums' }}>{formatDate(s.created_at, language)}</span>
             <span style={{ flexShrink: 0, fontSize: 15, fontWeight: 700, color: 'var(--accent)', fontVariantNumeric: 'tabular-nums', minWidth: 34, textAlign: 'right' }}>
               {s.band_score?.toFixed(1) ?? '—'}
             </span>

@@ -14,6 +14,9 @@ const PAGES = [
   { labelKey: 'dashboard.speaking', icon: 'mic', href: '/dashboard/speaking' },
   { labelKey: 'dashboard.mockTests', icon: 'clipboard', href: '/mock-tests' },
   { labelKey: 'dashboard.vocabulary', icon: 'layers', href: '/vocabulary' },
+  { labelKey: 'dashboard.games', icon: 'gamepad', href: '/games' },
+  { labelKey: 'dashboard.words', icon: 'bookmark', href: '/words' },
+  { labelKey: 'dashboard.challenge', icon: 'users', href: '/challenge' },
   { labelKey: 'dashboard.progress', icon: 'activity', href: '/dashboard/progress' },
   { labelKey: 'dashboard.studyPlan', icon: 'calendar', href: '/dashboard/study-plan' },
   { labelKey: 'dashboard.settings', icon: 'settings', href: '/dashboard/settings' },
@@ -21,6 +24,9 @@ const PAGES = [
 ]
 
 const ICONS: Record<string, React.ReactNode> = {
+  gamepad: <><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.500h3M15.5 12h.01M18 13.500h.01"/></>,
+  bookmark: <path d="M6 3h12v18l-6-4.500L6 21z"/>,
+  users: <><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.800a3.5 3.5 0 0 1 0 6.400M18 14.500a6 6 0 0 1 3.5 5.5"/></>,
   home: <path d="M3 11l9-7 9 7v9a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"/>,
   headphones: <><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3z"/><path d="M3 19a2 2 0 0 0 2 2h1v-6H3z"/></>,
   book: <><path d="M4 4h7a3 3 0 0 1 3 3v13"/><path d="M20 4h-7a3 3 0 0 0-3 3"/><path d="M4 4v15a1 1 0 0 0 1 1h15"/></>,
