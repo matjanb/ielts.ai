@@ -17,13 +17,7 @@ export default function ReadingResultsPage() {
   const searchParams = useSearchParams()
 
   const testId    = params.testId
-  const score     = Number(searchParams.get('score') ?? 0)
-  const band      = Number(searchParams.get('band') ?? 0)
   const attemptId = searchParams.get('attempt') ?? ''
-
-  const sectionScores: Record<string, { correct: number; total: number }> = (() => {
-    try { return JSON.parse(decodeURIComponent(searchParams.get('sections') ?? '{}')) } catch { return {} }
-  })()
 
   const [review,  setReview]  = useState<AttemptReview | null>(null)
   const [loading, setLoading] = useState(true)
@@ -39,7 +33,7 @@ export default function ReadingResultsPage() {
     return () => { alive = false }
   }, [testId, attemptId, round])
 
-  const { sections = [], questions = [], answers = {}, correctAnswers = {} } = review ?? {}
+  const { score = 0, band = 0, sectionScores = {}, sections = [], questions = [], answers = {}, correctAnswers = {} } = review ?? {}
   const bandColor = band >= 7 ? 'var(--accent)' : band >= 5.5 ? 'var(--info)' : 'var(--warn)'
   const passageQuestions = questions.filter(q => q.sectionNumber === activePassage)
   // "Choose TWO" answers count in any order, so both keys are shown for either row.
@@ -60,7 +54,7 @@ export default function ReadingResultsPage() {
       <div style={{ marginBottom: 28 }}><ResultNav skill="reading" testId={testId} /></div>
 
       {/* Score card */}
-      <div className="card" style={{ padding: 32, marginBottom: 20, boxShadow: 'var(--shadow-lg)' }}>
+      {review && <div className="card" style={{ padding: 32, marginBottom: 20, boxShadow: 'var(--shadow-lg)' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
           {/* Band badge */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
@@ -117,9 +111,9 @@ export default function ReadingResultsPage() {
             </div>
           )}
         </div>
-      </div>
+      </div>}
 
-      {review ? <MistakeReview review={review} skill="reading" /> : attemptId && <MistakesFailed onRetry={() => { setLoading(true); setRound(n => n + 1) }} />}
+      {review ? <MistakeReview review={review} skill="reading" /> : <MistakesFailed onRetry={() => { setLoading(true); setRound(n => n + 1) }} />}
 
       {/* Passage tabs */}
       {sections.length > 0 && (

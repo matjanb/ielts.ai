@@ -10,15 +10,21 @@ const isDev = process.env.NODE_ENV !== "production";
 // (essay-checker captcha: script + iframe + siteverify beacon). `unsafe-inline`
 // is kept for scripts/styles because the app uses inline styles throughout and
 // Next injects inline bootstrap scripts; `unsafe-eval` is dev-only (HMR).
+// Only our own Supabase project: with *.supabase.co a script that got in could
+// send the session to its author's project.
+const live = 'https://vqyyoxfsitsdmmxecqka.supabase.co';
+const supabase = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || live);
+// The dev site shows pictures that are stored with the live one.
+const files = [...new Set([supabase.origin, live])].join(' ');
 const csp = [
   `default-src 'self'`,
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://cdn.paddle.com https://*.paddle.com https://challenges.cloudflare.com`,
   `style-src 'self' 'unsafe-inline' https://cdn.paddle.com`,
-  `img-src 'self' data: blob: https://*.supabase.co https://*.paddle.com`,
+  `img-src 'self' data: blob: ${files} https://*.paddle.com`,
   `font-src 'self' data:`,
-  `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.paddle.com https://challenges.cloudflare.com`,
+  `connect-src 'self' ${supabase.origin} wss://${supabase.host} https://*.paddle.com https://challenges.cloudflare.com`,
   `frame-src https://*.paddle.com https://*.paddlepay.com https://challenges.cloudflare.com`,
-  `media-src 'self' blob: https://*.supabase.co`,
+  `media-src 'self' blob: ${files}`,
   `object-src 'none'`,
   `base-uri 'self'`,
   `form-action 'self'`,
@@ -44,7 +50,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'vqyyoxfsitsdmmxecqka.supabase.co',
+        hostname: new URL(live).host,
         pathname: '/storage/v1/object/public/**',
       },
     ],

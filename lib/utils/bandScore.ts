@@ -23,7 +23,9 @@ export function readingRawToBand(rawScore: number): number {
   if (rawScore >= 10) return 4.0
   if (rawScore >= 8)  return 3.5
   if (rawScore >= 6)  return 3.0
-  return 2.5
+  if (rawScore >= 4)  return 2.5
+  // Next to nothing right is band 2 or 1, not 2.5 for an empty test.
+  return rawScore >= 2 ? 2.0 : 1.0
 }
 
 export function listeningRawToBand(rawScore: number): number {
@@ -40,5 +42,7 @@ export function listeningRawToBand(rawScore: number): number {
   if (rawScore >= 10) return 4.0
   if (rawScore >= 8)  return 3.5
   if (rawScore >= 6)  return 3.0
-  return 2.5
+  if (rawScore >= 4)  return 2.5
+  // Next to nothing right is band 2 or 1, not 2.5 for an empty test.
+  return rawScore >= 2 ? 2.0 : 1.0
 }

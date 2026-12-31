@@ -9,21 +9,13 @@ import { ResultNav } from '@/components/test/ResultNav'
 import { ReactionBanner } from '@/components/agent/ReactionBanner'
 import { SkRows } from '@/components/ui/Skeleton'
 
-interface SectionScore { correct: number; total: number }
-
 export default function ListeningResultsPage() {
   const { t } = useLanguage()
   const params = useParams<{ testId: string }>()
   const searchParams = useSearchParams()
 
   const testId    = params?.testId ?? ''
-  const rawScore  = Number(searchParams.get('score') ?? 0)
-  const band      = Number(searchParams.get('band') ?? 0)
   const attemptId = searchParams.get('attempt') ?? ''
-
-  let sectionScores: Record<string, SectionScore> = {}
-  try { sectionScores = JSON.parse(decodeURIComponent(searchParams.get('sections') ?? '{}')) } catch { /* use empty */ }
-  const sectionNums = Object.keys(sectionScores).map(Number).sort((a, b) => a - b)
 
   const [review, setReview] = useState<AttemptReview | null>(null)
   const [reviewLoading, setReviewLoading] = useState(true)
@@ -38,7 +30,8 @@ export default function ListeningResultsPage() {
     return () => { alive = false }
   }, [testId, attemptId, round])
 
-  const { sections = [], questions = [], answers = {}, correctAnswers = {} } = review ?? {}
+  const { score = 0, band = 0, sectionScores = {}, sections = [], questions = [], answers = {}, correctAnswers = {} } = review ?? {}
+  const sectionNums = Object.keys(sectionScores).map(Number).sort((a, b) => a - b)
   const bandColor = band >= 7 ? 'var(--accent)' : band >= 6 ? 'var(--info)' : band >= 5 ? 'var(--warn)' : 'var(--danger)'
 
   return (
@@ -56,7 +49,7 @@ export default function ListeningResultsPage() {
       </div>
 
       {/* Score card */}
-      <div className="card" style={{ padding: 36, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20, marginBottom: 20, boxShadow: 'var(--shadow-lg)' }}>
+      {review && <div className="card" style={{ padding: 36, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20, marginBottom: 20, boxShadow: 'var(--shadow-lg)' }}>
         {/* Band badge */}
         <div style={{
           width: 128, height: 128, borderRadius: 24,
@@ -74,7 +67,7 @@ export default function ListeningResultsPage() {
         <div style={{ textAlign: 'center' }}>
           <p style={{ fontSize: 13, color: 'var(--text-3)', margin: '0 0 4px' }}>{t('listening.rawScore')}</p>
           <p style={{ fontSize: 36, fontWeight: 700, fontVariantNumeric: 'tabular-nums', margin: 0, color: 'var(--text)' }}>
-            {rawScore} <span style={{ fontSize: 16, fontWeight: 400, color: 'var(--text-3)' }}>/ 40</span>
+            {score} <span style={{ fontSize: 16, fontWeight: 400, color: 'var(--text-3)' }}>/ 40</span>
           </p>
         </div>
 
@@ -102,11 +95,11 @@ export default function ListeningResultsPage() {
             })}
           </div>
         )}
-      </div>
+      </div>}
 
       {review
         ? <MistakeReview review={review} skill="listening" />
-        : !reviewLoading && attemptId && <MistakesFailed onRetry={() => { setReviewLoading(true); setRound(n => n + 1) }} />}
+        : !reviewLoading && <MistakesFailed onRetry={() => { setReviewLoading(true); setRound(n => n + 1) }} />}
 
       {/* Answer review */}
       {reviewLoading ? (

@@ -12,6 +12,7 @@ import { getDashboardData } from '@/lib/services/progress'
 import { getStreakInfo } from '@/lib/services/streak'
 import { currentBands, type BandRow } from '@/lib/utils/currentBands'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
+import { daysUntil } from '@/lib/dailyPlan'
 import { LoadError } from '@/components/ui/LoadError'
 
 // All-skill snapshot the strategist reasons over (sent to the realtime route).
@@ -43,7 +44,8 @@ async function fetchStrategyContext(): Promise<StrategyContext | null> {
 
   if (onb.error || fb.error) throw onb.error ?? fb.error
 
-  const profile = dash.profile as { full_name?: string | null; target_band_score?: number | null } | null
+  const profile = dash.profile as { full_name?: string | null; target_band_score?: number | null; exam_date?: string | null } | null
+  const daysToExam = daysUntil(profile?.exam_date)
   const history = (dash.bandHistory ?? []) as BandRow[]
 
   // History is newest-first → first occurrence per skill is the latest band.
@@ -82,7 +84,7 @@ async function fetchStrategyContext(): Promise<StrategyContext | null> {
     trend,
     streakDays: streak?.current ?? null,
     dailyMinutes: streak?.dailyMinutes ?? null,
-    timeline: (onb.data as { timeline?: string | null } | null)?.timeline ?? null,
+    timeline: daysToExam !== undefined ? `in ${daysToExam} days` : (onb.data as { timeline?: string | null } | null)?.timeline ?? null,
     themes: [...new Set(themes)].slice(0, 4),
     hasData: overall != null || skillEntries.length > 0,
   }

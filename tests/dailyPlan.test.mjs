@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildDailyPlan, buildFreePlan } from '../lib/dailyPlan.ts'
+import { buildDailyPlan, buildFreePlan, daysUntil } from '../lib/dailyPlan.ts'
 
 const base = { bands: {}, weakHints: ['writing', 'speaking'], dailyMinutes: 60, daySeed: 1 }
 const OPEN = ['/games', '/words', '/reading', '/listening', '/mock-tests']
@@ -23,4 +23,13 @@ test('the weaker of Reading and Listening comes first', () => {
 
 test('the plan of a subscriber still covers the weak paid skills', () => {
   assert.ok(buildDailyPlan(base).some(x => x.skill === 'writing'))
+})
+
+test('days to the exam count whole days and end after the exam', () => {
+  const now = new Date(2027, 0, 1, 23, 30)
+  assert.equal(daysUntil('2027-01-01', now), 0)
+  assert.equal(daysUntil('2027-01-02', now), 1)
+  assert.equal(daysUntil('2027-03-01', now), 59)
+  assert.equal(daysUntil('2026-12-31', now), undefined)
+  assert.equal(daysUntil(null, now), undefined)
 })

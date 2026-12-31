@@ -58,6 +58,13 @@ function rankSkills(bands: Record<string, number | undefined>, weakHints: string
   return [...CORE].sort((a, b) => score(a) - score(b))
 }
 
+/** Whole days from today to the exam day (YYYY-MM-DD); undefined when it is not set or has passed. */
+export function daysUntil(examDate: string | null | undefined, now = new Date()): number | undefined {
+  if (!examDate) return undefined
+  const days = Math.round((Date.parse(examDate) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000)
+  return days >= 0 ? days : undefined
+}
+
 /** Map approximate days-to-exam to an urgency band. Unknown = relaxed. */
 export function urgencyFromDays(days?: number): Urgency {
   if (days == null) return 'low'
