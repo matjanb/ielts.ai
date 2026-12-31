@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { Eye, EyeOff } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { signIn, signInWithGoogle, resendConfirmation } from '@/lib/services/auth'
+import { safeNextPath } from '@/lib/security/nextPath'
 import { useEarlyInput } from '@/lib/hooks/useEarlyInput'
 
 // Why the student was sent back here, taken from ?error= in the address.
@@ -22,6 +23,9 @@ function UrlError({ onKind }: { onKind: (kind: UrlErrorKind) => void }) {
   }, [code, onKind])
   return null
 }
+
+/** The page the student was going to when they were asked to sign in. */
+const nextPage = () => safeNextPath(new URLSearchParams(window.location.search).get('next'))
 
 export default function LoginClient() {
   const { t } = useLanguage()
@@ -63,7 +67,7 @@ export default function LoginClient() {
       return
     }
 
-    router.replace('/dashboard')
+    router.replace(nextPage())
     // Keep loading=true so button stays disabled during navigation
   }
 
@@ -76,6 +80,8 @@ export default function LoginClient() {
   }
 
   async function handleGoogleSignIn() {
+    // Google brings the student back to /auth/callback, which reads this cookie.
+    document.cookie = `after_login=${encodeURIComponent(nextPage())}; path=/auth; max-age=900; samesite=lax`
     const { error: authError } = await signInWithGoogle('signin')
     if (authError) {
       console.error('[login] Google signIn error:', authError)

@@ -33,7 +33,6 @@ export async function GET(request: NextRequest) {
   }
 
   const code = searchParams.get('code')
-  const next = safeNextPath(searchParams.get('next'))
 
   if (!code) {
     console.error('[auth/callback] No code in callback — redirecting to login')
@@ -42,6 +41,8 @@ export async function GET(request: NextRequest) {
 
   try {
     const cookieStore = await cookies()
+    const next = safeNextPath(searchParams.get('next') ?? cookieStore.get('after_login')?.value)
+    cookieStore.delete({ name: 'after_login', path: '/auth' })
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
