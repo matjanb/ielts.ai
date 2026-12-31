@@ -416,8 +416,8 @@ a:hover > .nav-tile { transform: scale(1.1) }
 .garland, .garland::after { position: fixed; top: 0; left: 0; right: 0; height: 17px; z-index: 49; pointer-events: none; background: var(--garland) }
 /* The cabinet's side menu lies over the garland, so it carries its own piece of
    it, drawn from the same left edge; the logo and its hat stay in front. */
-.garland-on .cab-side::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 17px; pointer-events: none; background: var(--garland) }
-.garland-on .cab-side a:has(.dm) { position: relative; z-index: 1 }
+.festive .cab-side::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 17px; pointer-events: none; background: var(--garland) }
+.festive .cab-side a:has(.dm) { position: relative; z-index: 1 }
 /* Both sit under the cabinet's side menu (z-index 50 and up), so the hat on its
    logo is never behind a bulb. A soft glow over every bulb breathes slowly. */
 .garland::after {
@@ -432,7 +432,7 @@ a:hover > .nav-tile { transform: scale(1.1) }
 }
 .dark .snow i { background: #fff; box-shadow: 0 0 6px #ffffff66 }
 @keyframes snowFall { to { transform: translate(var(--x), calc(100vh + 24px)) } }
-@media (prefers-reduced-motion: reduce) { .snow { display: none } .garland::after { animation: none } }
+@media (prefers-reduced-motion: reduce) { .snow { display: none } .snow-btn { display: none !important } .garland::after { animation: none } }
 @media print { .snow, .garland { display: none } }
 
 /* ── Cabinet overview: the colour and the drawings of the home page ─── */
@@ -454,6 +454,7 @@ a:hover > .nav-tile { transform: scale(1.1) }
   .cab-top .reader { right: 6px; bottom: 4px; width: 64px }
 }
 .cab-climb { flex: none; width: clamp(92px, 26vw, 150px); margin: 0 auto -6px }
+@media (max-width: 380px) { .cab-climb { display: none } }
 .cab-steps { list-style: none; margin: 0; padding: 0 }
 .cab-steps > li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; padding-bottom: 20px }
 .cab-steps > li:last-child { padding-bottom: 0 }

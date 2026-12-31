@@ -21,7 +21,10 @@
     "pin": "Menyuni mahkamlash",
     "unpin": "Menyuni yig‘ish",
     "theme": "Yorug‘ yoki qorong‘i mavzu",
-    "language": "Til"
+    "language": "Til",
+    "group_exam": "Imtihon",
+    "group_words": "So'zlar va o'yinlar",
+    "group_plan": "Reja va taraqqiyot"
   },
   "stat": {
     "students": "faol o'quvchi",

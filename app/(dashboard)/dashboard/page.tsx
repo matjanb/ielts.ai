@@ -133,7 +133,7 @@ function SkillTile({ skill, score, delta, locked }: { skill: string; score?: num
 // ── Streak card ────────────────────────────────────────────────────────────────
 const STREAK_MILESTONES = [7, 30, 100, 365]
 
-function StreakCard({ info, week }: { info: StreakInfo | null; week: number[] }) {
+function StreakCard({ info }: { info: StreakInfo | null }) {
   const { t, language } = useLanguage()
   const streak = info?.current ?? 0
   const best = info?.best ?? 0
@@ -144,7 +144,9 @@ function StreakCard({ info, week }: { info: StreakInfo | null; week: number[] })
   const goalPct = dailyGoal > 0 ? Math.min(100, (dailyMinutes / dailyGoal) * 100) : 0
   const badge = [...STREAK_MILESTONES].reverse().find(m => streak >= m)
   const next = STREAK_MILESTONES.find(m => m > streak)
-  // The last seven days, today on the right: a filled circle is a day with study
+  // The last seven days, today on the right, counted by the server with the same
+  // rule as the streak: a tick is a day that counted, a snowflake a frozen day.
+  const week = info?.week?.length === 7 ? info.week : [0, 0, 0, 0, 0, 0, 0]
   const days = week.map((level, i) => {
     const d = new Date(); d.setDate(d.getDate() - (week.length - 1 - i))
     return { level, label: formatWeekday(d, language), today: i === week.length - 1 }
@@ -173,13 +175,14 @@ function StreakCard({ info, week }: { info: StreakInfo | null; week: number[] })
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 6, marginTop: 20 }}>
         {days.map((d, i) => (
-          <div key={i} style={{ display: 'grid', justifyItems: 'center', gap: 6 }}>
+          <div key={i} role="img" aria-label={`${d.label}: ${d.level > 0 ? '✓' : '–'}`} style={{ display: 'grid', justifyItems: 'center', gap: 6 }}>
             <div style={{
               width: 'min(100%, 38px)', aspectRatio: '1', borderRadius: '50%', display: 'grid', placeItems: 'center',
-              background: d.level > 0 ? 'var(--warn)' : 'var(--bg-elev)',
+              background: d.level === 1 ? 'var(--warn)' : 'var(--bg-elev)', fontSize: 15, lineHeight: 1,
               boxShadow: d.today ? '0 0 0 2px var(--bg-elev), 0 0 0 4px var(--warn)' : 'none',
             }}>
-              {d.level > 0 && <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>}
+              {d.level === 1 && <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="var(--bg-elev)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>}
+              {d.level === 2 && <span aria-hidden="true">❄️</span>}
             </div>
             <span style={{ fontSize: 11.5, fontWeight: d.today ? 700 : 500, color: d.today ? 'var(--text)' : 'var(--text-2)' }}>{d.label}</span>
           </div>
@@ -312,7 +315,7 @@ function TodayCard({ sessions, daily, note, onToggle }: { sessions: Session[]; d
             <li key={i} data-done={!!s.done}>
               {/* Daily mode: the numbered circle is also the "done" tick */}
               {daily && onToggle
-                ? <button type="button" className="no" onClick={() => onToggle(i)} aria-pressed={!!s.done} aria-label={`${no} ✓`}>{s.done ? tick : no}</button>
+                ? <button type="button" className="no" onClick={() => onToggle(i)} aria-pressed={!!s.done} aria-label={`${no} ${s.label}`}>{s.done ? tick : no}</button>
                 : <span className="no">{no}</span>}
               <Link href={s.href} style={{
                 display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, textDecoration: 'none', padding: '10px 14px', borderRadius: 14,
@@ -523,7 +526,7 @@ export default function DashboardPage() {
 
       {/* Bottom grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16 }}>
-        <StreakCard info={streakInfo} week={heatmap.slice(-7)} />
+        <StreakCard info={streakInfo} />
         <CalendarStrip heatmap={heatmap} />
       </div>
     </div>

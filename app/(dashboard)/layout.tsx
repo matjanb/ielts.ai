@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback, useSyncExternalStore } from 'react'
+import { Fragment, useState, useRef, useEffect, useCallback, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { takePendingPlan } from '@/lib/pendingPlan'
 import { usePathname, useRouter } from 'next/navigation'
@@ -28,21 +28,23 @@ const EXPANDED_W = 240
 
 // Nav item `key` doubles as the entitlement "area" key, so a free user's locked
 // areas (from /api/entitlement) map straight onto the lock badges below.
-const NAV_ITEMS = [
+// `group` splits the menu into titled sections (nav.group_<name>); items
+// without one stand alone: the overview on top, the settings at the bottom.
+const NAV_ITEMS: Array<{ href: string; icon: string; key: string; group?: string }> = [
   { href: '/dashboard',            icon: 'home',      key: 'overview'   },
-  { href: '/listening',            icon: 'headphones', key: 'listening' },
-  { href: '/reading',              icon: 'book',      key: 'reading' },
-  { href: '/dashboard/writing',    icon: 'pencil',    key: 'writing' },
-  { href: '/dashboard/speaking',   icon: 'mic',       key: 'speaking' },
-  { href: '/mock-tests',           icon: 'clipboard', key: 'mockTests' },
-  { href: '/vocabulary',           icon: 'layers',    key: 'vocabulary' },
-  { href: '/games',                icon: 'puzzle',    key: 'games'      },
-  { href: '/words',                icon: 'bookmark',  key: 'words'      },
-  { href: '/challenge',            icon: 'users',     key: 'challenge'  },
-  { href: '/dashboard/study-plan', icon: 'calendar',  key: 'studyPlan'  },
-  { href: '/dashboard/roast',       icon: 'compass',   key: 'roast'      },
-  { href: '/dashboard/bro',        icon: 'flame',     key: 'bro'        },
-  { href: '/dashboard/progress',   icon: 'activity',  key: 'progress'   },
+  { href: '/listening',            icon: 'headphones', key: 'listening', group: 'exam' },
+  { href: '/reading',              icon: 'book',      key: 'reading',   group: 'exam' },
+  { href: '/dashboard/writing',    icon: 'pencil',    key: 'writing',   group: 'exam' },
+  { href: '/dashboard/speaking',   icon: 'mic',       key: 'speaking',  group: 'exam' },
+  { href: '/mock-tests',           icon: 'clipboard', key: 'mockTests', group: 'exam' },
+  { href: '/vocabulary',           icon: 'layers',    key: 'vocabulary', group: 'words' },
+  { href: '/games',                icon: 'puzzle',    key: 'games',     group: 'words' },
+  { href: '/words',                icon: 'bookmark',  key: 'words',     group: 'words' },
+  { href: '/challenge',            icon: 'users',     key: 'challenge', group: 'words' },
+  { href: '/dashboard/bro',        icon: 'flame',     key: 'bro',       group: 'words' },
+  { href: '/dashboard/study-plan', icon: 'calendar',  key: 'studyPlan', group: 'plan' },
+  { href: '/dashboard/roast',       icon: 'compass',   key: 'roast',     group: 'plan' },
+  { href: '/dashboard/progress',   icon: 'activity',  key: 'progress',  group: 'plan' },
   { href: '/dashboard/settings',   icon: 'settings',  key: 'settings'   },
 ]
 
@@ -364,12 +366,23 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
 
         {/* Nav items */}
         <nav style={{ flex: 1, padding: '12px 8px', display: 'flex', flexDirection: 'column', gap: 2, overflowY: 'auto', overflowX: 'hidden' }}>
-          {NAV_ITEMS.map(({ href, icon, key }: { href: string; icon: string; key: string }) => {
+          {NAV_ITEMS.map(({ href, icon, key, group }, idx) => {
             const active = href === '/dashboard' ? pathname === '/dashboard' : pathname.startsWith(href)
+            // A section starts where the group changes: its title when the menu is
+            // open, a short line of the same height when it is folded to icons.
+            const starts = idx > 0 && group !== NAV_ITEMS[idx - 1].group
             const resumeMock = key === 'mockTests' && lockedSet.has(key) && hasActiveMock
             const locked = lockedSet.has(key) && !resumeMock
             return (
-              <Link key={href} href={locked ? '/subscription' : resumeMock ? '/mock-tests/run' : href}
+              <Fragment key={href}>
+              {starts && (
+                <div role="presentation" style={{ height: 26, flexShrink: 0, display: 'flex', alignItems: 'flex-end', padding: '0 12px 5px', position: 'relative' }}>
+                  {group && expanded
+                    ? <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-3)', whiteSpace: 'nowrap' }}>{t(`nav.group_${group}`)}</span>
+                    : <span style={{ position: 'absolute', left: 12, right: 12, bottom: 9, borderTop: '1px solid var(--border)' }} />}
+                </div>
+              )}
+              <Link href={locked ? '/subscription' : resumeMock ? '/mock-tests/run' : href}
                 onClick={e => {
                   if (isMobile) setMobileNavOpen(false)
                   // The mock may have been finished (and cleared) since load.
@@ -378,7 +391,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
                 title={locked ? t('freeTier.navLock') : undefined}
                 style={{
                 display: 'flex', alignItems: 'center', gap: 8,
-                height: 42, padding: '0 4px', borderRadius: 'var(--radius-sm)',
+                height: 38, flexShrink: 0, padding: '0 4px', borderRadius: 'var(--radius-sm)',
                 background: active ? 'var(--accent-soft)' : 'transparent',
                 color: active ? 'var(--accent)' : 'var(--text-2)',
                 position: 'relative', textDecoration: 'none',
@@ -407,6 +420,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
                   </span>
                 )}
               </Link>
+              </Fragment>
             )
           })}
         </nav>

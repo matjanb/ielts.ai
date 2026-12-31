@@ -8,6 +8,8 @@ export interface StreakInfo {
   freezes: number
   dailyMinutes: number
   dailyGoal: number
+  /** The last seven days, today last: 1 studied, 2 saved by a freeze, 0 missed. */
+  week?: number[]
 }
 
 const EMPTY: StreakInfo = { current: 0, best: 0, todayDone: false, freezes: 0, dailyMinutes: 0, dailyGoal: 15 }

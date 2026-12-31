@@ -19,6 +19,8 @@ export function inSeason(now = new Date()): boolean {
 
 // While a test is running the page must look like the exam: no snow, no garland.
 const QUIET = /^\/(reading|listening|writing)\/[^/]+|^\/mock-tests\/run|^\/dashboard\/speaking|^\/admin/
+// ...but a results page is no longer the test
+const isQuiet = (path: string | null) => !!path && QUIET.test(path) && !/\/results$/.test(path)
 
 const subscribe = (cb: () => void) => {
   window.addEventListener(EVENT, cb)
@@ -34,14 +36,13 @@ const FLAKES = 34
 /** Mounted once in the root layout: marks <html> for the hat and draws garland and snow. */
 export function FestiveLayer() {
   const season = useSeason(), snow = useSnowOn()
-  const quiet = QUIET.test(usePathname() ?? '')
+  const quiet = isQuiet(usePathname())
 
-  // "festive" puts the hat on the logo; "garland-on" lets the side menu draw its piece of the garland
+  // "festive" puts the hat on the logo and lets the side menu draw its piece of the garland
   useEffect(() => {
     const root = document.documentElement.classList
-    root.toggle('festive', season)
-    root.toggle('garland-on', season && !quiet)
-    return () => root.remove('festive', 'garland-on')
+    root.toggle('festive', season && !quiet)
+    return () => root.remove('festive')
   }, [season, quiet])
 
   if (!season || quiet) return null
@@ -69,8 +70,9 @@ export function FestiveLayer() {
 /** The snowflake button beside the theme button. Shows only in the season. */
 export function SnowToggle({ size = 32, icon = 14 }: { size?: number; icon?: number }) {
   const season = useSeason(), on = useSnowOn()
+  const quiet = isQuiet(usePathname())
   const { t } = useLanguage()
-  if (!season) return null
+  if (!season || quiet) return null
   const flip = () => {
     try { localStorage.setItem(KEY, on ? 'off' : 'on') } catch { /* private mode: the button just does nothing */ }
     window.dispatchEvent(new Event(EVENT))

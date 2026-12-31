@@ -17,7 +17,7 @@ export function ThemeToggle() {
   const isDark = theme === 'dark'
 
   return (
-    <>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
     <SnowToggle />
     <button
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
@@ -41,6 +41,6 @@ export function ThemeToggle() {
         </svg>
       )}
     </button>
-    </>
+    </div>
   )
 }

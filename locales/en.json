@@ -21,7 +21,10 @@
     "pin": "Keep the menu open",
     "unpin": "Fold the menu",
     "theme": "Light or dark theme",
-    "language": "Language"
+    "language": "Language",
+    "group_exam": "Exam",
+    "group_words": "Words and games",
+    "group_plan": "Plan and progress"
   },
   "stat": {
     "students": "active learners",

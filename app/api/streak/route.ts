@@ -11,7 +11,7 @@ const DAILY_GOAL = 15    // the daily target shown to the user
 const FREEZE_CAP = 3     // max freezes a user can bank
 const AWARD_EVERY = 7    // earn one freeze per 7-day streak
 
-const EMPTY = { current: 0, best: 0, todayDone: false, freezes: 0, dailyMinutes: 0, dailyGoal: DAILY_GOAL }
+const EMPTY = { current: 0, best: 0, todayDone: false, freezes: 0, dailyMinutes: 0, dailyGoal: DAILY_GOAL, week: [0, 0, 0, 0, 0, 0, 0] }
 
 // Computes the streak AND maintains freezes (auto-spend on a missed day, award on
 // each new 7-day mark), persisting the result so it recomputes consistently.
@@ -114,5 +114,12 @@ export async function POST(request: NextRequest) {
     }).eq('id', user.id)
   }
 
-  return NextResponse.json({ current, best, todayDone, freezes, dailyMinutes, dailyGoal: DAILY_GOAL })
+  // The last seven days, today last, by the same rule as the streak itself:
+  // 1 = studied enough to count, 2 = saved by a freeze, 0 = missed.
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const d = today - 6 + i
+    return (mins.get(d) ?? 0) >= DAILY_MIN ? 1 : frozen.has(d) ? 2 : 0
+  })
+
+  return NextResponse.json({ current, best, todayDone, freezes, dailyMinutes, dailyGoal: DAILY_GOAL, week })
 }
