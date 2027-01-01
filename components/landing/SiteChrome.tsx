@@ -4,8 +4,10 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { useLanguage } from '@/lib/i18n/LanguageContext'
-import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { usePathname } from 'next/navigation'
+import { useLanguage, useLocalePath } from '@/lib/i18n/LanguageContext'
+import { htmlLang, isLocalized, localePath, splitLocale } from '@/lib/i18n/paths'
+import { LANGS, LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { DotMark, Wordmark } from '@/components/brand/DotMark'
 import { savePendingPlan } from '@/lib/pendingPlan'
@@ -31,11 +33,14 @@ export function useSignedIn() {
 }
 
 function Logo() {
-  return <Link className="hm-logo" href="/" aria-label="ielts.camp"><DotMark size={27} /><Wordmark /></Link>
+  const to = useLocalePath()
+  return <Link className="hm-logo" href={to('/')} aria-label="ielts.camp"><DotMark size={27} /><Wordmark /></Link>
 }
 
 export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pricing' }) {
   const { t } = useLanguage()
+  // the home page and the prices have an address in every language
+  const to = useLocalePath()
   const [open, setOpen] = useState(false)
   const nav = useRef<HTMLElement>(null), burger = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -58,11 +63,11 @@ export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pric
       <div className="hm-w">
         <Logo />
         <nav ref={nav} id="hm-nav" className={open ? 'open' : undefined} aria-label={t('land.nav.label')} onClick={e => { if ((e.target as HTMLElement).closest('a')) setOpen(false) }}>
-          <Link href="/#parts">{t('land.nav.tasks')}</Link>
-          <Link href="/#how">{t('home.navPlan')}</Link>
-          <Link href="/#bro">{t('home.navBro')}</Link>
-          <Link href="/pricing" aria-current={page === 'pricing' ? 'page' : undefined}>{t('nav.pricing')}</Link>
-          <Link className="only-menu" href="/essay-checker">{t('nav.essayChecker')}</Link>
+          <Link href={to('/#parts')}>{t('land.nav.tasks')}</Link>
+          <Link href={to('/#how')}>{t('home.navPlan')}</Link>
+          <Link href={to('/#bro')}>{t('home.navBro')}</Link>
+          <Link href={to('/pricing')} aria-current={page === 'pricing' ? 'page' : undefined}>{t('nav.pricing')}</Link>
+          <Link className="only-menu" href={to('/essay-checker')}>{t('nav.essayChecker')}</Link>
           <a className="only-menu" href={SCHOOLS_MAIL}>{t('footer.navSchools')}</a>
           <Link className={signedIn ? 'only-menu' : undefined} href={account[0]}>{t(account[1])}</Link>
           {!signedIn && <Link className="only-menu" href="/signup" onClick={() => savePendingPlan(null)}>{t('plans.freeBtn')}</Link>}
@@ -76,18 +81,33 @@ export function SiteHeader({ signedIn, page }: { signedIn: boolean; page?: 'pric
 }
 
 export function SiteFooter() {
-  const { t } = useLanguage()
+  const { t, language, setLanguage } = useLanguage()
+  const to = useLocalePath()
+  const { path } = splitLocale(usePathname())
   return (
     <footer className="hm-foot"><div className="hm-w">
       <ul>
-        <li><Link href="/essay-checker">{t('nav.essayChecker')}</Link></li>
-        <li><Link href="/pricing">{t('nav.pricing')}</Link></li>
+        <li><Link href={to('/essay-checker')}>{t('nav.essayChecker')}</Link></li>
+        <li><Link href={to('/pricing')}>{t('nav.pricing')}</Link></li>
         <li><a href={SCHOOLS_MAIL}>{t('footer.navSchools')}</a></li>
         <li><a href={SUPPORT_MAIL}>{t('footer.navContact')}</a></li>
         <li><Link href="/privacy">{t('footer.navPrivacy')}</Link></li>
         <li><Link href="/terms">{t('footer.navTerms')}</Link></li>
         <li><Link href="/refund">{t('footer.navRefund')}</Link></li>
       </ul>
+      {/* The same page in the other languages, as plain links: a search engine
+          follows links, not the buttons of the menu above. A press also keeps
+          the choice, or the English page would send the reader straight back. */}
+      {isLocalized(path) && (
+        <ul aria-label={t('nav.language')}>
+          {LANGS.map(l => (
+            <li key={l.code}>
+              <Link href={localePath(l.code, path)} lang={htmlLang(l.code)} hrefLang={htmlLang(l.code)} aria-current={l.code === language ? 'true' : undefined}
+                onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); setLanguage(l.code) }}>{l.label}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="hm-leg"><Logo /><p>{t('land.foot')}</p></div>
     </div></footer>
   )

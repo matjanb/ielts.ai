@@ -12,7 +12,7 @@ export default function RefundPolicyPage() {
     <LegalPage
       summary
       title="Refund Policy"
-      updated="21 December 2026"
+      updated="1 January 2027"
       intro="This Refund Policy explains when refunds may be available for subscriptions purchased through IELTS Camp. By purchasing a subscription, you agree to this policy."
       sections={[
         {
@@ -29,6 +29,14 @@ export default function RefundPolicyPage() {
               isn&apos;t right for you, you can request a full refund of your
               first paid subscription within seven (7) days of the purchase
               date, for any reason.
+              <br />
+              <br />
+              <strong>14 days for buyers in the EU, the EEA, Switzerland and the
+              United Kingdom.</strong>{' '}
+              If you bought your subscription in the European Union, the
+              European Economic Area, Switzerland or the United Kingdom, you
+              can request a full refund of your first paid subscription within
+              fourteen (14) days of the purchase date, for any reason.
               <br />
               <br />
               Renewal payments are non-refundable, except where required by
@@ -91,6 +99,12 @@ export default function RefundPolicyPage() {
                   Your first paid subscription, if requested within 7 days of
                   the purchase date (no reason required).
                 </li>
+                <li>
+                  Your first paid subscription, if you bought it in the
+                  European Union, the European Economic Area, Switzerland or
+                  the United Kingdom and request the refund within 14 days of
+                  the purchase date (no reason required).
+                </li>
                 <li>Duplicate or accidental charges.</li>
                 <li>
                   Billing errors caused by technical issues within our systems.
@@ -111,8 +125,9 @@ export default function RefundPolicyPage() {
           heading: 'Non-Refundable Situations',
           body: (
             <>
-              Outside the 7-day first-payment window, refunds will generally not
-              be issued for:
+              Outside the 7-day first-payment window (14 days for buyers in the
+              European Union, the European Economic Area, Switzerland and the
+              United Kingdom), refunds will generally not be issued for:
               <ul className="list-disc pl-6 mt-3 space-y-2">
                 <li>Failure to use the subscription after purchase.</li>
                 <li>
@@ -153,7 +168,8 @@ export default function RefundPolicyPage() {
               Where a free trial is offered, users are encouraged to evaluate
               the platform during the trial period before purchasing a
               subscription. This does not affect the 7-day refund on your first
-              payment.
+              payment, or the 14-day period for buyers in the European Union,
+              the European Economic Area, Switzerland and the United Kingdom.
             </>
           ),
         },
@@ -161,8 +177,10 @@ export default function RefundPolicyPage() {
           heading: 'How to Request a Refund',
           body: (
             <>
-              To use the 7-day first-payment refund, email us within seven (7)
-              days of the purchase date. For duplicate, erroneous or
+              To use the first-payment refund, email us within seven (7) days
+              of the purchase date, or within fourteen (14) days if you bought
+              your subscription in the European Union, the European Economic
+              Area, Switzerland or the United Kingdom. For duplicate, erroneous or
               unauthorized charges, contact us as soon as you notice them. Where
               applicable law gives you a longer period, that period applies.
               <br />
@@ -171,7 +189,6 @@ export default function RefundPolicyPage() {
               <ul className="list-disc pl-6 mt-3 space-y-2">
                 <li>The email address associated with your account.</li>
                 <li>The date of purchase.</li>
-                <li>The reason for the refund request.</li>
                 <li>
                   Any relevant documentation supporting the request.
                 </li>
@@ -217,19 +234,6 @@ export default function RefundPolicyPage() {
               If a chargeback is initiated, access to IELTS.CAMP may be temporarily
               suspended while the matter is reviewed. This does not affect your legal
               right to dispute unauthorized transactions.
-            </>
-          ),
-        },
-        {
-          heading: 'Feedback',
-          body: (
-            <>
-              When requesting a refund, we would appreciate learning the reason for your
-              decision. Your feedback helps us improve IELTS.CAMP for all learners.
-              <br />
-              <br />
-              Providing feedback is entirely voluntary and has no effect on the processing
-              of your refund request.
             </>
           ),
         },

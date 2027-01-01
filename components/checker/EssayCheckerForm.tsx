@@ -38,16 +38,39 @@ interface CheckerResult {
 
 const card: React.CSSProperties = { background: 'var(--bg-elev)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }
 
+// What is on the form right now. The page in another language is another
+// address (/ru/essay-checker, /kz/essay-checker), so a change of language builds
+// the form anew: without this the essay being typed, or a result that used up
+// today's free check, would vanish with it. Lives only while a form is on the
+// screen; leaving the page empties it.
+interface Draft {
+  taskType: '1' | '2'
+  mode: 'essay' | 'mini'
+  miniPrompt: string
+  content: string
+  result: CheckerResult | null
+  limitHit: boolean
+}
+let draft: Draft | null = null
+
 export function EssayCheckerForm() {
   const { t } = useLanguage()
-  const [taskType, setTaskType] = useState<'1' | '2'>('2')
-  const [mode, setMode] = useState<'essay' | 'mini'>('essay')
-  const [miniPrompt] = useState(() => MINI_PROMPTS[Math.floor(Math.random() * MINI_PROMPTS.length)])
-  const [content, setContent] = useState('')
+  const [taskType, setTaskType] = useState<'1' | '2'>(() => draft?.taskType ?? '2')
+  const [mode, setMode] = useState<'essay' | 'mini'>(() => draft?.mode ?? 'essay')
+  const [miniPrompt] = useState(() => draft?.miniPrompt ?? MINI_PROMPTS[Math.floor(Math.random() * MINI_PROMPTS.length)])
+  const [content, setContent] = useState(() => draft?.content ?? '')
   const [loading, setLoading] = useState(false)
-  const [result, setResult] = useState<CheckerResult | null>(null)
+  const [result, setResult] = useState<CheckerResult | null>(() => draft?.result ?? null)
   const [error, setError] = useState('')
-  const [limitHit, setLimitHit] = useState(false)
+  const [limitHit, setLimitHit] = useState(() => draft?.limitHit ?? false)
+
+  useEffect(() => {
+    const mine: Draft = { taskType, mode, miniPrompt, content, result, limitHit }
+    draft = mine
+    // The form of the next language reads the draft before this one is taken
+    // down, and then writes its own. If nobody did, the visitor has left the page.
+    return () => { setTimeout(() => { if (draft === mine) draft = null }, 0) }
+  }, [taskType, mode, miniPrompt, content, result, limitHit])
   const [token, setToken] = useState('')
   const turnstileRef = useRef<HTMLDivElement>(null)
 

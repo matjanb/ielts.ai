@@ -6,7 +6,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { useLanguage, useLocalePath } from '@/lib/i18n/LanguageContext'
 import { PLANS } from '@/lib/pricing'
 import { savePendingPlan } from '@/lib/pendingPlan'
 import { Buddy, Camp, City, Climb, Grad, Plane, Questions, Reader, Sculpture, Silk, Spy, Train } from './Doodles'
@@ -161,6 +161,7 @@ function Prices({ signedIn }: { signedIn: boolean }) {
 
 export function Home() {
   const { t } = useLanguage()
+  const to = useLocalePath()
   const signedIn = useSignedIn()
   const start = signedIn ? '/dashboard' : '/signup'
   const numbers = [['92', 'n1'], ['11 000+', 'n2'], [t('home.n3v'), 'n3'], ['4', 'n4']]
@@ -229,7 +230,7 @@ export function Home() {
               {/* what a round with Bro sounds like: he asks a word, the student answers out loud */}
               <ul className="chat"><li>{t('home.broAsk')}</li><li lang="en">Teapot?</li><li>{t('home.broSay')}</li></ul>
             </div>
-            <Link className="tile g" href="/essay-checker"><Sculpture k={1} /><h3>{t('home.t1')}</h3><p>{t('home.t1p')}</p></Link>
+            <Link className="tile g" href={to('/essay-checker')}><Sculpture k={1} /><h3>{t('home.t1')}</h3><p>{t('home.t1p')}</p></Link>
             <Link className="tile r" href={signedIn ? '/dashboard/speaking' : '/signup'} onClick={forgetPlan}><Sculpture k={2} /><h3>{t('home.t2')}</h3><p>{t('home.t2p')}</p></Link>
             <Link className="tile y" href={signedIn ? '/vocabulary' : '/signup'} onClick={forgetPlan}><Sculpture k={3} /><h3>{t('home.t3')}</h3><p>{t('home.t3p')}</p></Link>
             <a className="tile" href={SCHOOLS_MAIL}><Sculpture k={4} /><h3>{t('home.t4')}</h3><p>{t('home.t4p')}</p></a>
@@ -254,7 +255,7 @@ export function Home() {
           <h2><Em k="home.priceT" /></h2>
           <p className="price-sub">{t('home.priceSub')}</p>
           <Prices signedIn={signedIn} />
-          <p className="free">{t('home.free')} <Link className="hm-more" href="/pricing">{t('plans.compare')} →</Link></p>
+          <p className="free">{t('home.free')} <Link className="hm-more" href={to('/pricing')}>{t('plans.compare')} →</Link></p>
         </div>
       </section>
 

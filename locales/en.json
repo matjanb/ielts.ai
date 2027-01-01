@@ -1552,7 +1552,20 @@
     "signedInFree": "Go to my account →",
     "gateLostT": "The full breakdown was not saved",
     "gateLostS": "Sign up free and check this essay again: in your account the full breakdown opens straight away.",
-    "openFull": "Open the full breakdown →"
+    "openFull": "Open the full breakdown →",
+    "metaTitle": "Free AI IELTS Essay Checker — Instant Band Score",
+    "metaDesc": "Paste your IELTS Writing Task 1 or Task 2 essay and get an instant AI band score with a breakdown across Task, Coherence, Lexical Resource and Grammar. Free, no login.",
+    "ogDesc": "Instant AI band score for your IELTS essay. Free, no login.",
+    "appName": "AI IELTS Essay & Band Score Checker",
+    "faqTitle": "About the IELTS essay band checker",
+    "faq1q": "How does the free IELTS essay checker work?",
+    "faq1a": "Paste your IELTS Writing Task 1 or Task 2 essay and our AI examiner instantly estimates your band score across the four official criteria — Task Achievement/Response, Coherence & Cohesion, Lexical Resource and Grammatical Range & Accuracy.",
+    "faq2q": "Is the IELTS band score checker free?",
+    "faq2a": "Yes. You get an instant overall band score and a sample of issues for free, no login required. Sign up free to unlock the full per-criterion feedback and corrections.",
+    "faq3q": "How accurate is the AI IELTS writing score?",
+    "faq3a": "The AI marks your essay against the four official IELTS Writing criteria. Treat the score as a guide, not an official band: your result in the exam may differ. A free account adds feedback on each criterion and corrections.",
+    "faq4q": "Can I check both Writing Task 1 and Task 2?",
+    "faq4a": "Yes — choose Task 1 (report/letter) or Task 2 (opinion/discussion essay) and the checker grades it against the right criteria."
   },
   "oops": {
     "errTitle": "Something went wrong",
@@ -1719,7 +1732,7 @@
     "sumTitle": "In short: payment and refunds",
     "sum1": "Payment goes through Paddle. A subscription renews by itself at the end of each paid period until you cancel it.",
     "sum2": "You can cancel at any time: Manage in Settings opens the Paddle billing portal. Access stays until the end of the period you have paid for.",
-    "sum3": "Your first payment is refunded in full if you ask within 7 days of the purchase, for any reason. Write to {{email}}.",
+    "sum3": "Your first payment is refunded in full if you ask within 7 days of the purchase, for any reason. For buyers in the EU, Switzerland and the United Kingdom the period is 14 days. Write to {{email}}.",
     "sum4": "Payments for a renewal are not refunded, so cancel before the renewal date. A double charge or a charge caused by a technical error is refunded, and so is any payment the law requires us to refund.",
     "sumNote": "This is a summary. The full English texts are the ones that apply:",
     "sumRefund": "Refund Policy",
@@ -1730,7 +1743,9 @@
     "priv4": "An essay checked without an account is kept with its feedback for up to 7 days. If you do not sign up and open it in that time, both are deleted.",
     "priv5": "We do not use advertising networks to track you across other sites. You can ask to see, correct or delete your data: write to {{email}}.",
     "privNote": "This is a summary. The full English text below is the one that applies.",
-    "priv6": "Hosting, analytics, AI and payment providers get only the data they need for their work. Your data may be stored and processed in other countries."
+    "priv6": "Hosting, analytics, AI and payment providers get only the data they need for their work. Your data may be stored and processed in other countries.",
+    "metaTitle": "IELTS mock test pricing | ielts.camp",
+    "metaDesc": "Free: one full mock test with Writing and Speaking marked, plus the first 3 Reading and 3 Listening tests. Pro opens all tests and marks every answer."
   },
   "home": {
     "sub": "Try IELTS at home. The AI reviews your essay and your spoken answer, then suggests a study plan until exam day.",
@@ -1809,7 +1824,11 @@
     "pricePer": "Instead of {{full}}. That is {{per}} a month.",
     "free": "The first full test with Writing and Speaking marking is free, and so are the first 3 Reading and 3 Listening tests. No card needed.",
     "faqT": "Any *questions?*",
-    "broAsk": "You boil water in it. What is it?"
+    "broAsk": "You boil water in it. What is it?",
+    "metaTitle": "IELTS mock test online with AI marking | ielts.camp",
+    "metaDesc": "Take a full IELTS mock test online: Listening, Reading, Writing and Speaking on computer. AI marks your essay and speaking and builds a study plan.",
+    "ogTitle": "ielts.camp: find out your IELTS band before the exam",
+    "ogDesc": "Full mock tests at home. AI marks your essay and your speaking."
   },
   "units": {
     "h": "h",
