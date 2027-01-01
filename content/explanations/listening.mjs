@@ -131,8 +131,10 @@ async function section(k) {
   }
 }
 
-const jobs = [...new Set(db.map(q => `${q.title.split(' ').pop().padStart(2, '0')}-${q.sec}`))].filter(k => filter.test(k) && existsSync(`${dir}/${k}.json`))
-await Promise.all(Array.from({ length: 8 }, async () => { for (let k; (k = jobs.shift());) { try { await section(k) } catch (e) { console.error(k, e.message.slice(0, 120)) } writeFileSync(`${dir}/notes.json`, JSON.stringify(saved, null, 1)) } }))
-const all = Object.values(saved), open = all.filter(n => !n.ok)
-console.log(usage, `$${(usage.in * 0.1e-6 + usage.out * 0.5e-6).toFixed(4)}`, all.length, 'notes,', open.length, 'open')
-for (const n of open) console.log(`${n.at} [${n.answer}] ${n.fault}`)
+if (process.argv[1] === new URL(import.meta.url).pathname) {
+  const jobs = [...new Set(db.map(q => `${q.title.split(' ').pop().padStart(2, '0')}-${q.sec}`))].filter(k => filter.test(k) && existsSync(`${dir}/${k}.json`))
+  await Promise.all(Array.from({ length: 8 }, async () => { for (let k; (k = jobs.shift());) { try { await section(k) } catch (e) { console.error(k, e.message.slice(0, 120)) } writeFileSync(`${dir}/notes.json`, JSON.stringify(saved, null, 1)) } }))
+  const all = Object.values(saved), open = all.filter(n => !n.ok)
+  console.log(usage, `$${(usage.in * 0.1e-6 + usage.out * 0.5e-6).toFixed(4)}`, all.length, 'notes,', open.length, 'open')
+  for (const n of open) console.log(`${n.at} [${n.answer}] ${n.fault}`)
+}
