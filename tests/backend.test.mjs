@@ -60,6 +60,7 @@ const { POST: streakRoute } = await import('../app/api/streak/route.ts')
 const { rememberCall, endOldCalls } = await import('../lib/openai/liveCalls.server.ts')
 const { reportError } = await import('../lib/monitoring/report.server.ts')
 const { runDailyDigest } = await import('../lib/agent/digest.server.ts')
+const { readDone, saveDone } = await import('../lib/services/dailyPlan.ts')
 const { POST: makeStudyPlan } = await import('../app/api/ai/study-plan/route.ts')
 const { tgTexts, TG_TEXTS, TG_ADMIN } = await import('../lib/telegram/texts.ts')
 const { adminChatIds } = await import('../lib/telegram/broadcast.server.ts')
@@ -1160,4 +1161,19 @@ test('no study plan is made from half of the data, and the try is given back', a
   fake.fails = null
   await quiet(makeStudyPlan)
   assert.equal(asked, 1)
+})
+
+test('a mark of today survives the task leaving the list and coming back', () => {
+  const kept = new Map(), task = skill => ({ skill })
+  globalThis.localStorage = { getItem: k => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) }
+  try {
+    kept.set('d', '[true,false]')   // kept by place, as before this change
+    assert.deepEqual(readDone('d', [task('writing'), task('mock')]), [false, false])
+    saveDone('d', [task('writing'), task('mock')], [true, false])
+    assert.deepEqual(readDone('d', [task('mock'), task('writing')]), [false, true])
+    saveDone('d', [task('mock')], [true])
+    assert.deepEqual(readDone('d', [task('writing'), task('mock')]), [true, true])
+    saveDone('d', [task('writing'), task('mock')], [false, true])
+    assert.deepEqual(readDone('d', [task('writing'), task('mock')]), [false, true])
+  } finally { delete globalThis.localStorage }
 })

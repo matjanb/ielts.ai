@@ -89,15 +89,24 @@ export async function getDailyPlanContext(userId: string): Promise<DailyPlanCont
 export const dailyDoneKey = (userId: string, now = new Date()) =>
   `dailyplan:${userId}:${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 
-/** Which of `tasks` are marked. Marks are kept by task, not by place: the list changes with every new score. */
-export function readDone(key: string, tasks: DailyTask[]): boolean[] {
-  let marked: unknown
-  try { marked = JSON.parse(localStorage.getItem(key) ?? '[]') } catch { /* no marks */ }
-  return taskKeys(tasks).map(k => Array.isArray(marked) && marked.includes(k))
+function marksAt(key: string): unknown[] {
+  try {
+    const marks: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')
+    return Array.isArray(marks) ? marks : []
+  } catch { return [] }
 }
 
+/** Which of `tasks` are marked. Marks are kept by task, not by place: the list changes with every new score. */
+export function readDone(key: string, tasks: DailyTask[]): boolean[] {
+  const marks = marksAt(key)
+  return taskKeys(tasks).map(k => marks.includes(k))
+}
+
+/** A mark of a task that is off the list now stays: the task may come back today. */
 export function saveDone(key: string, tasks: DailyTask[], done: boolean[]): void {
-  try { localStorage.setItem(key, JSON.stringify(taskKeys(tasks).filter((_, i) => done[i]))) } catch { /* not kept */ }
+  const keys = taskKeys(tasks)
+  const away = marksAt(key).filter(m => typeof m === 'string' && !keys.includes(m))
+  try { localStorage.setItem(key, JSON.stringify([...away, ...keys.filter((_, i) => done[i])])) } catch { /* not kept */ }
 }
 
 export interface DailyPlanResult {

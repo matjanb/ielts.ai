@@ -48,6 +48,7 @@ export async function digestForUser(db: Db, userId: string, now = new Date()): P
     db.from('profiles').select('full_name, preferred_language').eq('id', userId).maybeSingle(),
   ])
 
+  if (profileRes.error) throw new Error(`profile not read: ${profileRes.error.message}`)
   const language = profileRes.data?.preferred_language ?? null
   const content = await composeDigest({
     firstName: firstName(profileRes.data?.full_name),
