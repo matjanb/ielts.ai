@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildDailyPlan, buildFreePlan, daysUntil } from '../lib/dailyPlan.ts'
+import { buildDailyPlan, buildFreePlan, daysUntil, taskKeys } from '../lib/dailyPlan.ts'
 
 const base = { bands: {}, weakHints: ['writing', 'speaking'], dailyMinutes: 60, daySeed: 1 }
 const OPEN = ['/games', '/words', '/reading', '/listening', '/mock-tests']
@@ -32,4 +32,16 @@ test('days to the exam count whole days and end after the exam', () => {
   assert.equal(daysUntil('2027-03-01', now), 59)
   assert.equal(daysUntil('2026-12-31', now), undefined)
   assert.equal(daysUntil(null, now), undefined)
+})
+
+test('a mark stays with its task when the list around it changes', () => {
+  const before = buildDailyPlan({ ...base, dailyMinutes: 120 })
+  const after = buildDailyPlan({ ...base, dailyMinutes: 120, daysToExam: 10, bands: { writing: 8, reading: 4 } })
+  for (const plan of [before, after]) {
+    const keys = taskKeys(plan)
+    assert.equal(new Set(keys).size, keys.length)
+    plan.forEach((t, i) => assert.ok(keys[i].startsWith(t.skill + ':')))
+  }
+  assert.notDeepEqual(taskKeys(before), taskKeys(after))
+  assert.deepEqual(taskKeys([{ skill: 'writing' }, { skill: 'mock' }, { skill: 'writing' }]), ['writing:0', 'mock:0', 'writing:1'])
 })

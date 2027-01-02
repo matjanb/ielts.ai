@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { getStreakInfo, type StreakInfo } from '@/lib/services/streak'
 import { getDashboardData } from '@/lib/services/progress'
-import { getDailyPlan } from '@/lib/services/dailyPlan'
+import { getDailyPlan, readDone, saveDone } from '@/lib/services/dailyPlan'
 import type { DailySummary, DailyTask, TaskReason } from '@/lib/dailyPlan'
 import { getUser } from '@/lib/services/auth'
 import type { Profile } from '@/lib/types/database'
@@ -387,9 +387,8 @@ export default function DashboardPage() {
   const loadPlan = useCallback((userId: string) => getDailyPlan(userId).then(({ tasks, summary, doneKey }) => {
     setDailyKey(doneKey)
     setDailySummary(summary)
-    let done: boolean[] = []
-    try { done = JSON.parse(localStorage.getItem(doneKey) ?? '[]') } catch { /* ignore */ }
-    setDailyTasks(tasks.map((task, i) => ({ task, done: !!done[i] })))
+    const done = readDone(doneKey, tasks)
+    setDailyTasks(tasks.map((task, i) => ({ task, done: done[i] })))
     setPlanState('ok')
   }).catch(e => { console.error('[dashboard] plan failed', e); setPlanState(s => s === 'ok' ? s : 'error') }), [])
 
@@ -487,9 +486,7 @@ export default function DashboardPage() {
     setDailyTasks(prev => {
       if (!prev) return prev
       const next = prev.map((s, idx) => (idx === i ? { ...s, done: !s.done } : s))
-      if (dailyKey) {
-        try { localStorage.setItem(dailyKey, JSON.stringify(next.map(s => !!s.done))) } catch { /* ignore */ }
-      }
+      if (dailyKey) saveDone(dailyKey, next.map(s => s.task), next.map(s => !!s.done))
       return next
     })
   }

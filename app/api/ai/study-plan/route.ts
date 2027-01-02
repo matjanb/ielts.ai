@@ -3,9 +3,11 @@ import { NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { carefulText } from '@/lib/openai/models'
-import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
+import { getApiUser, reserveAiUsage, err, guarded, unavailable } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
 import { daysUntil } from '@/lib/dailyPlan'
+import { typeAccuracy } from '@/lib/services/accuracy.server'
+import type { TypeAccuracy } from '@/lib/utils/subskills'
 
 export const maxDuration = 300
 
@@ -69,17 +71,30 @@ export const POST = guarded(async () => {
   if (gate.error) return gate.error
 
   const admin = createAdminClient()
-  const userId = user.id
+  // Everything the plan is made from. If a part cannot be read there is no plan and the
+  // try is given back: a plan made without it would look personal and be a guess.
+  const sources = await Promise.all([
+    admin.from('onboarding_data').select('*').eq('user_id', user.id).maybeSingle(),
+    admin.from('profiles').select('target_band_score, exam_date').eq('id', user.id).maybeSingle(),
+    admin.from('band_score_history').select('skill, score, recorded_at').eq('user_id', user.id)
+      .order('recorded_at', { ascending: false }).limit(60),
+    admin.from('writing_submissions').select('task_achievement, coherence_cohesion, lexical_resource, grammatical_accuracy')
+      .eq('user_id', user.id).order('created_at', { ascending: false }).limit(20),
+    typeAccuracy(admin, user.id).then(data => ({ data, error: null }), (error: unknown) => ({ data: null, error })),
+  ])
+  const [{ data: odRow }, { data: profileRow }, { data: history }, { data: ws }, { data: accuracy }] = sources
+  const failed = sources.find(s => s.error)?.error
+  if (failed || !accuracy) {
+    await gate.release()
+    await reportError('study plan: student data not read', failed)
+    return unavailable()
+  }
 
   // Onboarding is optional — fall back to sensible defaults.
-  const { data: odRow } = await admin
-    .from('onboarding_data').select('*').eq('user_id', user.id).maybeSingle()
   const od: any = odRow ?? {}
 
   // Target band: profiles.target_band_score is the single source of truth (what
   // Settings updates and the dashboard reads). Fall back to onboarding, then 7.
-  const { data: profileRow } = await admin
-    .from('profiles').select('target_band_score, exam_date').eq('id', user.id).maybeSingle()
   const targetBand = profileRow?.target_band_score ?? od.target_band ?? 7
 
   const dailyMinutes = !od.daily_hours ? 60
@@ -98,12 +113,6 @@ export const POST = guarded(async () => {
     : 8
 
   // ── Latest measured band per skill ──
-  const { data: history } = await admin
-    .from('band_score_history')
-    .select('skill, score, recorded_at')
-    .eq('user_id', user.id)
-    .order('recorded_at', { ascending: false })
-    .limit(60)
   const latestBySkill: Record<string, number> = {}
   for (const row of history ?? []) {
     if (latestBySkill[row.skill] === undefined) latestBySkill[row.skill] = Number(row.score)
@@ -122,35 +131,10 @@ export const POST = guarded(async () => {
   const focusSkills: CoreSkill[] = measuredWeak.length ? measuredWeak.slice(0, 2) : onboardingFocus
 
   // ── Weakest question types in reading & listening (from real answers) ──
-  async function weakTypes(skill: 'reading' | 'listening') {
-    const { data: tests } = await admin.from('tests').select('id').eq('type', skill)
-    const testIds = (tests ?? []).map(t => t.id)
-    if (!testIds.length) return [] as { type: string; accuracy: number }[]
-    const { data: attempts } = await admin
-      .from('user_attempts').select('id').eq('user_id', userId).in('test_id', testIds).not('completed_at', 'is', null)
-    const attemptIds = (attempts ?? []).map(a => a.id)
-    if (!attemptIds.length) return []
-    const { data: answers } = await admin
-      .from('user_answers').select('question_id, is_correct').in('attempt_id', attemptIds)
-    if (!answers?.length) return []
-    const qIds = [...new Set(answers.map(a => a.question_id))]
-    const { data: questions } = await admin.from('questions').select('id, question_type, question_subtype').in('id', qIds)
-    // Effective type: granular listening subtype when present, else question_type.
-    const typeById = new Map((questions ?? []).map(q => [q.id, q.question_subtype ?? q.question_type]))
-    const bucket: Record<string, { c: number; t: number }> = {}
-    for (const a of answers) {
-      const qt = typeById.get(a.question_id); if (!qt) continue
-      const b = (bucket[qt] ??= { c: 0, t: 0 }); b.t++; if (a.is_correct) b.c++
-    }
-    // map/diagram labelling can't be drilled standalone (they need the shared
-    // map image), so never surface them as a weak-type drill target.
-    const NON_DRILLABLE = new Set(['map_labelling', 'diagram_labelling'])
-    return Object.entries(bucket)
-      .map(([type, b]) => ({ type, accuracy: b.c / b.t, total: b.t }))
-      .filter(b => b.total >= 4 && b.accuracy < 0.7 && !NON_DRILLABLE.has(b.type))
-      .sort((a, b) => a.accuracy - b.accuracy)
-  }
-  const [readWeak, listenWeak] = await Promise.all([weakTypes('reading'), weakTypes('listening')])
+  // Map and diagram labelling need the shared picture, so they cannot be practised alone.
+  const weakOf = (rows: TypeAccuracy[]) =>
+    rows.filter(r => r.total >= 4 && r.accuracy < 0.7 && r.type !== 'map_labelling' && r.type !== 'diagram_labelling')
+  const readWeak = weakOf(accuracy.reading), listenWeak = weakOf(accuracy.listening)
   const fmtTypes = (rows: { type: string; accuracy: number }[]) =>
     rows.slice(0, 3).map(r => `${QT_READABLE[r.type] ?? r.type} [id:${r.type}] (${Math.round(r.accuracy * 100)}%)`).join(', ')
   const qtypeLines: string[] = []
@@ -158,10 +142,6 @@ export const POST = guarded(async () => {
   if (listenWeak.length) qtypeLines.push(`Listening weak question types: ${fmtTypes(listenWeak)}.`)
 
   // ── Weakest writing criteria (from graded essays) ──
-  const { data: ws } = await admin
-    .from('writing_submissions')
-    .select('task_achievement, coherence_cohesion, lexical_resource, grammatical_accuracy')
-    .eq('user_id', user.id).order('created_at', { ascending: false }).limit(20)
   const writingWeak = WRITING_CRITERIA
     .map(c => {
       const vals = (ws ?? []).map(r => (r as any)[c.key]).filter((v: any) => typeof v === 'number') as number[]

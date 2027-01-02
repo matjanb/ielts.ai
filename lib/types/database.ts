@@ -498,6 +498,12 @@ export type Database = {
         Update: { id?: string; token_hash?: string; essay?: Json; created_at?: string }
         Relationships: []
       }
+      live_calls: {
+        Row: { call_id: string; user_id: string; ends_at: string; created_at: string }
+        Insert: { call_id: string; user_id: string; ends_at: string; created_at?: string }
+        Update: { call_id?: string; user_id?: string; ends_at?: string; created_at?: string }
+        Relationships: []
+      }
       paddle_customers: {
         Row: { user_id: string; customer_id: string; created_at: string }
         Insert: { user_id: string; customer_id: string; created_at?: string }

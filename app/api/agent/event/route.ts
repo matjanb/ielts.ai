@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getApiUser, guarded } from '@/lib/api/helpers'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { withinDailyLimit } from '@/lib/services/checkerQuota.server'
 import { AGENT_EVENTS, AGENT_MODULES, type AgentEvent, type AgentModule } from '@/lib/agent/events'
 
 export const runtime = 'nodejs'
+
+// Far above a real day of study; the evening digest reads every row of two weeks.
+const DAILY_LIMIT = 500
 
 // Records one behavioral event for the coach agent. user_id comes from the
 // session (never the client); only whitelisted events/modules land. Anonymous
@@ -30,7 +34,10 @@ export const POST = guarded(async (req: NextRequest) => {
   const user = await getApiUser()
   if (!user) return NextResponse.json({ ok: false }, { status: 401 })
 
-  const { error } = await createAdminClient().from('user_events').insert({
+  const db = createAdminClient()
+  if (!(await withinDailyLimit(db, 'agent-event', user.id, DAILY_LIMIT, { failOpen: true }))) return NextResponse.json({ ok: false }, { status: 429 })
+
+  const { error } = await db.from('user_events').insert({
     user_id: user.id,
     event_type: body.event as AgentEvent,
     module: (body.module as AgentModule | undefined) ?? null,

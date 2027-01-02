@@ -3,6 +3,7 @@ import openai from '@/lib/openai/client'
 import { MODELS } from '@/lib/openai/models'
 import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
+import { rememberCall } from '@/lib/openai/liveCalls.server'
 import { CUE_CARDS } from '@/lib/ielts/cueCards'
 import { PRACTICE_EXAMINER, mockExaminer } from '@/lib/ielts/examiner.server'
 
@@ -76,6 +77,7 @@ export const POST = guarded(async (request: NextRequest) => {
       return err('Could not reach the examiner. Please try again.', 502)
     }
     const answerSdp = await sdpRes.text()
+    await rememberCall(user.id, 'speaking', sdpRes)
 
     return new NextResponse(answerSdp, { status: 200, headers: { 'Content-Type': 'application/sdp', 'Cache-Control': 'no-store' } })
   } catch (e) {

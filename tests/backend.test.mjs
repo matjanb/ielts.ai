@@ -12,7 +12,7 @@ const STUBS = {
   'server-only': '',
   '@/lib/supabase/server': 'export const createClient = async () => ({ auth: { getUser: async () => ({ data: { user: globalThis.fake.user }, error: globalThis.fake.authError ?? null }) } })',
   '@/lib/supabase/admin': 'export const createAdminClient = () => globalThis.fake.db',
-  '@/lib/openai/client': 'export default { chat: { completions: { create: async p => globalThis.fake.ai(p) } } }',
+  '@/lib/openai/client': 'export default { chat: { completions: { create: async p => globalThis.fake.ai(p) } }, realtime: { calls: { hangup: async id => { globalThis.fake.hungUp.push(id); if (globalThis.fake.hangupStatus) throw Object.assign(new Error(), { status: globalThis.fake.hangupStatus }) } } } }',
   '@/lib/analytics/track.server': 'export const logEvent = async (e, o) => { globalThis.fake.events.push([e, o]) }; export const logEventForUser = async () => {}; export const attributeUtm = async () => {}',
   '@/lib/monitoring/report.server': 'export const reportError = async where => { globalThis.fake.alerts.push(where) }',
 }
@@ -44,7 +44,7 @@ const { POST: track } = await import('../app/api/track/route.ts')
 const { POST: validatePromo } = await import('../app/api/promo/validate/route.ts')
 const { POST: telegramWebhook } = await import('../app/api/telegram/webhook/route.ts')
 const { PLANS } = await import('../lib/pricing.ts')
-const { gradeChoiceGroups } = await import('../lib/services/grading.server.ts')
+const { gradeChoiceGroups } = await import('../lib/utils/choiceMarks.ts')
 const { splitInstruction, trueFalseChoices, letterRange } = await import('../lib/utils/readingInstruction.ts')
 const { testAudioPath, signTestAudio } = await import('../lib/services/testAudio.ts')
 const { POST: makeChallenge, PUT: joinChallenge } = await import('../app/api/challenge/route.ts')
@@ -57,6 +57,11 @@ const { POST: paddleWebhook } = await import('../app/api/paddle/webhook/route.ts
 const { POST: billingPortal } = await import('../app/api/paddle/portal/route.ts')
 const { POST: recordMock } = await import('../app/api/mock/overall/route.ts')
 const { POST: streakRoute } = await import('../app/api/streak/route.ts')
+const { rememberCall, endOldCalls } = await import('../lib/openai/liveCalls.server.ts')
+const { reportError } = await import('../lib/monitoring/report.server.ts')
+const { runDailyDigest } = await import('../lib/agent/digest.server.ts')
+const { readDone, saveDone } = await import('../lib/services/dailyPlan.ts')
+const { POST: makeStudyPlan } = await import('../app/api/ai/study-plan/route.ts')
 const { tgTexts, TG_TEXTS, TG_ADMIN } = await import('../lib/telegram/texts.ts')
 const { adminChatIds } = await import('../lib/telegram/broadcast.server.ts')
 
@@ -73,6 +78,7 @@ function fakeDb(tables, files) {
       select: (_, o) => { head = !!o?.head; return q },
       neq: (k, v) => { filters.push(r => r[k] !== v); return q },
       eq: (k, v) => { filters.push(r => r[k] === v); return q },
+      lt: (k, v) => { filters.push(r => r[k] < v); return q },
       gte: (k, v) => { filters.push(r => r[k] >= v); return q },
       is: (k, v) => { filters.push(r => (r[k] ?? null) === v); return q },
       not: (k, _, v) => { filters.push(r => (r[k] ?? null) !== v); return q },
@@ -95,7 +101,7 @@ function fakeDb(tables, files) {
         const res = action()
         if (!Array.isArray(res)) return { data: null, count: null, error: res }
         // Like Supabase, a read returns 1000 rows at most.
-        const page = kind === 'select' ? res.sort(byOrders).slice(span[0], span[1] + 1) : res
+        const page = kind === 'select' ? res.sort(byOrders).slice(span[0], span[1] + 1).map(r => ({ ...r })) : res   // copies: a later write does not change what was read
         return { data: head ? null : one ? (page[0] ?? null) : page, count: res.length, error: null }
       }).then(ok, bad),
     }
@@ -118,7 +124,7 @@ let fake
 beforeEach(() => {
   const tables = { profiles: [{ id: U1, subscription_status: 'free', subscription_expires_at: null, lifetime_access: false, stripe_customer_id: null }], ai_usage: [], anon_checker_usage: [] }
   const files = [`${U1}/s1/full.wav`, `${U1}/s2/full.wav`, 'u2/s1/full.wav']
-  fake = globalThis.fake = { user: { id: U1 }, tables, files, deleted: [], alerts: [], events: [], downloads: [], posts: [], asked: [], patches: [], subs: [], paddleDown: false, dbDown: null, fails: null, telegram: [], ai: async () => { throw new Error('no AI') } }
+  fake = globalThis.fake = { user: { id: U1 }, tables, files, deleted: [], alerts: [], events: [], downloads: [], posts: [], asked: [], patches: [], subs: [], paddleDown: false, dbDown: null, fails: null, telegram: [], hungUp: [], hangupStatus: null, ai: async () => { throw new Error('no AI') } }
   fake.db = fakeDb(tables, files)
   process.env.PADDLE_API_KEY = 'test'
   process.env.NEXT_PUBLIC_PADDLE_ENV = 'sandbox'
@@ -944,6 +950,15 @@ test('buying again after a failed renewal cancels the unpaid subscription', asyn
   assert.deepEqual(fake.posts.map(p => p[0]), ['/subscriptions/sub_old/cancel'])
   assert.equal(fake.tables.profiles[0].subscription_status, 'pro')
 })
+test('the unpaid subscription is found when the new one is paid from another email', async () => {
+  // Paid before the table of customers existed: only the profile knows the first one.
+  fake.tables.profiles[0].stripe_customer_id = 'ctm_old'
+  fake.subs = [{ id: 'sub_old', status: 'past_due', custom_data: { user_id: U1 } }]
+  assert.equal(await paddleEvent('subscription.created', 'pri_new', { status: 'active', customer_id: 'ctm_new' }), 200)
+  const asked = fake.asked.find(p => p.includes('status=past_due'))
+  assert.ok(asked.includes('ctm_old') && asked.includes('ctm_new'), asked)
+  assert.deepEqual(fake.posts.map(p => p[0]), ['/subscriptions/sub_old/cancel'])
+})
 test('time given by an admin survives a bought month that is refunded or cancelled', async () => {
   const [me] = fake.tables.profiles
   const given = { subscription_source: 'admin', subscription_plan: 'admin', subscription_expires_at: '2099-06-01T00:00:00Z' }
@@ -1072,4 +1087,93 @@ test('someone else\'s essays or invented grades give no Writing band', async () 
 test('Telegram\'s own language codes find the Kazakh and Kyrgyz texts', () => {
   assert.equal(tgTexts('kk'), TG_TEXTS.kz)
   assert.equal(tgTexts('ky'), TG_TEXTS.kg)
+})
+
+const voiceAnswer = id => new Response('v=0', { headers: id ? { location: `/v1/realtime/calls/${id}` } : {} })
+test('a student has one voice call at a time, and the server ends it when its time is over', async () => {
+  await rememberCall(U1, 'bro', voiceAnswer('rtc_1'))
+  await rememberCall('u2', 'bro', voiceAnswer('rtc_2'))
+  assert.deepEqual(fake.hungUp, [])
+  await rememberCall(U1, 'speaking', voiceAnswer('rtc_3'))
+  assert.deepEqual(fake.hungUp, ['rtc_1'])
+  assert.equal(await endOldCalls(), 0)   // none is over yet
+  fake.tables.live_calls[0].ends_at = '2020-01-01T00:00:00Z'
+  assert.equal(await endOldCalls(), 1)
+  assert.deepEqual([fake.hungUp.at(-1), fake.tables.live_calls.map(c => c.call_id)], ['rtc_2', ['rtc_3']])
+  assert.equal(fake.alerts.length, 0)
+})
+test('a call that OpenAI did not end is tried again, one that is over already is forgotten', async () => {
+  fake.tables.live_calls = [{ call_id: 'rtc_1', user_id: U1, ends_at: '2020-01-01T00:00:00Z' }]
+  fake.hangupStatus = 500
+  await endOldCalls()
+  assert.deepEqual([fake.tables.live_calls.length, fake.alerts.length], [1, 1])
+  fake.hangupStatus = 404
+  await endOldCalls()
+  assert.deepEqual([fake.tables.live_calls.length, fake.alerts.length], [0, 1])
+  // No call id, no table: the student talks all the same and the admins hear of it.
+  await rememberCall(U1, 'coach', voiceAnswer(null))
+  fake.dbDown = 'live_calls'
+  await rememberCall(U1, 'coach', voiceAnswer('rtc_5'))
+  assert.equal(fake.alerts.length, 3)
+})
+test('an alert that reached nobody is sent again at the next failure', async () => {
+  const before = { fetch: globalThis.fetch, env: process.env.NODE_ENV, token: process.env.TELEGRAM_BOT_TOKEN, ids: process.env.ADMIN_USER_IDS }
+  let sent = 0, ok = false
+  process.env.NODE_ENV = 'production'; process.env.TELEGRAM_BOT_TOKEN = 'test'
+  fake.tables.profiles[0].is_admin = true
+  fake.tables.telegram_links = [{ user_id: U1, telegram_chat_id: 5 }]
+  globalThis.fetch = async () => { sent++; return Response.json(ok ? { ok, result: { message_id: 1 } } : { ok }, { status: ok ? 200 : 500 }) }
+  try {
+    await quiet(() => reportError('somewhere', new Error('x')))
+    const tries = sent
+    assert.ok(tries > 0)
+    ok = true
+    await quiet(() => reportError('somewhere', new Error('x')))
+    assert.equal(sent, tries + 1)
+    await quiet(() => reportError('somewhere', new Error('x')))   // told: now it is quiet
+    assert.equal(sent, tries + 1)
+  } finally {
+    globalThis.fetch = before.fetch; process.env.NODE_ENV = before.env
+    if (before.token === undefined) delete process.env.TELEGRAM_BOT_TOKEN; else process.env.TELEGRAM_BOT_TOKEN = before.token
+  }
+})
+test('the evening digest sees every active student and does not take a failed read for silence', async () => {
+  const now = new Date().toISOString()
+  fake.tables.user_events = Array.from({ length: 1001 }, (_, i) => ({ id: String(i).padStart(5, '0'), user_id: i < 1000 ? U1 : 'u2', created_at: now }))
+  assert.equal((await quiet(() => runDailyDigest(fake.db))).users, 2)
+  fake.dbDown = 'writing_submissions'
+  await assert.rejects(quiet(() => runDailyDigest(fake.db)), /not read/)
+})
+test('no study plan is made from half of the data, and the try is given back', async () => {
+  subscribe()
+  const id = '44444444-4444-4444-8444-444444444444'   // the limit per minute is kept between tests
+  fake.user = { id }; fake.tables.profiles[0].id = id
+  let asked = 0
+  fake.ai = async () => { asked++; throw new Error('stop') }
+  for (const table of ['onboarding_data', 'profiles', 'band_score_history', 'writing_submissions', 'user_attempts']) {
+    // The subscription check reads profiles too, so break only the later read of it.
+    let reads = 0
+    fake.fails = (name, kind) => name === table && kind === 'select' && (table !== 'profiles' || ++reads > 1)
+    assert.equal((await quiet(makeStudyPlan)).status, 503, table)
+    assert.equal(fake.tables.ai_usage.length, 0, table)
+  }
+  assert.equal(asked, 0)
+  fake.fails = null
+  await quiet(makeStudyPlan)
+  assert.equal(asked, 1)
+})
+
+test('a mark of today survives the task leaving the list and coming back', () => {
+  const kept = new Map(), task = skill => ({ skill })
+  globalThis.localStorage = { getItem: k => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) }
+  try {
+    kept.set('d', '[true,false]')   // kept by place, as before this change
+    assert.deepEqual(readDone('d', [task('writing'), task('mock')]), [false, false])
+    saveDone('d', [task('writing'), task('mock')], [true, false])
+    assert.deepEqual(readDone('d', [task('mock'), task('writing')]), [false, true])
+    saveDone('d', [task('mock')], [true])
+    assert.deepEqual(readDone('d', [task('writing'), task('mock')]), [true, true])
+    saveDone('d', [task('writing'), task('mock')], [false, true])
+    assert.deepEqual(readDone('d', [task('writing'), task('mock')]), [false, true])
+  } finally { delete globalThis.localStorage }
 })

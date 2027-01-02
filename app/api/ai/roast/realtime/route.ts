@@ -3,6 +3,7 @@ import openai from '@/lib/openai/client'
 import { MODELS } from '@/lib/openai/models'
 import { getApiUser, reserveAiUsage, err, guarded } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
+import { rememberCall } from '@/lib/openai/liveCalls.server'
 import { firstName } from '@/lib/utils/firstName'
 import type { RoastMode } from '@/lib/ai/roastMode'
 
@@ -165,6 +166,7 @@ export const POST = guarded(async (request: NextRequest) => {
       return err('Could not connect. Please try again.', 502)
     }
 
+    await rememberCall(user.id, 'coach', sdpRes)
     return new NextResponse(await sdpRes.text(), {
       status: 200,
       headers: { 'Content-Type': 'application/sdp', 'Cache-Control': 'no-store' },

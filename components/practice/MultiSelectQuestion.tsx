@@ -4,6 +4,7 @@ import type { Question } from '@/lib/types/database'
 import { isAnswerCorrect } from '@/lib/utils/answerChecking'
 import { parseMcOptions, mcQuestionText, parseImageUrl } from '@/lib/utils/mcOptions'
 import { distributeSelection } from '@/lib/utils/multiSelect'
+import { gradeChoiceGroups } from '@/lib/utils/choiceMarks'
 import { htmlLang, useLanguage } from '@/lib/i18n/LanguageContext'
 import { TestImage } from '@/components/ui/TestImage'
 
@@ -60,7 +61,8 @@ export function MultiSelectQuestion({
 
   const firstN = primary.question_number
   const lastN = questions[questions.length - 1].question_number
-  const allCorrect = revealed && questions.every(q => isAnswerCorrect(answers[q.id] ?? '', q.correct_answer ?? ''))
+  const marks = gradeChoiceGroups(questions, answers)
+  const allCorrect = revealed && questions.every(q => marks.get(q.id))
 
   return (
     <div style={{

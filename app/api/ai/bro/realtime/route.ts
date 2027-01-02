@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import openai from '@/lib/openai/client'
 import { getApiUser, err, guarded } from '@/lib/api/helpers'
 import { reportError } from '@/lib/monitoring/report.server'
+import { rememberCall } from '@/lib/openai/liveCalls.server'
 import { MODELS } from '@/lib/openai/models'
 import { takeBroRound } from '@/lib/bro/access.server'
 import { broInstructions, LANG_NAME, REACT_TOOL } from '@/lib/bro/persona'
@@ -58,6 +59,7 @@ export const POST = guarded(async (request: NextRequest) => {
       return err('Could not connect. Please try again.', 502)
     }
 
+    await rememberCall(user.id, 'bro', answer)
     return new NextResponse(await answer.text(), {
       headers: { 'Content-Type': 'application/sdp', 'Cache-Control': 'no-store' },
     })

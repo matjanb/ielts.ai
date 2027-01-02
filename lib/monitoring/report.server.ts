@@ -20,7 +20,8 @@ export async function reportError(where: string, error: unknown): Promise<void> 
   try {
     const chats = await adminChatIds(createAdminClient())
     const text = `⚠️ Сбой на сайте: ${where}\n${describeError(error)}`
-    await Promise.all(chats.map(id => sendTelegramMessage(id, text)))
+    const sent = await Promise.all(chats.map(id => sendTelegramMessage(id, text)))
+    if (!sent.some(id => id !== null)) throw new Error('Telegram delivered it to nobody')
   } catch (e) {
     lastSent.delete(where) // nobody was told, so the next failure must try again
     console.error('[reportError] alert failed', e)

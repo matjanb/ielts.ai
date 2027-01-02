@@ -13,7 +13,7 @@ type Essay = Omit<Database['public']['Tables']['writing_submissions']['Insert'],
 // __Host-: only this exact site can set it, not another subdomain of ours.
 const COOKIE = process.env.NODE_ENV === 'production' ? '__Host-guest_essays' : 'guest_essays'
 const DAYS = 7
-const oldest = () => new Date(Date.now() - DAYS * 86_400_000).toISOString()
+const oldest = (days = DAYS) => new Date(Date.now() - days * 86_400_000).toISOString()
 const tokenHash = (token: string) => hashKey(`guest-essay:${token}`)
 
 async function browserToken(): Promise<string | undefined> {
@@ -31,13 +31,13 @@ export async function keepGuestEssay(essay: Essay): Promise<boolean> {
     return false
   }
   ;(await cookies()).set(COOKIE, token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: DAYS * 86_400 })
-  after(deleteOldGuestEssays)
+  after(() => deleteOldGuestEssays())
   return true
 }
 
 /** The privacy page promises 7 days. Runs after every guest check and once a day (api/agent/digest). */
-export async function deleteOldGuestEssays(): Promise<void> {
-  const { error } = await createAdminClient().from('guest_essays').delete().lt('created_at', oldest())
+export async function deleteOldGuestEssays(daysEarly = 0): Promise<void> {
+  const { error } = await createAdminClient().from('guest_essays').delete().lt('created_at', oldest(DAYS - daysEarly))
   if (error) await reportError('checker: old guest essays not deleted', error)
 }
 

@@ -12,6 +12,7 @@ import { QuestionRenderer } from './QuestionRenderer'
 import { MultiSelectQuestion } from './MultiSelectQuestion'
 import { PassageText } from '@/components/test/PassageText'
 import { groupQuestions } from '@/lib/utils/multiSelect'
+import { gradeChoiceGroups } from '@/lib/utils/choiceMarks'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
 import { LoadError } from '@/components/ui/LoadError'
 import { SkQuestions } from '@/components/ui/Skeleton'
@@ -33,10 +34,11 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
   const [timeLost, setTimeLost] = useState(false)
 
   const allQuestions = useMemo(() => groups.flatMap(g => g.questions), [groups])
-  const score = useMemo(
-    () => allQuestions.filter(q => isAnswerCorrect(answers[q.id] ?? '', q.correct_answer ?? '')).length,
-    [allQuestions, answers],
-  )
+  // "Choose TWO letters" gives a mark for each right letter, in any order, as in the full test.
+  const score = useMemo(() => {
+    const marks = gradeChoiceGroups(allQuestions, answers)
+    return allQuestions.filter(q => marks.get(q.id) ?? isAnswerCorrect(answers[q.id] ?? '', q.correct_answer ?? '')).length
+  }, [allQuestions, answers])
 
   // On load: read the type from the URL, fetch the drill, and start. With no
   // type we send the user back to the hub (where types are chosen).
