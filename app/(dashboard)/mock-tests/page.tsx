@@ -9,7 +9,7 @@ import { getEntitlement } from '@/lib/services/entitlement'
 import { getDashboardData, withSkill } from '@/lib/services/progress'
 import { getUser, getSessionUserId } from '@/lib/services/auth'
 import { openMock } from '@/lib/services/mock'
-import { saveCurrentMock, type CurrentMock } from '@/lib/mock/current'
+import { canKeepMock, saveCurrentMock, type CurrentMock } from '@/lib/mock/current'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { formatDate } from '@/lib/i18n/format'
@@ -96,6 +96,7 @@ export default function MockTestsPage() {
   async function startMock() {
     if (starting) return
     setStarting(true); setStartFailed(false)
+    if (!canKeepMock()) { setStartFailed(true); setStarting(false); return }
     try {
       const { user } = await getUser()
       if (!user) { router.push('/login'); return }

@@ -38,8 +38,14 @@ function read(k: string): CurrentMock | null {
 
 export const loadCurrentMock = (userId: string) => read(key(userId))
 
-export function saveCurrentMock(userId: string, mock: CurrentMock) {
-  localStorage.setItem(key(userId), JSON.stringify(mock))
+/** Asked before a mock is claimed: it lives in this storage, so without it the one free mock would be spent for nothing. */
+export function canKeepMock(): boolean {
+  try { localStorage.setItem('mock:check', '1'); localStorage.removeItem('mock:check'); return true } catch { return false }
+}
+
+/** False when the browser refuses storage. */
+export function saveCurrentMock(userId: string, mock: CurrentMock): boolean {
+  try { localStorage.setItem(key(userId), JSON.stringify(mock)); return true } catch { return false }
 }
 
 export function clearCurrentMock(userId: string) {
@@ -57,6 +63,5 @@ export const isFreeMock = (mock: CurrentMock, freeMockStartedAt: string | null |
 export function adoptOldMock(userId: string) {
   const old = oldMock()
   if (!old || read(key(userId))) return
-  saveCurrentMock(userId, old)
-  localStorage.removeItem(OLD_KEY)
+  if (saveCurrentMock(userId, old)) localStorage.removeItem(OLD_KEY)
 }
