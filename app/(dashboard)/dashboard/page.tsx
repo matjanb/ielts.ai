@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { questionTypeName } from '@/lib/i18n/questionTypes'
 import { getStreakInfo, type StreakInfo } from '@/lib/services/streak'
 import { getDashboardData } from '@/lib/services/progress'
 import { getDailyPlan, readDone, saveDone } from '@/lib/services/dailyPlan'
@@ -253,13 +254,7 @@ function CalendarStrip({ heatmap }: { heatmap: number[] }) {
 }
 
 // Localised label for a DB question_type (used by daily-plan targeted drills).
-const QT_KEY: Record<string, string> = {
-  true_false: 'qtTrueFalse', multiple_choice: 'qtMultipleChoice',
-  matching: 'qtMatching', matching_headings: 'qtMatchingHeadings', fill_blank: 'qtFillBlank',
-}
-function qtLabel(t: (k: string) => string, type: string): string {
-  return QT_KEY[type] ? t('daily.' + QT_KEY[type]) : type
-}
+const qtLabel = questionTypeName
 
 // Per-task "why it's here" tag + the one-line rationale above today's plan.
 const REASON_KEY: Record<TaskReason, string> = {

@@ -3,7 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import enBase from '../../locales/en.json'
-import { LANGS, htmlLang, isLocalized, localePath, splitLocale, type Language } from './paths'
+import { htmlLang, isLocalized, localePath, splitLocale, type Language } from './paths'
+import { afterRead, asLanguage, forgetOn, ownLanguage as ownLanguageOf, syncPlan, type KeptKey, type KeptLanguage, type LanguageStep } from './languageOwner'
+import { hasSessionCookie } from '@/lib/utils/sessionCookie'
 import { translate, type Translations } from './translate'
 
 export { htmlLang }
@@ -39,38 +41,83 @@ async function loadTranslations(lang: Language): Promise<Translations | null> {
   }
 }
 
-const stored = (key: string): Language | null => {
-  const value = localStorage.getItem(key) as Language | null
-  return value && LANGS.includes(value) ? value : null
+// A browser may refuse storage altogether (private windows of some browsers, a
+// setting that blocks site data). The site then works without remembering the
+// language; it used to fail with a bare error on every page.
+const store = {
+  get(key: string): string | null { try { return localStorage.getItem(key) } catch { return null } },
+  set(key: string, value: string) { try { localStorage.setItem(key, value) } catch { /* not kept */ } },
+  remove(key: string) { try { localStorage.removeItem(key) } catch { /* nothing to remove */ } },
+}
+const KEY_OF: Record<KeptKey, string> = { shown: STORAGE_KEY, picked: PICKED_KEY, saved: SAVED_KEY }
+
+const keptLanguage = (): KeptLanguage => ({ shown: store.get(STORAGE_KEY), picked: store.get(PICKED_KEY), saved: store.get(SAVED_KEY) })
+
+/** Forgets what a student who is no longer signed in left in this browser; the rule is forgetOn in ./languageOwner. */
+function forget(event: string) {
+  for (const what of forgetOn(event, keptLanguage())) store.remove(KEY_OF[what])
+}
+
+function signedIn(): boolean {
+  // no answer (cookies refused): nothing is forgotten on a guess
+  try { return hasSessionCookie() } catch { return true }
 }
 
 /**
- * The language that is the visitor's own decision: the one picked in the menu,
- * or the one of a student's profile (this browser has copied it there, see
- * saveLanguage). An address does not change it: a student whose cabinet is in
- * Kazakh and who opens a link to /uz is taken to /kz, and the cabinet, the
- * coach and the emails stay Kazakh.
+ * The visitor's own language, see ownLanguage in ./languageOwner. Asked before
+ * anything is put on the screen, so this is also where a language left by a
+ * student who is gone is dropped: the very first page of the next visitor is
+ * already theirs.
  */
 function ownLanguage(): Language | null {
-  const picked = stored(PICKED_KEY)
-  if (picked) return picked
-  // kept as "<user id>:<language>"
-  const saved = localStorage.getItem(SAVED_KEY)?.split(':').pop() as Language | undefined
-  return saved && LANGS.includes(saved) ? saved : null
+  if (!signedIn()) forget('NO_SESSION')
+  return ownLanguageOf(keptLanguage())
 }
 
+// Every provider on the page shows the language: the cabinet has its own inside
+// the one of the whole site, and a language that comes from the profile after
+// the page is up (saveLanguage) must reach the one the student is looking at.
+const screens = new Set<(lang: Language) => void>()
+/** Counts the picks in the menu: a slow answer about the profile must not undo a pick made meanwhile. */
+let picks = 0
+
 /**
- * Copies the language chosen in this browser to the student's profile: the coach,
- * the emails and Telegram read it there. Most students choose it on the home page,
- * before they have an account, so the cabinet calls this too.
+ * Brings the language of this browser and the language of the student's profile
+ * together; the coach, the emails and Telegram read the profile. The cabinet
+ * calls this when it opens. The rules are in ./languageOwner: a student who
+ * changed the language here has the profile follow; on a browser that does not
+ * know the student yet (a new device, a link in another language) the profile's
+ * language comes here instead of being overwritten; a new account takes the
+ * language on the screen, which most students chose on the home page.
+ * `chosenNow`: the student has just picked the language in the menu.
  */
-export async function saveLanguage(userId: string) {
-  const lang = localStorage.getItem(STORAGE_KEY)
-  const saved = `${userId}:${lang}`
-  if (!lang || localStorage.getItem(SAVED_KEY) === saved) return
+export async function saveLanguage(userId: string, chosenNow = false) {
+  const kept = keptLanguage()
+  const shown = asLanguage(kept.shown)
+  let step: LanguageStep = chosenNow && shown ? { do: 'write', lang: shown } : syncPlan(userId, kept)
+  if (step.do === 'nothing') return
+  const before = picks
+  // the student picked a language while this was waiting: that pick has its own call, which decides
+  const overtaken = () => !chosenNow && picks !== before
   const { createClient } = await import('@/lib/supabase/client')
-  const { error } = await createClient().from('profiles').update({ preferred_language: lang }).eq('id', userId)
-  if (!error) localStorage.setItem(SAVED_KEY, saved)
+  const db = createClient()
+  if (step.do === 'read') {
+    const { data, error } = await db.from('profiles').select('preferred_language').eq('id', userId).maybeSingle()
+    // no answer: asked again the next time the cabinet opens, and nothing is written meanwhile
+    if (error || !data) return
+    step = afterRead(data.preferred_language, kept)
+  }
+  if (overtaken()) return
+  if (step.do === 'adopt') {
+    store.set(STORAGE_KEY, step.lang)
+    store.set(SAVED_KEY, `${userId}:${step.lang}`)
+    // a pick left by whoever used this browser before is not this student's
+    if (kept.picked && kept.picked !== step.lang) store.remove(PICKED_KEY)
+    for (const show of screens) show(step.lang)
+  } else if (step.do === 'write') {
+    const { error } = await db.from('profiles').update({ preferred_language: step.lang }).eq('id', userId)
+    if (!error) store.set(SAVED_KEY, `${userId}:${step.lang}`)
+  }
 }
 
 /**
@@ -125,10 +172,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // language kept in this browser, and on a first visit the one the browser asks for.
   useEffect(() => {
     const { lang: inAddress, path } = splitLocale(pathname)
-    const kept = stored(STORAGE_KEY)
-    const lang = ownLanguage() ?? (inAddress !== 'en' ? inAddress : kept ?? browserLanguage())
+    // asked first: it also drops what a student who is gone left behind
+    const own = ownLanguage()
+    const kept = asLanguage(store.get(STORAGE_KEY))
+    const lang = own ?? (inAddress !== 'en' ? inAddress : kept ?? browserLanguage())
     // kept, so that the profile (coach, emails) later gets the same language as the screen
-    if (lang !== kept) localStorage.setItem(STORAGE_KEY, lang)
+    if (lang !== kept) store.set(STORAGE_KEY, lang)
     // the language is known only in the browser: the server cannot send it with the page
     // eslint-disable-next-line react-hooks/set-state-in-effect
     show(lang)
@@ -141,14 +190,38 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, [pathname, router, show])
 
+  // The language of a profile can come to this browser after the page is up (saveLanguage).
+  useEffect(() => {
+    screens.add(show)
+    return () => { screens.delete(show) }
+  }, [show])
+
+  // A student's language must not stay behind for the next person at this
+  // computer: it is forgotten at sign-out, in this tab or another one. A guest
+  // has nothing to sign out of, and does not fetch the sign-in code for this.
+  useEffect(() => {
+    if (!signedIn()) return
+    let stop: (() => void) | undefined
+    let gone = false
+    import('@/lib/supabase/client').then(({ createClient }) => {
+      if (gone) return
+      const { data } = createClient().auth.onAuthStateChange((event, session) => {
+        forget(event === 'INITIAL_SESSION' && !session ? 'NO_SESSION' : event)
+      })
+      stop = () => data.subscription.unsubscribe()
+    }).catch(() => { /* offline: the check before each page still runs */ })
+    return () => { gone = true; stop?.() }
+  }, [])
+
   // Screen readers and the browser's own translation go by this.
   useEffect(() => {
     document.documentElement.lang = htmlLang(language)
   }, [language])
 
   function setLanguage(lang: Language) {
-    localStorage.setItem(STORAGE_KEY, lang)
-    localStorage.setItem(PICKED_KEY, lang)
+    picks++
+    store.set(STORAGE_KEY, lang)
+    store.set(PICKED_KEY, lang)
     show(lang)
     // Best-effort profile sync: server-side coach messages (evening digest,
     // later Telegram) have no access to localStorage, so the choice must live
@@ -157,7 +230,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       try {
         const { createClient } = await import('@/lib/supabase/client')
         const { data } = await createClient().auth.getUser()
-        if (data.user) await saveLanguage(data.user.id)
+        if (data.user) await saveLanguage(data.user.id, true)
       } catch { /* signed out or offline — localStorage still has it */ }
     })()
     // On a page with an address in every language, the choice changes the address.
@@ -195,7 +268,7 @@ export function AddressLanguage({ language, translations, children }: { language
   useEffect(() => {
     const own = ownLanguage()
     if (own && own !== language) return
-    localStorage.setItem(STORAGE_KEY, language)
+    store.set(STORAGE_KEY, language)
     adopt?.(language, translations)
     document.documentElement.lang = htmlLang(language)
   }, [adopt, language, translations])

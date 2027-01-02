@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { BrainCircuit, RefreshCw, AlertCircle, Calendar, Target, Clock, Layers, ArrowRight, Info } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { questionTypeName } from '@/lib/i18n/questionTypes'
 import { getDailyPlan, readDone, saveDone } from '@/lib/services/dailyPlan'
 import { LoadError } from '@/components/ui/LoadError'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
@@ -35,10 +36,6 @@ interface DailyView { skill: string; label: string; minutes: number; route: stri
 const STAT_ICONS = { duration: Calendar, target: Target, daily: Clock, focus: Layers }
 
 // Localized labels for the adaptive daily plan (shared wording with the Overview).
-const QT_KEY: Record<string, string> = {
-  true_false: 'qtTrueFalse', multiple_choice: 'qtMultipleChoice',
-  matching: 'qtMatching', matching_headings: 'qtMatchingHeadings', fill_blank: 'qtFillBlank',
-}
 const REASON_KEY: Record<TaskReason, string> = {
   weakest: 'daily.reasonWeakest', weak: 'daily.reasonWeak',
   maintain: 'daily.reasonMaintain', habit: 'daily.reasonHabit', mock: 'daily.reasonMock',
@@ -103,7 +100,7 @@ export default function StudyPlanPage() {
     if (s === 'mixed') return t('plan.skillMixed')
     return s
   }
-  function qtLabel(type: string): string { return QT_KEY[type] ? t('daily.' + QT_KEY[type]) : type }
+  function qtLabel(type: string): string { return questionTypeName(t, type) }
   function reasonText(r?: TaskReason): string { return r ? t(REASON_KEY[r]) : '' }
   function whyToday(s: DailySummary): string {
     const skills = s.weakest.map(k => t('dashboard.' + k)).join(', ')

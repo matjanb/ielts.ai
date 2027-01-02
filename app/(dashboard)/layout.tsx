@@ -180,7 +180,8 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   const [notifications, setNotifications] = useState<NotifItem[]>([])
   const [notifLastSeen, setNotifLastSeen] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null
-    return localStorage.getItem('notifs-last-seen')
+    // a browser that refuses storage must not take the whole cabinet down
+    try { return localStorage.getItem('notifs-last-seen') } catch { return null }
   })
 
   useEffect(() => {
@@ -210,7 +211,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
 
   const markAllNotifsRead = useCallback(() => {
     const now = new Date().toISOString()
-    localStorage.setItem('notifs-last-seen', now)
+    try { localStorage.setItem('notifs-last-seen', now) } catch { /* not kept: read until the page is left */ }
     setNotifLastSeen(now)
   }, [])
 
@@ -218,7 +219,7 @@ function DashboardLayoutInner({ children }: { children: ReactNode }) {
   const togglePin = useCallback(() => {
     setPinned(p => {
       const next = !p
-      localStorage.setItem('sidebar-pinned', String(next))
+      try { localStorage.setItem('sidebar-pinned', String(next)) } catch { /* not kept */ }
       return next
     })
   }, [])

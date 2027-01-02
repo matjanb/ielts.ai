@@ -1199,7 +1199,16 @@
     "whyTodayLow": "Plenty of time — building every skill with extra focus on {{skills}}.",
     "whyWeekHigh": "This week is exam prep: most sessions target your weakest sections ({{skills}}) plus timed mocks.",
     "whyWeekMed": "This week leans into your weak sections ({{skills}}) while keeping every skill active.",
-    "whyWeekLow": "This week builds all skills evenly, with a little extra on {{skills}}."
+    "whyWeekLow": "This week builds all skills evenly, with a little extra on {{skills}}.",
+    "qtNoteCompletion": "Note completion",
+    "qtFormCompletion": "Form completion",
+    "qtTableCompletion": "Table completion",
+    "qtSummaryCompletion": "Summary completion",
+    "qtSentenceCompletion": "Sentence completion",
+    "qtFlowChartCompletion": "Flow-chart completion",
+    "qtMapLabelling": "Map / plan labelling",
+    "qtDiagramLabelling": "Diagram labelling",
+    "qtShortAnswer": "Short answer"
   },
   "writingFocus": {
     "title": "Your writing weak spots",
