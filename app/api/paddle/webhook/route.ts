@@ -376,14 +376,14 @@ export async function POST(request: NextRequest) {
         paid: true,
       })
       if (unsaved) throw unsaved
-      if (event.event_type === 'subscription.created') await dropUnpaid(userId)
+      if (event.event_type === 'subscription.created') await dropUnpaid(userId, payer.stripe_customer_id)
     }
 
     // The renewal of an old subscription failed and the student bought a new one:
     // the old one must not be charged when Paddle tries its card again.
-    const dropUnpaid = async (userId: string) => {
+    const dropUnpaid = async (userId: string, before: string | null) => {
       try {
-        const ids = await customersOf(admin, userId, customerId)
+        const ids = await customersOf(admin, userId, customerId, before)
         if (!ids.length) return
         const unpaid = await paddle<Subscription[]>(`/subscriptions?customer_id=${encodeURIComponent(ids.join(','))}&status=past_due&per_page=200`)
         for (const s of Array.isArray(unpaid) ? unpaid : []) {

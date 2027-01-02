@@ -3,6 +3,8 @@ import { secretMatches } from '@/lib/security'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { runDailyDigest } from '@/lib/agent/digest.server'
 import { deleteOldGuestEssays } from '@/lib/services/guestEssays.server'
+import { endOldCalls } from '@/lib/openai/liveCalls.server'
+import { reportError } from '@/lib/monitoring/report.server'
 
 export const runtime = 'nodejs'
 // One cheap completion per user, small concurrent batches; 200-user cap fits.
@@ -15,13 +17,16 @@ export async function GET(req: NextRequest) {
   if (!secret || !secretMatches(req.headers.get('authorization'), `Bearer ${secret}`)) {
     return NextResponse.json({ ok: false }, { status: 401 })
   }
-  await deleteOldGuestEssays()
+  // A day before they are due: the next run comes only tomorrow.
+  await deleteOldGuestEssays(1)
+  await endOldCalls()
   try {
     const stats = await runDailyDigest(createAdminClient())
     console.log('[agent/digest]', stats)
+    if (stats.error) await reportError('evening digest: some students got none', new Error(`${stats.error} of ${stats.users}`))
     return NextResponse.json({ ok: true, ...stats })
   } catch (e) {
-    console.error('[agent/digest] run failed', e)
+    await reportError('evening digest failed', e)
     return NextResponse.json({ ok: false }, { status: 500 })
   }
 }

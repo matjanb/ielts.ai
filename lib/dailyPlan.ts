@@ -167,6 +167,12 @@ export function buildDailyPlan(opts: {
   return tasks
 }
 
+/** A name for each task that stays when the list around it changes: "writing:0", "writing:1". */
+export function taskKeys(tasks: DailyTask[]): string[] {
+  const seen: Record<string, number> = {}
+  return tasks.map(({ skill }) => `${skill}:${(seen[skill] = (seen[skill] ?? -1) + 1)}`)
+}
+
 /** Today for a student without a subscription: only what opens for them, never the payment page. */
 export function buildFreePlan(opts: {
   bands: Record<string, number | undefined>

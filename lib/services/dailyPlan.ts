@@ -1,7 +1,7 @@
 import { createClient } from '@/lib/supabase/client'
 import { getSubskillAccuracy } from '@/lib/services/tests'
 import { getEntitlement } from '@/lib/services/entitlement'
-import { buildDailyPlan, buildFreePlan, dailyPlanSummary, daysUntil, freeSkills, dayOfYear, type DailyTask, type DailySummary } from '@/lib/dailyPlan'
+import { buildDailyPlan, buildFreePlan, dailyPlanSummary, daysUntil, freeSkills, taskKeys, dayOfYear, type DailyTask, type DailySummary } from '@/lib/dailyPlan'
 
 // Reads diagnostic_data (placement test) when present, falling back to
 // onboarding_data + band history. Requires migrations 002 + 003 to be applied
@@ -85,10 +85,19 @@ export async function getDailyPlanContext(userId: string): Promise<DailyPlanCont
   return { dailyMinutes, bands, weakHints, weakType, daysToExam }
 }
 
-/** Stable per-user, per-day localStorage key for today's done-state. Shared by
- *  both the Overview and the Study Plan page so progress stays in sync. */
-export function dailyDoneKey(userId: string): string {
-  return `dailyplan:${userId}:${new Date().toISOString().slice(0, 10)}`
+/** Where today's marks are kept in this browser. The day is the student's own, not UTC's. */
+export const dailyDoneKey = (userId: string, now = new Date()) =>
+  `dailyplan:${userId}:${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+
+/** Which of `tasks` are marked. Marks are kept by task, not by place: the list changes with every new score. */
+export function readDone(key: string, tasks: DailyTask[]): boolean[] {
+  let marked: unknown
+  try { marked = JSON.parse(localStorage.getItem(key) ?? '[]') } catch { /* no marks */ }
+  return taskKeys(tasks).map(k => Array.isArray(marked) && marked.includes(k))
+}
+
+export function saveDone(key: string, tasks: DailyTask[], done: boolean[]): void {
+  try { localStorage.setItem(key, JSON.stringify(taskKeys(tasks).filter((_, i) => done[i]))) } catch { /* not kept */ }
 }
 
 export interface DailyPlanResult {
@@ -107,8 +116,7 @@ export async function getDailyPlan(userId: string): Promise<DailyPlanResult> {
     return {
       tasks: buildFreePlan({ ...ctx, freeMockUsed: ent.freeMockUsed }),
       summary: { ...dailyPlanSummary(ctx), weakest: freeSkills(ctx.bands, ctx.weakHints) },
-      // Marks are kept by position, so the two plans must not share them.
-      doneKey: `${dailyDoneKey(userId)}:free`,
+      doneKey: dailyDoneKey(userId),
     }
   }
   const tasks = buildDailyPlan({

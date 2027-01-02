@@ -168,7 +168,8 @@ export const AI_DAILY_LIMITS: Record<string, number> = {
   // A realtime test ends with one Whisper pass over the recording to derive the
   // session's fluency metrics, so transcribe needs a higher cap than the
   // once-per-test grade — but still one call per test, not per turn.
-  speaking_realtime: 40, // one realtime session (one whole test) per token
+  speaking_realtime: 20, // one voice call, a whole test
+  roast:            20, // one voice call with the coach
   transcribe:       80,
   study_plan:       15,
   band_estimate:    80,

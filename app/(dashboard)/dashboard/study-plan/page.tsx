@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { BrainCircuit, RefreshCw, AlertCircle, Calendar, Target, Clock, Layers, ArrowRight, Info } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
-import { getDailyPlan } from '@/lib/services/dailyPlan'
+import { getDailyPlan, readDone, saveDone } from '@/lib/services/dailyPlan'
 import { LoadError } from '@/components/ui/LoadError'
 import { redirectToPaywallOn403 } from '@/lib/paywall'
 import type { DailySummary, DailyTask, TaskReason } from '@/lib/dailyPlan'
@@ -120,7 +120,7 @@ export default function StudyPlanPage() {
     setDailyDone(prev => {
       const next = [...prev]
       next[idx] = !next[idx]
-      if (dailyKey) { try { localStorage.setItem(dailyKey, JSON.stringify(next)) } catch { /* ignore */ } }
+      if (dailyKey && dailyRaw) saveDone(dailyKey, dailyRaw, next)
       return next
     })
   }
@@ -144,9 +144,7 @@ export default function StudyPlanPage() {
           const dp = await getDailyPlan(user.id)
           setDailyKey(dp.doneKey)
           setDailySummary(dp.summary)
-          let done: boolean[] = []
-          try { done = JSON.parse(localStorage.getItem(dp.doneKey) ?? '[]') } catch { /* ignore */ }
-          setDailyDone(done)
+          setDailyDone(readDone(dp.doneKey, dp.tasks))
           setDailyRaw(dp.tasks)
           setDailyFailed(false)
         } catch { setDailyFailed(true) }
