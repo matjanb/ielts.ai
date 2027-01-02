@@ -984,6 +984,11 @@ test('both spellings of a word are right, a different word is not', () => {
   for (const [typed, key] of [['harbor', 'harbour'], ['Labor', 'labour'], ['flavors', 'flavour(s)'], ['visualization', 'Visualisation'], ['5 liters', '5 litres'], ['harbour', 'harbour'], ['analyzed', 'analysed'], ['theater', 'theatre']]) assert.ok(isAnswerCorrect(typed, key), `${typed} / ${key}`)
   for (const [typed, key] of [['for', 'four'], ['sise', 'size'], ['tor', 'tour'], ['prise', 'prize'], ['harber', 'harbour']]) assert.ok(!isAnswerCorrect(typed, key), `${typed} / ${key}`)
 })
+test('numbers and dates are accepted in every form IELTS accepts', () => {
+  for (const [typed, key] of [['10', 'ten'], ['ten', '10'], ['twenty-eight', '28'], ['0412665903', '0412 665 903'], ['DW307YZ', 'DW30 7YZ'], ['321 000', '321,000'], ['3:30', '3.30'], ['11.00', '11/eleven (am)'],
+    ['£4.95', '4.95'], ['4,95', '4.95'], ['April 24', '24(th) April'], ['24th of April', '24(th) April'], ['24th April.', '24th April'], ['April 24.', '24(th) April'], ['1.000 kg', '1,000 kg'], ['ten.', '10'], ['10 days', 'ten (days)'], ['28', '28(th)']]) assert.ok(isAnswerCorrect(typed, key), `${typed} / ${key}`)
+  for (const [typed, key] of [['495', '4.95'], ['25 April', '24(th) April'], ['24 May', '24(th) April'], ['1', 'ten'], ['tent', 'ten'], ['3', '3.30 // three thirty'], ['13', 'thirty']]) assert.ok(!isAnswerCorrect(typed, key), `${typed} / ${key}`)
+})
 test('a late event does not reopen a subscription that has ended', async () => {
   const [me] = fake.tables.profiles
   fake.subs = { id: 'sub_9', status: 'canceled', custom_data: { user_id: U1 }, items: [{ price: { id: 'pri_new' } }], current_billing_period: null }

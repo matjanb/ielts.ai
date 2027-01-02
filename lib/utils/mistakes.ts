@@ -6,9 +6,10 @@ import { groupQuestions } from './multiSelect'
 import { mcQuestionText, parseImageUrl, parseMcOptions } from './mcOptions'
 import { splitInstruction, trueFalseChoices } from './readingInstruction'
 
-export type ReviewQuestion = Question & { sectionNumber: number; sectionTitle: string; passage: string }
+export type ReviewQuestion = Question & { sectionNumber: number; sectionTitle: string; passage: string; audioUrl: string | null }
 export interface SavedAnswer { question_id: string; user_answer: string | null; is_correct: boolean | null }
-export interface Explanation { quotes: string[]; note: Record<string, string> }
+/** quotes: sentences of the passage, or of the recording; audioFrom: the second at which the first one is spoken. */
+export interface Explanation { quotes: string[]; note: Record<string, string>; audioFrom?: number | null }
 
 export interface Option { key: string; label: string }
 export interface Mistake {

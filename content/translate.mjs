@@ -16,8 +16,10 @@ export function rightLanguage(lang, text) {
   if (lang === 'uz') return lat > 0 && cyr === 0
   if (cyr < lat) return false
   if (lang === 'ru') return count(/[әғқңөұүһі]/gi) === 0
-  if (lang === 'kz') return count(/[іғқұә]/gi) >= Math.max(1, cyr * 0.03) && count(/э/gi) <= 2 + cyr * 0.01 && !/(байгаа|гэсэн|хэллэг|болно|өгүүлбэр|бичвэр|түвш|хариул|тайлбарлан|гийг |лдаг|даана|болох )/i.test(own)
-  return count(/[іғқұәһ]/gi) === 0 && count(/[өүң]/gi) >= 1
+  // A one-line note has few letters of its own, so the usual share is not asked for.
+  const short = cyr < 120
+  if (lang === 'kz') return (short ? count(/[әғқңөұүһі]/gi) >= 1 : count(/[іғқұә]/gi) >= cyr * 0.03) && count(/э/gi) <= 2 + cyr * 0.01 && !/(байгаа|гэсэн|хэллэг|болно|өгүүлбэр|бичвэр|түвш|хариул|тайлбарлан|гийг |лдаг|даана|болох )/i.test(own)
+  return count(/[іғқұәһ]/gi) === 0 && (short || count(/[өүң]/gi) >= 1)
 }
 
 const review = lang => `You are a strict ${lang} editor. You get study notes for IELTS students: {"id": {"en": "...", "tr": "..."}}, where "tr" is the ${lang} translation.

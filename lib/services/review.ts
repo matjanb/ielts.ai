@@ -32,7 +32,7 @@ export async function loadAttemptReview(testId: string, attemptId: string): Prom
   const sectionById = new Map(sections.map(s => [s.id, s]))
   const questions = (await getTestQuestions(sections.map(s => s.id))).map(q => {
     const s = sectionById.get(q.section_id)
-    return { ...q, sectionNumber: s?.section_number ?? 0, sectionTitle: s?.title ?? '', passage: s?.instructions ?? '' }
+    return { ...q, sectionNumber: s?.section_number ?? 0, sectionTitle: s?.title ?? '', passage: s?.instructions ?? '', audioUrl: s?.audio_url ?? null }
   })
   // The database client reports a failed read as "no rows". Every question of a
   // graded attempt has a saved answer, so an empty list means the read failed.

@@ -8,13 +8,40 @@ import { british } from './spelling'
 const ARTICLE = /^(a|an|the) /
 const clean = (s: string) => s
   .toLowerCase()
-  .replace(/[.,/#!$%^&*;:{}=_`~()]/g, '')
+  .replace(/(?<!\d)\.|\.(?!\d)|[,/#!$£€%^&*;:{}=_`~()]/g, '')
   .replace(/\s+/g, ' ')
   .trim()
 
+const UNITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+  'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']
+const TENS = ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+const TENS_RE = new RegExp(`\\b(${TENS.join('|')})(?:[ -]?(${UNITS.slice(1, 10).join('|')}))?\\b`, 'g')
+const UNITS_RE = new RegExp(`\\b(${UNITS.join('|')})\\b`, 'g')
+const MONTH = '(january|february|march|april|may|june|july|august|september|october|november|december)'
+const DAY_FIRST = new RegExp(`^(?:the )?(\\d{1,2})(?:st|nd|rd|th)? (?:of )?${MONTH}$`)
+const MONTH_FIRST = new RegExp(`^${MONTH} (?:the )?(\\d{1,2})(?:st|nd|rd|th)?$`)
+
+/**
+ * IELTS accepts a number in figures or in words, and a date in either order:
+ * "ten" and "10", "3:30" and "3.30", "0412 665 903" and "0412665903", "24th of April" and "April 24".
+ * The point between figures stays: 4.95 is not 495.
+ */
+const numbers = (s: string) => s
+  .toLowerCase()
+  .trim()
+  .replace(/[.,;:!]+$/, '')
+  .replace(TENS_RE, (_, ten: string, unit?: string) => String((TENS.indexOf(ten) + 2) * 10 + (unit ? UNITS.indexOf(unit) : 0)))
+  .replace(UNITS_RE, w => String(UNITS.indexOf(w)))
+  .replace(/(\d)[.,](?=\d{3}(?!\d))/g, '$1')
+  .replace(/(\d)[,:](?=\d)/g, '$1.')
+  .replace(/(\d)\s+(?=\d)/g, '$1')
+  .replace(/(\d)\.00(?!\d)/g, '$1')
+  .replace(DAY_FIRST, '$1 $2')
+  .replace(MONTH_FIRST, '$2 $1')
+
 /** The spellings an answer is compared by: "high-tech", "high tech" and "hightech" are one answer. */
 function forms(s: string): string[] {
-  return [s.replace(/-/g, ' '), s.replace(/-/g, '')].map(v => clean(v).replace(ARTICLE, '')).filter(Boolean)
+  return [s.replace(/-/g, ' '), s.replace(/-/g, '')].map(numbers).map(v => clean(v).replace(ARTICLE, '')).filter(Boolean)
 }
 
 /** "waist(s)" gives "waist" and "waists". */

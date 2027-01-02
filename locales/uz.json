@@ -1650,7 +1650,11 @@
     "passage": "Matn",
     "failed": "Xatolaringizni yuklab boʻlmadi.",
     "question": "{{n}}-savol",
-    "noNote": "Bu savolga hozircha izoh yoʻq."
+    "noNote": "Bu savolga hozircha izoh yoʻq.",
+    "recording": "Yozuvdan",
+    "listen": "{{time}} dan tinglash",
+    "stop": "Toʻxtatish",
+    "audioFailed": "Yozuv yuklanmadi. Qayta urinib koʻring."
   },
   "plans": {
     "period": "Obuna muddati",
