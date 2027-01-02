@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Target, ArrowRight, AlertTriangle, Lock } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { questionTypeName } from '@/lib/i18n/questionTypes'
 import { getPracticeFilters, getSubskillAccuracy, type PracticeFilters, type SubskillStat } from '@/lib/services/tests'
 import { getUser } from '@/lib/services/auth'
 import { getEntitlement } from '@/lib/services/entitlement'
@@ -123,7 +124,7 @@ export function FocusPractice({ skill }: { skill: 'reading' | 'listening' }) {
                       {r.measured && r.accuracy != null && r.accuracy < 0.55 && (
                         <AlertTriangle size={13} aria-hidden="true" style={{ color: 'var(--danger)', display: 'inline', verticalAlign: '-2px', marginRight: 6 }} />
                       )}
-                      {r.label}
+                      {questionTypeName(t, r.type)}
                     </span>
                     {isFocus && (
                       <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--accent)', background: 'var(--bg-elev)', padding: '2px 7px', borderRadius: 999 }}>

@@ -6,6 +6,7 @@ import enBase from '../../locales/en.json'
 import { htmlLang, isLocalized, localePath, splitLocale, type Language } from './paths'
 import { afterRead, asLanguage, forgetOn, ownLanguage as ownLanguageOf, syncPlan, type KeptKey, type KeptLanguage, type LanguageStep } from './languageOwner'
 import { hasSessionCookie } from '@/lib/utils/sessionCookie'
+import { sameViewAgain } from '@/lib/analytics/viewOnce'
 import { translate, type Translations } from './translate'
 
 export { htmlLang }
@@ -154,6 +155,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       return
     }
     current.current = lang
+    // the page is about to be built anew in this language: for the counters it is the same view
+    sameViewAgain(splitLocale(window.location.pathname).path)
     setLanguageState(lang)
     if (ready) setTranslations(ready)
     else if (lang === 'en') setTranslations(EN)

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { formatDate, formatMinutes, formatWeekday } from '@/lib/i18n/format'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { questionTypeName } from '@/lib/i18n/questionTypes'
 import { LoadError } from '@/components/ui/LoadError'
 import { getProgressData } from '@/lib/services/progress'
 import { getStreakInfo } from '@/lib/services/streak'
@@ -23,6 +24,7 @@ interface WritingSubmission {
 }
 interface MockAttempt { id: string; completed_at: string; band_score: number | null; total_score: number | null; test_id?: string | null; skill?: string }
 /** A weak spot within a skill — a question type (accuracy) or a criterion (band). */
+/** `label` is a key of the texts for a criterion ('band') and the question type itself for 'accuracy'. */
 interface Spot { label: string; value: number; kind: 'accuracy' | 'band' }
 /** Per-skill detail: current band, improvement since start, trend, and weak spots. */
 interface SkillDetail {
@@ -43,8 +45,8 @@ interface PageData {
 interface RawProgress {
   bandHistory: any[]; writingSubmissions: any[]; speakingSubmissions: any[]
   attempts: any[]; studySessions: any[]; profile: any
-  readingAcc: { label: string; accuracy: number; total: number }[]
-  listeningAcc: { label: string; accuracy: number; total: number }[]
+  readingAcc: { type: string; label: string; accuracy: number; total: number }[]
+  listeningAcc: { type: string; label: string; accuracy: number; total: number }[]
   streakCurrent: number | null // null: could not be read
 }
 
@@ -166,8 +168,8 @@ function buildPageData(raw: RawProgress, period: number): PageData {
     const band = latestScore(sk) > 0 ? roundToHalf(latestScore(sk)) : 0
     const startBand = firstScore(sk) > 0 ? roundToHalf(firstScore(sk)) : band
     let spots: Spot[] = []
-    if (sk === 'reading') spots = raw.readingAcc.slice(0, 3).map(a => ({ label: a.label, value: a.accuracy, kind: 'accuracy' as const }))
-    else if (sk === 'listening') spots = raw.listeningAcc.slice(0, 3).map(a => ({ label: a.label, value: a.accuracy, kind: 'accuracy' as const }))
+    if (sk === 'reading') spots = raw.readingAcc.slice(0, 3).map(a => ({ label: a.type, value: a.accuracy, kind: 'accuracy' as const }))
+    else if (sk === 'listening') spots = raw.listeningAcc.slice(0, 3).map(a => ({ label: a.type, value: a.accuracy, kind: 'accuracy' as const }))
     else if (sk === 'writing') spots = critSpots(raw.writingSubmissions, WRITING_CRIT)
     else if (sk === 'speaking') spots = critSpots(raw.speakingSubmissions, SPEAKING_CRIT)
     return {
@@ -582,7 +584,7 @@ function SkillDetails({ data }: { data: PageData }) {
                       return (
                         <div key={i}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5, marginBottom: 3 }}>
-                            <span style={{ color: 'var(--text-2)' }}>{t(sp.label)}</span>
+                            <span style={{ color: 'var(--text-2)' }}>{sp.kind === 'accuracy' ? questionTypeName(t, sp.label) : t(sp.label)}</span>
                             <span style={{ fontWeight: 700, color: c, fontVariantNumeric: 'tabular-nums' }}>{display}</span>
                           </div>
                           <div style={{ height: 4, background: 'var(--bg-elev)', borderRadius: 999, overflow: 'hidden' }}>
