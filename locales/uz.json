@@ -446,7 +446,7 @@
     "haveManage": "Obunani boshqarish",
     "haveChange": "Boshqa muddat kerakmi? Bizga yozing, ikkinchi obunasiz tarifni almashtiramiz:",
     "trustPay": "Paddle orqali xavfsiz toʻlov",
-    "trustRefund": "Birinchi toʻlovdan keyin 7 kun ichida pulni qaytarish",
+    "trustRefund": "Birinchi toʻlovdan keyin 7 kun ichida pulni qaytarish (ayrim davlatlarda 14 kun)",
     "trustCancel": "Sozlamalarda istalgan vaqtda bekor qilish mumkin",
     "trustAccess": "Toʻlovdan soʻng darhol kirish",
     "signOut": "Chiqish",

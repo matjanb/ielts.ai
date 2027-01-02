@@ -113,7 +113,7 @@ export function EssayCheckerForm() {
   const turnstileRef = useRef<HTMLDivElement>(null)
   const widget = useRef<string | null>(null)
 
-  // once for the page: a change of language builds the form anew, and that is no new view
+  // once for the page: a change of language builds the form anew, and trackView does not count that as a new view
   useEffect(() => { trackView('checker_viewed') }, [])
 
   // Checked when the page opens, so the button is already right when the result appears.

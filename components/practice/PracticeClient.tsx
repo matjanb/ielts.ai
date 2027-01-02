@@ -7,7 +7,8 @@ import { getUser } from '@/lib/services/auth'
 import { logStudySession } from '@/lib/services/attempts'
 import { isAnswerCorrect } from '@/lib/utils/answerChecking'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
-import { questionTypeLabel, type PracticeGroup } from '@/lib/services/tests'
+import { type PracticeGroup } from '@/lib/services/tests'
+import { questionTypeName } from '@/lib/i18n/questionTypes'
 import { QuestionRenderer } from './QuestionRenderer'
 import { MultiSelectQuestion } from './MultiSelectQuestion'
 import { PassageText } from '@/components/test/PassageText'
@@ -123,7 +124,7 @@ export function PracticeClient({ skill }: { skill: 'reading' | 'listening' }) {
         <div>
           <Link href={`/${skill}`} style={{ fontSize: 13, color: 'var(--text-3)', textDecoration: 'none' }}>← {skillLabel}</Link>
           <h1 style={{ margin: '4px 0 0', fontSize: 20, fontWeight: 700, color: 'var(--text)' }}>
-            {type && questionTypeLabel(type)} · {done ? `${t('practice.score')}: ${score} / ${allQuestions.length}` : `${allQuestions.length} ${t('practice.questionsWord')}`}
+            {type && questionTypeName(t, type)} · {done ? `${t('practice.score')}: ${score} / ${allQuestions.length}` : `${allQuestions.length} ${t('practice.questionsWord')}`}
           </h1>
         </div>
         {action}
