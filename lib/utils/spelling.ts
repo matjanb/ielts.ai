@@ -2,7 +2,7 @@
 // written in British English, so an American spelling is turned into the British one.
 const AMERICAN: Record<string, string> = {
   neighborhood: 'neighbourhood', neighborhoods: 'neighbourhoods', program: 'programme', programs: 'programmes', advisor: 'adviser', advisors: 'advisers',
-  gray: 'grey', plow: 'plough', plows: 'ploughs', tire: 'tyre', tires: 'tyres', mold: 'mould', molds: 'moulds', story: 'storey', stories: 'storeys',
+  ax: 'axe', gray: 'grey', plow: 'plough', plows: 'ploughs', tire: 'tyre', tires: 'tyres', mold: 'mould', molds: 'moulds', story: 'storey', stories: 'storeys',
   jewelry: 'jewellery', aluminum: 'aluminium', sulfur: 'sulphur', check: 'cheque', checks: 'cheques', license: 'licence', licenses: 'licences',
   defense: 'defence', defenses: 'defences', offense: 'offence', catalog: 'catalogue', catalogs: 'catalogues', dialog: 'dialogue', dialogs: 'dialogues',
   traveler: 'traveller', travelers: 'travellers', traveling: 'travelling', traveled: 'travelled', modeling: 'modelling', labeled: 'labelled', labeling: 'labelling',
