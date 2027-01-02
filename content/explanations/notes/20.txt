@@ -65,11 +65,11 @@ kz: Жауапты шенеунік "was suspicious of their high price", яғн
 uz: Mas'ul amaldor "was suspicious of their high price", ya'ni unga linzalarning narxi yoqmagan.
 kg: Жооптуу чиновник "was suspicious of their high price", башкача айтканда, ага линзалардын баасы жаккан эмес.
 12 38
-en: The new board found that "the savings in oil" more than repaid the cost of the glass, so less oil was needed.
-ru: Новая комиссия выяснила, что "the savings in oil" с лихвой окупили стоимость стекла, значит, масла требовалось меньше.
-kz: Жаңа комиссия "the savings in oil" шынының құнын артығымен өтегенін анықтаған, демек май азырақ қажет болған.
-uz: Yangi komissiya "the savings in oil" shisha narxini ortig'i bilan qoplaganini aniqlagan, demak kamroq moy kerak bo'lgan.
-kg: Жаңы комиссия "the savings in oil" айнектин баасын ашыгы менен актаганын аныктаган, демек май азыраак керектелген.
+en: The new board found that "the savings in oil" more than repaid the investment, so less oil was needed.
+ru: Новая комиссия выяснила, что "the savings in oil" с лихвой окупили вложения, значит, масла требовалось меньше.
+kz: Жаңа комиссия "the savings in oil" жұмсалған қаржыны артығымен өтегенін анықтаған, демек май азырақ қажет болған.
+uz: Yangi komissiya "the savings in oil" sarflangan mablag'ni ortig'i bilan qoplaganini aniqlagan, demak kamroq moy kerak bo'lgan.
+kg: Жаңы комиссия "the savings in oil" жумшалган каражатты ашыгы менен актаганын аныктаган, демек май азыраак керектелген.
 13 40
 en: Modern plastic versions of the rings "focus sunlight on to solar cells", and solar cells generate power.
 ru: Современные пластиковые версии колец "focus sunlight on to solar cells", а солнечные элементы вырабатывают энергию.
