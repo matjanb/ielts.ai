@@ -1160,7 +1160,16 @@
     "whyTodayLow": "Vaqt yetarli — barcha koʻnikmalarni rivojlantiramiz, {{skills}}ga koʻproq eʼtibor.",
     "whyWeekHigh": "Bu hafta — imtihonga tayyorgarlik: koʻp mashgʻulotlar zaif boʻlimlarga ({{skills}}) va vaqtli sinovlarga qaratilgan.",
     "whyWeekMed": "Bu hafta zaif boʻlimlarga ({{skills}}) eʼtibor qaratadi, boshqa koʻnikmalarni ham unutmaydi.",
-    "whyWeekLow": "Bu hafta barcha koʻnikmalarni bir tekis rivojlantiradi, {{skills}}ga ozgina koʻproq."
+    "whyWeekLow": "Bu hafta barcha koʻnikmalarni bir tekis rivojlantiradi, {{skills}}ga ozgina koʻproq.",
+    "qtNoteCompletion": "Konspektni toʻldirish",
+    "qtFormCompletion": "Anketani toʻldirish",
+    "qtTableCompletion": "Jadvalni toʻldirish",
+    "qtSummaryCompletion": "Qisqa bayonni toʻldirish",
+    "qtSentenceCompletion": "Gapni tugallash",
+    "qtFlowChartCompletion": "Blok-sxemani toʻldirish",
+    "qtMapLabelling": "Xarita yoki rejani belgilash",
+    "qtDiagramLabelling": "Sxemani belgilash",
+    "qtShortAnswer": "Qisqa javob"
   },
   "writingFocus": {
     "title": "Writingdagi zaif joylaringiz",
