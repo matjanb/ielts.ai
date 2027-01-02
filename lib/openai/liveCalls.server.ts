@@ -7,7 +7,7 @@ import { reportError } from '@/lib/monitoring/report.server'
 // own clock is the only one: a script could keep a call open for an hour. Every call
 // is therefore written down with the time it must end, and the server hangs it up.
 
-/** Longest call in minutes. The pages end theirs earlier. */
+/** Longest call in minutes. The pages end theirs two minutes earlier. */
 export const CALL_MINUTES = { speaking: 30, coach: 30, bro: 12 } as const
 
 /** Writes the new call down and ends the student's other ones: one call at a time. */
@@ -15,15 +15,17 @@ export async function rememberCall(userId: string, kind: keyof typeof CALL_MINUT
   const id = answer.headers.get('location')?.split('/').pop()
   if (!id) { await reportError('voice: OpenAI named no call, its length is not limited', new Error(kind)); return }
   const db = createAdminClient()
-  const others = await db.from('live_calls').select('call_id').eq('user_id', userId)
   const { error } = await db.from('live_calls').insert({ call_id: id, user_id: userId, ends_at: new Date(Date.now() + CALL_MINUTES[kind] * 60_000).toISOString() })
+  // Read after the write: of two calls that start together, at least one sees the other.
+  const others = await db.from('live_calls').select('call_id').eq('user_id', userId).neq('call_id', id)
   if (others.error ?? error) await reportError('voice: a call was not written down', others.error ?? error)
   await hangUp((others.data ?? []).map(c => c.call_id))
 }
 
 /** Ends the calls whose time is over. Returns how many. */
 export async function endOldCalls(): Promise<number> {
-  const { data, error } = await createAdminClient().from('live_calls').select('call_id').lt('ends_at', new Date().toISOString()).limit(50)
+  const { data, error } = await createAdminClient().from('live_calls').select('call_id').lt('ends_at', new Date().toISOString())
+    .order('ends_at', { ascending: false }).limit(50)   // the newest first: those may still be running
   if (error) { await reportError('voice: old calls not read', error); return 0 }
   await hangUp(data.map(c => c.call_id))
   return data.length

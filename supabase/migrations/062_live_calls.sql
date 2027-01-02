@@ -3,10 +3,11 @@
 -- To undo: drop table public.live_calls;
 create table if not exists public.live_calls (
   call_id    text primary key,
-  user_id    uuid not null references public.profiles(id) on delete cascade,
+  user_id    uuid not null,   -- no link to profiles: the call must end even if the account is deleted meanwhile
   ends_at    timestamptz not null,
   created_at timestamptz not null default now()
 );
+alter table public.live_calls drop constraint if exists live_calls_user_id_fkey;
 create index if not exists live_calls_user_idx on public.live_calls (user_id);
 create index if not exists live_calls_ends_idx on public.live_calls (ends_at);
 alter table public.live_calls enable row level security;

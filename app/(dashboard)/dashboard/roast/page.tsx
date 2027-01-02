@@ -454,6 +454,12 @@ function LiveScreen({ mode, onExit, lang, context }: { mode: RoastMode; onExit: 
   }, [mode, isMobile])
 
   const handleEnd = () => { setStatus('ending'); cleanup(); onExit() }
+  // The server hangs up at 30 minutes (lib/openai/liveCalls.server.ts): leave before that.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- once, when the time is over
+    if (elapsed === 28 * 60) handleEnd()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elapsed])
 
   const mm = String(Math.floor(elapsed / 60)).padStart(2, '0')
   const ss = String(elapsed % 60).padStart(2, '0')

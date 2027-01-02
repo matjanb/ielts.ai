@@ -325,6 +325,13 @@ function RealtimeExam({ sessionId, grading, error, onComplete, onExit }: {
     onComplete({ turns: buildTurns(transcriptRef.current, turnSegmentsRef.current), sessionId, durationMinutes: Math.max(1, Math.round(elapsed / 60)), audioPath, fluencyMetrics })
   }
 
+  // The server hangs up at 30 minutes (lib/openai/liveCalls.server.ts): finish before that, with a score.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- once, when the time is over
+    if (elapsed === 28 * 60 && connected) endTest()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elapsed])
+
   const mm = String(Math.floor(elapsed / 60)).padStart(2, '0')
   const ss = String(elapsed % 60).padStart(2, '0')
   const orbSize = isMobile ? 168 : 212

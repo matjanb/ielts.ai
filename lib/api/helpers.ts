@@ -169,7 +169,7 @@ export const AI_DAILY_LIMITS: Record<string, number> = {
   // session's fluency metrics, so transcribe needs a higher cap than the
   // once-per-test grade — but still one call per test, not per turn.
   speaking_realtime: 20, // one voice call, a whole test
-  roast:            20, // one voice call with the coach
+  roast:            60, // a call with the coach; the rounds with Bro are counted here too
   transcribe:       80,
   study_plan:       15,
   band_estimate:    80,
