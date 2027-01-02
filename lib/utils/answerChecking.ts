@@ -75,16 +75,21 @@ function expandSlashes(s: string): string[] {
 const asBool = (s: string): boolean | null =>
   s === 'true' || s === 'yes' ? true : s === 'false' || s === 'no' ? false : null
 
+/** The sign may be left out, but pounds are not dollars. */
+const currency = (s: string) => s.match(/[£$€]/)?.[0]
+
 export function isAnswerCorrect(userAnswer: string, correctAnswer: string): boolean {
   const typed = forms(userAnswer)
   const user = [...typed, ...typed.map(british)]
   if (!user.length) return false
   const userBool = asBool(user[0])
+  const paid = currency(userAnswer)
 
   // The whole answer must match, not a part of it: "the road was closed" is not
   // a correct answer for "road".
   return correctAnswer
     .split('//')
+    .filter(alt => !paid || !currency(alt) || paid === currency(alt))
     .flatMap(alt => [alt, ...expandBrackets(alt).flatMap(expandSlashes)])
     .flatMap(forms)
     .some(key => user.includes(key) || (userBool !== null && userBool === asBool(key)))

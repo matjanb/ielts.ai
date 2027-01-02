@@ -220,7 +220,8 @@ function Excerpt({ quotes, audio, from }: { quotes: string[]; audio: string | nu
       <p lang="en" style={{ margin: 0, fontSize: 15, lineHeight: 1.6 }}>{quotes.join(' ')}</p>
       {audio && from != null && (
         <>
-          <audio ref={player} src={audio} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+          <audio ref={player} src={audio} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
+            onError={() => { setPlaying(false); setFailed(true) }} />
           <button type="button" onClick={toggle} style={{ marginTop: 10, minHeight: 44, padding: '0 18px', borderRadius: 10, border: '1px solid var(--border-strong)', background: 'transparent', color: 'var(--text)', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
             {playing ? t('mistakes.stop') : t('mistakes.listen', { time: `${Math.floor(start / 60)}:${String(Math.floor(start % 60)).padStart(2, '0')}` })}
           </button>
