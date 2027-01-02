@@ -1276,7 +1276,12 @@
     "notAnswered": "Not answered",
     "timeUnder": "Less than {{n}} min left",
     "timeLeft": "Time left",
-    "paneWidth": "Width of the text and the questions. Left and right arrows change it."
+    "paneWidth": "Width of the text and the questions. Left and right arrows change it.",
+    "resumeNote": "You have an unfinished attempt: {{n}} answered, {{time}} left.",
+    "expiredNote": "Time ran out while you were away. Answered: {{n}}.",
+    "resume": "Continue the test",
+    "submitSaved": "Submit my answers",
+    "restart": "Start again"
   },
   "testimonials": {
     "eyebrow": "Used by candidates in 92 countries",
@@ -1678,7 +1683,7 @@
     "pro4": "Bro without a limit",
     "pro5": "Practice by question type, vocabulary, study plan and strategy",
     "proBtn": "Get Pro",
-    "note": "Prices in US dollars. Full refund within 7 days of your first payment.",
+    "note": "Prices in US dollars. Full refund if you ask within 7 days of your first payment (14 days for buyers in the EU, the EEA, Switzerland and the UK).",
     "lead": "Free: one full test and the first 3 Reading and 3 Listening tests. Pro opens all tests and marks every answer.",
     "compare": "Compare plans",
     "what": "What you get",

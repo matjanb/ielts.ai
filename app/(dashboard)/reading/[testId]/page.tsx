@@ -8,7 +8,7 @@ import type { IeltsTest, TestSection, Question } from '@/lib/types/database'
 import { LoadError } from '@/components/ui/LoadError'
 import { getTestById, getSectionsByTestId, getTestQuestions } from '@/lib/services/tests'
 import { createAttempt, saveAnswer as saveAnswerService } from '@/lib/services/attempts'
-import { getUser } from '@/lib/services/auth'
+import { getSessionUserId, getUser } from '@/lib/services/auth'
 import { groupQuestions as groupMultiSelect } from '@/lib/utils/multiSelect'
 import { splitInstruction, trueFalseChoices, letterRange } from '@/lib/utils/readingInstruction'
 import { MultiSelectQuestion } from '@/components/practice/MultiSelectQuestion'
@@ -22,7 +22,9 @@ import { TimeLeftNote } from '@/components/test/TimeLeftNote'
 import { paneKeys } from '@/lib/utils/paneKeys'
 import { ExamQuestionNav, useQuestionJump, type NavQuestion } from '@/components/mock/ExamQuestionNav'
 import { SubmitReview } from '@/components/test/SubmitReview'
-import { loadSection, saveSection } from '@/lib/mock/section'
+import { clearSections, loadSection, saveSection } from '@/lib/mock/section'
+import { foundProgress, progressId, sameAttempt, type FoundProgress, type TestProgress } from '@/lib/utils/testProgress'
+import { ResumeChoice } from '@/components/test/ResumeChoice'
 import { READING_SECONDS } from '@/lib/mock/timing'
 import { useDeadline } from '@/lib/mock/useDeadline'
 import type { Mark } from '@/lib/utils/passage'
@@ -36,18 +38,10 @@ interface ReadingState { startedAt: number; attemptId: string | null; answers: R
 
 // ── Timer ─────────────────────────────────────────────────────────────────────
 
-function Timer({ totalSeconds, onExpire }: { totalSeconds: number; onExpire: () => void }) {
-  const [seconds, setSeconds] = useState(totalSeconds)
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setSeconds(prev => {
-        if (prev <= 1) { clearInterval(interval); onExpire(); return 0 }
-        return prev - 1
-      })
-    }, 1000)
-    return () => clearInterval(interval)
-  }, [onExpire])
+// Counted from the moment the test began, not by subtracting a second per tick:
+// a browser slows the ticks of a tab in the background, and the clock fell behind.
+function Timer({ startedAt, totalSeconds, onExpire }: { startedAt: number | null; totalSeconds: number; onExpire: () => void }) {
+  const seconds = useDeadline(startedAt, totalSeconds, onExpire)
 
   const { t } = useLanguage()
   const m = Math.floor(seconds / 60)
@@ -205,7 +199,9 @@ function BlockInstruction({ question }: { question: Question }) {
 
 // ── Start Screen ──────────────────────────────────────────────────────────────
 
-function StartScreen({ test, onStart }: { test: IeltsTest; onStart: () => void }) {
+function StartScreen({ test, starting, found, onStart, onContinue, onExpire }: {
+  test: IeltsTest; starting: boolean; found: FoundProgress; onStart: () => void; onContinue: () => void; onExpire: () => void
+}) {
   const { t } = useLanguage()
   return (
     <div style={{ maxWidth: 480, margin: 'auto', padding: 16 }}>
@@ -224,9 +220,14 @@ function StartScreen({ test, onStart }: { test: IeltsTest; onStart: () => void }
             </div>
           ))}
         </div>
-        <button onClick={onStart} style={{ width: '100%', padding: '13px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer' }}>
-          {t('reading.startTest')}
-        </button>
+        {found.kind === 'resume' || found.kind === 'expired' ? (
+          <ResumeChoice answered={found.answered} startedAt={found.kind === 'resume' ? found.startedAt : null} total={READING_SECONDS} busy={starting}
+            onExpire={onExpire} onContinue={onContinue} onRestart={onStart} />
+        ) : (
+          <button onClick={onStart} disabled={starting} style={{ opacity: starting ? 0.6 : 1, width: '100%', padding: '13px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700, background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none', cursor: 'pointer' }}>
+            {t('reading.startTest')}
+          </button>
+        )}
       </div>
     </div>
   )
@@ -247,6 +248,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
   const [questions, setQuestions] = useState<QuestionWithSection[]>([])
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [started, setStarted] = useState(false)
+  const [starting, setStarting] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState(false)
   // Submit opens a check of all the answers first: one stray click on the
@@ -269,6 +271,15 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const [flags, setFlags] = useState<number[]>([])
   const [marks, setMarks] = useState<Record<number, Mark[]>>({})
+  // A test taken on its own: where its record is kept in this browser (null
+  // until the student is known), what was found there when the page opened, and
+  // whether the test is handed in (nothing is written after that).
+  const storeId = useRef<string | null>(null)
+  const [found, setFound] = useState<FoundProgress>({ kind: 'none' })
+  const handedIn = useRef(false)
+  /** This tab may write to the record: it is not handed in, and no other tab has started the test again. */
+  const mine = () => !!storeId.current && !handedIn.current
+    && sameAttempt(loadSection<TestProgress>(storeId.current, 'reading'), startedAtRef.current)
   const [leftWidth, setLeftWidth] = useState(50)
   const isResizing = useRef(false)
 
@@ -340,6 +351,15 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
           setStartedAt(saved.startedAt)
           setStarted(true)
         }
+        // On its own: the answers of an unfinished attempt wait in this browser.
+        // The start screen offers to go on; it does not happen by itself.
+        if (!mockId) {
+          const uid = await getSessionUserId().catch(() => null)
+          storeId.current = uid ? progressId(uid, testId) : null
+          const kept = storeId.current ? foundProgress(loadSection<TestProgress>(storeId.current, 'reading'), READING_SECONDS, Date.now()) : { kind: 'none' as const }
+          if (kept.kind === 'stale' && storeId.current) clearSections(storeId.current)
+          setFound(kept)
+        }
       } catch {
         setFailed(true)
       } finally {
@@ -351,23 +371,63 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
   }, [testId, tries])
 
   async function handleStart() {
+    if (starting) return   // a second press would open a second attempt
+    setStarting(true)
     let id: string | null = null
     try {
       const { user } = await getUser()
       if (!user) { router.push('/login'); return }
       id = await createAttempt(user.id, testId)
       if (id) setAttemptId(id)
-    } catch { /* no-op */ }
+    } catch { /* no-op */ } finally { setStarting(false) }
     const now = Date.now()
     startedAtRef.current = now
     setStartedAt(now)
     if (mockId) saveSection<ReadingState>(mockId, 'reading', { startedAt: now, attemptId: id })
+    else if (storeId.current) {
+      // "Start again" leaves the old attempt behind with its answers
+      clearSections(storeId.current)
+      saveSection<TestProgress>(storeId.current, 'reading', { startedAt: now, attemptId: id })
+    }
+    setFound({ kind: 'none' })
+    setStarted(true)
+  }
+
+  // What the record in this browser says now. An old or empty one is dropped.
+  function lookAgain(): { kept: Partial<TestProgress>; now: FoundProgress } {
+    const kept = storeId.current ? loadSection<TestProgress>(storeId.current, 'reading') : {}
+    const now = foundProgress(kept, READING_SECONDS, Date.now())
+    if (now.kind === 'stale' && storeId.current) clearSections(storeId.current)
+    return { kept, now: now.kind === 'stale' ? { kind: 'none' } : now }
+  }
+  // The clock on the start screen ran out while the student was looking at it.
+  const recheck = () => setFound(lookAgain().now)
+
+  // Go on with the attempt found in this browser: the same answers, the same
+  // attempt, and the clock where it would be had the page never closed. If the
+  // time is already over, the clock hands the answers in at once.
+  function handleContinue() {
+    // The start screen may have been open for a while: decide again by the clock
+    // of this moment. If the time ran out meanwhile, the student first sees that
+    // (and the choice to hand in or start again) instead of a test handed in by itself.
+    const { kept, now } = lookAgain()
+    if (now.kind === 'none' || !kept.startedAt) { setFound({ kind: 'none' }); return }
+    if (now.kind !== found.kind) { setFound(now); return }
+    setAnswers(kept.answers ?? {})
+    setAttemptId(kept.attemptId ?? null)
+    if (kept.part) setActivePassage(kept.part)
+    startedAtRef.current = kept.startedAt
+    setStartedAt(kept.startedAt)
+    setFound({ kind: 'none' })
     setStarted(true)
   }
 
   useEffect(() => {
     if (mockId && started) saveSection<ReadingState>(mockId, 'reading', { answers, flags, marks })
   }, [mockId, started, answers, flags, marks])
+  useEffect(() => {
+    if (!mockId && started && mine()) saveSection<TestProgress>(storeId.current!, 'reading', { answers, part: activePassage })
+  }, [mockId, started, answers, activePassage])
 
   const saveAnswer = useCallback(async (questionId: string, value: string) => {
     if (!attemptId) return
@@ -402,9 +462,10 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
     setReviewOpen(false)
     setSubmitError(false)
 
-    const durationSeconds = startedAtRef.current
-      ? Math.round((Date.now() - startedAtRef.current) / 1000)
-      : undefined
+    // On its own the test cannot last longer than its clock: time away after the
+    // clock ran out (an attempt handed in later from the start screen) is not study time.
+    const spent = startedAtRef.current ? Math.round((Date.now() - startedAtRef.current) / 1000) : undefined
+    const durationSeconds = spent != null && !mockId ? Math.min(spent, READING_SECONDS) : spent
 
     // Grading is server-side: the browser never holds the correct answers and
     // the score can't be forged. We send only the user's answers.
@@ -433,6 +494,10 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
     }
 
     if (mockId) { onComplete?.(band); return }
+    // Handed in: the next opening of this test is a fresh one.
+    const own = mine()
+    handedIn.current = true
+    if (own) clearSections(storeId.current!)
     // The result page reads the score from the saved attempt, so the address carries only its id.
     router.push(`/reading/${testId}/results?attempt=${finalAttempt ?? ''}`)
   }
@@ -452,7 +517,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
     </div>
   )
 
-  if (!started) return <StartScreen test={test} onStart={handleStart} />
+  if (!started) return <StartScreen test={test} starting={starting} found={found} onStart={handleStart} onContinue={handleContinue} onExpire={recheck} />
 
   const passageQuestions = questions.filter(q => q.sectionNumber === activePassage)
   const currentPassage = sections.find(s => s.section_number === activePassage)
@@ -522,7 +587,7 @@ export function ReadingExam({ testId, mockId, onComplete }: { testId: string; mo
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 10 : 14, flexShrink: 0 }}>
           {!isMobile && <span style={{ fontSize: 11, opacity: 0.7 }}>{answeredCount}/{totalQuestions} {t('reading.answered')}</span>}
-          {mockId ? <ExamClock seconds={examLeft} announce /> : <Timer totalSeconds={READING_SECONDS} onExpire={handleTimeExpire} />}
+          {mockId ? <ExamClock seconds={examLeft} announce /> : <Timer startedAt={startedAt} totalSeconds={READING_SECONDS} onExpire={handleTimeExpire} />}
           <button type="button" aria-haspopup="dialog" onClick={() => setReviewOpen(true)} disabled={submitting}
             style={{ padding: '5px 14px', background: 'var(--exam-btn)', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 7, border: 'none', cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>
             {submitting ? t('reading.submitting') : t('reading.reviewSubmit')}

@@ -1,28 +1,25 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import { Clock } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { TimeLeftNote } from './TimeLeftNote'
+import { useDeadline } from '@/lib/mock/useDeadline'
 
 interface TestTimerProps {
+  /** When the test began, in ms; null while it has not. */
+  startedAt: number | null
   totalSeconds: number
   onExpire?: () => void
   className?: string
 }
 
-export function TestTimer({ totalSeconds, onExpire, className = '' }: TestTimerProps) {
-  const { t } = useLanguage()
-  const [remaining, setRemaining] = useState(totalSeconds)
+const nothing = () => {}
 
-  useEffect(() => {
-    if (remaining <= 0) {
-      onExpire?.()
-      return
-    }
-    const id = setInterval(() => setRemaining(s => s - 1), 1000)
-    return () => clearInterval(id)
-  }, [remaining, onExpire])
+// Counted from the moment the test began, not by subtracting a second per tick:
+// a browser slows the ticks of a tab in the background, and the clock fell behind.
+export function TestTimer({ startedAt, totalSeconds, onExpire, className = '' }: TestTimerProps) {
+  const { t } = useLanguage()
+  const remaining = useDeadline(startedAt, totalSeconds, onExpire ?? nothing)
 
   const hours   = Math.floor(remaining / 3600)
   const minutes = Math.floor((remaining % 3600) / 60)

@@ -51,8 +51,37 @@ interface Draft {
   content: string
   result: CheckerResult | null
   limitHit: boolean
+  /** a check is on its way: the form of the next language goes on waiting for it */
+  loading: boolean
+  /** which check that is, see `sent` */
+  request: number | null
 }
 let draft: Draft | null = null
+/** Checks sent from this page so far; the number of a check is its name. */
+let sent = 0
+
+// The form on the screen now. A check sent before a change of language answers
+// to this one, not to the form that sent it and is gone: the answer is not lost
+// and the day's free check is not spent for nothing. Only the form that took
+// the check over hears of it: a visitor who left the page and came back to
+// write another essay must not have it replaced by the old result.
+interface Live {
+  request: number | null
+  setResult: (result: CheckerResult | null) => void
+  setError: (error: string) => void
+  setLimitHit: (hit: boolean) => void
+  setLoading: (loading: boolean) => void
+  t: (key: string) => string
+}
+let live: Live | null = null
+
+// The part of Cloudflare's robot check this form uses.
+interface Turnstile {
+  render: (el: HTMLElement, opts: Record<string, unknown>) => string
+  reset: (widget: string) => void
+  remove: (widget: string) => void
+}
+const turnstile = () => (window as unknown as { turnstile?: Turnstile }).turnstile
 
 export function EssayCheckerForm() {
   const { t } = useLanguage()
@@ -60,20 +89,29 @@ export function EssayCheckerForm() {
   const [mode, setMode] = useState<'essay' | 'mini'>(() => draft?.mode ?? 'essay')
   const [miniPrompt] = useState(() => draft?.miniPrompt ?? MINI_PROMPTS[Math.floor(Math.random() * MINI_PROMPTS.length)])
   const [content, setContent] = useState(() => draft?.content ?? '')
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(() => draft?.loading ?? false)
   const [result, setResult] = useState<CheckerResult | null>(() => draft?.result ?? null)
   const [error, setError] = useState('')
   const [limitHit, setLimitHit] = useState(() => draft?.limitHit ?? false)
+  const [request, setRequest] = useState(() => (draft?.loading ? draft.request : null))
 
   useEffect(() => {
-    const mine: Draft = { taskType, mode, miniPrompt, content, result, limitHit }
+    const mine: Draft = { taskType, mode, miniPrompt, content, result, limitHit, loading, request }
     draft = mine
     // The form of the next language reads the draft before this one is taken
     // down, and then writes its own. If nobody did, the visitor has left the page.
     return () => { setTimeout(() => { if (draft === mine) draft = null }, 0) }
-  }, [taskType, mode, miniPrompt, content, result, limitHit])
+  }, [taskType, mode, miniPrompt, content, result, limitHit, loading, request])
+
+  useEffect(() => {
+    const mine: Live = { request, setResult, setError, setLimitHit, setLoading, t }
+    live = mine
+    return () => { if (live === mine) live = null }
+  }, [t, request])
+
   const [token, setToken] = useState('')
   const turnstileRef = useRef<HTMLDivElement>(null)
+  const widget = useRef<string | null>(null)
 
   // once for the page: a change of language builds the form anew, and that is no new view
   useEffect(() => { trackView('checker_viewed') }, [])
@@ -89,16 +127,18 @@ export function EssayCheckerForm() {
     }).catch(() => {})
   }, [])
 
-  // Render the Turnstile widget as soon as its script is available. Polling
-  // (rather than relying on Script.onLoad) handles a cached script that never
-  // re-fires onLoad. Non-blocking: if it never loads, submit still works.
+  // The robot check is drawn each time the form comes on the screen: it leaves
+  // with the form when a result is shown, and a second essay needs a new one.
+  // Polling (rather than relying on Script.onLoad) handles a cached script that
+  // never re-fires onLoad. Non-blocking: if it never loads, submit still works.
+  const formShown = !result && !limitHit
   useEffect(() => {
-    if (!SITE_KEY) return
+    if (!SITE_KEY || !formShown) return
     let tries = 0
     const id = setInterval(() => {
-      const ts = (window as unknown as { turnstile?: { render: (el: HTMLElement, opts: Record<string, unknown>) => void } }).turnstile
+      const ts = turnstile()
       if (ts && turnstileRef.current && turnstileRef.current.childElementCount === 0) {
-        ts.render(turnstileRef.current, {
+        widget.current = ts.render(turnstileRef.current, {
           sitekey: SITE_KEY,
           callback: (t: string) => setToken(t),
           'expired-callback': () => setToken(''),
@@ -108,8 +148,14 @@ export function EssayCheckerForm() {
       }
       if (++tries > 50) clearInterval(id) // give up after ~10s
     }, 200)
-    return () => clearInterval(id)
-  }, [])
+    return () => {
+      clearInterval(id)
+      // a token belongs to one check: the next form starts without one
+      setToken('')
+      if (widget.current) { try { turnstile()?.remove(widget.current) } catch { /* already gone */ } }
+      widget.current = null
+    }
+  }, [formShown])
 
   const minWords = mode === 'mini' ? MIN_WORDS_MINI : MIN_WORDS_ESSAY
   const words = countWords(content)
@@ -124,6 +170,10 @@ export function EssayCheckerForm() {
   async function submit() {
     if (!canSubmit) return
     setLoading(true); setError(''); setResult(null); setLimitHit(false)
+    const id = ++sent
+    setRequest(id)
+    // the form on the screen, if it is the one waiting for this check
+    const form = () => (live?.request === id ? live : null)
     track('checker_submitted', { taskType, words, mode })
     try {
       const res = await fetch('/api/checker/grade', {
@@ -137,17 +187,24 @@ export function EssayCheckerForm() {
           turnstileToken: token,
         }),
       })
-      if (res.status === 429) { setLimitHit(true); return }
+      // from here on the form is the one on the screen, which after a change of
+      // language is not the one that sent the essay
+      if (res.status === 429) { form()?.setLimitHit(true); return }
       const data = await res.json()
-      if (!res.ok) { setError(data.error ?? t('checker.errGeneric')); return }
-      setResult(data as CheckerResult)
+      if (!res.ok) { const f = form(); f?.setError(data.error ?? f.t('checker.errGeneric')); return }
+      form()?.setResult(data as CheckerResult)
       // The cabinet offers this essay after sign-up only if it really waits there.
       if (data.kept === true) markKeptEssay()
       track('checker_result_viewed', { band: data.band })
     } catch {
-      setError(t('checker.errNetwork'))
+      const f = form(); f?.setError(f.t('checker.errNetwork'))
     } finally {
-      setLoading(false)
+      form()?.setLoading(false)
+      // The token went with this check and cannot be used again. If the form is
+      // still there (an error), ask for a new one; a form that left takes its
+      // widget with it.
+      setToken('')
+      if (widget.current) { try { turnstile()?.reset(widget.current) } catch { /* the widget is gone */ } }
     }
   }
 

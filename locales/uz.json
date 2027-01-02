@@ -1266,7 +1266,12 @@
     "notAnswered": "Javob berilmagan",
     "timeUnder": "{{n}} daqiqadan kam vaqt qoldi",
     "timeLeft": "Qolgan vaqt",
-    "paneWidth": "Matn va savollar kengligi. Chap va oʻng strelkalar bilan oʻzgaradi."
+    "paneWidth": "Matn va savollar kengligi. Chap va oʻng strelkalar bilan oʻzgaradi.",
+    "resumeNote": "Tugallanmagan urinishingiz bor: {{n}} ta javob berilgan, {{time}} qoldi.",
+    "expiredNote": "Siz yoʻqligingizda vaqt tugadi. Javob berilgani: {{n}} ta.",
+    "resume": "Testni davom ettirish",
+    "submitSaved": "Javoblarimni topshirish",
+    "restart": "Qaytadan boshlash"
   },
   "testimonials": {
     "eyebrow": "92 davlat nomzodlari foydalanadi",
@@ -1678,7 +1683,7 @@
     "pro4": "Bro cheksiz",
     "pro5": "Savol turlari boʻyicha mashq, soʻzlar, shaxsiy reja va strategiya",
     "proBtn": "Pro olish",
-    "note": "Narxlar AQSH dollarida. Birinchi toʻlovdan keyin 7 kun ichida toʻliq summani qaytaramiz.",
+    "note": "Narxlar AQSH dollarida. Birinchi toʻlovdan keyin 7 kun ichida yozsangiz, toʻliq summani qaytaramiz (Yevropa Ittifoqi, Yevropa iqtisodiy hududi, Shveytsariya va Buyuk Britaniyadagi xaridorlar uchun 14 kun).",
     "lead": "Bepul: bitta toʻliq test hamda dastlabki 3 ta Reading va 3 ta Listening testi. Pro barcha testlarni ochadi va har bir javobni tekshiradi.",
     "compare": "Tariflarni solishtirish",
     "what": "Nimalar kiradi",

@@ -66,6 +66,12 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const router = useRouter()
   const inputRef = useRef<HTMLInputElement>(null)
 
+  // The arrows move the highlight, not the focus, so the list does not follow by
+  // itself: without this the chosen line leaves the visible part of a long list.
+  useEffect(() => {
+    if (open) document.getElementById(`cmd-opt-${highlighted}`)?.scrollIntoView({ block: 'nearest' })
+  }, [open, highlighted])
+
   useEffect(() => {
     if (!open) { setQ(''); setHighlighted(0); return }
     // Closing puts the focus back on what opened the search, usually its button.

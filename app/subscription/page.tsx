@@ -309,7 +309,12 @@ function SubscriptionContent() {
         {/* Trust row */}
         <div style={{ display: 'flex', justifyContent: 'center', gap: '12px 32px', marginTop: 48, color: 'var(--text-2)', fontSize: 13, flexWrap: 'wrap', textAlign: 'center' }}>
           {['trustPay', 'trustRefund', 'trustCancel', 'trustAccess'].map(item => (
-            <span key={item}><span aria-hidden="true" style={{ color: 'var(--accent)', fontWeight: 700 }}>✓</span> {t('subscription.' + item)}</span>
+            <span key={item}><span aria-hidden="true" style={{ color: 'var(--accent)', fontWeight: 700 }}>✓</span>{' '}
+              {/* the short line names the 7 days every buyer has; the policy behind the link has the longer terms */}
+              {item === 'trustRefund'
+                ? <Link href="/refund" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>{t('subscription.' + item)}</Link>
+                : t('subscription.' + item)}
+            </span>
           ))}
         </div>
       </div>

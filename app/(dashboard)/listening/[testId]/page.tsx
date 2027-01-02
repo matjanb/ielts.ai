@@ -9,7 +9,7 @@ import type { IeltsTest, TestSection, Question } from '@/lib/types/database'
 import { LoadError } from '@/components/ui/LoadError'
 import { getTestById, getSectionsByTestId, getTestQuestions } from '@/lib/services/tests'
 import { createAttempt, saveAnswer as saveAnswerService } from '@/lib/services/attempts'
-import { getUser } from '@/lib/services/auth'
+import { getSessionUserId, getUser } from '@/lib/services/auth'
 import { useIsMobile } from '@/lib/hooks/useIsMobile'
 import { useAbandonTracker } from '@/lib/agent/useAbandonTracker'
 import { REACTION_STORAGE_KEY } from '@/components/agent/ReactionBanner'
@@ -17,7 +17,9 @@ import { ExamClock } from '@/components/mock/ExamClock'
 import { ExamQuestionNav, useQuestionJump, type NavQuestion } from '@/components/mock/ExamQuestionNav'
 import { SubmitReview } from '@/components/test/SubmitReview'
 import { MockAudio } from '@/components/mock/MockAudio'
-import { loadSection, saveSection } from '@/lib/mock/section'
+import { clearSections, loadSection, saveSection } from '@/lib/mock/section'
+import { foundProgress, progressId, sameAttempt, type FoundProgress, type TestProgress } from '@/lib/utils/testProgress'
+import { ResumeChoice } from '@/components/test/ResumeChoice'
 import { LISTENING_CHECK_SECONDS, type AudioPosition } from '@/lib/mock/timing'
 import { useDeadline } from '@/lib/mock/useDeadline'
 import { SkTestStart } from '@/components/ui/Skeleton'
@@ -29,6 +31,8 @@ type QuestionWithSection = Question & { sectionNumber: number; sectionTitle: str
 interface ListeningState { startedAt: number; attemptId: string | null; answers: Record<string, string>; flags: number[]; audio: AudioPosition; checkStartedAt: number }
 
 const SPEEDS = [0.75, 1, 1.25, 1.5]
+/** The time of a Listening test taken on its own; in the mock the recordings set it. */
+const LISTENING_SECONDS = 30 * 60
 
 // ── Audio Player ──────────────────────────────────────────────────────────────
 
@@ -36,10 +40,16 @@ function AudioPlayer({
   audioUrl,
   autoPlay = false,
   sectionLabel,
+  startAt = 0,
+  onPosition,
 }: {
   audioUrl: string | null
   autoPlay?: boolean
   sectionLabel?: string
+  /** Where the first recording begins, in seconds: a test carried on after a page refresh. */
+  startAt?: number
+  /** Told about once a second where the recording is. */
+  onPosition?: (seconds: number) => void
 }) {
   const { t } = useLanguage()
   const audioRef = useRef<HTMLAudioElement | null>(null)
@@ -50,6 +60,11 @@ function AudioPlayer({
   const [speed, setSpeed] = useState(1)
   const [muted, setMuted] = useState(false)
   const [autoPlayBlocked, setAutoPlayBlocked] = useState(false)
+  // used once, for the recording the player opens with
+  const beginAt = useRef({ url: audioUrl, at: startAt })
+  const told = useRef(-1)
+  const tell = useRef(onPosition)
+  useEffect(() => { tell.current = onPosition })
 
   // Reset state when audio source changes
   useEffect(() => {
@@ -64,18 +79,38 @@ function AudioPlayer({
   useEffect(() => {
     const el = audioRef.current
     if (!el) return
-    const onTime = () => setProgress(el.currentTime)
-    const onDur = () => setDuration(el.duration)
+    const onTime = () => {
+      setProgress(el.currentTime)
+      const whole = Math.floor(el.currentTime)
+      if (whole !== told.current) { told.current = whole; tell.current?.(whole) }
+    }
+    const onDur = () => {
+      setDuration(el.duration)
+      // only in the recording the place belongs to: the student may have gone to another part before this one loaded
+      const { url, at } = beginAt.current
+      beginAt.current = { url: null, at: 0 }
+      // not into the last second: the recording would end before it is heard
+      if (at > 0 && url === audioUrl) el.currentTime = Math.max(0, Math.min(at, (isFinite(el.duration) ? el.duration : at) - 1))
+    }
     const onEnd = () => setPlaying(false)
     el.addEventListener('timeupdate', onTime)
     el.addEventListener('loadedmetadata', onDur)
     el.addEventListener('ended', onEnd)
+    // a recording the browser already knows gives no second "loadedmetadata"
+    if (el.readyState >= 1) onDur()
     return () => {
       el.removeEventListener('timeupdate', onTime)
       el.removeEventListener('loadedmetadata', onDur)
       el.removeEventListener('ended', onEnd)
     }
   }, [audioUrl])
+
+  // A new recording starts at the browser's own speed (1x) whatever the button
+  // says, so the chosen speed is set again for each one. Before the auto-play below.
+  useEffect(() => {
+    const el = audioRef.current
+    if (el) { el.defaultPlaybackRate = speed; el.playbackRate = speed }
+  }, [speed, audioUrl])
 
   // Attempt auto-play when audio changes (if autoPlay is enabled)
   useEffect(() => {
@@ -117,7 +152,6 @@ function AudioPlayer({
     const idx = SPEEDS.indexOf(speed)
     const next = SPEEDS[(idx + 1) % SPEEDS.length]
     setSpeed(next)
-    if (audioRef.current) audioRef.current.playbackRate = next
   }
 
   function fmt(s: number) {
@@ -1984,6 +2018,18 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
   const [sectionToast, setSectionToast] = useState<string | null>(null)
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const startedAtRef = useRef<number | null>(null)
+  const [startedAt, setStartedAt] = useState<number | null>(null)
+  // A test taken on its own: where its record is kept in this browser (null
+  // until the student is known), what was found there when the page opened,
+  // where its recording had got to, and whether the test is handed in (nothing
+  // is written after that).
+  const storeId = useRef<string | null>(null)
+  const [found, setFound] = useState<FoundProgress>({ kind: 'none' })
+  const [audioAt, setAudioAt] = useState(0)
+  const handedIn = useRef(false)
+  /** This tab may write to the record: it is not handed in, and no other tab has started the test again. */
+  const mine = () => !!storeId.current && !handedIn.current
+    && sameAttempt(loadSection<TestProgress>(storeId.current, 'listening'), startedAtRef.current)
   const [flags, setFlags] = useState<number[]>([])
   const [savedAudio, setSavedAudio] = useState<AudioPosition | null>(null)
   const [audioLeft, setAudioLeft] = useState<number | null>(null)
@@ -2051,7 +2097,18 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
           setCheckStartedAt(saved.checkStartedAt ?? null)
           setAttemptId(saved.attemptId ?? null)
           startedAtRef.current = saved.startedAt
+          setStartedAt(saved.startedAt)
           setStarted(true)
+        }
+        // On its own: the answers of an unfinished attempt wait in this browser.
+        // The start screen offers to go on; it does not happen by itself, and the
+        // press is also what lets the browser play the recording.
+        if (!mockId) {
+          const uid = await getSessionUserId().catch(() => null)
+          storeId.current = uid ? progressId(uid, testId) : null
+          const kept = storeId.current ? foundProgress(loadSection<TestProgress>(storeId.current, 'listening'), LISTENING_SECONDS, Date.now()) : { kind: 'none' as const }
+          if (kept.kind === 'stale' && storeId.current) clearSections(storeId.current)
+          setFound(kept)
         }
       } catch (e) {
         console.error('[listening] load failed', e)
@@ -2090,8 +2147,52 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
       }
     } catch { /* attempt creation is optional */ }
     startedAtRef.current = Date.now()
+    setStartedAt(startedAtRef.current)
     if (mockId) saveSection<ListeningState>(mockId, 'listening', { startedAt: startedAtRef.current, attemptId: id })
+    else if (storeId.current) {
+      // "Start again" leaves the old attempt behind with its answers
+      clearSections(storeId.current)
+      saveSection<TestProgress>(storeId.current, 'listening', { startedAt: startedAtRef.current, attemptId: id })
+    }
+    setAnswers({})
+    setCurrentSectionIdx(0)
+    setAudioAt(0)
+    setFound({ kind: 'none' })
     setStarting(false)
+    setStarted(true)
+  }
+
+  // What the record in this browser says now. An old or empty one is dropped.
+  function lookAgain(): { kept: Partial<TestProgress>; now: FoundProgress } {
+    const kept = storeId.current ? loadSection<TestProgress>(storeId.current, 'listening') : {}
+    const now = foundProgress(kept, LISTENING_SECONDS, Date.now())
+    if (now.kind === 'stale' && storeId.current) clearSections(storeId.current)
+    return { kept, now: now.kind === 'stale' ? { kind: 'none' } : now }
+  }
+  // The clock on the start screen ran out while the student was looking at it.
+  const recheck = () => setFound(lookAgain().now)
+
+  // Go on with the attempt found in this browser: the same answers, the same
+  // attempt, the part and the place in its recording, and the clock where it
+  // would be had the page never closed. If the time is already over, the clock
+  // hands the answers in at once.
+  function handleContinue() {
+    // The start screen may have been open for a while: decide again by the clock
+    // of this moment. If the time ran out meanwhile, the student first sees that
+    // (and the choice to hand in or start again) instead of a test handed in by itself.
+    const { kept, now } = lookAgain()
+    if (now.kind === 'none' || !kept.startedAt) { setFound({ kind: 'none' }); return }
+    if (now.kind !== found.kind) { setFound(now); return }
+    const part = Math.min(Math.max(kept.part ?? 0, 0), Math.max(sections.length - 1, 0))
+    setAnswers(kept.answers ?? {})
+    setAttemptId(kept.attemptId ?? null)
+    setCurrentSectionIdx(part)
+    setAudioAt(kept.audio?.part === part ? kept.audio.at : 0)
+    // time already over: the answers are handed in at once, no recording starts
+    if (Date.now() - kept.startedAt >= LISTENING_SECONDS * 1000) setQuietPart(true)
+    startedAtRef.current = kept.startedAt
+    setStartedAt(kept.startedAt)
+    setFound({ kind: 'none' })
     setStarted(true)
   }
 
@@ -2120,6 +2221,12 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
   useEffect(() => {
     if (mockId && started) saveSection<ListeningState>(mockId, 'listening', { answers, flags })
   }, [mockId, started, answers, flags])
+  useEffect(() => {
+    if (!mockId && started && mine()) saveSection<TestProgress>(storeId.current!, 'listening', { answers, part: currentSectionIdx })
+  }, [mockId, started, answers, currentSectionIdx])
+  const keepAudio = useCallback((at: number) => {
+    if (mine()) saveSection<TestProgress>(storeId.current!, 'listening', { audio: { part: currentSectionIdx, at } })
+  }, [currentSectionIdx])
   // The section ends two minutes after the last recording, never in the middle of one.
   const checkLeft = useDeadline(mockId ? checkStartedAt : null, LISTENING_CHECK_SECONDS, handleTimeExpire)
   const startCheck = useCallback((at: number) => {
@@ -2140,9 +2247,10 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
     setReviewOpen(false)
     setSubmitError(false)
 
-    const durationSeconds = startedAtRef.current
-      ? Math.round((Date.now() - startedAtRef.current) / 1000)
-      : undefined
+    // On its own the test cannot last longer than its clock: time away after the
+    // clock ran out (an attempt handed in later from the start screen) is not study time.
+    const spent = startedAtRef.current ? Math.round((Date.now() - startedAtRef.current) / 1000) : undefined
+    const durationSeconds = spent != null && !mockId ? Math.min(spent, LISTENING_SECONDS) : spent
 
     // Grading is server-side: the browser never holds the correct answers and
     // the score can't be forged. We send only the user's answers.
@@ -2171,6 +2279,10 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
     }
 
     if (mockId) { onComplete?.(band); return }
+    // Handed in: the next opening of this test is a fresh one.
+    const own = mine()
+    handedIn.current = true
+    if (own) clearSections(storeId.current!)
     // The result page reads the score from the saved attempt, so the address carries only its id.
     router.push(`/listening/${testId}/results?attempt=${finalAttempt ?? ''}`)
   }
@@ -2234,14 +2346,19 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
               </div>
             ))}
           </div>
-          <button onClick={handleStart} disabled={starting} style={{
-            width: '100%', padding: '13px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700,
-            background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none',
-            cursor: starting ? 'not-allowed' : 'pointer', opacity: starting ? 0.6 : 1,
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-          }}>
-            {starting ? <span className="is-wait">{t('listening.starting')}</span> : t('listening.startTest')}
-          </button>
+          {found.kind === 'resume' || found.kind === 'expired' ? (
+            <ResumeChoice answered={found.answered} startedAt={found.kind === 'resume' ? found.startedAt : null} total={LISTENING_SECONDS} busy={starting}
+              onExpire={recheck} onContinue={handleContinue} onRestart={handleStart} />
+          ) : (
+            <button onClick={handleStart} disabled={starting} style={{
+              width: '100%', padding: '13px', borderRadius: 'var(--radius-btn)', fontSize: 14, fontWeight: 700,
+              background: 'var(--accent)', color: 'var(--accent-fg)', border: 'none',
+              cursor: starting ? 'not-allowed' : 'pointer', opacity: starting ? 0.6 : 1,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+            }}>
+              {starting ? <span className="is-wait">{t('listening.starting')}</span> : t('listening.startTest')}
+            </button>
+          )}
         </div>
       </div>
     )
@@ -2305,7 +2422,7 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 10 : 12, flexShrink: 0 }}>
           {!isMobile && <span style={{ fontSize: 11, opacity: 0.7 }}>{answeredCount}/{questions.length} {t('listening.answered')}</span>}
-          {!mockId ? <TestTimer totalSeconds={1800} onExpire={handleTimeExpire} />
+          {!mockId ? <TestTimer startedAt={startedAt} totalSeconds={LISTENING_SECONDS} onExpire={handleTimeExpire} />
             : checkStartedAt != null ? <ExamClock seconds={checkLeft} warnAt={30} label={isMobile ? undefined : t('mockExam.check')} />
             : audioLeft != null && <ExamClock seconds={audioLeft + LISTENING_CHECK_SECONDS} announce />}
           <button type="button" aria-haspopup="dialog" onClick={() => setReviewOpen(true)} disabled={submitting}
@@ -2320,6 +2437,8 @@ export function ListeningExam({ testId, mockId, onComplete }: { testId: string; 
         <AudioPlayer
           audioUrl={currentSection?.audio_url ?? null}
           autoPlay={started && !quietPart}
+          startAt={audioAt}
+          onPosition={keepAudio}
           sectionLabel={`${t('listening.section')} ${currentSection?.section_number ?? 1} ${t('listening.of')} ${sections.length || 4}`}
         />
       ) : checkStartedAt == null ? (
