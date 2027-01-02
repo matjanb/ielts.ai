@@ -92,6 +92,11 @@ function ReviewDialog({ mistakes, review, skill, onClose }: { mistakes: Mistake[
     box.scrollTo({ top })
   }, [at, marks, isMobile])
 
+  // The focused button may belong to the question that has just gone; without this the arrow keys stop working.
+  useEffect(() => {
+    if (!dialog.current?.contains(document.activeElement)) dialog.current?.focus()
+  }, [at])
+
   const last = at === mistakes.length - 1
   const step = (to: number) => setAt(Math.min(mistakes.length - 1, Math.max(0, to)))
   const numbers = mistake.questions.map(q => q.question_number)
@@ -99,9 +104,9 @@ function ReviewDialog({ mistakes, review, skill, onClose }: { mistakes: Mistake[
   const nav = { minHeight: 44, padding: '0 20px', borderRadius: 10, fontSize: 14, fontWeight: 700, cursor: 'pointer' } as const
 
   return (
-    <dialog ref={dialog} onClose={onClose} aria-labelledby="mistakes-title"
+    <dialog ref={dialog} tabIndex={-1} onClose={onClose} aria-labelledby="mistakes-title"
       onKeyDown={e => { if (e.key === 'ArrowLeft') step(at - 1); if (e.key === 'ArrowRight') step(at + 1) }}
-      style={{ width: '100vw', height: '100dvh', maxWidth: 'none', maxHeight: 'none', margin: 0, padding: 0, border: 'none', background: 'var(--bg)', color: 'var(--text)' }}>
+      style={{ width: '100vw', height: '100dvh', maxWidth: 'none', maxHeight: 'none', margin: 0, padding: 0, border: 'none', outline: 'none', background: 'var(--bg)', color: 'var(--text)' }}>
       <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
         <header style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12, padding: isMobile ? '8px 16px' : '10px 28px', borderBottom: '1px solid var(--border)', background: 'var(--bg-elev)' }}>
           <h2 id="mistakes-title" style={{ margin: 0, fontSize: 15, fontWeight: 700, flex: 1, minWidth: 0 }}>{t('mistakes.button')}</h2>
@@ -200,7 +205,11 @@ function Excerpt({ quotes, audio, from }: { quotes: string[]; audio: string | nu
     if (!el) return
     if (playing) { el.pause(); return }
     setFailed(false)
+    // One recording at a time: a "choose two" question has two excerpts.
+    document.querySelectorAll('audio').forEach(other => { if (other !== el) other.pause() })
     el.currentTime = start
+    // Safari forgets a place that was set before it knew the length of the recording.
+    if (el.readyState === 0) el.addEventListener('loadedmetadata', () => { el.currentTime = start }, { once: true })
     el.play().catch(err => { if (err?.name !== 'AbortError') setFailed(true) })
   }
   return (
