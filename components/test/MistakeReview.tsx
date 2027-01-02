@@ -207,6 +207,8 @@ function Excerpt({ quotes, audio, from }: { quotes: string[]; audio: string | nu
     setFailed(false)
     // One recording at a time: a "choose two" question has two excerpts.
     document.querySelectorAll('audio').forEach(other => { if (other !== el) other.pause() })
+    // A recording that failed once is not asked for again until it is loaded anew.
+    if (el.error) el.load()
     el.currentTime = start
     // Safari forgets a place that was set before it knew the length of the recording.
     if (el.readyState === 0) el.addEventListener('loadedmetadata', () => { el.currentTime = start }, { once: true })
