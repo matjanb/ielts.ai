@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Script from 'next/script'
 import { track } from '@/lib/analytics/track'
+import { trackView } from '@/components/analytics/TrackView'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { AiScoreNote } from '@/components/ui/AiScoreNote'
 import { getUser } from '@/lib/services/auth'
@@ -74,7 +75,8 @@ export function EssayCheckerForm() {
   const [token, setToken] = useState('')
   const turnstileRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => { track('checker_viewed') }, [])
+  // once for the page: a change of language builds the form anew, and that is no new view
+  useEffect(() => { trackView('checker_viewed') }, [])
 
   // Checked when the page opens, so the button is already right when the result appears.
   const [visitor, setVisitor] = useState<Visitor>('guest')

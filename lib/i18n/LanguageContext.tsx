@@ -45,6 +45,21 @@ const stored = (key: string): Language | null => {
 }
 
 /**
+ * The language that is the visitor's own decision: the one picked in the menu,
+ * or the one of a student's profile (this browser has copied it there, see
+ * saveLanguage). An address does not change it: a student whose cabinet is in
+ * Kazakh and who opens a link to /uz is taken to /kz, and the cabinet, the
+ * coach and the emails stay Kazakh.
+ */
+function ownLanguage(): Language | null {
+  const picked = stored(PICKED_KEY)
+  if (picked) return picked
+  // kept as "<user id>:<language>"
+  const saved = localStorage.getItem(SAVED_KEY)?.split(':').pop() as Language | undefined
+  return saved && LANGS.includes(saved) ? saved : null
+}
+
+/**
  * Copies the language chosen in this browser to the student's profile: the coach,
  * the emails and Telegram read it there. Most students choose it on the home page,
  * before they have an account, so the cabinet calls this too.
@@ -104,14 +119,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  // On every page: which language is this visitor's? One they picked in the menu
-  // comes first. Without it, an address that names a language (/ru, /kz/pricing)
-  // decides; elsewhere the language kept in this browser, and on a first visit
-  // the one the browser asks for.
+  // On every page: which language is this visitor's? Their own decision comes
+  // first: picked in the menu, or the language of their profile. Without it, an
+  // address that names a language (/ru, /kz/pricing) decides; elsewhere the
+  // language kept in this browser, and on a first visit the one the browser asks for.
   useEffect(() => {
     const { lang: inAddress, path } = splitLocale(pathname)
     const kept = stored(STORAGE_KEY)
-    const lang = stored(PICKED_KEY) ?? (inAddress !== 'en' ? inAddress : kept ?? browserLanguage())
+    const lang = ownLanguage() ?? (inAddress !== 'en' ? inAddress : kept ?? browserLanguage())
     // kept, so that the profile (coach, emails) later gets the same language as the screen
     if (lang !== kept) localStorage.setItem(STORAGE_KEY, lang)
     // the language is known only in the browser: the server cannot send it with the page
@@ -119,8 +134,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     show(lang)
     // The home page and the prices have an address in every language: a visitor
     // who reads Russian is taken from /pricing to /ru/pricing, the page a search
-    // engine knows as the Russian one; one who picked Kazakh and opens a link to
-    // /ru is taken to /kz.
+    // engine knows as the Russian one; one whose own language is Kazakh and who
+    // opens a link to /ru is taken to /kz.
     if (isLocalized(path) && lang !== inAddress) {
       router.replace(localePath(lang, path) + window.location.search + window.location.hash)
     }
@@ -174,11 +189,12 @@ export function AddressLanguage({ language, translations, children }: { language
   if (!above) throw new Error('AddressLanguage must be used inside LanguageProvider')
 
   // The pages after this one (sign-up, the cabinet) open in the same language.
-  // Not for a visitor who picked another language in the menu: the provider
-  // above is taking them to this page in theirs.
+  // Not for a visitor whose own language is another one (picked in the menu, or
+  // the language of their profile): the provider above is taking them to this
+  // page in theirs.
   useEffect(() => {
-    const picked = stored(PICKED_KEY)
-    if (picked && picked !== language) return
+    const own = ownLanguage()
+    if (own && own !== language) return
     localStorage.setItem(STORAGE_KEY, language)
     adopt?.(language, translations)
     document.documentElement.lang = htmlLang(language)
