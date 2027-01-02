@@ -28,6 +28,7 @@ const MONTH_FIRST = new RegExp(`^${MONTH} (?:the )?(\\d{1,2})(?:st|nd|rd|th)?$`)
  */
 const numbers = (s: string) => s
   .toLowerCase()
+  .replace(/\s+/g, ' ')
   .trim()
   .replace(/[.,;:!]+$/, '')
   .replace(TENS_RE, (_, ten: string, unit?: string) => String((TENS.indexOf(ten) + 2) * 10 + (unit ? UNITS.indexOf(unit) : 0)))
